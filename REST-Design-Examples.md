@@ -51,7 +51,40 @@ The Graph API is organised along functional specifications including
 Access is through use of objects like Album, Comment etc
 
 # TWITTER
+The REST API is available here [Twitter API](https://dev.twitter.com/docs/api) <br>
+RESOURCES are 
+* Timeline (collection of Tweets)
+* Tweets
+* Search
+* Streaming
+* Direct Messages
+* Friends and Followers
+* Users
+* Suggested Users
+* Favorites
+* Lists
+* Saved Searches
+* Places & Go
+* Trends
+* Spam Reporting
+* OAuth
+* Help
 
 # ATLASSIAN
+Available here: [JIRA REST API ](http://docs.atlassian.com/jira/REST/latest/) <br>
+Organised in form of resources
 
 # GITHUB
+
+Read more here : [GIT API REFERENCE](http://developer.github.com/v3/) <br>
+Resources include
+* Activity
+* Issues
+* Orgs
+* Pill Requests
+* Repositories
+* Users
+* Search
+
+# Other resources
+* [REST DESIGN PRINCIPLES](http://blog.steveklabnik.com/posts/2011-07-03-nobody-understands-rest-or-http)
