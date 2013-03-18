@@ -35,7 +35,7 @@ eg ` /rest/v1/source/ciel/concept/star ` Stars are selected or not selected and 
 * **map** -is a sub resource of concept <br>
  eg ` /rest/v1/source/ciel/concept/map `
 
-**Documentation should include:**
+**Documentation includes:**
 
 1. Authentication method w/ examples
 2. HTTP methods used
