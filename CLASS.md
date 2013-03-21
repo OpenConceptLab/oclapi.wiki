@@ -11,7 +11,7 @@ name
 description
 retired
 dateCreated
-dictionaries - indicates which of the concept dictionaries the datatype is used in
+dictionaries - indicates which of the concept dictionaries the class is used in
 ```
 
 ### URIs
