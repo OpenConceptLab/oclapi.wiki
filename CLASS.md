@@ -1,4 +1,4 @@
-# CLASS
+# CONCEPT CLASS
 This object access the class of concepts in various sources 
 
 **URI :** /rest/v1/class 
@@ -11,6 +11,7 @@ name
 description
 retired
 dateCreated
+dictionaries - indicates which of the concept dictionaries the datatype is used in
 ```
 
 ### URIs
@@ -39,7 +40,17 @@ uuid  <br> display <br> links | uuid <br> display <br> name <br> description <br
       "name" : "Test",
       "description" : "Acquired during patient encounter",
       "retired" : "FALSE",
-      "dateCreated" : "12/12/2012" (dd/mm/yyyy)
+      "dateCreated" : "12/12/2012" (dd/mm/yyyy),
+      "lastUpdated" : "12/12/2012" (dd/mm/yyyy),
+      "dictionaries": [  {
+          "CIEL",
+          "PIH",
+          "AMPATH" }
+         ],
+      "properties": [ {
+         "hl7Code": "9393",
+         "link": "http://www.loinc.org"
+        }]
      }
 
    ]
