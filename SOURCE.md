@@ -17,7 +17,7 @@ URL | Description | Error Code
 GET rest/v1/source | Shows all active concept sources in the system(Default Pages=100) | OK / Success <br> Not Found
 PUT rest/v1/source/{uid} | Updates a component of an active source specified by the uid eg version | OK / Success <br> Not Found
 DELETE rest/v1/source/{uid}  | Deletes a source specified by the uid | OK / Success <br> Not Found
-POST rest/v1/source | Creates a new source to the MCL collection. <br> The message must have a name and type for the source as a minimum | OK / Success <br> Not Found <br> Duplicate
+POST rest/v1/source | Creates a new source to the OCL stack. <br> The message must have a name and type for the source as a minimum | OK / Success <br> Not Found <br> Duplicate
 
 ### Parameters
 **FILTER**
