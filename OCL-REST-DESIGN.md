@@ -16,6 +16,7 @@ Payne Jon redesigned a different version here with new end Points
 For the **OCL(OpenConceptLab) REST API** these are the top level resources. <br>
 * ` /rest/v1/source `      #dictionaries and map sources
 * ` /rest/v1/collection `
+* ` /rest/v1/concept `
 * ` /rest/v1/user `
 * ` /rest/v1/class `
 * ` /rest/v1/datatype `
@@ -53,51 +54,6 @@ eg ` /rest/v1/source/ciel/concept/star ` Stars are selected or not selected and 
 * Comments
 
 ***
-
-**Accessing concepts/from a dictionary or map source:**
-
-**_METHOD 1: Follows OMRS data model_**
-
-> /rest/dictionary                                   # get/search all dictionaries
-
->  /rest/dictionary/ciel                             # get attributes of CIEL
-
->  /rest/dictionary/ciel/concept                # get/search all CIEL concepts 
-
->  /rest/dictionary/ciel/concept/3949        # get attributes of concept
-
- OR <br>
-> /rest/mapsource                                 # get/search all map sources
-
-> /rest/mapsource/loinc                         # get attributes of loinc map source
-
-> /rest/mapsource/loinc/concept            # get/search all loinc concepts
-
-> /rest/mapsource/loinc/concpet/1234    # get attributes of specific loinc concept
-
-**Note**: The loinc call above would need to pull information from all dictionaries in OpenMRS  (because all of them may have mappings to loinc) and from Apelon which contains the definition for the loinc code (keep in mind that not all map sources will have info in apelon)
-
-**_METHOD 2: Normalizes the data models_**
-
-> /rest/source                                         # get/search all sources
-
-> /rest/source/ciel                                   # get attributes of ceil
-
-> /rest/source/ciel/concept                      # get/search all CIEL concepts
-
-> /rest/source/ciel/concept/12345            # get attributes of concept
-
-> /rest/source/pih/concept/123
-
-> /rest/source/loinc/concept/19493
-
-> /rest/source/snomed-ct/concept/199403
-
-> /rest/source/icd-9/concept/A143.9
-
-> /rest/source/icd-10/concept/M12.4
-
-**Note**: I like this modeling much better, but still need to clear up how to unify the information stored in openmrs and apelon for mapping sources
 
 **Collections**
 
