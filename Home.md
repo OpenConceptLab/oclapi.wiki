@@ -1,5 +1,3 @@
-Welcome to the oclapi wiki!
-
 ## RESTful API DESIGN
 
 This is a summary of various steps we have undertaken for designing the OCL REST Webservices
