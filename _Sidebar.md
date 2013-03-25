@@ -1,9 +1,10 @@
-* [Home](https://github.com/OpenConceptLab/oclapi/wiki)
-* [API Overview](https://github.com/OpenConceptLab/oclapi/wiki)
-      * [Source](https://github.com/OpenConceptLab/oclapi/wiki/SOURCE)
-      * [Collections](https://github.com/OpenConceptLab/oclapi/wiki/COLLECTIONS)
-      * [Concepts](https://github.com/OpenConceptLab/oclapi/wiki/CONCEPTS)
-      * [DataType](https://github.com/OpenConceptLab/oclapi/wiki/DATATYPE)
-      * [Class](https://github.com/OpenConceptLab/oclapi/wiki/CLASS)
-      * [Users](https://github.com/OpenConceptLab/oclapi/wiki/USERS)
-      * [MapType](https://github.com/OpenConceptLab/oclapi/wiki/MAPTYPE)
+* [[Home]]
+* Resources:
+    * [[Class]]
+    * [[Collection]]
+    * [[Concept]]
+    * [[Datatype]]
+    * [[Maptype]]
+    * [[Resource]]
+    * [[Source]]
+    * [[User]]
