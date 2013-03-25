@@ -1,0 +1,1 @@
+The API exposes a representation of resources contained in the content repository. Resources are typically linked to a concept collection. Examples include a clinical data collection instrument or report.
