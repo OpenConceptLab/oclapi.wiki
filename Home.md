@@ -17,7 +17,6 @@ Jon Payne redesigned a different version here with the following end points:
 
 ### OCL REST Resources
 For the **OCL(OpenConceptLab) REST API** these are the top level resources. <br>
-* `/rest/v1/source` - Any source of concepts/terms/indicators (OpenMRS dictionary, reference dictionary e.g. ICD-10 or SNOMED, indicator repository e.g. WHO Indicator and Measurement Registry)
 * `/rest/v1/class` - Concept classes (e.g. symptom, finding, procedure, drug, diagnosis, etc.)
 * `/rest/v1/collection` - Concept subsets
 * `/rest/v1/concept` - Access to all concepts/terms/indicators regardless of source
@@ -27,6 +26,7 @@ For the **OCL(OpenConceptLab) REST API** these are the top level resources. <br>
 * `/rest/v1/datatype` - Concept datatypes (e.g. numeric, text, coded, percentage, etc.)
 * `/rest/v1/maptype` - Defines relationship between two concepts/terms (e.g. "same as", "narrower than")
 * `/rest/v1/resource` - Access to resources in the repository, such as a dashboard, report, pdf, etc.
+* `/rest/v1/source` - Any source of concepts/terms/indicators (OpenMRS dictionary, reference dictionary e.g. ICD-10 or SNOMED, indicator repository e.g. WHO Indicator and Measurement Registry)
 * `/rest/v1/user` - OCL user
 
 ### OCL REST Subresources
