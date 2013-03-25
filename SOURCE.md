@@ -2,13 +2,14 @@
 URI: ` rest/v1/source `
 ### Core Properties
 ``` 
-Id
+id
 url
 name
-type
+type [dictionary, reference]
 version
+lastUpdated
 active
-properties [omrsversion ,last updated , owner ] 
+properties [e.g. omrsVersion, owner] 
 ```
 
 ### URIs 
@@ -38,7 +39,7 @@ One can filter the results returned by passing in the following parameters
 ` GET rest/v1/source/?version=<’1.2.0’ `  will return older versions of the dictionary <br> 
 
 * **activeStatus** : In cases of retired sources then you may want to display these sources by passing a FALSE value to the activestatus parameter as shown <br>
-` GET rest/v1/source/?activeStatus=”FALSE’ `
+` GET rest/v1/source/?activeStatus="false" `
 
 * To specify the  **last date of update** e.g. <br>
 ` GET rest/v1/source/?lastupdated>’12/12/2012’  ` Pass in a date parameter in the format of dd/mm/yyyy
@@ -49,9 +50,9 @@ Sort the results based on a single field <br>
 * sortDesc - sort descending <br>
 ` GET rest/v1/source/?sortAsc={property1} `
 
-**COUNT** 
-Limits the number of results to return <br>
-` GET rest/v1/source/?count=20 `
+**PAGINATION** 
+Limits the number of results to return (default=20)<br>
+` GET rest/v1/source/?count=50 `
 
 **PARTIAL RESPONSE**
 * fields - limit the fields that are returned in the response <br>
@@ -59,7 +60,7 @@ Limits the number of results to return <br>
 
 ### OUTPUT SAMPLES
 
-Please review the [Source Sample](https://github.com/OpenConceptLab/oclapi/blob/master/samples/source.json) page  for an updated JSON sample of the GET request
+Please review the [Source Sample](https://github.com/OpenConceptLab/oclapi/blob/master/samples/source.json) page for an updated JSON sample of the GET request:
 
 ```
 {
@@ -69,11 +70,11 @@ Please review the [Source Sample](https://github.com/OpenConceptLab/oclapi/blob/
       "url": "http://api.openconceptlab.org/rest/source/ciel",
       "name": "CIEL Concept Dictionary",
       "type": "dictionary",
-      "version": "1.1.2",
+      "version": "1.4.3",
+      "lastUpdated": "2013-02-13",
       "active" : "true",
       "properties": {
-        "omrsVersion": "1.6.5",
-        "lastUpdated": "2013-02-13",
+        "omrsVersion": "1.9.2",
         "owner": "Columbia University International eHealth Laboratory"
       }
     },
@@ -83,80 +84,14 @@ Please review the [Source Sample](https://github.com/OpenConceptLab/oclapi/blob/
       "name": "PIH Concept Dictionary",
       "type": "dictionary",
       "version": "1.1.2",
+      "lastUpdated": "2013-02-13",
       "active" : "true",
       "properties": {
-        "omrsVersion": "1.6.5",
-        "lastUpdated": "2013-02-13",
+        "omrsVersion": "1.9.2",
         "owner": "Partners In Health"
-      }
-    },
-    {
-      "id": "ampath",
-      "url": "http://api.openconceptlab.org/rest/source/ampath",
-      "name": "AMPATH Concept Dictionary",
-      "type": "dictionary",
-      "version": "1.1.2",
-      "active" : "true",
-      "properties": {
-        "omrsVersion": "1.6.5",
-        "lastUpdated": "2013-02-13",
-        "owner": "AMPATH"
-      }
-    },
-    {
-      "id": "loinc",
-      "url": "http://api.openconceptlab.org/rest/source/loinc",
-      "name": "LOINC",
-      "type": "mapsource",
-      "version": "1.1.2",
-      "active" : "true",
-      "properties": {
-        "omrsVersion": "1.6.5",
-        "lastUpdated": "2013-02-13",
-        "owner": "Regenstrief Institute"
-      }
-    },
-    {
-      "id": "icd-10",
-      "url": "http://api.openconceptlab.org/rest/source/icd-10",
-      "name": "ICD-10",
-      "type": "mapsource",
-      "version": "1.1.2",
-      "active" : "true",
-      "properties": {
-        "omrsVersion": "1.6.5",
-        "lastUpdated": "2013-02-13",
-        "owner": "World Health Organization"
-      }
-    },
-    {
-      "id": "snomed",
-      "url": "http://api.openconceptlab.org/rest/source/snomed",
-      "name": "SNOMED",
-      "type": "mapsource",
-      "version": "1.1.2",
-      "active" : "true",
-      "properties": {
-        "omrsVersion": "1.6.5",
-        "lastUpdated": "2013-02-13",
-        "owner": "IHTSP"
-      }
-    },
-    {
-      "id": "rxnorm",
-      "url": "http://api.openconceptlab.org/rest/source/rxnorm",
-      "name": "RxNORM",
-      "type": "mapsource",
-      "version": "1.1.2",
-      "active" : "true",
-      "properties": {
-        "omrsVersion": "1.6.5",
-        "lastUpdated": "2013-02-13",
-        "owner": "US National Library of Medicine"
       }
     }
   ]
 }
-
 ```
  
