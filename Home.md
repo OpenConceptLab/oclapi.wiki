@@ -35,7 +35,8 @@ For the **OCL(OpenConceptLab) REST API** these are the top level resources. <br>
 * **map** -is a subresource of concept <br>
  e.g. ` /rest/v1/concept/[conceptid]/map `
 
-#### Retire
+#### ~~Removed~~
+
 * ` /rest/v1/dashboard ` - moved under /rest/v1/resource
 * ` /rest/v1/indicators ` - moved under /rest/v1/concept
 * **concept** - is a sub resource of source (e.g. ` /rest/v1/source/ciel/concept `) - this is a top-level resource, so it was removed from Subresources
