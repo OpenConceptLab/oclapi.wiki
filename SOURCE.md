@@ -5,11 +5,13 @@ URI: ` rest/v1/source `
 id
 url
 name
+display
+description
 type [dictionary, reference]
 version
 lastUpdated
 active
-properties [e.g. omrsVersion, owner] 
+properties [e.g. omrsVersion, owner, hl7Code] 
 ```
 
 ### URIs 
