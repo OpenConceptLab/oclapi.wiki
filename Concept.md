@@ -1,59 +1,62 @@
-# CONCEPTS
-URI : Concepts can be viewed in 2 ways (1) as a **sub resource** for collections and sources OR (2) as a **top level resource** <br>
-* To access concept as a subresource, one must pass in the name of the source or the id of the collection e.g <br>
-` rest/v1/source/ciel/concept ` <br> or <br>
-` rest/v1/collection/{1234}/concept `
+**URI:** `/rest/v1/concept` 
 
-* As a top level resource <br>
-` /rest/v1/concept?source=ciel ` to get concepts in the ciel dictionary <br>
-or <br> ` /rest/v1/concept?collection=1234 `  to get concepts in the collections with id 1234
+Uses:
+* `/rest/v1/concept/[uuid]`
+* `/rest/v1/concept/?source=ciel`
+* `/rest/v1/concept?collection=1234`
 
-# CONCEPT AS A SUBRESOURCE OF SOURCE
-URI : ` rest/v1/source/ciel/concept `
-
-Core Properties
+## Core Properties
 ```
 id
 uuid
-name
-retired
-short_name
-description
+display      # preferred name of current locale
 datatype
-Numeric 
-   datatype [hi_absolute,hi_critical,hi_normal,units,low_absolute,low_critical,low_normal]
-conceptClass
-isSet
-setMembers
+class
+retired
 version
-Questions
-answers
-locale
+starCount
+
+names { uuid, locale, name }
+descriptions { uuid, locale, description }
+mappings { mapType, mapSource, mapCode }
+inverseMappings { mapType, mapSource, mapCode }
+collections { uuid, name }
+
+properties {
+  isSet
+  setMembers
+  setSiblings
+  questions
+  answers
+  numeric_hi_absolute
+  numeric_hi_critical
+  numeric_hi_normal
+  numeric_low_absolute
+  numeric_low_critical
+  numeric_low_normal
+  units
+}
 ```
 
-**Subresources of concept**
-```
-map [[Maptype,Source,referenceTerm]]
-star
-comments/annotations
-```
-
-### URIs
-URL | Description | Error Code
+## URIs
+URL | Description | Response Code
 --- | --- | ---
-GET rest/v1/source/ciel/concept | Shows all active concepts (not retired) in the system(Default Pages=100) | OK / Success <br> Not Found
-GET rest/v1/source/ciel/concept/{uid} | Returns concept with unique id eg 123 from the ciel dictionary | OK / Success <br> Not Found
-PUT rest/v1/source/ciel/concept/{uid} | Updates a component of an active concept specified by the uid | OK / Success <br> Not Found
-DELETE rest/v1/source/ciel/concept/{uid} | Deletes a concept specified by the uid | OK / Success <br> Not Found
-POST rest/v1/source/ciel/concept/ | Creates a new concept in the specified dictionary in this case CIEL <br> The message must have a concept name, class and datatype as a minimum | OK / Success <br> Not Found <br> Duplicate
+GET rest/v1/concept | Get/search all active concepts in the system (Default Pages=100) | OK / Success <br> Not Found
+GET rest/v1/concept/{uuid} | Returns concept with unique id eg 123 from the ciel dictionary | OK / Success <br> Not Found
+POST rest/v1/concept | Creates a new concept <br> The message must have a concept name, source, class and datatype at minimum | OK / Success <br> Not Found <br> Duplicate
+PUT rest/v1/concept/{uuid} | Updates a component of an active concept specified by the uid | OK / Success <br> Not Found
+DELETE rest/v1/concept/{uuid} | Deletes a concept specified by the uuid | OK / Success <br> Not Found
 
-### Subresources for Concepts
 
-### **MAP**
+## Concept Subresources
 
-**URI** : /rest/v1/source/ciel/concept/{uid}/map
+Mappings, stars, and comments for a concept may be accessed as a child resource of the concept.
 
-**MAP Core Properties**
+### Mapping
+
+**URI:** `/rest/v1/concept/[conceptid]/mapping`
+
+#### Mapping Core Properties
 ```
 id
 uuid
@@ -62,191 +65,83 @@ mapType
 source
 ```
 
-**MAP URIs**
+#### Mapping URIs
 
-URL | Description | Error Code
+URL | Description | Response Code
 --- | --- | ---
-GET rest/v1/source/ciel/concept/{uid}/map | Shows all active concepts mappings from the specified source in the system(Default Pages=100) | OK / Success <br> Not Found
-GET /rest/v1/source/ciel/concept/{uid}/map/loinc | Get all Loinc mappings for the concept| OK / Success <br> Not Found
-GET /rest/v1/source/ciel/concept/{uid}/map/loinc?maptype=[type] | Get all Loinc mappings of specified type | OK / Success <br> Not Found
-GET /rest/source/loinc/concept/12345-6/mapping  | Get/search all inverse Loinc mappings | OK / Success <br> Not Found
-GET /rest/source/loinc/concept/12345-6/mapping/ciel | Get all inverse Loinc mappings for ciel | OK / Success <br> Not Found
-GET /rest/source/loinc/concept/12345-6/mapping/ciel?maptype=[type] | Get all inverse Loinc mappings for ciel of a  specified type | OK / Success <br> Not Found
-PUT /rest/v1/source/ciel/concept/{uid}/map | Updates a mapping of the specified concept specified by the uid <br> Message should have the mapping source and the corresponding concept code <br> ` {"SNOMED_CT": "12345"} ` | OK / Success <br> Not Found
-DELETE rest/v1/source/ciel/concept/{uid}/map | Deletes all mappings of a concept specified by the uid | OK / Success <br> Not Found
-DELETE rest/v1/source/ciel/concept/{uid}/map/?mapid | Deletes a single mapping of a concept specified by the uid | OK / Success <br> Not Found
-POST rest/v1/source/ciel/concept/{uid}/map | Creates a new mapping for a concept specified by the unique id | OK / Success <br> Not Found <br> Duplicate
+GET rest/v1/concept/{uid}/map | Shows all active concepts mappings from the specified source in the system(Default Pages=100) | OK / Success <br> Not Found
+GET /rest/v1/concept/{uid}/map/loinc | Get all Loinc mappings for the concept| OK / Success <br> Not Found
+GET /rest/v1/concept/{uid}/map/loinc?maptype=[type] | Get all Loinc mappings of specified type | OK / Success <br> Not Found
+GET /rest/v1/concept/12345-6/mapping  | Get/search all inverse Loinc mappings | OK / Success <br> Not Found
+GET /rest/v1/concept/12345-6/mapping/ciel | Get all inverse Loinc mappings for ciel | OK / Success <br> Not Found
+GET /rest/v1/concept/12345-6/mapping/ciel?maptype=[type] | Get all inverse Loinc mappings for ciel of a  specified type | OK / Success <br> Not Found
+PUT /rest/v1/concept/{uid}/map | Updates a mapping of the specified concept specified by the uid <br> Message should have the mapping source and the corresponding concept code <br> ` {"SNOMED_CT": "12345"} ` | OK / Success <br> Not Found
+DELETE rest/v1/concept/{uid}/map | Deletes all mappings of a concept specified by the uid | OK / Success <br> Not Found
+DELETE rest/v1/concept/{uid}/map/?mapid | Deletes a single mapping of a concept specified by the uid | OK / Success <br> Not Found
+POST rest/v1/concept/{uid}/map | Creates a new mapping for a concept specified by the unique id | OK / Success <br> Not Found <br> Duplicate
 
-### **COMMENTS/ANNOTATIONS**
 
-Are subresources of concepts and collections
 
-**URI:** /rest/v1/source/ciel/concept/{uid}/comment
+### Star
 
-**Core properties**
+**URI:** `/rest/v1/concept/[conceptid]/star`
+
+Users may "star" or "unstar" concepts, similar to stars in Gmail. The state of a star is queried or set for a particular user through `GET`, `POST` or `DELETE` with the username as the message body. Note that `starCount` is a field of the concept resource. Example:
 
 ```
-uid
-user
-description
-dateCreated
+POST /rest/v1/concept/[conceptid]/star
+Body content:
+{"username": "jdoe"}
 ```
 
-**COMMENT URIs**
-
-URL | Description | Error Code
---- | --- | ---
-GET rest/v1/source/ciel/concept/{uid}/comment | Shows all concepts comments in the system(Default Pages=100) from the specified source | OK / Success <br> Not Found
-PUT /rest/v1/source/ciel/concept/{uid}/comment/?commentuid={uid} | Updates a comment of the specified active concept specified by the uid <br> <br> Message format <br> <br> ` {"testing this comment " :”jgichoya”} ` | OK / Success <br> Not Found
-DELETE /rest/v1/source/ciel/concept/{uid}/comment/?commentuid=1234 | Deletes a concept comment  specified by the uid | OK / Success <br> Not Found
-POST /rest/v1/source/ciel/concept/{uid}/comment | Creates a new comment in the specified dictionary in this case CIEL <br> <br> Message format <br> <br> { "updateType": "comment", <br>  "update": { <br> "uid": "paynejd" <br> } <br> } <br>  | OK / Success <br> Not Found <br> Duplicate
-
-**COMMENT PARAMETERS**
-
-_**FILTER**_
-
-One can filter the results returned by passing in the following parameters
-* Name of user e.g. <br>
-` GET rest/v1/source/ciel/concept/{uid}/comment?user=’jgichoya’ `
-
-_**COUNT**_
-
-Limits the number of results to return <br>
-` GET rest/v1/source/ciel/concept/{uid}/comment/?count=20 `
-
-### **STARS**
-
-Are subresources of concepts and collections
-
-**URI :** /rest/v1/source/ciel/concept/{uid}/starCount
-
-**Core properties**
+#### Core properties
 
 ```
 uid
 user
 dateStarred
-StarState {TRUE} if checked
+starState {TRUE} if checked
 ```
 
-**STAR URIs**
+#### STAR URIs
 
-URL | Description | Error Code
+URL | Description | Response Code
 --- | --- | ---
-GET /rest/v1/source/ciel/concept/{uid}/starCount | Returns a star count of the specified concept (default) | OK / Success <br> Not Found
-GET /rest/v1/source/ciel/concept/{uid}/starCount?allProperties=TRUE | Returns a list of users who starred the concept and the date when it was starred (Full representation) | OK / Success <br> Not Found
-PUT /rest/v1/source/ciel/concept/{uid}/star/?staruid={uid} | Updates a star state (boolean) of the specified active concept specified by the uid <br> <br> Message format <br> <br>  ` {"TRUE" :”jgichoya”} ` | OK / Success <br> Not Found
-DELETE /rest/v1/source/ciel/concept/{uid}/star/?staruid=1234 | Deletes a concept star by the uid | OK / Success <br> Not Found
-POST /rest/v1/source/ciel/concept/{uid}/star | Creates a new star for a concept in the specified dictionary in this case CIEL <br> <br> Message format <br> <br> { "updateType": "star", <br>  "update": { <br> "uid": "paynejd" <br> "star" : "TRUE" } <br> } <br> | OK / Success <br> Not Found <br> Duplicate
+GET /rest/v1/concept/{uid}/starCount | Returns a star count of the specified concept (default) | OK / Success <br> Not Found
+GET /rest/v1/concept/{uid}/starCount?allProperties=TRUE | Returns a list of users who starred the concept and the date when it was starred (Full representation) | OK / Success <br> Not Found
+PUT /rest/v1/concept/{uid}/star/?staruid={uid} | Updates a star state (boolean) of the specified active concept specified by the uid <br> <br> Message format <br> <br>  ` {"TRUE" :”jgichoya”} ` | OK / Success <br> Not Found
+DELETE /rest/v1/concept/{uid}/star/?staruid=1234 | Deletes a concept star by the uid | OK / Success <br> Not Found
+POST /rest/v1/concept/{uid}/star | Creates a new star for a concept in the specified dictionary in this case CIEL <br> <br> Message format <br> <br> { "updateType": "star", <br>  "update": { <br> "uid": "paynejd" <br> "star" : "TRUE" } <br> } <br> | OK / Success <br> Not Found <br> Duplicate
 
 **NOTE:** All concepts by default have no stars so when a star is added the star value becomes TRUE
 
-**COMMENT PARAMETERS**
+#### Star Parameters
 
 _**FILTER**_
 One can filter the results returned by passing in the following parameters
 * Name of user e.g. <br>
-` GET rest/v1/source/ciel/concept/star?user=’jgichoya’ ` <br>
+` GET rest/v1/concept/{conceptid}/star?user=’jgichoya’ ` <br>
 This will return a list of all concepts that are starred by the user jgichoya
 
-***
 
-# CONCEPT AS A TOP LEVEL RESOURCE 
 
-Concept as a top level resource can be accessed via source or collection
 
-**URI:** <br>
-` /rest/v1/concept?source=ciel ` to get concepts in the ciel dictionary <br> 
-or <br> ` /rest/v1/concept?collection=1234 `  to get concepts in the collections with id 1234
+### Comment
 
-Core Properties
+**URI:** `/rest/v1/concept/{conceptid}/comment`
+
+Users may add comments or annotation onto a concept similar to a discussion board. Example:
+
 ```
-id
-uuid
-name
-retired
-short_name
-description
-datatype
-Numeric 
-   datatype [hi_absolute,hi_critical,hi_normal,units,low_absolute,low_critical,low_normal]
-conceptClass
-isSet
-setMembers
-version
-Questions
-answers
-locale
+POST /rest/v1/concept/[conceptid]/comment
+Body content:
+{
+  "username": "jdoe",
+  "comment": "body of the comment goes here..."
+}
 ```
 
-**Subresources of concept**
-```
-map [[Maptype,Source,referenceTerm]]
-star
-comments/annotations
-```
-
-### URIs
-URL | Description | Error Code
---- | --- | ---
-GET /rest/v1/concept?source=ciel | Shows all active concepts (not retired) in the CIEL dictionary(Default Pages=100) | OK / Success <br> Not Found
-GET /rest/v1/concept?collection=1234 | Shows all active concepts (not retired) in the collection 1234 (Default Pages=100) | OK / Success <br> Not Found
-GET /rest/v1/concept?source=ciel/{uid} | Returns concept with unique id eg 123 from the ciel dictionary | OK / Success <br> Not Found
-GET /rest/v1/concept?collection={uid}/{uid} | Returns concept with unique id eg 123 from the specified/identified collection | OK / Success <br> Not Found
-PUT /rest/v1/concept?source=ciel/{uid} | Updates a component of an active concept specified by the uid in the ciel dictionary| OK / Success <br> Not Found
-PUT /rest/v1/concept?collection={uid}/{uid} | Updates a component of an active concept specified by the uid in the collection (identified bu UID) | OK / Success <br> Not Found
-DELETE /rest/v1/concept?source=ciel/{uid} | Deletes a concept specified by the uid in the source (CIEL)| OK / Success <br> Not Found
-DELETE /rest/v1/concept?collection={uid}/{uid} | Deletes a concept specified by the uid in the collection (CIEL)| OK / Success <br> Not Found
-POST /rest/v1/concept?source=ciel | Creates a new concept in the specified dictionary in this case CIEL <br> The message must have a concept name, class and datatype as a minimum | OK / Success <br> Not Found <br> Duplicate
-POST /rest/v1/concept?collection={uid} | Creates a new concept in the specified collection  <br> The message must have a concept name | OK / Success <br> Not Found <br> Duplicate
-
-### Subresources for Concepts
-
-### **MAP**
-
-**URI** : ` /rest/v1/concept?source=ciel/{uid}/map ` or ` /rest/v1/concept?collection={uid}/map `
-
-**MAP Core Properties**
-```
-id
-uuid
-referenceTerm
-mapType
-source
-```
-
-**MAP URIs**
-
-URL | Description | Error Code
---- | --- | ---
-GET /rest/v1/concept?source=ciel/{uid}/map | Shows all active concepts mappings from the specified source in the system(Default Pages=100) | OK / Success <br> Not Found
-GET /rest/v1/concept?collection={uid}/{uid}/map | Shows all active concepts mappings from the specified collection in the system(Default Pages=100) | OK / Success <br> Not Found
-GET /rest/v1/concept?source=ciel/{uid}/map/loinc | Get all Loinc mappings for the concept from the specified source (CIEL) | OK / Success <br> Not Found
-GET /rest/v1/concept?collection={uid}/{uid}/map/loinc | Get all Loinc mappings for the concept from the specified collection | OK / Success <br> Not Found
-GET /rest/v1/concept?source=ciel/{uid}/map/loinc?maptype=[type] | Get all Loinc mappings of specified type from CIEL | OK / Success <br> Not Found
-GET /rest/v1/concept?collection={uid}/{uid}/map/loinc?maptype=[type] | Get all Loinc mappings of specified type from a specified concept in a  collection | OK / Success <br> Not Found
-GET /rest/v1/concept?source=loinc/12345-6/mapping  | Get/search all inverse Loinc mappings in BOTH sources and collections | OK / Success <br> Not Found
-GET /rest/v1/concept?source=loinc/12345-6/mapping/ciel | Get all inverse Loinc mappings for ciel | OK / Success <br> Not Found
-GET /rest/v1/concept?source=loinc/12345-6/mapping/?collection={uid} | Get all inverse Loinc mappings for a collection identified by the uid | OK / Success <br> Not Found
-GET /rest/v1/concept?source=loinc/12345-6/mapping/ciel?maptype=[type] | Get all inverse Loinc mappings for ciel of a  specified type | OK / Success <br> Not Found
-GET /rest/source/loinc/concept/12345-6/mapping/?collection={uid}&maptype=[type] | Get all inverse Loinc mappings for a specific collection of a  specified type | OK / Success <br> Not Found
-PUT /rest/v1/concept?source=ciel/{uid}/map | Updates a mapping of the specified concept specified by the uid to a source (CIEL) <br> Message should have the mapping source and the corresponding concept code <br> ` {"SNOMED_CT": "12345"} ` | OK / Success <br> Not Found
-PUT /rest/v1/concept?collection={uid}/{uid}/map | Updates a mapping of the specified concept specified by the uid  to a collection <br> Message should have the mapping source and the corresponding concept code <br> ` {"SNOMED_CT": "12345"} ` | OK / Success <br> Not Found
-DELETE /rest/v1/concept?source=ciel/{uid}/map | Deletes all mapping of a concept in a source specified by the uid | OK / Success <br> Not Found
-DELETE /rest/v1/concept?source=ciel/{uid}/map/mapuid | Deletes a single mapping of a concept in a source specified by the uid | OK / Success <br> Not Found
-DELETE /rest/v1/concept?collection={uid}/{uid}/map | Deletes all mapping of a concept in a collection specified by the uid | OK / Success <br> Not Found
-DELETE /rest/v1/concept?collection={uid}/{uid}/map/mapuid | Deletes a single mapping of a concept in a collection specified by the uid | OK / Success <br> Not Found
-POST /rest/v1/concept?source=ciel/{uid}/map | Creates a new mapping for a concept within a source specified by the unique id | OK / Success <br> Not Found <br> Duplicate
-POST /rest/v1/concept?collection={uid}/{uid}/map | Creates a new mapping for a concept within a source specified by the unique id | OK / Success <br> Not Found <br> Duplicate
-
-### **COMMENTS/ANNOTATIONS**
-
-Are subresources of concepts and collections
-
-**URI:** /rest/v1/concept?source=ciel/{uid}/comment OR /rest/v1/concept?collection={uid}/{uid}/comment
-
-**Core properties**
-
+#### Core properties
 ```
 uid
 user
@@ -254,83 +149,33 @@ description
 dateCreated
 ```
 
-**COMMENT URIs**
+#### COMMENT URIs
 
-URL | Description | Error Code
+URL | Description | Response Code
 --- | --- | ---
-GET /rest/v1/concept?source=ciel/{uid}/comment | Shows all concepts comments in the specified source(Default Pages=100) from the specified source | OK / Success <br> Not Found
-GET /rest/v1/concept?collection={uid}/{uid}/comment | Shows all concepts comments in the specified collection (Default Pages=100) from the specified source | OK / Success <br> Not Found
-PUT /rest/v1/concept?source=ciel/{uid}/comment/?commentuid={uid} | Updates a comment of the specified active concept specified by the uid within a source<br> <br> Message format <br> <br> ` {"testing this comment " :”jgichoya”} ` | OK / Success <br> Not Found
-PUT /rest/v1/concept?collection={uid}/{uid}/comment/?commentuid={uid} | Updates a comment of the specified active concept specified by the uid within a collection<br> <br> Message format <br> <br> ` {"testing this comment " :”jgichoya”} ` | OK / Success <br> Not Found
-DELETE /rest/v1/concept?source=ciel/{uid}/comment/?commentuid=1234 | Deletes a concept comment in a source specified by the uid | OK / Success <br> Not Found
-DELETE /rest/v1/concept?collection={uid}/{uid}/comment/?commentuid=1234 | Deletes a concept comment in a collection specified by the uid | OK / Success <br> Not Found
-POST rest/v1/concept?source=ciel/{uid}/comment | Creates a new comment in the specified dictionary in this case CIEL <br> <br> Message format <br> <br> { "updateType": "comment", <br>  "update": { <br> "uid": "paynejd" <br> } <br> } <br>  | OK / Success <br> Not Found <br> Duplicate
-POST rest/v1/concept?collection={uid}/{uid}/comment | Creates a new comment in the specified dictionary in this case CIEL <br> <br> Message format <br> <br> { "updateType": "comment", <br>  "update": { <br> "uid": "paynejd" <br> } <br> } <br>  | OK / Success <br> Not Found <br> Duplicate
+GET rest/v1/concept/{uid}/comment | Shows all concepts comments in the system(Default Pages=100) from the specified source | OK / Success <br> Not Found
+PUT /rest/v1/concept/{uid}/comment/?commentuid={uid} | Updates a comment of the specified active concept specified by the uid <br> <br> Message format <br> <br> ` {"testing this comment " :”jgichoya”} ` | OK / Success <br> Not Found
+DELETE /rest/v1/concept/{uid}/comment/?commentuid=1234 | Deletes a concept comment  specified by the uid | OK / Success <br> Not Found
+POST /rest/v1/concept/{uid}/comment | Creates a new comment in the specified dictionary in this case CIEL <br> <br> Message format <br> <br> { "updateType": "comment", <br>  "update": { <br> "uid": "paynejd" <br> } <br> } <br>  | OK / Success <br> Not Found <br> Duplicate
 
-**COMMENT PARAMETERS**
+#### COMMENT PARAMETERS
 
 _**FILTER**_
 
 One can filter the results returned by passing in the following parameters
 * Name of user e.g. <br>
-` GET rest/v1/concept?source=ciel/{uid}/comment?user=’jgichoya’ `
-` GET rest/v1/concept?collection={uid}/{uid}/comment?user=’jgichoya’ `
+` GET rest/v1/concept/{uid}/comment?user=’jgichoya’ `
 
 _**COUNT**_
 
 Limits the number of results to return <br>
-` GET rest/v1/concept?source=ciel/{uid}/comment/?count=20 `
-` GET rest/v1/concept?collection={uid}/{uid}/comment/?count=20 `
+` GET rest/v1/concept/{uid}/comment/?count=20 `
 
-### **STARS**
 
-Are subresources of concepts and collections
 
-**URI :** rest/v1/concept?source=ciel/{uid}/starCount OR 
-rest/v1/concept?collection={uid}/{uid}/starCount
+## OUTPUT SAMPLES
 
-**Core properties**
-
-```
-uid
-user
-dateStarred
-StarState {TRUE} if checked
-```
-
-**STAR URIs**
-
-URL | Description | Error Code
---- | --- | ---
-GET rest/v1/concept?source=ciel/{uid}/starCount | Returns a star count of the specified concept (default) in a source | OK / Success <br> Not Found
-GET rest/v1/concept?collection={uid}/{uid}/starCount | Returns a star count of the specified concept (default) in a collection | OK / Success <br> Not Found
-GET rest/v1/concept?source=ciel/{uid}/starCount?allProperties=TRUE | Returns a list of users who starred the concept and the date when it was starred (Full representation) from a source | OK / Success <br> Not Found
-GET rest/v1/concept?collection={uid}/{uid}/starCount?allProperties=TRUE | Returns a list of users who starred the concept and the date when it was starred (Full representation) from a collection | OK / Success <br> Not Found
-PUT /rest/v1/concept?source=ciel/{uid}/star/?staruid={uid} | Updates a star state (boolean) of the specified active concept in a source specified by the uid <br> <br> Message format <br> <br>  ` {"TRUE" :”jgichoya”} ` | OK / Success <br> Not Found
-PUT /rest/v1/concept?collection={uid}/{uid}/star/?staruid={uid} | Updates a star state (boolean) of the specified active concept in a source specified by the uid <br> <br> Message format <br> <br>  ` {"TRUE" :”jgichoya”} ` | OK / Success <br> Not Found
-DELETE /rest/v1/concept?source=ciel/{uid}/star/?staruid=1234 | Deletes a concept star in a source identified by the uid | OK / Success <br> Not Found
-DELETE /rest/v1/concept?collection={uid}/{uid}/star/?staruid=1234 | Deletes a concept star in a collection identified by the uid | OK / Success <br> Not Found
-POST /rest/v1/concept?source=ciel/{uid}/star | Creates a new star for a concept in the specified dictionary in this case CIEL <br> <br> Message format <br> <br> { "updateType": "star", <br>  "update": { <br> "uid": "paynejd" <br> "star" : "TRUE" } <br> } <br> | OK / Success <br> Not Found <br> Duplicate
-POST /rest/v1/concept?collection={uid}/{uid}/star | Creates a new star for a concept in the specified collection  <br> <br> Message format <br> <br> { "updateType": "star", <br>  "update": { <br> "uid": "paynejd" <br> "star" : "TRUE" } <br> } <br> | OK / Success <br> Not Found <br> Duplicate
-
-**NOTE:** All concepts by default have no stars so when a star is added the star value becomes TRUE
-
-**COMMENT PARAMETERS**
-
-_**FILTER**_
-One can filter the results returned by passing in the following parameters
-* Name of user e.g. <br>
-` GET /rest/v1/concept?source=ciel/star?user=’jgichoya’ ` <br>
-This will return a list of all concepts that are starred by the user jgichoya from a specific source (CIEL in this case) 
-<br>
-` GET /rest/v1/concept?collection={uid}/star?user=’jgichoya’ ` <br>
-This will return a list of all concepts that are starred by the user jgichoya from a specific collection
-
-***
-
-### OUTPUT SAMPLES
-
-Please review the [Source Sample](https://github.com/OpenConceptLab/oclapi/blob/master/samples/source.ciel.concept.1894.json) page  for an updated JSON sample of the GET COLLECTIONS request
+Please review the [Source Sample](https://github.com/OpenConceptLab/oclapi/blob/master/samples/source.ciel.concept.1894.json) page for a comprehensive JSON sample of the GET COLLECTIONS request
 
 ```
 {
@@ -338,7 +183,7 @@ Please review the [Source Sample](https://github.com/OpenConceptLab/oclapi/blob/
 		"id": "ciel_1894",
 		"concept_id": "1894",
 		"uuid": "ciel_1894AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-		"url": "http://api.openconceptlab.org/rest/source/ciel/1894",
+		"url": "http://api.openconceptlab.org/rest/v1/concept/ciel_1894AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
 		"ciel":"1894",
 		"dict":"ciel",
 		"retired": "false",
@@ -390,3 +235,14 @@ Please review the [Source Sample](https://github.com/OpenConceptLab/oclapi/blob/
 }
 
 ```
+
+
+
+## ~~Removed~~
+URI : Concepts can be viewed in 2 ways (1) as a **sub resource** for collections and sources OR (2) as a **top level resource** <br>
+* To access concept as a subresource, one must pass in the name of the source or the id of the collection e.g <br>
+` rest/v1/source/ciel/concept ` <br> or <br>
+` rest/v1/collection/{1234}/concept `
+* As a top level resource <br>
+` /rest/v1/concept?source=ciel ` to get concepts in the ciel dictionary <br>
+or <br> ` /rest/v1/concept?collection=1234 `  to get concepts in the collections with id 1234
