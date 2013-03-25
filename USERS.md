@@ -1,20 +1,25 @@
 # USERS
-This object is a top level resource that allows a user that has registered on OCL to authenticate to use OCL services.
+This object is a top level resource that represents and OCL user.
 
 **URI :** /rest/v1/user 
 
 ### Core Properties
 ```
-id
 uuid
 url
-names {firstname,lastname}
-retired
+active
 dateCreated
 lastUpdated
 username
 password
+firstName
+lastName
+properties [e.g. organization]
 ```
+
+### Questions
+
+* Is user-generated content accessed through the user resource? Examples include stars, comments, ownership of resources, shared resources, etc.
 
 ### URIs
 URL | Description | Error Code
