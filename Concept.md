@@ -1,9 +1,9 @@
 **URI:** `/rest/v1/concept` 
 
 Uses:
-* `/rest/v1/concept/[uuid]`
-* `/rest/v1/concept/?source=ciel`
-* `/rest/v1/concept?collection=1234`
+* `/rest/v1/concept/{conceptid}`
+* `/rest/v1/concept/?source={sourceid}`
+* `/rest/v1/concept?collection={collectionid}`
 
 ## Core Properties
 ```
@@ -18,8 +18,7 @@ starCount
 
 names { uuid, locale, name }
 descriptions { uuid, locale, description }
-mappings { mapType, mapSource, mapCode }
-inverseMappings { mapType, mapSource, mapCode }
+mappings { source, mapType, mapCode }         # include inverse mappings (??)
 collections { uuid, name }
 
 properties {
@@ -41,11 +40,12 @@ properties {
 ## URIs
 URL | Description | Response Code
 --- | --- | ---
-GET rest/v1/concept | Get/search all active concepts in the system (Default Pages=100) | OK / Success <br> Not Found
-GET rest/v1/concept/{uuid} | Returns concept with unique id eg 123 from the ciel dictionary | OK / Success <br> Not Found
-POST rest/v1/concept | Creates a new concept <br> The message must have a concept name, source, class and datatype at minimum | OK / Success <br> Not Found <br> Duplicate
-PUT rest/v1/concept/{uuid} | Updates a component of an active concept specified by the uid | OK / Success <br> Not Found
-DELETE rest/v1/concept/{uuid} | Deletes a concept specified by the uuid | OK / Success <br> Not Found
+`GET rest/v1/concept` | Get/search all active concepts | OK / Success <br> Not Found
+`GET rest/v1/concept/{uuid}` | Get concept with the specified uuid | OK / Success <br> Not Found
+`POST rest/v1/concept` | Creates a new concept <br> The message must have a concept name, source, class and datatype at minimum | OK / Success <br> Not Found <br> Duplicate
+`PUT rest/v1/concept/{uuid}` | Updates the existing concept with the specified uuid | OK / Success <br> Not Found
+`DELETE rest/v1/concept/{uuid}` | Deletes the concept with the specified uuid | OK / Success <br> Not Found
+
 
 
 ## Concept Subresources
@@ -54,73 +54,90 @@ Mappings, stars, and comments for a concept may be accessed as a child resource 
 
 ### Mapping
 
-**URI:** `/rest/v1/concept/[conceptid]/mapping`
+**URI:** `/rest/v1/concept/{conceptid}/mapping`
 
 #### Mapping Core Properties
 ```
-id
-uuid
-referenceTerm
-mapType
 source
+mapType
+mapCode
 ```
 
 #### Mapping URIs
 
 URL | Description | Response Code
 --- | --- | ---
-GET rest/v1/concept/{uid}/map | Shows all active concepts mappings from the specified source in the system(Default Pages=100) | OK / Success <br> Not Found
-GET /rest/v1/concept/{uid}/map/loinc | Get all Loinc mappings for the concept| OK / Success <br> Not Found
-GET /rest/v1/concept/{uid}/map/loinc?maptype=[type] | Get all Loinc mappings of specified type | OK / Success <br> Not Found
-GET /rest/v1/concept/12345-6/mapping  | Get/search all inverse Loinc mappings | OK / Success <br> Not Found
-GET /rest/v1/concept/12345-6/mapping/ciel | Get all inverse Loinc mappings for ciel | OK / Success <br> Not Found
-GET /rest/v1/concept/12345-6/mapping/ciel?maptype=[type] | Get all inverse Loinc mappings for ciel of a  specified type | OK / Success <br> Not Found
-PUT /rest/v1/concept/{uid}/map | Updates a mapping of the specified concept specified by the uid <br> Message should have the mapping source and the corresponding concept code <br> ` {"SNOMED_CT": "12345"} ` | OK / Success <br> Not Found
-DELETE rest/v1/concept/{uid}/map | Deletes all mappings of a concept specified by the uid | OK / Success <br> Not Found
-DELETE rest/v1/concept/{uid}/map/?mapid | Deletes a single mapping of a concept specified by the uid | OK / Success <br> Not Found
-POST rest/v1/concept/{uid}/map | Creates a new mapping for a concept specified by the unique id | OK / Success <br> Not Found <br> Duplicate
+`GET rest/v1/concept/{conceptid}/mapping` | Get all mappings for the specified concept | OK / Success <br> Not Found
+`GET /rest/v1/concept/{conceptid}/mapping?source=loinc` | Get all Loinc mappings for the concept | OK / Success <br> Not Found
+`GET /rest/v1/concept/{conceptid}/mapping?maptype={mapType}` | Get all mappings of specified map type | OK / Success <br> Not Found
+`POST rest/v1/concept/{conceptid}/mapping` | Creates new mapping for the specified concept; Message body must contain the source, map type, and map code | OK / Success <br> Not Found <br> Duplicate
+`DELETE rest/v1/concept/{conceptid}/mapping` | Deletes mapping identified by the source and mapCode in the message body | OK / Success <br> Not Found
+
+The above modeling assumes that a mapping does not have a `uuid` and does not support `PUT`.
 
 
 
 ### Star
 
-**URI:** `/rest/v1/concept/[conceptid]/star`
+**URI:** `/rest/v1/concept/{conceptid}/star`
 
-Users may "star" or "unstar" concepts, similar to stars in Gmail. The state of a star is queried or set for a particular user through `GET`, `POST` or `DELETE` with the username as the message body. Note that `starCount` is a field of the concept resource. Example:
+Users may "star" or "unstar" concepts, similar to stars in Gmail. The status of a star is queried or set for a user through `GET`, `POST` or `DELETE` with the username as the part of the url: `GET /rest/v1/concept/{conceptid}/star/{username}`. Note that `starCount` is a field of the `concept` resource. For example, set the status of a star to "on" for a particular user:
 
 ```
-POST /rest/v1/concept/[conceptid]/star
-Body content:
-{"username": "jdoe"}
+POST /rest/v1/concept/1234567890/star/jdoe
+```
+
+To remove a star for a user:
+
+```
+DELETE /rest/v1/concept/1234567890/star/jdoe
 ```
 
 #### Core properties
 
 ```
-uid
-user
+username
 dateStarred
-starState {TRUE} if checked
+state {true/false}
 ```
 
-#### STAR URIs
+#### Star URIs
 
 URL | Description | Response Code
 --- | --- | ---
-GET /rest/v1/concept/{uid}/starCount | Returns a star count of the specified concept (default) | OK / Success <br> Not Found
-GET /rest/v1/concept/{uid}/starCount?allProperties=TRUE | Returns a list of users who starred the concept and the date when it was starred (Full representation) | OK / Success <br> Not Found
-PUT /rest/v1/concept/{uid}/star/?staruid={uid} | Updates a star state (boolean) of the specified active concept specified by the uid <br> <br> Message format <br> <br>  ` {"TRUE" :”jgichoya”} ` | OK / Success <br> Not Found
-DELETE /rest/v1/concept/{uid}/star/?staruid=1234 | Deletes a concept star by the uid | OK / Success <br> Not Found
-POST /rest/v1/concept/{uid}/star | Creates a new star for a concept in the specified dictionary in this case CIEL <br> <br> Message format <br> <br> { "updateType": "star", <br>  "update": { <br> "uid": "paynejd" <br> "star" : "TRUE" } <br> } <br> | OK / Success <br> Not Found <br> Duplicate
+`GET /rest/v1/concept/{conceptid}/star` | Returns the star count of the concept | OK / Success <br> Not Found
+`GET /rest/v1/concept/{conceptid}/star?allProperties=true` | Returns a list of users who starred the concept and the date when it was starred (Full representation) | OK / Success <br> Not Found
+`POST /rest/v1/concept/{conceptid}/star/{username}` | Sets the star state to "on" for the concept/user. Message body is ignored. | OK / Success <br> Not Found <br> Duplicate/No change(??)
+`DELETE /rest/v1/concept/{conceptid}/star/{username}` | Sets the star state to "off" for the concept/user. | OK / Success <br> Not Found
 
-**NOTE:** All concepts by default have no stars so when a star is added the star value becomes TRUE
+
+??? How do we request all the stars for a specific user with the above modeling? Possibly better to treat stars as a top-level concept? 
+
+```
+GET /rest/v1/star?username={username}         # get all concepts & collections that the user has starred
+GET /rest/v1/star?type={concept/collection}   # filter by the type of starred object
+GET /rest/v1/star?conceptid={conceptid}       # filter by conceptid
+GET /rest/v1/star?source={source}             # filter by source
+
+POST /rest/v1/star
+{
+  "conceptid": {conceptid},
+  "username": {username}
+}
+
+DELETE /rest/v1/star
+{
+  "conceptid": {conceptid}
+  "username": {username}
+}
+```
 
 #### Star Parameters
 
 _**FILTER**_
 One can filter the results returned by passing in the following parameters
 * Name of user e.g. <br>
-` GET rest/v1/concept/{conceptid}/star?user=’jgichoya’ ` <br>
+`GET rest/v1/concept/{conceptid}/star?username=jgichoya` <br>
 This will return a list of all concepts that are starred by the user jgichoya
 
 
@@ -133,7 +150,7 @@ This will return a list of all concepts that are starred by the user jgichoya
 Users may add comments or annotation onto a concept similar to a discussion board. Example:
 
 ```
-POST /rest/v1/concept/[conceptid]/comment
+POST /rest/v1/concept/{conceptid}/comment
 Body content:
 {
   "username": "jdoe",
@@ -143,20 +160,21 @@ Body content:
 
 #### Core properties
 ```
-uid
-user
-description
+uuid
+username
+comment
 dateCreated
 ```
 
-#### COMMENT URIs
+#### Comment URIs
 
 URL | Description | Response Code
 --- | --- | ---
-GET rest/v1/concept/{uid}/comment | Shows all concepts comments in the system(Default Pages=100) from the specified source | OK / Success <br> Not Found
-PUT /rest/v1/concept/{uid}/comment/?commentuid={uid} | Updates a comment of the specified active concept specified by the uid <br> <br> Message format <br> <br> ` {"testing this comment " :”jgichoya”} ` | OK / Success <br> Not Found
-DELETE /rest/v1/concept/{uid}/comment/?commentuid=1234 | Deletes a concept comment  specified by the uid | OK / Success <br> Not Found
-POST /rest/v1/concept/{uid}/comment | Creates a new comment in the specified dictionary in this case CIEL <br> <br> Message format <br> <br> { "updateType": "comment", <br>  "update": { <br> "uid": "paynejd" <br> } <br> } <br>  | OK / Success <br> Not Found <br> Duplicate
+`GET rest/v1/concept/{conceptid}/comment` | Get/search all comments for the concept | OK / Success <br> Not Found
+`POST /rest/v1/concept/{conceptid}/comment` | Creates a new comment for the concept <br> <br> Message format <br> <br> { "updateType": "comment", <br>  "update": { <br> "username": "paynejd" <br> } <br> } <br>  | OK / Success <br> Not Found <br> Duplicate
+`PUT /rest/v1/concept/{conceptid}/comment/?commentuid={uuid}` | Updates a comment of the specified active concept specified by the uid <br> <br> Message format <br> <br> ` {"testing this comment " :”jgichoya”} ` | OK / Success <br> Not Found
+`DELETE /rest/v1/concept/{conceptid}/comment/?commentuid=1234` | Deletes a concept comment  specified by the uid | OK / Success <br> Not Found
+
 
 #### COMMENT PARAMETERS
 
@@ -170,6 +188,7 @@ _**COUNT**_
 
 Limits the number of results to return <br>
 ` GET rest/v1/concept/{uid}/comment/?count=20 `
+
 
 
 
