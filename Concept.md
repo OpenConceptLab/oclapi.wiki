@@ -3,12 +3,12 @@ The API exposes a representation of a concept. Each concept belongs to exactly o
 **URI:** `/rest/v1/concept` 
 
 Example uses:
-* `/rest/v1/concept?q=malaria` - search concepts for malaria
-* `/rest/v1/concept/{conceptid}` - access a specific concept
-* `/rest/v1/concept/?source={sourceid}` - get concepts that are part of the specified source
-* `/rest/v1/concept/?collection={collectionid}` - get concepts that are part of the specified collection
+* `GET /rest/v1/concept?q=malaria` - search concepts for malaria
+* `GET /rest/v1/concept/{conceptid}` - access a specific concept
+* `GET /rest/v1/concept/?source={sourceid}` - get concepts that are part of the specified source
+* `GET /rest/v1/concept/?collection={collectionid}` - get concepts that are part of the specified collection
 
-## Core Properties
+## Resource Properties
 ```
 id
 uuid
@@ -41,7 +41,7 @@ properties {
 }
 ```
 
-## URIs
+## URLs
 URL | Description | Response Code
 --- | --- | ---
 `GET rest/v1/concept` | Get/search all non-retired concepts | OK / Success <br> Not Found
