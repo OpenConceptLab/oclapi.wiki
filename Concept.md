@@ -1,9 +1,10 @@
 **URI:** `/rest/v1/concept` 
 
-Uses:
-* `/rest/v1/concept/{conceptid}`
-* `/rest/v1/concept/?source={sourceid}`
-* `/rest/v1/concept?collection={collectionid}`
+Example uses:
+* `/rest/v1/concept?q=malaria` - search concepts for malaria
+* `/rest/v1/concept/{conceptid}` - access a specific concept
+* `/rest/v1/concept/?source={sourceid}` - get concepts that are part of the specified source
+* `/rest/v1/concept/?collection={collectionid}` - get concepts that are part of the specified collection
 
 ## Core Properties
 ```
@@ -40,7 +41,7 @@ properties {
 ## URIs
 URL | Description | Response Code
 --- | --- | ---
-`GET rest/v1/concept` | Get/search all active concepts | OK / Success <br> Not Found
+`GET rest/v1/concept` | Get/search all non-retired concepts | OK / Success <br> Not Found
 `GET rest/v1/concept/{uuid}` | Get concept with the specified uuid | OK / Success <br> Not Found
 `POST rest/v1/concept` | Creates a new concept <br> The message must have a concept name, source, class and datatype at minimum | OK / Success <br> Not Found <br> Duplicate
 `PUT rest/v1/concept/{uuid}` | Updates the existing concept with the specified uuid | OK / Success <br> Not Found
