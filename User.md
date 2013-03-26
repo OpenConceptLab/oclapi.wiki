@@ -1,7 +1,6 @@
-# USERS
-This object is a top level resource that represents and OCL user.
+The API exposes a representation of an OCL user.
 
-**URI :** /rest/v1/user 
+**URI :** `/rest/v1/user `
 
 ### Core Properties
 ```
@@ -22,17 +21,14 @@ properties [e.g. organization]
 * Is user-generated content accessed through the user resource? Examples include stars, comments, ownership of resources, shared resources, etc.
 
 ### URIs
-URL | Description | Error Code
+URL | Description | Response Code
 --- | --- | ---
-GET rest/v1/user | Shows all active users in the system (Default Pages=100) | OK / Success <br> Not Found
-GET rest/v1/user/{uid} | Shows user profile of user identified using the uid | OK / Success <br> Not Found
-GET rest/v1/user/{uid/starCount} | Shows total stars of user identified using the uid | OK / Success <br> Not Found
-GET rest/v1/user/{uid}/stars?source=ciel | Shows concepts that are starred by the user  | OK / Success <br> Not Found
-GET rest/v1/user/{uid}/stars?collection={123} | Shows concepts that are starred by the user  | OK / Success <br> Not Found
-PUT rest/v1/user/{uid} | Updates an existing user in the system using given parameters | OK / Success <br> Not Found
-DELETE rest/v1/user/{uid}?!purge  | Retire/Void a user specified by the uid | OK / Success <br> Not Found
-DELETE rest/v1/user/{uid}?purge  | Delete a user specified by the uid | OK / Success <br> Not Found
-POST rest/v1/user/ | Creates a new user in the system | OK / Success <br> Not Found <br> Duplicate
+`GET /rest/v1/user` | Get/search active users | OK / Success <br> Not Found
+`GET /rest/v1/user/{username}` | Fetch the specified user | OK / Success <br> Not Found
+`POST /rest/v1/user/` | Creates a new user | OK / Success <br> Not Found <br> Duplicate
+`PUT rest/v1/user/{username}` | Updates an existing user | OK / Success <br> Not Found
+`DELETE /rest/v1/user/{username}?!purge`  | Retire/Void the specified user | OK / Success <br> Not Found
+`DELETE /rest/v1/user/{username}?purge`  | Delete the specified user | OK / Success <br> Not Found
 
 ### Representations
 GET ref | GET Default | GET full | POST create | POST update
