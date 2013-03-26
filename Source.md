@@ -1,5 +1,12 @@
-# SOURCE (TOP level API resource)
-URI: ` rest/v1/source `
+The API exposes a representation of a source. Sources include both dictionaries and reference terminologies.
+
+**URI:** ` rest/v1/source `
+
+Example uses:
+* ` GET rest/v1/source/ciel` - Get the CIEL dictionary source
+* ` GET rest/v1/source/loinc ` - Get the LOINC reference source
+* ` GET rest/v1/source/imr ` - Get the WHO IMR reference source
+
 ### Core Properties
 ``` 
 id
@@ -15,50 +22,48 @@ properties [e.g. omrsVersion, owner, hl7Code]
 ```
 
 ### URIs 
-URL | Description | Error Code
+URL | Description | Response Code
 --- | --- | ---
-GET rest/v1/source | Shows all active concept sources in the system(Default Pages=100) | OK / Success <br> Not Found
-PUT rest/v1/source/{uid} | Updates a component of an active source specified by the uid eg version | OK / Success <br> Not Found
-DELETE rest/v1/source/{uid}  | Deletes a source specified by the uid | OK / Success <br> Not Found
-POST rest/v1/source | Creates a new source to the OCL stack. <br> The message must have a name and type for the source as a minimum | OK / Success <br> Not Found <br> Duplicate
+`GET /rest/v1/source` | Get/search active sources | OK / Success <br> Not Found
+`GET /rest/v1/source/{id}` | Fetch the specified source | OK / Success <br> Not Found
+`POST /rest/v1/source` | Creates a new source <br> The message must have a name and type for the source at minimum | OK / Success <br> Not Found <br> Duplicate
+`PUT /rest/v1/source/{id}` | Updates the source specified by the uuid | OK / Success <br> Not Found
+`DELETE /rest/v1/source/{id}`  | Deletes the source specified by the uuid | OK / Success <br> Not Found
 
 ### Parameters
 **FILTER**
 
-One can filter the results returned by passing in the following parameters
-
-* **Name of source** e.g. <br>
-` GET rest/v1/source/loinc ` <br>
-` GET rest/v1/source/ciel `
+One can filter the results returned by passing in the following parameters:
 
 * **Type of source** e.g. <br> 
-` GET rest/v1/source/?type=’dictionary’ ` or  This returns OPENMRS implementations of dictionaries <br>
-` GET rest/v1/source/?type=’mapsource’ ` This returns reference terminologies obtained from Apelon namespaces
-
-* **Version of source** you want  <br>
-` GET rest/v1/source/?version=’1.2.0’ `  for an exact version of the dictionary <br> 
-` GET rest/v1/source/?version=>’1.2.0’ `  will return all sources that are version 1.2.0 and greater (more recent) <br> 
-` GET rest/v1/source/?version=<’1.2.0’ `  will return older versions of the dictionary <br> 
+` GET /rest/v1/source/?type=dictionary`<br>
+` GET /rest/v1/source/?type=reference`
 
 * **activeStatus** : In cases of retired sources then you may want to display these sources by passing a FALSE value to the activestatus parameter as shown <br>
-` GET rest/v1/source/?activeStatus="false" `
+` GET /rest/v1/source/?activeStatus="false" `
 
-* To specify the  **last date of update** e.g. <br>
-` GET rest/v1/source/?lastupdated>’12/12/2012’  ` Pass in a date parameter in the format of dd/mm/yyyy
+* Updated since: return sources updated since a particular date expressed in ISO 8601 format<br>
+`GET /rest/v1/source/?updatedSince=2011-11-16T00:00:00Z`
 
 **SORTING**
 Sort the results based on a single field <br>
 * sortAsc - sort ascending <br>
 * sortDesc - sort descending <br>
-` GET rest/v1/source/?sortAsc={property1} `
+```
+GET /rest/v1/source/?sortAsc={property1}
+```
 
 **PAGINATION** 
 Limits the number of results to return (default=20)<br>
-` GET rest/v1/source/?count=50 `
+``` 
+GET /rest/v1/source/?count=50
+```
 
 **PARTIAL RESPONSE**
 * fields - limit the fields that are returned in the response <br>
-` GET rest/v1/source/?fields=id,name `
+```
+GET rest/v1/source/?fields=id,name
+```
 
 ### OUTPUT SAMPLES
 
