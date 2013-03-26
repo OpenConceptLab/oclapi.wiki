@@ -4,7 +4,7 @@
     * [[Collection]]
     * [[Concept]]
     * [[Datatype]]
+    * [[Maptype]]
     * [[Resource]]
     * [[Source]]
     * [[User]]
-    * [[Maptype]]
