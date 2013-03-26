@@ -1,4 +1,4 @@
-The Open Concept Lab API is an open standard for searching concepts and sharing and updating data dictionaries. A cloud-based instance is available at <http://www.openconceptlab.org>. This is the Technical Documentation for the API. 
+The Open Concept Lab API is an open definition for searching concepts and sharing and updating data dictionaries. A cloud-based instance is available at <http://www.openconceptlab.org>. This is the Technical Documentation for the API. 
 
 ## Previous Versions
 * [February 2013 - First API draft](https://github.com/OpenConceptLab/oclweb/wiki/API-Documentation)
@@ -8,7 +8,7 @@ The Open Concept Lab API is an open standard for searching concepts and sharing 
 * All field/properties should follow the `camelCasing` convention
 * Use UTF-8 encoding
 
-## Endpoints
+## API Endpoints
 1. `api.openconceptlab.org/rest/` - Note that access to terms stored in Apelon also occurs here
 2. `api.openconceptlab.org/search/` - Direct Solr API access
 3. `api.openconceptlab.org/openmrs/` - Direct OpenMRS access using REST API and metadata sharing modules
@@ -46,14 +46,24 @@ Body content:
     Note in [[Concept]] a discussion on possibly treating **Comments** as a top-level resource.
 
 
-#### ~~Removed Resources~~
+### ~~Removed Resources~~
 
 * ~~/rest/v1/dashboard~~ - moved under /rest/v1/resource
 * ~~/rest/v1/indicators~~ - moved under /rest/v1/concept
 * ~~**concept** - is a sub resource of source (e.g. ` /rest/v1/source/ciel/concept `) - this is a top-level resource, so it was removed from Subresources~~
 
+## Pagination and Limiting the Number of Returned Results
+Which results are returned can be controlled using the `count` and `startIndex` parameters as follows:
+* `count` - set the number of results returned in a request; default=50
+* `startIndex` - set the index of the first result returned; default=0
 
+```
+# Fetch the first 20 results
+GET /rest/v1/concept?q=malaria&count=20
 
+# Fetch the next 20 results
+GET /rest/v1/concept?q=malaria&count=20&startIndex=20
+```
 
 ## Response Codes
 ###HTTP Status Codes
@@ -91,7 +101,8 @@ message: 'Resource not found'
 }
 ```
 
-
+## Response Formats
+All API support JSON and XML, although specific resources may support additional formats. JSON is used unless an alternative format is specified in the header.
 
 ## Versioning
 API Documentation follows [semantic versioning](http://semver.org/).
