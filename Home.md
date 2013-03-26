@@ -46,7 +46,7 @@ Body content:
     Note in [[Concept]] a discussion on possibly treating **Comments** as a top-level resource.
 
 
-### ~~Removed Resources~~
+#### ~~Removed Resources~~
 
 * ~~/rest/v1/dashboard~~ - moved under /rest/v1/resource
 * ~~/rest/v1/indicators~~ - moved under /rest/v1/concept
@@ -64,6 +64,38 @@ GET /rest/v1/concept?q=malaria&count=20
 # Fetch the next 20 results
 GET /rest/v1/concept?q=malaria&count=20&startIndex=20
 ```
+
+
+## Sorting
+Results may be sorted based on a single field using the `sortAsc` and `sortDesc` parameters. Note that not all fields supported for sorting. The documentation for each resource indicates which fields are supported.
+* `sortAsc` - sort ascending
+* `sortDesc` - sort descending
+```
+GET /rest/v1/source/?sortAsc={property1}
+```
+
+
+
+## Representation and Partial Reponses
+The default representation of a resource is returned when fetching a single object. Web service calls that result in a list of objects use the "reference" representation. Full and custom representations are also supported. Use the `fields` parameter to 
+* **Reference** - Returns a limited amount of information for an object, which must include at minimum the uuid, display name, and url. Specific resources may return additional fields. Set `fields=ref` to explicitly request this representation.
+```
+GET /rest/v1/source/12345?fields=ref
+```
+* **Default** - Returns most fields of the object along with references (in the `ref` format) to linked resources. Default is returned when the `fields` parameter is not used.
+```
+GET /rest/v1/source/12345
+```
+* **Full** - Returns all fields of an object. Set `fields=*` to request this representation.
+```
+GET /rest/v1/source/12345?fields=*
+```
+* **Custom** - Choose a custom list of fields to 
+```
+GET /rest/v1/source/12345?fields=id,name,type
+```
+
+
 
 ## Response Codes
 ###HTTP Status Codes
@@ -101,8 +133,12 @@ message: 'Resource not found'
 }
 ```
 
+
+
 ## Response Formats
 All API support JSON and XML, although specific resources may support additional formats. JSON is used unless an alternative format is specified in the header.
+
+
 
 ## Versioning
 API Documentation follows [semantic versioning](http://semver.org/).
