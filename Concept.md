@@ -199,7 +199,7 @@ URL | Description | Response Code
 `DELETE /rest/v1/concept/{conceptid}/comment/{uuid}` | Deletes a concept comment  specified by the uid | OK / Success <br> Not Found
 
 
-#### COMMENT PARAMETERS
+#### Comment Parameters
 
 _**FILTER**_
 
@@ -209,7 +209,7 @@ One can filter the results returned by passing in the following parameters
 
 
 
-## OUTPUT SAMPLES
+## Output Sample
 
 Please review the [Source Sample](https://github.com/OpenConceptLab/oclapi/blob/master/samples/source.ciel.concept.1894.json) page for a comprehensive JSON sample of the GET COLLECTIONS request
 

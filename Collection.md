@@ -40,19 +40,7 @@ One can filter the results returned by passing in the following parameters
 * Return objects updated since a particular date expressed in ISO 8601 format:
 `GET /rest/v1/collection/?updatedSince=2011-11-16T00:00:00Z`
 
-**SORTING**
-One can sort the results based on a single field
-* sortAsc - sort ascending
-* sortDesc - sort descending <br>
-` GET rest/v1/collection/?sortAsc={property1} `
 
-**COUNT** 
-Limits the number of results to return <br>
-` GET rest/v1/collection/?count=20 `
-
-**PARTIAL RESPONSE**
-One can use fields property to limit the fields that are returned in the response e.g. <br>
-` GET rest/v1/collection/?fields=id,name,description,owner `
 
 ### Representations
 The following table summarizes the collection representations returned as default and full REST calls. Annotations and comments are returned on full representations

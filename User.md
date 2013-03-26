@@ -13,7 +13,7 @@ username
 password
 firstName
 lastName
-properties [e.g. organization]
+properties        # e.g. organization
 ```
 
 ### Questions
