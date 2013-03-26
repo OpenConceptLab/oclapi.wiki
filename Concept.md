@@ -1,4 +1,4 @@
-The API exposes a representation of a concept. Concepts all belong to a source, 
+The API exposes a representation of a concept. Each concept belongs to exactly one source. Properties that are common across all source types are considered core.
 
 **URI:** `/rest/v1/concept` 
 
