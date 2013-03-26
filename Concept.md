@@ -1,3 +1,5 @@
+The API exposes a representation of a concept. Concepts all belong to a source, 
+
 **URI:** `/rest/v1/concept` 
 
 Example uses:
@@ -15,7 +17,8 @@ datatype
 class
 retired
 version
-starCount
+source       # e.g. "ciel", "loinc", etc.
+starCount    # possibly remove this??
 
 names { uuid, locale, name }
 descriptions { uuid, locale, description }
@@ -148,7 +151,7 @@ This will return a list of all concepts that are starred by the user jgichoya
 
 **URI:** `/rest/v1/concept/{conceptid}/comment`
 
-Users may add comments or annotation onto a concept similar to a discussion board. Example:
+Users may add comments or annotation to a concept (or collection) similar to a discussion board. Example:
 
 ```
 POST /rest/v1/concept/{conceptid}/comment
@@ -158,6 +161,25 @@ Body content:
   "comment": "body of the comment goes here..."
 }
 ```
+
+??? Like stars, it may be better for comments to be a top-level resource?
+
+```
+GET /rest/v1/comment?username={username}         # get all comments that the user created
+GET /rest/v1/comment?type={concept/collection}   # filter comments by the type of object
+GET /rest/v1/comment?conceptid={conceptid}       # filter comments by conceptid
+GET /rest/v1/comment?source={source}             # filter comments by source
+
+POST /rest/v1/comment
+{
+  "conceptid": {conceptid},
+  "username": {username},
+  "comment": "...comment body..."
+}
+
+DELETE /rest/v1/comment/uuid
+```
+
 
 #### Core properties
 ```
@@ -173,8 +195,8 @@ URL | Description | Response Code
 --- | --- | ---
 `GET rest/v1/concept/{conceptid}/comment` | Get/search all comments for the concept | OK / Success <br> Not Found
 `POST /rest/v1/concept/{conceptid}/comment` | Creates a new comment for the concept <br> <br> Message format <br> <br> { "updateType": "comment", <br>  "update": { <br> "username": "paynejd" <br> } <br> } <br>  | OK / Success <br> Not Found <br> Duplicate
-`PUT /rest/v1/concept/{conceptid}/comment/?commentuid={uuid}` | Updates a comment of the specified active concept specified by the uid <br> <br> Message format <br> <br> ` {"testing this comment " :”jgichoya”} ` | OK / Success <br> Not Found
-`DELETE /rest/v1/concept/{conceptid}/comment/?commentuid=1234` | Deletes a concept comment  specified by the uid | OK / Success <br> Not Found
+`PUT /rest/v1/concept/{conceptid}/comment/{uuid}` | Updates a comment of the specified active concept specified by the uid <br> <br> Message format <br> <br> ` {"testing this comment " :”jgichoya”} ` | OK / Success <br> Not Found
+`DELETE /rest/v1/concept/{conceptid}/comment/{uuid}` | Deletes a concept comment  specified by the uid | OK / Success <br> Not Found
 
 
 #### COMMENT PARAMETERS
@@ -184,12 +206,6 @@ _**FILTER**_
 One can filter the results returned by passing in the following parameters
 * Name of user e.g. <br>
 ` GET rest/v1/concept/{uid}/comment?user=’jgichoya’ `
-
-_**COUNT**_
-
-Limits the number of results to return <br>
-` GET rest/v1/concept/{uid}/comment/?count=20 `
-
 
 
 
