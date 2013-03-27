@@ -20,9 +20,9 @@ version
 source       # e.g. "ciel", "loinc", etc.
 starCount    # possibly remove this??
 
-names { uuid, locale, name }
-descriptions { uuid, locale, description }
-mappings { source, mapType, mapCode }         # include inverse mappings (??)
+names { uuid, locale, name, url }
+descriptions { uuid, locale, description, url }
+mappings { source, mapType, mapCode, url }         # include inverse mappings (??)
 collections { uuid, name }
 
 properties {
