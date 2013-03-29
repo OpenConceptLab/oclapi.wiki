@@ -8,3 +8,4 @@
     * [[Resource]]
     * [[Source]]
     * [[User]]
+    * [[mappings]]
