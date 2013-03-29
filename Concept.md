@@ -81,69 +81,6 @@ The above modeling assumes that a mapping does not have a `uuid` and does not su
 
 
 
-### Star
-
-**URI:** `/rest/v1/concept/{conceptid}/star`
-
-Users may "star" or "unstar" concepts, similar to stars in Gmail. The status of a star is queried or set for a user through `GET`, `POST` or `DELETE` with the username as the part of the url: `GET /rest/v1/concept/{conceptid}/star/{username}`. Note that `starCount` is a field of the `concept` resource. For example, set the status of a star to "on" for a particular user:
-
-```
-POST /rest/v1/concept/1234567890/star/jdoe
-```
-
-To remove a star for a user:
-
-```
-DELETE /rest/v1/concept/1234567890/star/jdoe
-```
-
-#### Core properties
-
-```
-username
-dateStarred
-state {true/false}
-```
-
-#### Star URIs
-
-URL | Description | Response Code
---- | --- | ---
-`GET /rest/v1/concept/{conceptid}/star` | Returns the star count of the concept | OK / Success <br> Not Found
-`GET /rest/v1/concept/{conceptid}/star?allProperties=true` | Returns a list of users who starred the concept and the date when it was starred (Full representation) | OK / Success <br> Not Found
-`POST /rest/v1/concept/{conceptid}/star/{username}` | Sets the star state to "on" for the concept/user. Message body is ignored. | OK / Success <br> Not Found <br> Duplicate/No change(??)
-`DELETE /rest/v1/concept/{conceptid}/star/{username}` | Sets the star state to "off" for the concept/user. | OK / Success <br> Not Found
-
-
-??? How do we request all the stars for a specific user with the above modeling? Possibly better to treat stars as a top-level concept? 
-
-```
-GET /rest/v1/star?username={username}         # get all concepts & collections that the user has starred
-GET /rest/v1/star?type={concept/collection}   # filter by the type of starred object
-GET /rest/v1/star?conceptid={conceptid}       # filter by conceptid
-GET /rest/v1/star?source={source}             # filter by source
-
-POST /rest/v1/star
-{
-  "conceptid": {conceptid},
-  "username": {username}
-}
-
-DELETE /rest/v1/star
-{
-  "conceptid": {conceptid}
-  "username": {username}
-}
-```
-
-#### Star Parameters
-
-_**FILTER**_
-One can filter the results returned by passing in the following parameters
-* Name of user e.g. <br>
-`GET rest/v1/concept/{conceptid}/star?username=jgichoya` <br>
-This will return a list of all concepts that are starred by the user jgichoya
-
 
 
 

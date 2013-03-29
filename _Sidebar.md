@@ -8,4 +8,3 @@
     * [[Resource]]
     * [[Source]]
     * [[User]]
-    * [[Stars]]
