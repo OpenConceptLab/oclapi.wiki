@@ -50,39 +50,9 @@ URL | Description | Response Code
 `PUT rest/v1/concept/{uuid}` | Updates the existing concept with the specified uuid | OK / Success <br> Not Found
 `DELETE rest/v1/concept/{uuid}` | Deletes the concept with the specified uuid | OK / Success <br> Not Found
 
+~~## Concept Subresources~~
 
-
-## Concept Subresources
-
-Mappings, stars, and comments for a concept may be accessed as a child resource of the concept.
-
-### Mapping
-
-**URI:** `/rest/v1/concept/{conceptid}/mapping`
-
-#### Mapping Core Properties
-```
-source
-mapType
-mapCode
-```
-
-#### Mapping URIs
-
-URL | Description | Response Code
---- | --- | ---
-`GET rest/v1/concept/{conceptid}/mapping` | Get all mappings for the specified concept | OK / Success <br> Not Found
-`GET /rest/v1/concept/{conceptid}/mapping?source=loinc` | Get all Loinc mappings for the concept | OK / Success <br> Not Found
-`GET /rest/v1/concept/{conceptid}/mapping?maptype={mapType}` | Get all mappings of specified map type | OK / Success <br> Not Found
-`POST rest/v1/concept/{conceptid}/mapping` | Creates new mapping for the specified concept; Message body must contain the source, map type, and map code | OK / Success <br> Not Found <br> Duplicate
-`DELETE rest/v1/concept/{conceptid}/mapping` | Deletes mapping identified by the source and mapCode in the message body | OK / Success <br> Not Found
-
-The above modeling assumes that a mapping does not have a `uuid` and does not support `PUT`.
-
-
-
-
-
+~~Mappings, stars, and comments for a concept may be accessed as a child resource of the concept.~~
 
 ### Comment
 
