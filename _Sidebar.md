@@ -9,3 +9,5 @@
     * [[Source]]
     * [[User]]
     * [[Mappings]]
+    * [[Stars]]
+    * [[Comments]]
