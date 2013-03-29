@@ -54,68 +54,6 @@ URL | Description | Response Code
 
 ~~Mappings, stars, and comments for a concept may be accessed as a child resource of the concept.~~
 
-### Comment
-
-**URI:** `/rest/v1/concept/{conceptid}/comment`
-
-Users may add comments or annotation to a concept (or collection) similar to a discussion board. Example:
-
-```
-POST /rest/v1/concept/{conceptid}/comment
-Body content:
-{
-  "username": "jdoe",
-  "comment": "body of the comment goes here..."
-}
-```
-
-??? Like stars, it may be better for comments to be a top-level resource?
-
-```
-GET /rest/v1/comment?username={username}         # get all comments that the user created
-GET /rest/v1/comment?type={concept/collection}   # filter comments by the type of object
-GET /rest/v1/comment?conceptid={conceptid}       # filter comments by conceptid
-GET /rest/v1/comment?source={source}             # filter comments by source
-
-POST /rest/v1/comment
-{
-  "conceptid": {conceptid},
-  "username": {username},
-  "comment": "...comment body..."
-}
-
-DELETE /rest/v1/comment/uuid
-```
-
-
-#### Core properties
-```
-uuid
-username
-comment
-dateCreated
-```
-
-#### Comment URIs
-
-URL | Description | Response Code
---- | --- | ---
-`GET rest/v1/concept/{conceptid}/comment` | Get/search all comments for the concept | OK / Success <br> Not Found
-`POST /rest/v1/concept/{conceptid}/comment` | Creates a new comment for the concept <br> <br> Message format <br> <br> { "updateType": "comment", <br>  "update": { <br> "username": "paynejd" <br> } <br> } <br>  | OK / Success <br> Not Found <br> Duplicate
-`PUT /rest/v1/concept/{conceptid}/comment/{uuid}` | Updates a comment of the specified active concept specified by the uid <br> <br> Message format <br> <br> ` {"testing this comment " :”jgichoya”} ` | OK / Success <br> Not Found
-`DELETE /rest/v1/concept/{conceptid}/comment/{uuid}` | Deletes a concept comment  specified by the uid | OK / Success <br> Not Found
-
-
-#### Comment Parameters
-
-_**FILTER**_
-
-One can filter the results returned by passing in the following parameters
-* Name of user e.g. <br>
-` GET rest/v1/concept/{uid}/comment?user=’jgichoya’ `
-
-
-
 ## Output Sample
 
 Please review the [Source Sample](https://github.com/OpenConceptLab/oclapi/blob/master/samples/source.ciel.concept.1894.json) page for a comprehensive JSON sample of the GET COLLECTIONS request
@@ -178,8 +116,6 @@ Please review the [Source Sample](https://github.com/OpenConceptLab/oclapi/blob/
 }
 
 ```
-
-
 
 ## ~~Removed~~
 URI : Concepts can be viewed in 2 ways (1) as a **sub resource** for collections and sources OR (2) as a **top level resource** <br>
