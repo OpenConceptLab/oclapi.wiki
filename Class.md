@@ -6,9 +6,9 @@ The API exposes a representation of concept classes. Classes are normalized acro
 ```
 uuid
 url
-display
-name
-description
+display           # Preferred display name based on current locale
+names             # All names/synonyms for different locales
+descriptions      # All descriptions and different locales
 sources           # Indicates the sources in which the class is used
 retired
 dateCreated
@@ -20,7 +20,7 @@ properties        # Additional custom properties, e.g. hl7Code, link
 ### Representations
 GET ref | GET Default | GET full | POST create | POST update
 --- | --- | --- | --- | --- |
-uuid  <br> display <br> links | uuid <br> display <br> name <br> description <br> retired <br> links<br> resourceVersion | uuid <br> display <br> name <br> description <br> retired <br> links<br> resourceVersion <br> auditInfo | name <br> description | name <br> description
+uuid <br> url <br> display | uuid <br> url <br> display <br> names <br> descriptions <br> sources <br> retired <br> dateCreated <br> lastUpdated <br> properties | uuid <br> url <br> display <br> names <br> descriptions <br> sources <br> retired <br> dateCreated <br> lastUpdated <br> properties <br> resourceVersion <br> auditInfo | name <br> description | name <br> description
 
 
 ### URIs
