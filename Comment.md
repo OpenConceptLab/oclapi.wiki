@@ -4,7 +4,7 @@ The API exposes a representation of comments on concepts, collections, and repos
 
 Example:
 ```
-POST /rest/v1/comment`
+POST /rest/v1/comment
 Body content:
 {
   "username": "judy",
