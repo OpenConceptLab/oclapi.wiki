@@ -9,28 +9,30 @@ url
 display
 name
 description
+sources           # Indicates the sources in which the class is used
 retired
 dateCreated
 lastUpdated
-sources           # Indicates the sources in which the class is used
-properties        # e.g. hl7Code, link
+properties        # Additional custom properties, e.g. hl7Code, link
 ```
 
-### URIs
-URL | Description | Response Code
---- | --- | ---
-`GET rest/v1/class` | Get/search all active concept classes in the various sources of concepts | OK / Success <br> Not Found
-`GET rest/v1/class?source={source}` | Get/search all active concept classes in the specified source | OK / Success <br> Not Found
-`GET rest/v1/class/{uuid}` | Shows all details of a concept identified by the uid in CIEL (Default Pages=100) | OK / Success <br> Not Found
-`POST rest/v1/class/` | Creates a new class to the CIEL dictionary stack. <br> The message must have a name as a minimum | OK / Success <br> Not Found <br> Duplicate
-`PUT rest/v1/class/{uuid}` | Updates a class existing in the active source specified by the uuid | OK / Success <br> Not Found
-`DELETE rest/v1/class/{uuid}?!purge`  | Retire/Void a class specified by the uid | OK / Success <br> Not Found
-`DELETE rest/v1/class/{uid}?purge`  | Delete a class specified by the uid | OK / Success <br> Not Found
 
 ### Representations
 GET ref | GET Default | GET full | POST create | POST update
 --- | --- | --- | --- | --- |
 uuid  <br> display <br> links | uuid <br> display <br> name <br> description <br> retired <br> links<br> resourceVersion | uuid <br> display <br> name <br> description <br> retired <br> links<br> resourceVersion <br> auditInfo | name <br> description | name <br> description
+
+
+### URIs
+URL | Description | Response Code
+--- | --- | ---
+`GET /rest/v1/class` | Get/search all active concept classes in all sources | OK / Success <br> Not Found
+`GET /rest/v1/class?source={source}` | Get/search all active concept classes in the specified source | OK / Success <br> Not Found
+`GET /rest/v1/class/{uuid}` | Fetch details of the specified concept class | OK / Success <br> Not Found
+`POST /rest/v1/class` | Creates a new class to the CIEL dictionary stack. <br> The message must have a name as a minimum | OK / Success <br> Not Found <br> Duplicate
+`PUT /rest/v1/class/{uuid}` | Update an existing class | OK / Success <br> Not Found
+`DELETE /rest/v1/class/{uuid}?!purge`  | Retire/void a class specified by the uuid | OK / Success <br> Not Found
+`DELETE /rest/v1/class/{uuid}?purge`  | Delete a class specified by the uuid | OK / Success <br> Not Found
 
 ### Output Samples
 ```
