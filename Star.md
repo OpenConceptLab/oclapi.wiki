@@ -2,17 +2,21 @@
 
 **URI:** `/rest/v1/star`
 
-Users may "star" or "unstar" concepts, similar to adding  stars to an email in Gmail. The status of a star is queried or set for a user through GET, POST or DELETE with the username as the part of the url and by specifying the object that you wish to request the start for (can be a concept , collection or an indicator set) e.g. <br>
+Users may "star" or "unstar" concepts, similar to adding  stars to an email in Gmail. The status of a star is queried or set for a user through GET, POST or DELETE by specifying the object that you wish to request the star for (can be a concept, collection or repository resource)
 
+Example uses:
 ```
-GET /rest/v1/star/{username}?concept=1234. 
-GET /rest/v1/star/{username}?collection=1234. 
+GET /rest/v1/star?username=jdoe
+GET /rest/v1/star?concept=1234
+GET /rest/v1/star?collection=1234
+GET /rest/v1/star?resource=1234
 ```
 
-Note that star is a field of the concept and collection resource. For example, set the status of a star to "on" for a particular user: <br>
-`POST /rest/v1/star/jdoe?concept=12345`  <br>
+To set the status of a star to "on" for a particular user: <br>
+`POST /rest/v1/star?username=jdoe&concept=12345`  <br>
+
 To remove a star for a user: <br>
-`DELETE /rest/v1/star/jdoe?concept=12345`
+`DELETE /rest/v1/star?username=jdoe&concept=12345`
 
 #### Core properties
 
@@ -26,16 +30,16 @@ state {true/false}
 
 URL | Description | Response Code
 --- | --- | ---
-`GET /rest/v1/star/jdoe?concept=123` | Returns the star status of the concept 123 (answer is on true or false) | OK / Success <br> Not Found
-`GET /rest/v1/star/jdoe?collection=123` | Returns the star status  of the collection identified by uid 123 | OK / Success <br> Not Found
-`GET /rest/v1/star/concept=123` | Returns a list of users who starred the concept and the date when it was starred (Full representation) | OK / Success <br> Not Found
-`GET /rest/v1/star/collection=123` | Returns a list of users who starred the collection and the date when it was starred (Full representation) | OK / Success <br> Not Found
-`GET /rest/v1/star/starCount?concept=123` | Get a total count of the stars selected for concept 123 | OK / Success <br> Not Found
-`GET /rest/v1/star/starCount?collection=123` | Get a total count of the stars selected for collection identified 123 | OK / Success <br> Not Found
+`GET /rest/v1/star?username=jdoe&concept=123` | Returns the user's star status for concept 123 (answer is on true or false) | OK / Success <br> Not Found
+`GET /rest/v1/star?username=jdoe&collection=123` | Returns the user's star status for collection 123 | OK / Success <br> Not Found
+`GET /rest/v1/star?concept=123` | Returns a list of stars for the concept in full representation | OK / Success <br> Not Found
+`GET /rest/v1/star?collection=123` | Returns a list of stars for the collection in full representation | OK / Success <br> Not Found
+`GET /rest/v1/star/starCount?concept=123` | Get a total count of the stars selected for concept 123<br>Is it advisable to return this number in the header of a `GET /rest/v1/star?concept=123` ??? | OK / Success <br> Not Found
+`GET /rest/v1/star/starCount?collection=123` | Get a total count of the stars selected for collection identified 123<br>Is it advisable to return this number in the header of a `GET /rest/v1/star?collection=123` ??? | OK / Success <br> Not Found
 `GET /rest/v1/star?username={username}` | get all concepts & collections that the user has starred | OK / Success <br> Not Found
-`POST /rest/v1/star/jdoe?concept=12345` | Sets the star state to "on" for the concept/user. Message body is ignored. | OK / Success <br> Not Found  <br> Duplicate/No change??
-`POST /rest/v1/star/jdoe?collection=1234` |Sets the star state to "on" for the collection/user. Message body is ignored.| OK / Success <br> Not Found <br> Duplicate/No change??
-`DELETE /rest/v1/star/jdoe?concept=12345` |Sets the star state to "off" for the concept/user.| OK / Success <br> Not Found 
+`POST /rest/v1/star?username=jdoe&concept=12345` | Sets the star state to "on" for the concept/user. Message body is ignored. | OK / Success <br> Not Found  <br> Duplicate/No change??
+`POST /rest/v1/star?username=jdoe&collection=1234` |Sets the star state to "on" for the collection/user. Message body is ignored.| OK / Success <br> Not Found <br> Duplicate/No change??
+`DELETE /rest/v1/star?username=jdoe&concept=12345` |Sets the star state to "off" for the concept/user.| OK / Success <br> Not Found 
 `DELETE /rest/v1/star/jdoe?collection=12345` |Sets the star state to "off" for the collection/user.| OK / Success <br> Not Found 
 
 
@@ -57,5 +61,4 @@ URL | Description | Response Code
   "username": {username}
 }
 ```
-
 
