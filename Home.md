@@ -1,4 +1,4 @@
-The Open Concept Lab API is an open definition for searching concepts and sharing and updating data dictionaries. A cloud-based instance is available at <http://www.openconceptlab.org>. This is the Technical Documentation for the API. 
+The Open Concept Lab API is an open definition for searching concepts and sharing and updating data dictionaries. A cloud-based instance will be available at <http://www.openconceptlab.org>. This is the Technical Documentation for the API. 
 
 ## Previous Versions
 * [February 2013 - First API draft](https://github.com/OpenConceptLab/oclweb/wiki/API-Documentation)
