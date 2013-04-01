@@ -54,6 +54,48 @@ URL | Description | Response Code
 
 ~~Mappings, stars, and comments for a concept may be accessed as a child resource of the concept.~~
 
+### Concept Names
+
+Below is a demonstration of how to access the concept names from the api
+
+**URLs**
+
+URL | Description 
+--- | --- 
+` GET /rest/v1/concept/{parentUuid}/name/{uuid} `  |	 Fetch by unique uuid
+` GET /rest/v1/concept/{parentUuid}/name `  |	 Fetch all non-retired
+` POST /rest/v1/concept/{parentUuid}/name ` |	 Create with properties in request
+` POST /rest/v1/concept/{parentUuid}/name/{uuid} `  | Edit with given uuid, only modifying properties in request
+` DELETE /rest/v1/concept/{parentUuid}/name/{uuid}?!purge ` |	 Retire/Void this object
+` DELETE /rest/v1/concept/{parentUuid}/name/{uuid}?purge ` |	 Delete this object from the database
+
+**Representations**
+
+GET ref | GET default | GET full | POST create | POST update
+--- | --- | --- | --- | --- 
+uuid <br> display <br> links | uuid <br> display <br> links <br> name <br> locale <br> localePreferred <br> conceptNameType <br> resourceVersion | uuid <br> display <br> links <br> name <br> locale <br> localePreferred <br> conceptNameType <br> resourceVersion <br> auditInfo | name <br> locale <br> localePreferred <br> conceptNameType  | name <br> locale <br> localePreferred <br> conceptNameType
+
+### Concept Descriptions
+
+Below is a demonstration of how to access the concept descriptions from the api
+
+**URLs**
+
+URL | Description 
+--- | --- 
+` GET /rest/v1/concept/{parentUuid}/description/{uuid}` |	 Fetch by unique uuid
+` GET /rest/v1/concept/{parentUuid}/description ` |	 Fetch all non-retired
+` POST /rest/v1/concept/{parentUuid}/description ` |	 Create with properties in request
+` POST /rest/v1/concept/{parentUuid}/description/{uuid}	` | Edit with given uuid, only modifying properties in request
+` DELETE /rest/v1/concept/{parentUuid}/description/{uuid}?!purge ` |	 Retire/Void this object
+` DELETE /rest/v1/concept/{parentUuid}/description/{uuid}?purge ` |	 Delete this object from the database
+
+**Representations**
+
+GET ref | GET default | GET full | POST create | POST update
+--- | --- | --- | --- | --- 
+uuid <br> display <br> links | uuid <br> display <br> links <br> description <br> locale <br> resourceVersion | uuid <br> links <br> description <br> locale <br> resourceVersion <br> auditInfo | description <br> locale | description <br> locale 
+
 ## Output Sample
 
 Please review the [Source Sample](https://github.com/OpenConceptLab/oclapi/blob/master/samples/source.ciel.concept.1894.json) page for a comprehensive JSON sample of the GET COLLECTIONS request
