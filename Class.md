@@ -40,18 +40,30 @@ URL | Description | Response Code
   "class": [
     {
       "uuid" : "ASDSSFSFEFrvgeqr34e34we",
-      "url" : "http://api.openconceptlab.org/rest/class/ASDSSFSFEFrvgeqr34e34we"
-      "name" : "Test",
-      "description" : "Acquired during patient encounter",
-      "retired" : "true",
-      "dateCreated" : "12/12/2012" (dd/mm/yyyy),
-      "lastUpdated" : "12/12/2012" (dd/mm/yyyy),
+      "url" : "http://api.openconceptlab.org/rest/v1/class/ASDSSFSFEFrvgeqr34e34we"
+      "display" : "Test",
+      "names": [
+         { "name": "Test",
+           "locale": "en"
+           "preferred": "True"
+         }
+       ]
+      "descriptions": [
+         { "description": "Acquired during patient encounter",
+           "locale" "en",
+           "preferred": "True"
+         }
+      ]
       "sources": [
         "ciel",
         "pih",
         "ampath",
-        "snomed"
+        "snomed",
+        "loinc",
       ],
+      "retired" : "true",
+      "dateCreated" : "2011-11-16T14:26:15Z",
+      "lastUpdated" : "2011-11-16T14:26:15Z",
       "properties": [
          "hl7Code": "9393",
          "link": "http://www.loinc.org"
