@@ -29,36 +29,12 @@ The API exposes the following resources:
 * `/rest/v1/star` - User stars for concepts, collections, and repository resources
 * `/rest/v1/user` - OCL user
 
-### OCL REST Subresources
-Objects that do not make sense apart from another parent object are defined as subresources. Each subresource may have only one parent and are acted on under the parent url. OCL subresources include:
-
-* **star** - Stars are subresources of collections and concepts. These are set per user. Request the star count using `GET /rest/v1/concept/[conceptid]/star`. `POST` or `DELETE` a star for a particular user with the user ID as the body:
-
-```
-POST /rest/v1/concept/[conceptid]/star
-Body content:
-{"uid": "jdoe"}
-```
-
-    Note in [[Concept]] a discussion on possibly treating **Stars** as a top-level resource.
-
-* **comment** - Comments are subresources of collections and concepts. These are set per user. <br>
- e.g. ` /rest/v1/concept/[conceptid]/comment ` and ` /rest/v1/collection/[collectionid]/comment `
-
-    Note in [[Concept]] a discussion on possibly treating **Comments** as a top-level resource.
-
-
-#### ~~Removed Resources~~
-
-* ~~/rest/v1/dashboard~~ - moved under /rest/v1/resource
-* ~~/rest/v1/indicators~~ - moved under /rest/v1/concept
-* ~~**concept** - is a sub resource of source (e.g. ` /rest/v1/source/ciel/concept `) - this is a top-level resource, so it was removed from Subresources~~
-
 ## Pagination and Limiting the Number of Returned Results
 Which results are returned can be controlled using the `count` and `startIndex` parameters as follows:
 * `count` - set the number of results returned in a request; default=50
 * `startIndex` - set the index of the first result returned; default=0
 
+Examples:
 ```
 # Fetch the first 20 results
 GET /rest/v1/concept?q=malaria&count=20
@@ -72,6 +48,7 @@ GET /rest/v1/concept?q=malaria&count=20&startIndex=20
 Results may be sorted based on a single field using the `sortAsc` and `sortDesc` parameters. Note that not all fields supported for sorting. The documentation for each resource indicates which fields are supported.
 * `sortAsc` - sort ascending
 * `sortDesc` - sort descending
+
 ```
 GET /rest/v1/source/?sortAsc={property1}
 ```
