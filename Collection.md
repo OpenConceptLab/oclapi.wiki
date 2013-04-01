@@ -1,4 +1,4 @@
-The API exposes a representation of a collection. A collection is a set of one or more concepts from any source, optionally including sort order, annotation, and other metadata.
+The API exposes a representation of a collection of concepts. A collection is a set of one or more concepts from any source, optionally including sort order, annotation, and other metadata.
 
 Base URI : `/rest/v1/collection`
 
@@ -7,18 +7,29 @@ Base URI : `/rest/v1/collection`
 ```
 uuid
 url
-name
-description
-createdOn
-lastUpdated
-active
-owner
-publicAccess
-sharedUsers
-concepts
-annotation
-properties
+display         # Preferred display name based on current locale
+names           # All names for different locales
+descriptions    # All descriptions for different locales
+owner           # Username of the collection owner
+publicAccess    # "Edit", "View", "None"
+sharedUsers     # List of usernames and access types - e.g. { [uid]:[accessType={"view"/"edit"}], ... } 
+concepts        # List of concept references within this Collection
+retired
+dateCreated     # ISO 8601 format e.g. 2011-11-16T14:26:15Z
+lastUpdated     # ISO 8601 format e.g. 2011-11-16T14:26:15Z
+properties      # Additional custom properties
+
+# annotation
 ```
+
+
+### Representations
+The following table summarizes the collection representations returned as default and full REST calls. Annotations and comments are returned on full representations
+
+GET Ref | GET Default | GET Full | POST Create | PUT Update
+--- | --- | --- | --- | ---
+uuid <br> url <br> display | uuid <br> url <br> display <br> names <br> descriptions <br> owner <br> publicAccess <br> sharedUsers <br> concepts <br> retired <br> dateCreated <br> lastUpdated | uuid <br> url <br> display <br> names <br> descriptions <br> owner <br> publicAccess <br> sharedUsers <br> concepts <br> retired <br> dateCreated <br> lastUpdated <br> resourceVersion <br> auditInfo | names <br> descriptions <br> owner <br> publicAccess <br> sharedUsers <br> concepts <br> retired | names <br> descriptions <br> owner <br> publicAccess <br> sharedUsers <br> concepts <br> retired
+
 
 ### URIs
 
@@ -30,24 +41,6 @@ URL | Description | Response Code
 `PUT /rest/v1/collection/{uuid}` | Updates the collection specified by the uuid | OK / Success <br> Not Found
 `DELETE /rest/v1/collection/{uuid}`  | Deletes the collection specified by the uuid | OK / Success <br> Not Found
 
-### Parameters
-**FILTER**
-One can filter the results returned by passing in the following parameters
-* Name of collection e.g. <br>
-`GET /rest/v1/collection/?name=Community%22Antenatal%22Care%22Rwanda`
-* `activeStatus` : In cases of retired collections then you may want to display these collections by passing a FALSE value to the activeStatus parameter as shown <br>
-`GET /rest/v1/collection/?activeStatus=false`
-* Return objects updated since a particular date expressed in ISO 8601 format:
-`GET /rest/v1/collection/?updatedSince=2011-11-16T00:00:00Z`
-
-
-
-### Representations
-The following table summarizes the collection representations returned as default and full REST calls. Annotations and comments are returned on full representations
-
-Default | Full 
---- | --- 
-id <br> uuid <br> url <br> name <br> description <br> createdOn <br> lastUpdated <br> active <br> owner <br> publicAccess - {"none"/"view"/"edit"} <br> sharedUsers - { [uid]:[accessType={"view"/"edit"}], ... } <br> concepts | id <br> uuid <br> url <br> name <br> description <br> createdOn <br> lastUpdated <br> active <br> owner <br> publicAccess - {"none"/"view"/"edit"} <br> sharedUsers - { [uid]:[accessType={"view"/"edit"}], ... } <br> concepts <br> annotations <br> comments
 
 ### Output Samples
 
@@ -57,44 +50,41 @@ Please review the [Source Sample](https://github.com/OpenConceptLab/oclapi/blob/
 {
 	"collection": {
 		"uuid": "99j398736mdu4V2AEB3GfB98a",
-		"url": "http://api.openconceptlab.org/rest/collection/99j398736mdu4V2AEB3GfB98a",
-		"name": "Community Antenatal Care Rwanda",
-		"description": "Based on the Rwanda RapidSMS program",
-		"createdOn": "2012-11-15 15:03:01",
-		"lastUpdated": "2013-01-01 09:45:22",
-		"active": "true",
-		"owner": "paynejd",
-		"publicAccess": "none",
+		"url": "http://api.openconceptlab.org/rest/v1/collection/99j398736mdu4V2AEB3GfB98a",
+		"display": "Community Antenatal Care Rwanda",
+		"names": [
+			{ "name": "Community Antenatal Care Rwanda",
+			  "locale": "en",
+			  "preferred": "True"
+			}
+		],
+		"descriptions": [
+			{ "description"; "Based on the Rwanda RapidSMS program",
+			  "locale": "en",
+			  "preferred": "True"
+			}
+		],
+		"owner": "jdoe",
+		"publicAccess": "View",
 		"sharedUsers": [
 			{
-				"uid": "mfreytsis",
-				"access": "view",
+				"uid": "paynejd",
+				"access": "View",
 			},
 			{
-				"uid": "jdoe",
-				"access": "edit",
+				"uid": "jwawira",
+				"access": "Edit",
 			}
 		],
 		"concepts": [
-			"ciel_7128",
-			"ciel_122635",
-			"pih_3",
-			"ampath_1000"
+			"concept_uuid_1",
+			"concept_uuid_2",
+			"concept_uuid_3",
+			"concept_uuid_4"
 		],
-		"annotations": {
-			"ciel_7128": [
-				{
-					"uid":"paynejd",
-					"value": "Annotation for concept 7128 is kickin it yo",
-				},
-			],
-			"pih_3": [
-				{
-					"uid":"mfreytsis",
-					"value":"anemia annotation"
-				}
-			]
-		},
+		"retired": "False",
+		"createdOn": "2012-11-15 15:03:01",
+		"lastUpdated": "2013-01-01 09:45:22",
 		"properties": {
 			"externalResources": [
 				{
