@@ -25,12 +25,12 @@ descriptions { uuid, locale, description, url }
 mappings { source, mapType, mapCode, url }         # include inverse mappings (??)
 collections { uuid, name }
 
-properties {
+properties {          # All additional custom properties, possibly including:
   isSet
   setMembers
   setSiblings
-  questions
-  answers
+  questions           # Or handle this as a mapping within the same source?
+  answers             # Or handle this as a mapping within the same source?
   numeric_hi_absolute
   numeric_hi_critical
   numeric_hi_normal
