@@ -9,7 +9,7 @@ REST calls using
 ### SOURCE
 BioOntology exposes the collective UMLS resource of ontologies, which means that terminologies originate from several sources. This is the same idea of OCL which aggregates several concept sources eg from several OpenMRS(OMRS) implementations and several reference terminologies (through use of Apelon).An assumption is made that alll these sources are local to the OCL server (whereby OCL hosts all dictionaries and the apelon DTS service).This is referred to as **source** and below is a proposed JSON representation. For concept terminologies, they are owned by specific persons /organisations that are not necessarily users and can be referred to as an authority. OCL will track the metadata of the various sources eg when they change with an internal version id. 
 
-**issues? ** 
+**issues?** 
 
 [ ] can users subscribe to a source?and if yes do they become members and what privileges come with such authority. we have use cases when the users adopt a dictionary for their use eg CIEL implementation, should they do so would their implementation be a new source or seen as users that subscribe to a specific source with certain privileges
 
@@ -30,15 +30,15 @@ BioOntology exposes the collective UMLS resource of ontologies, which means that
                     ],
                     "versionNumber": "1.0.0",
                     "versionStatus": "production",
-                    "type": "dictionary,    # we have 2 types, dictionary and reference terminologies? need others
+                    "type": "dictionary",    #?we have 2 types, dictionary and reference terminologies. Do need others
                     "active" : "true",
                     "dateCreated": "2013-02-07 13:29:15.0 PST",
                     "dateReleased": "2013-02-07 00:00:00.0 PST",
                     "name": "CIEL Concept Dictionary",
                     "description": "The CIEL concept dictionary is adopted from the MVP and serves as the main curated source for OCl.",
                     "abbreviation": "CIEL",
-                    "owner": "Columbia University International eHealth Laboratory"
-                    "contactName": "Judy",  #should this be separate or given as a url from the users object??
+                    "owner": "Columbia University International eHealth Laboratory",
+                    "contactName": "Judy",  #?should this be separate or given as a url from the users object
                     "contactEmail": "judy@indiana.edu",
                     "isEditable": false, #not sure if this is required if we are using the API for internal OCL work, but if other users are sending requests to modify the source who is allowed to edit or not. eg SNOMED should not be editable
                 }
