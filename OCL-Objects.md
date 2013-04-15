@@ -143,3 +143,17 @@ BioOntology exposes the collective UMLS resource of ontologies, which means that
 more on [LOINC metrics ](https://github.com/OpenConceptLab/oclapi/blob/master/samples/loincMetrics)
 
 ### CONCEPTS
+
+OCL has worked hand in hand with the CIEL OpenMRS dictionary , which has become the defacto community standard for OMRS implementations worldwide. The dictionary can be considered as providing interface terminologies, that allow description of the concepts used to collect data in health facilities and in communities using desktops and mobile devices
+
+OCL currently hosts 3 instances of OMRS (AMPATTH, MVP, PIH) whose resources are exposed using the OMRS rest service provided as a module by OMRS. OCL will concentrate on the interface terminologies, since the reference terminologies have well developed APIs available here 
+
+* [RxNorm API](http://rxnav.nlm.nih.gov/RxNormAPI.html)
+* [UMLS API](https://uts.nlm.nih.gov/home.html)
+* [LexEVS API](https://gforge.nci.nih.gov/projects/lexevs)
+
+Primary concept source for OCL is the CIEL dictionary. On calling  the  unique URI for concepts in a OCL, by default the following characteristics will be displayed
+
+
+
+  
