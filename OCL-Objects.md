@@ -529,17 +529,23 @@ Depending on the concept datatype, variations may be observed int the fields ret
 
 ```
 
-ISSUES
+**ISSUES**
+
 We have treated datatypes as a top level resource, that is sharable across various OCL sources.. eg from a  collection or a concept source. In the Apelon search and LOINC search, the data types are not specified. A typical concept search appears as below using Apelon
 
 ```
 **Cough (finding)**
+
 Code: F-24100
 Id: 49727
 Namespace: SNOMED CT ( 2006.01.6AA )
+
 **Preferred Term**
+
 Cough
+
 **Synonyms**
+
 Cough (finding)
 Cough, NOS
 Finding of cough
@@ -554,9 +560,13 @@ SNOMED_ICD9_MAP		786.2
 UMLS CUI		C0010200
 UMLS Semantic Type		Sign or Symptom
 subset		H
+
 **Superconcepts**
+
 Functional finding of respiratory tract (finding)
+
 **Subconcepts**
+
 Allergic cough (finding)
 Barking cough (finding)
 Bovine cough (finding)
@@ -594,16 +604,26 @@ Smokers' cough (disorder)
 Spasmodic cough (finding)
 Tracheal esophageal fistula cough (finding)
 Unexplained cough (finding)
+
 **Roles**
+
 some	Finding site (attribute)		Respiratory tract structure (body structure)
+
 **Inverse Roles**
+
 some	Associated finding (attribute)		No cough (context-dependent category)
 some	Associated with (attribute)		Tussive syncope (disorder)
+
 **Concept Associations**
+
 none
+
 **Inverse Concept Associations**
+
 none
+
 **Subsets**
+
 none
 
 ```
@@ -632,7 +652,8 @@ BASIC ATTRIBUTES
 
 ```
 
-therefore the datatypes are missing , and the concept classes are implied eg RxNorm will be of Drug, and LOINC is likely to be of the type Procedures,Tests. 
+Therefore, in the reference terminologies the datatypes are missing , and the concept classes are implied eg RxNorm will be of Drug, and LOINC is likely to be of the type Procedures,Tests. 
+
 1. We need to decide if the datatypes can be generic that will include future expansions of OCL into collections, indicators etc
 
 ### Details of the Concept Class
@@ -671,6 +692,7 @@ The SNOMED CT tree has  a mixture of classes (Jon do we need to capture everythi
 In OMRS 1.9 a class of indicator is introduced but its not in use. Refer to ongoing discussion on designing the indicators on this ticket [Indicators](https://github.com/OpenConceptLab/oclapi/issues/11)
 
 JSON representation of a class is as shown
+
 ```
 {
     "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
@@ -701,8 +723,11 @@ JSON representation of a class is as shown
     ],
     "resourceVersion": "1.8"
 }
+
 ``` 
+
 **Issues**
+
 If we use this approach for indicators then we need an additional JSON component to show the names and URIs of concepts that are indicators..(Judy thinks this is too complex for an issue like indicators)
 
 ### Details of the Concept Mappings
@@ -710,10 +735,12 @@ If we use this approach for indicators then we need an additional JSON component
 A sample mapping of a concept can be as shown below (Full rep). This has been designed to include the components of concepts returned by the reference terminology engines..
 
 **To do**
-# will we create relative links for the reference terms to further search from Apelon DTS??
-# Do we need to factor in copyright issues eg with SNOMED CT for our users?
+
+* will we create relative links for the reference terms to further search from Apelon DTS??
+*  Do we need to factor in copyright issues eg with SNOMED CT for our users?
 
 ```
+
 {
     "display": "SNOMED CT: 248353000",
     "uuid": "132880ABBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
@@ -807,10 +834,10 @@ A sample mapping of a concept can be as shown below (Full rep). This has been de
     "resourceVersion": "1.9"
 }
 
-**Issues**
-# Is there a difference between concept associations and inverse concept associations
-
 ```
+
+**Issues**
+*  Is there a difference between concept associations and inverse concept associations
 
 ### COMMENTS and ANNOTATIONS
 
