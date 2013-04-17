@@ -7,7 +7,7 @@ REST calls using
 * Apelon API
 
 ### SOURCE
-BioOntology exposes the collective UMLS resource of ontologies, which means that terminologies originate from several sources. This is the same idea of OCL which aggregates several concept sources eg from several OpenMRS(OMRS) implementations and several reference terminologies (through use of Apelon).An assumption is made that alll these sources are local to the OCL server (whereby OCL hosts all dictionaries and the apelon DTS service).This is referred to as **source** and below is a proposed JSON representation. For concept terminologies, they are owned by specific persons /organisations that are not necessarily users and can be referred to as an authority. OCL will track the metadata of the various sources eg when they change with an internal version id. 
+BioOntology exposes the collective UMLS resource of ontologies, which means that terminologies originate from several sources. This is the same idea of OCL which aggregates several concept sources eg from several OpenMRS (OMRS) implementations and several reference terminologies. An assumption is made that all these sources are local to the OCL server whereby OCL hosts OpenMRS dictionaries, additional custom dictionaries created by users, and reference terminologies such as SNOMED and ICD-10. Each of these are referred to as **source** objects and below is a proposed JSON representation. For reference terminologies, they are owned by specific persons/organisations that are not necessarily users and can be referred to as an authority. OCL will track the metadata of the various sources eg. when they change with internal versioning.
 
 ```
 "success": {
@@ -144,15 +144,17 @@ more on [LOINC metrics ](https://github.com/OpenConceptLab/oclapi/blob/master/sa
 
 ### CONCEPTS
 
-OCL has worked hand in hand with the CIEL OpenMRS dictionary , which has become the defacto community standard for OMRS implementations worldwide. The dictionary can be considered as providing interface terminologies, that allow description of the concepts used to collect data in health facilities and in communities using desktops and mobile devices
+OCL has developed in part to provide greater access and functionality to the Columbia International eHealth Laboratory (CIEL) OpenMRS dictionary, which has become the defacto community standard for OMRS implementations worldwide. The dictionary provides interface terminologies, that allow description of the concepts used to collect data in health facilities and in communities using desktops and mobile devices
 
-OCL currently hosts 3 instances of OMRS (AMPATTH, MVP, PIH) whose resources are exposed using the OMRS rest service provided as a module by OMRS. OCL will concentrate on the interface terminologies, since the reference terminologies have well developed APIs available here 
+OCL currently hosts 3 OpenMRS dictionaries: CIEL, AMPATH, and PIH. Each of these source objects are exposed using the OMRS rest service provided as a module by OMRS. 
+
+OCL will concentrate on the interface terminologies, since the reference terminologies have well developed APIs available here:
 
 * [RxNorm API](http://rxnav.nlm.nih.gov/RxNormAPI.html)
 * [UMLS API](https://uts.nlm.nih.gov/home.html)
 * [LexEVS API](https://gforge.nci.nih.gov/projects/lexevs)
 
-Primary concept source for OCL is the CIEL dictionary. On calling  the  unique URI for concepts in a OCL, by default the following characteristics will be displayed
+Primary concept source for OCL is the CIEL dictionary. On calling  the  unique URI for concepts in OCL, by default the following characteristics will be displayed:
 
 ```
 {
@@ -306,7 +308,7 @@ Primary concept source for OCL is the CIEL dictionary. On calling  the  unique U
 }
 
 ```
-Depending on the concept datatype, variations may be observed int the fields returned. For example the data in a numeric concept like weight will have additional parameters like weight etc as illustarted below. This example also demonstrates a **FULL representation**of making a REST call on the URI
+Depending on the concept datatype, variations may be observed in the fields returned. For example the data in a numeric concept (e.g. weight) will have additional parameters for acceptable numeric range and units. This example also demonstrates a **FULL representation** of making a REST call on the URI:
 
 ```
 
@@ -532,7 +534,7 @@ Depending on the concept datatype, variations may be observed int the fields ret
 
 **ISSUES**
 
-We have treated datatypes as a top level resource, that is sharable across various OCL sources.. eg from a  collection or a concept source. In the Apelon search and LOINC search, the data types are not specified. A typical concept search appears as below using Apelon
+Datatypes are a top level resource normalized all OCL sources. In the Apelon search and LOINC search, the data types are not specified. A typical concept search appears as below using Apelon:
 
 ```
 **Cough (finding)**
@@ -837,12 +839,13 @@ A sample mapping of a concept can be as shown below (Full rep). This has been de
 
 
 **Issues**
-*  Is there a difference between concept associations and inverse concept associations
+*  Is there a difference between concept associations and inverse concept associations --- 
+JP: Yes, the correct wording is "direct" and "inverse". It doesn't matter on "same as" relationships but is important for other relationship types such as "narrower than" or "broader than". "direct", "inverse" should be noted in the data returned.
 
 
 ### COMMENTS and ANNOTATIONS
 
-Users can add  comments a concept or a collection or  a source. The issue is at which data point will we store these comments and annotations(Jon will we create new tables to store these details?). Moreover curation and concept work tends to be in teams, hence we may want to support functionality(group functionality) of teams  like OCL core using/modifying concepts. The model should support comments/annotation history akin to github commit history. 
+Users can add comments to a concept or a collection or a source. The issue is at which data point will we store these comments and annotations. Moreover curation and concept work tends to be in teams, hence we may support functionality (group functionality) of teams like OCL core using/modifying concepts. The model should support comments/annotation history akin to github commit history. 
 
 The concepts model should have several views <br>
 1. A user can see their total collection of comments made
