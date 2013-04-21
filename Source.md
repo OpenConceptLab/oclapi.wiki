@@ -109,3 +109,97 @@ URL | Description | Response Code
 
 
 ```
+
+### issues?
+
+* Can users subscribe to a source?and if yes do they become members and what privileges come with such authority. we have use cases when the users adopt a dictionary for their use eg CIEL implementation, should they do so would their implementation be a new source or seen as users that subscribe to a specific source with certain privileges
+* Due to the changes that occur in the various terminology and dictionary sources, i think version can be a subresource of source. the JSON data will be the same when a user calls /rest/v1/source/version/{gid}/ except updated for the different versions. Other ideas is to show all the versions for a source when this api is called, but common practice is that old versions should be retired(?valid assumption)
+* We have Metrics of various terminologies. These may not be default representations but may be full representation. They are not clearly defined for the dictionaries and OCL would have to compute these, but are they important?. Would these be under properties of the source? Example of SNOMED metrics is shown
+
+```
+{
+    "success": {
+        "accessedResource": "/bioportal/ontologies/metrics/46896",
+        "accessDate": "2013-04-13 01:00:39.203 PDT",
+        "data": [
+            {
+                "ontologyMetricsBean": {
+                    "id": 46896,
+                    "numberOfAxioms": 0,
+                    "numberOfClasses": 395036,
+                    "numberOfIndividuals": 0,
+                    "numberOfProperties": 41,
+                    "maximumDepth": 32,
+                    "maximumNumberOfSiblings": 20010,
+                    "averageNumberOfSiblings": 1,
+                    "classesWithOneSubclass": [
+                        {
+                            "string": [
+                                10026001,
+                                10035008,
+                                10036009,
+                                10042008,
+                                10047002,
+                                10048007,
+                                9901000,
+                                9907001,
+                                9951005,
+                                996007,
+                                9970000,
+                                997003,
+                                9977002,
+                                998008,
+                                9984005,
+                                9994000
+                            ]
+                        }
+                    ],
+                    "classesWithMoreThanXSubclasses": [
+                        {
+                            "entry": [
+                                {
+                                    "string": [
+                                        91175000,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "string": [
+                                        48537004,
+                                        39
+                                    ]
+                                },
+                                {
+                                    "string": [
+                                        49130001,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "string": [
+                                        118856009,
+                                        34
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "classesWithNoDocumentation": [
+                        {
+                            "string": "limitpassed:394352"
+                        }
+                    ],
+                    "classesWithNoAuthor": [
+                        {
+                            "string": "limitpassed:395036"
+                        }
+                    ],
+                    "classesWithMoreThanOnePropertyValue": [
+                        ""
+                    ]
+                }
+            }
+        ]
+    }
+}
+```
