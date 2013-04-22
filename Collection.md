@@ -15,21 +15,22 @@ publicAccess    # "Edit", "View", "None"
 sharedUsers     # List of usernames and access types - e.g. { [uid]:[accessType={"view"/"edit"}], ... } 
 concepts        # List of concept references within this Collection
 retired
+isEditable      # if other users can change the collection
+starCount
 dateCreated     # ISO 8601 format e.g. 2011-11-16T14:26:15Z
 lastUpdated     # ISO 8601 format e.g. 2011-11-16T14:26:15Z
 properties      # Additional custom properties
+comments
+resources
 
-# annotation
 ```
-
 
 ### Representations
 The following table summarizes the collection representations returned as default and full REST calls. Annotations and comments are returned on full representations
 
 GET Ref | GET Default | GET Full | POST Create | PUT Update
 --- | --- | --- | --- | ---
-uuid <br> url <br> display | uuid <br> url <br> display <br> names <br> descriptions <br> owner <br> publicAccess <br> sharedUsers <br> concepts <br> retired <br> dateCreated <br> lastUpdated | uuid <br> url <br> display <br> names <br> descriptions <br> owner <br> publicAccess <br> sharedUsers <br> concepts <br> retired <br> dateCreated <br> lastUpdated <br> resourceVersion <br> auditInfo | names <br> descriptions <br> owner <br> publicAccess <br> sharedUsers <br> concepts <br> retired | names <br> descriptions <br> owner <br> publicAccess <br> sharedUsers <br> concepts <br> retired
-
+uuid <br> url <br> display | uuid <br> url <br> display <br> names <br> descriptions <br> owner <br> publicAccess <br> sharedUsers <br> concepts <br> retired <br> dateCreated <br> lastUpdated  <br> isEditable <br> starCount | uuid <br> url <br> display <br> names <br> descriptions <br> owner <br> publicAccess <br> sharedUsers <br> concepts <br> retired <br> dateCreated <br> lastUpdated <br> resourceVersion <br> auditInfo <br> isEditable <br> starCount| names <br> descriptions <br> owner <br> publicAccess <br> sharedUsers <br> concepts <br> retired | names <br> descriptions <br> owner <br> publicAccess <br> sharedUsers <br> concepts <br> retired
 
 ### URIs
 
@@ -68,19 +69,27 @@ Please review the [Source Sample](https://github.com/OpenConceptLab/oclapi/blob/
 		"publicAccess": "View",
 		"sharedUsers": [
 			{
-				"uid": "paynejd",
+				"userId": "paynejd",
+                                "url" : "/rest/v1/user/8d94f280-c2cc-11de-8d13-0010c6dffd0f",
 				"access": "View",
 			},
 			{
-				"uid": "jwawira",
+				"userId": "jwawira",
+                                "url" : "/rest/v1/user/8d94f280-c2cc-11de-8d13-0010c6dffd0f",
 				"access": "Edit",
 			}
 		],
-		"concepts": [
-			"concept_uuid_1",
-			"concept_uuid_2",
-			"concept_uuid_3",
-			"concept_uuid_4"
+                "isEditable" : "True" ,
+                "starCount " : "4" ,
+		"concepts": [  
+                       {
+				"uuid": "0010c6dffd0f-c2cc-11de-8d13-0010c6dffd0f",
+                                "url" : "/rest/v1/concept?source={uid}/0010c6dffd0f-c2cc-11de-8d13-0010c6dffd0f",
+			},
+			{
+				"uuid": "0010c6dffd0f-c2cc-11de-8d13-0010c6dffd0f",
+                                "url" : "/rest/v1/concept?source={uid}/0010c6dffd0f-c2cc-11de-8d13-0010c6dffd0f",
+			}
 		],
 		"retired": "False",
 		"createdOn": "2012-11-15 15:03:01",
@@ -89,7 +98,8 @@ Please review the [Source Sample](https://github.com/OpenConceptLab/oclapi/blob/
 			"externalResources": [
 				{
 					"type": "report",
-					"url": "http://url/to/external/resource"
+                                        "uuid" : "ResourceUUID",
+					"url": "/rest/v1/resource/{ResourceUUID}"
 				}
 			]
 		}
