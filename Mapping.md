@@ -66,19 +66,22 @@ resourceVersion
 
 GET ref | GET Default | GET full | POST create | POST update
 --- | --- | --- | --- | --- |
-uuid <br> display <br> links | uuid <br> display <br> links <br> conceptReferenceTerm <br> conceptReferenceTermMap <br>  conceptMapType <br> url <br> resourceVersion | uuid <br> display <br> links <br> conceptReferenceTerm <br> conceptReferenceTermMap <br>  conceptMapType <br> auditInfo <br> url <br> resourceVersion | **conceptReferenceTerm** <br> +code <br> +conceptSource <br> +name <br> +description <br> +version  <br> **conceptReferenceTermMap** <br> +Term A <br> +Term B  <br> +ConceptMapType | **conceptReferenceTerm** <br> +code <br> +conceptSource <br> +name <br> +description <br> +version  <br> **conceptReferenceTermMap** <br> +Term A <br> +Term B  <br> +ConceptMapType 
+uuid <br> display <br> links | uuid <br> display <br> links <br> **conceptReferenceTerm** <br>  +uuid <br> +display <br>  +names <br>  +conceptSource [uuid,display,url] <br> +description  <br> +code <br> +version <br> +retired <br>  +url <br> +resourceVersion <br> **conceptReferenceTermMap** <br>  +uuid <br> +display <br>  +termA <br> +termB <br>  +conceptMapType <br>  +auditInfo <br>   +links <br>   +resourceVersion <br> **conceptMapType** <br> +uuid <br>  +display <br>  +names(name,locale,preferred) <br>  +description <br>  +isHidden <br>  +retired  <br> +url <br>  +resourceVersion <br> url <br> resourceVersion | uuid <br> display <br> links <br> **conceptReferenceTerm** <br>  +uuid <br> +display <br>  +names <br>  +conceptSource [uuid,display,url] <br> +description  <br> +code <br> +version <br> +retired <br>  +url <br> +resourceVersion <br> **conceptReferenceTermMap** <br>  +uuid <br> +display <br>  +termA <br> +termB <br>  +conceptMapType <br>  +auditInfo <br>   +links <br>   +resourceVersion <br> **conceptMapType** <br> +uuid <br>  +display <br>  +names(name,locale,preferred) <br>  +description <br>  +isHidden <br>  +retired  <br> +url <br>  +resourceVersion <br> url <br> resourceVersion <br> auditInfo | **conceptReferenceTerm** <br> +code <br> +conceptSource <br> +name <br> +description <br> +version  <br> **conceptReferenceTermMap** <br> +Term A <br> +Term B  <br> +ConceptMapType | **conceptReferenceTerm** <br> +code <br> +conceptSource <br> +name <br> +description <br> +version  <br> **conceptReferenceTermMap** <br> +Term A <br> +Term B  <br> +ConceptMapType 
 
 #### Mapping URIs
 
 URL | Description | Response Code
 --- | --- | ---
-`GET rest/v1/mapping?concept=123` | Get all mappings for the specified concept | OK / Success <br> Not Found
-`GET /rest/v1/mapping?source=loinc` | Get all Loinc mappings for the concept | OK / Success <br> Not Found
-`GET /rest/v1/mapping?concept=123&maptype={mapType}` | Get all mappings of specified map type for concept identified by id 123 | OK / Success <br> Not Found
-`POST rest/v1/mapping?concept=123` | Creates new mapping for the specified concept; Message body must contain the source, map type, and map code | OK / Success <br> Not Found <br> Duplicate
+`GET rest/v1/mapping?concept=123` | Get all mappings for the specified concept (searches in the ciel dictionary) | OK / Success <br> Not Found
+`GET rest/v1/mapping?concept=123&source={sourceid}` | Get all mappings for the specified concept (searches in the specified source) | OK / Success <br> Not Found
+`GET /rest/v1/mapping?concept=123&name=loinc` | Get all Loinc mappings for the concept 123 in the ciel dictionary| OK / Success <br> Not Found 
+`GET /rest/v1/mapping?concept=123&source={sourceid}&name=loinc` | Get all Loinc mappings for the concept 123 in the ciel dictionary| OK / Success <br> Not Found 
+`GET /rest/v1/mapping?concept=123&maptype={mapType}` | Get all mappings of specified map type for concept identified by id 123 in the default source (CIEL)| OK / Success <br> Not Found
+`POST rest/v1/mapping?concept=123` | Creates new mapping for the specified concept in the default source; Message body must contain the source, map type, and map code | OK / Success <br> Not Found <br> Duplicate
 `DELETE rest/v1/mapping?concept=123` | Deletes mapping identified by the source and mapCode in the message body | OK / Success <br> Not Found
 
-The above modeling assumes that a mapping does not have a `uuid` and does not support `PUT`.
+**Notes/Issues**
+~~The above modeling assumes that a mapping does not have a `uuid` and does not support `PUT`.~~
 
 ### Sample Output
 
@@ -92,7 +95,7 @@ The above modeling assumes that a mapping does not have a `uuid` and does not su
                 "uuid": "58a5bab8-3a03-3bad-bc8d-336d0e80b656",
                 "display": "AMPATH: 120",
                 "names": [
-                      { "name": "Test",
+                      { "name": "null",
                         "locale": "en"
                          "preferred": "True"
                       }
@@ -102,7 +105,7 @@ The above modeling assumes that a mapping does not have a `uuid` and does not su
                     "display": "AMPATH",
                     "links": [
                         {
-                            "uri": "NEED-TO-CONFIGURE/ws/rest/v1/conceptsource/13ADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+                            "uri": "/rest/v1/source/13ADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
                             "rel": "self"
                         }
                     ]
@@ -113,42 +116,67 @@ The above modeling assumes that a mapping does not have a `uuid` and does not su
                 "retired": false,
                 "links": [
                     {
-                        "uri": "NEED-TO-CONFIGURE/ws/rest/v1/conceptreferenceterm/58a5bab8-3a03-3bad-bc8d-336d0e80b656",
+                        "uri": "/rest/v1/concept?source=58a5bab8-3a03-3bad-bc8d-336d0e80b656", # this is how it is in OMRS NEED-TO-CONFIGURE/ws/rest/v1/conceptreferenceterm/58a5bab8-3a03-3bad-bc8d-336d0e80b656
                         "rel": "self"
                     },
                     {
-                        "uri": "NEED-TO-CONFIGURE/ws/rest/v1/conceptreferenceterm/58a5bab8-3a03-3bad-bc8d-336d0e80b656?v=full",
+                        "uri": "/rest/v1/concept?source=58a5bab8-3a03-3bad-bc8d-336d0e80b656?v=full",
                         "rel": "full"
                     }
                 ],
                 "resourceVersion": "1.9"
             },
-            "conceptMapType": {
-                "uuid": "35543629-7d8c-11e1-909d-c80aa9edcf4e",
-                "display": "SAME-AS",
-                "name": "SAME-AS",
-                "description": null,
-                "isHidden": false,
-                "retired": false,
-                "links": [
-                    {
-                        "uri": "NEED-TO-CONFIGURE/ws/rest/v1/conceptmaptype/35543629-7d8c-11e1-909d-c80aa9edcf4e",
-                        "rel": "self"
-                    },
-                    {
-                        "uri": "NEED-TO-CONFIGURE/ws/rest/v1/conceptmaptype/35543629-7d8c-11e1-909d-c80aa9edcf4e?v=full",
-                        "rel": "full"
-                    }
-                ],
-                "resourceVersion": "1.9"
-            },
+            "conceptReferenceTermMap" :{
+                "uuid" : "35543629-778c-11e1-909d-c80aa9edcf4e",
+                "display" : null,
+                "termA" : {
+                          "name" : "MyTermA",
+                          "uuid" : "58a5bab8-3a03-3bad-bc8d",
+                          "url" : "/rest/v1/concept='58a5bab8-3a03-3bad-bc8d'&source='loinc'",
+                },
+                "termB" : {
+                          "name" : "MyTermB",
+                          "uuid" : "c80aa9edcf4e-3a03-3bad-bc8d",
+                          "url" : "/rest/v1/concept='c80aa9edcf4e-3a03-3bad-bc8d'&source='loinc'",
+                },         
+               "conceptMapType": {
+                     "uuid": "35543629-7d8c-11e1-909d-c80aa9edcf4e",
+                     "display": "SAME-AS",
+                     "name": "SAME-AS",
+                     "description": null,
+                     "isHidden": false,
+                     "retired": false,
+                          "links": [
+                               {
+                                  "uri": "/rest/v1/maptype/35543629-7d8c-11e1-909d-c80aa9edcf4e",
+                                  "rel": "self"
+                               },
+                               {
+                                  "uri": "/rest/v1/maptype/35543629-7d8c-11e1-909d-c80aa9edcf4e?v=full",
+                                  "rel": "full"
+                               }
+                           ],
+                      "resourceVersion": "1.9",
+                  "auditInfo": {
+                         "creator": {
+                          "uuid": "3c023ab8-82ff-11e2-96ef-f0def12f7061",
+                          "display": "admin",
+                          "links": [
+                              {
+                                 "uri": "/rest/v1/user/3c023ab8-82ff-11e2-96ef-f0def12f7061",
+                                 "rel": "self"
+                               }
+                            ]
+                         },
+                       "dateCreated": "2010-10-24T13:09:59.000+0300"
+                      },
             "auditInfo": {
                 "creator": {
                     "uuid": "3c023ab8-82ff-11e2-96ef-f0def12f7061",
                     "display": "admin",
                     "links": [
                         {
-                            "uri": "NEED-TO-CONFIGURE/ws/rest/v1/user/3c023ab8-82ff-11e2-96ef-f0def12f7061",
+                            "uri": "/rest/v1/user/3c023ab8-82ff-11e2-96ef-f0def12f7061",
                             "rel": "self"
                         }
                     ]
@@ -157,7 +185,7 @@ The above modeling assumes that a mapping does not have a `uuid` and does not su
             },
             "links": [
                 {
-                    "uri": "NEED-TO-CONFIGURE/ws/rest/v1/concept/120AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/mapping/133983ABBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+                    "uri": "/rest/v1/mapping?concept=120AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/133983ABBBBBBBBBBBBBBBBBBBBBBBBBBBBB"        # OMRS represents it as  /rest/v1/concept/120AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/mapping/133983ABBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
                     "rel": "self"
                 }
             ],
@@ -169,13 +197,18 @@ The above modeling assumes that a mapping does not have a `uuid` and does not su
             "conceptReferenceTerm": {
                 "uuid": "eeeb7965-0241-361c-9c64-f50f0f9feff1",
                 "display": "ICD-10-WHO: L20.0",
-                "name": null,
+                "names": [
+                      { "name": "null",
+                        "locale": "en"
+                         "preferred": "True"
+                      }
+                 ],
                 "conceptSource": {
                     "uuid": "3f65bd34-26fe-102b-80cb-0017a47871b2",
                     "display": "ICD-10-WHO",
                     "links": [
                         {
-                            "uri": "NEED-TO-CONFIGURE/ws/rest/v1/conceptsource/3f65bd34-26fe-102b-80cb-0017a47871b2",
+                            "uri": "/rest/v1/source/3f65bd34-26fe-102b-80cb-0017a47871b2",
                             "rel": "self"
                         }
                     ]
@@ -186,34 +219,60 @@ The above modeling assumes that a mapping does not have a `uuid` and does not su
                 "retired": false,
                 "links": [
                     {
-                        "uri": "NEED-TO-CONFIGURE/ws/rest/v1/conceptreferenceterm/eeeb7965-0241-361c-9c64-f50f0f9feff1",
+                        "uri": "/rest/v1/concept?source=eeeb7965-0241-361c-9c64-f50f0f9feff1",
                         "rel": "self"
                     },
                     {
-                        "uri": "NEED-TO-CONFIGURE/ws/rest/v1/conceptreferenceterm/eeeb7965-0241-361c-9c64-f50f0f9feff1?v=full",
+                        "uri": "/rest/v1/concept?source=eeeb7965-0241-361c-9c64-f50f0f9feff1?v=full",
                         "rel": "full"
                     }
                 ],
                 "resourceVersion": "1.9"
             },
-            "conceptMapType": {
-                "uuid": "35543629-7d8c-11e1-909d-c80aa9edcf4e",
-                "display": "SAME-AS",
-                "name": "SAME-AS",
-                "description": null,
-                "isHidden": false,
-                "retired": false,
-                "links": [
-                    {
-                        "uri": "NEED-TO-CONFIGURE/ws/rest/v1/conceptmaptype/35543629-7d8c-11e1-909d-c80aa9edcf4e",
-                        "rel": "self"
-                    },
-                    {
-                        "uri": "NEED-TO-CONFIGURE/ws/rest/v1/conceptmaptype/35543629-7d8c-11e1-909d-c80aa9edcf4e?v=full",
-                        "rel": "full"
-                    }
-                ],
-                "resourceVersion": "1.9"
+         "conceptReferenceTermMap" :{
+                "uuid" : "35543629-778c-11e1-909d-c80aa9edcf4e",
+                "display" : null,
+                "termA" : {
+                          "name" : "MyTermA",
+                          "uuid" : "58a5bab8-3a03-3bad-bc8d",
+                          "url" : "/rest/v1/concept='58a5bab8-3a03-3bad-bc8d'&source='loinc'",
+                },
+                "termB" : {
+                          "name" : "MyTermB",
+                          "uuid" : "c80aa9edcf4e-3a03-3bad-bc8d",
+                          "url" : "/rest/v1/concept='c80aa9edcf4e-3a03-3bad-bc8d'&source='loinc'",
+                }         
+               "conceptMapType": {
+                        "uuid": "35543629-7d8c-11e1-909d-c80aa9edcf4e",
+                        "display": "SAME-AS",
+                        "name": "SAME-AS",
+                        "description": null,
+                        "isHidden": false,
+                        "retired": false,
+                        "links": [
+                             {
+                               "uri": "/rest/v1/maptype/35543629-7d8c-11e1-909d-c80aa9edcf4e",
+                               "rel": "self"
+                             },
+                             {
+                                "uri": "/rest/v1/maptype/35543629-7d8c-11e1-909d-c80aa9edcf4e?v=full",
+                                "rel": "full"
+                             }
+                         ],
+                "resourceVersion": "1.9",
+                  "auditInfo": {
+                         "creator": {
+                          "uuid": "3c023ab8-82ff-11e2-96ef-f0def12f7061",
+                          "display": "admin",
+                          "links": [
+                              {
+                                 "uri": "/rest/v1/user/3c023ab8-82ff-11e2-96ef-f0def12f7061",
+                                 "rel": "self"
+                               }
+                            ]
+                         },
+                       "dateCreated": "2010-10-24T13:09:59.000+0300"
+                      },
             },
             "auditInfo": {
                 "creator": {
@@ -221,7 +280,7 @@ The above modeling assumes that a mapping does not have a `uuid` and does not su
                     "display": "admin",
                     "links": [
                         {
-                            "uri": "NEED-TO-CONFIGURE/ws/rest/v1/user/3c023ab8-82ff-11e2-96ef-f0def12f7061",
+                            "uri": "/rest/v1/user/3c023ab8-82ff-11e2-96ef-f0def12f7061",
                             "rel": "self"
                         }
                     ]
@@ -230,7 +289,7 @@ The above modeling assumes that a mapping does not have a `uuid` and does not su
             },
             "links": [
                 {
-                    "uri": "NEED-TO-CONFIGURE/ws/rest/v1/concept/120AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/mapping/94448ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+                    "uri": "/rest/v1/mapping?concept=120AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/133983ABBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
                     "rel": "self"
                 }
             ],
