@@ -126,7 +126,7 @@ URL | Description | Response Code
        ],
     "links": [
         {
-            "uri": "NEED-TO-CONFIGURE/ws/rest/v1/conceptclass/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+            "uri": "/rest/v1/class/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
             "rel": "self"
         }
     ],
