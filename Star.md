@@ -7,7 +7,7 @@ Users may "star" or "unstar" concepts, similar to adding  stars to an email in G
 Example uses:
 ```
 GET /rest/v1/star?username=jdoe
-GET /rest/v1/star?concept=1234
+GET /rest/v1/star?concept=1234  #default returns the starCount and the urls of the users that starred them
 GET /rest/v1/star?collection=1234
 GET /rest/v1/star?resource=1234
 ```
@@ -21,10 +21,20 @@ To remove a star for a user: <br>
 #### Core properties
 
 ```
+uuid
 username
+userUrl
 dateStarred
+lastUpdated
 state {true/false}
+starCount
 ```
+
+### Representations
+
+GET Ref | GET Default | GET Full | POST Create | PUT Update
+--- | --- | --- | --- | ---
+uuid <br> username | uuid <br> username <br> userUrl <br> dateStarred <br> lastUpdated <br> state <br> starCount | uuid <br> username <br> userUrl <br> dateStarred <br> lastUpdated <br> state <br> starCount  | resourceId (eg concept UUID) <br> state <br> username | resourceId (eg concept UUID <br> state <br> username 
 
 #### Star URIs
 
@@ -44,7 +54,29 @@ URL | Description | Response Code
 
 
 #### Samples
-` POST /rest/v1/star/jdoe?concept=12345 ` <br>
+
+A sample GET request 
+
+```
+{
+ "starCount": "4", #Star count
+     {
+         "uuid" : "bwhefw82-ur2usdmf-ndefwee",
+         "conceptuuid": "1wqeqwe-asdd-asdad", #can be collection uuid or source uuid
+         "uri" : "/rest/v1/star/bwhefw82-ur2usdmf-ndefwee",
+         "user": {
+               "username": "judy",
+               "uri" : "/rest/v1/user/useruuid"
+         }
+         "state": false,
+         "dateStarred": "2011-04-14T16:00:49Z",
+         "lastUpdated": "2011-04-14T16:00:49Z"
+     }
+}
+
+```
+
+Sample ` POST /rest/v1/star/jdoe?concept=12345 ` <br>
 
 ```
 {
@@ -53,7 +85,7 @@ URL | Description | Response Code
 }
 ```
 
-`DELETE /rest/v1/star/jdoe?concept=12345` 
+Sample `DELETE /rest/v1/star/jdoe?concept=12345` 
 
 ```
 {
@@ -61,4 +93,3 @@ URL | Description | Response Code
   "username": {username}
 }
 ```
-
