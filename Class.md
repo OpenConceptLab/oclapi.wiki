@@ -1,13 +1,20 @@
-Classes in OMRS group the interface concepts. The reference terminologies do not have explicit classes but actually have broad classifications (varies from terminology to another) Eg the ICD 9 tree will have the following branches (Missing in LOINC) 
+## Overview
+
+The API exposes a representation of a `class` resource that identifies a concept as a diagnosis, symptom, drug, procedure, etc. While reference terminologies such as LOINC and ICD-10 each have their own systems of terminology classification, there is significant overlap. OCL provides a unified classification system by normalizing classes from each source dictionary. OCL also supports the `indicator` class for modeling indicators as concepts.
+
+**URI :** `/rest/v1/class`
+
+## Classifications in Existing Dictionaries
+
+Classification of concepts varies between reference sources. For example, the ICD-9 tree has the following branches:
 ```
      + DISEASES AND INJURIES [001-999.99]
      + PROCEDURES [00-99.99]
      + SUPPLEMENTARY CLASSIFICATION OF EXTERNAL CAUSES OF INJURY AND POISONING [E800-E999.9]
      + SUPPLEMENTARY CLASSIFICATION OF FACTORS INFLUENCING HEALTH STATUS AND CONTACT WITH HEALTH SERVICES [V01-V85.4]
-
 ```
 
-The SNOMED CT tree has  a mixture of classes (Jon do we need to capture everything to populate the class resource?
+The SNOMED CT tree has the following structure (JP- these are not classes, this is the hierarchy):
 ```
 - SNOMED CT Concept (SNOMED RT+CTV3)
      + Body structure (body structure)
@@ -31,30 +38,25 @@ The SNOMED CT tree has  a mixture of classes (Jon do we need to capture everythi
      + Substance (substance)
 ```
 
-
-In OMRS 1.9 a class of indicator is introduced but its not in use. Refer to ongoing discussion on designing the indicators on this ticket [Indicators](https://github.com/OpenConceptLab/oclapi/issues/11)
-
-The API exposes a representation of concept classes. Classes are normalized across sources.
-
-**URI :** `/rest/v1/class`
+The `indicator` class is used to identify indicators. Refer to ongoing discussion on designing the indicators on this ticket [Indicators](https://github.com/OpenConceptLab/oclapi/issues/11)
 
 ### Core Properties
 ```
 uuid
 url
 display           # Preferred display name based on current locale
+displayLocale     # Locale of the display name
 names             # All names/synonyms for different locales
-descriptions      # All descriptions and different locales
-sources           # Indicates the sources in which the class is used .. Returned as a full representation
+descriptions      # All descriptions for different locales
+sources           # Indicates the sources in which the class is used
 retired
-dateCreated
-dateChanged
-changedBy
 properties        # Additional custom properties, e.g. hl7Code, link
-creator
-    +userIds
-    +userUrl
-    +username
+links
+auditInfo
+    creator       # username
+    dateCreated   # datetime
+    changedBy     # username
+    dateChanged   # datetime
 resourceVersion
 ```
 
@@ -81,7 +83,9 @@ URL | Description | Response Code
 
 {
     "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
-    "display": "Misc Order",
+    "url": "http://www.openconceptlab.org/api/rest/v1/class/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+    "display": "Test",
+    "displayLocale": "en",
     "names": [
          { "name": "Test",
            "locale": "en"
@@ -94,7 +98,7 @@ URL | Description | Response Code
            "preferred": "True"
          }
       ],
-      "sources": [
+    "sources": [
           { "uuid" : "{uuid}",
             "name" : "ciel" ,
             "link" : "rest/v1/source/{cieluuid}"
@@ -105,6 +109,16 @@ URL | Description | Response Code
           }
       ],
     "retired": false,
+    "properties": [
+         "hl7Code": "9393",
+         "openmrsResourceVersion": "1.8"
+       ],
+    "links": [
+        {
+            "uri": "/rest/v1/class/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+            "rel": "self"
+        }
+    ],
     "auditInfo": {
         "creator": {
             "uuid": "3c023ab8-82ff-11e2-96ef-f0def12f7061",
@@ -120,17 +134,7 @@ URL | Description | Response Code
         "changedBy": null,
         "dateChanged": null
     },
-    "properties": [
-         "hl7Code": "9393",
-         "link": "http://www.loinc.org"
-       ],
-    "links": [
-        {
-            "uri": "/rest/v1/class/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
-            "rel": "self"
-        }
-    ],
-    "resourceVersion": "1.8"
+    "resourceVersion": "0.9"
 }
 
 ```
