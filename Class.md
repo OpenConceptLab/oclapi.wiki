@@ -4,41 +4,6 @@ The API exposes a representation of a `class` resource that identifies a concept
 
 **URI :** `/rest/v1/class`
 
-### Classifications in Existing Dictionaries
-
-Classification of concepts varies between reference sources. For example, the ICD-9 tree has the following branches:
-```
-     + DISEASES AND INJURIES [001-999.99]
-     + PROCEDURES [00-99.99]
-     + SUPPLEMENTARY CLASSIFICATION OF EXTERNAL CAUSES OF INJURY AND POISONING [E800-E999.9]
-     + SUPPLEMENTARY CLASSIFICATION OF FACTORS INFLUENCING HEALTH STATUS AND CONTACT WITH HEALTH SERVICES [V01-V85.4]
-```
-
-The SNOMED CT tree has the following structure (JP- these are not classes, this is the hierarchy):
-```
-- SNOMED CT Concept (SNOMED RT+CTV3)
-     + Body structure (body structure)
-     + Clinical finding (finding)
-     + Context-dependent category (context-dependent category)
-     + Environments and geographical locations (environment / location)
-     + Event (event)
-     + Linkage concept (linkage concept)
-     + Observable entity (observable entity)
-     + Organism (organism)
-     + Pharmaceutical / biologic product (product)
-     + Physical force (physical force)
-     + Physical object (physical object)
-     + Procedure (procedure)
-     + Qualifier value (qualifier value)
-     + Record artifact (record artifact)
-     + Social context (social concept)
-     + Special concept (special concept)
-     + Specimen (specimen)
-     + Staging and scales (staging scale)
-     + Substance (substance)
-```
-
-The `indicator` class is used to identify indicators. Refer to ongoing discussion on designing the indicators on this ticket [Indicators](https://github.com/OpenConceptLab/oclapi/issues/11)
 
 ### Core Properties
 ```
@@ -129,3 +94,40 @@ URL | Description | Response Code
 }
 
 ```
+
+
+### Normalization across Sources
+
+Classification of concepts varies between reference sources. For example, the ICD-9 tree has the following branches:
+```
+     + DISEASES AND INJURIES [001-999.99]
+     + PROCEDURES [00-99.99]
+     + SUPPLEMENTARY CLASSIFICATION OF EXTERNAL CAUSES OF INJURY AND POISONING [E800-E999.9]
+     + SUPPLEMENTARY CLASSIFICATION OF FACTORS INFLUENCING HEALTH STATUS AND CONTACT WITH HEALTH SERVICES [V01-V85.4]
+```
+
+The SNOMED CT tree has the following structure (JP- these are not classes, this is the hierarchy):
+```
+- SNOMED CT Concept (SNOMED RT+CTV3)
+     + Body structure (body structure)
+     + Clinical finding (finding)
+     + Context-dependent category (context-dependent category)
+     + Environments and geographical locations (environment / location)
+     + Event (event)
+     + Linkage concept (linkage concept)
+     + Observable entity (observable entity)
+     + Organism (organism)
+     + Pharmaceutical / biologic product (product)
+     + Physical force (physical force)
+     + Physical object (physical object)
+     + Procedure (procedure)
+     + Qualifier value (qualifier value)
+     + Record artifact (record artifact)
+     + Social context (social concept)
+     + Special concept (special concept)
+     + Specimen (specimen)
+     + Staging and scales (staging scale)
+     + Substance (substance)
+```
+
+The `indicator` class is used to identify indicators. Refer to ongoing discussion on designing the indicators on this ticket [Indicators](https://github.com/OpenConceptLab/oclapi/issues/11)
