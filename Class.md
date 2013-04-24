@@ -1,10 +1,10 @@
-## Overview
+### Overview
 
 The API exposes a representation of a `class` resource that identifies a concept as a diagnosis, symptom, drug, procedure, etc. While reference terminologies such as LOINC and ICD-10 each have their own systems of terminology classification, there is significant overlap. OCL provides a unified classification system by normalizing classes from each source dictionary. OCL also supports the `indicator` class for modeling indicators as concepts.
 
 **URI :** `/rest/v1/class`
 
-## Classifications in Existing Dictionaries
+### Classifications in Existing Dictionaries
 
 Classification of concepts varies between reference sources. For example, the ICD-9 tree has the following branches:
 ```
