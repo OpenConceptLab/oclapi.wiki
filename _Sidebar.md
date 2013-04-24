@@ -2,13 +2,12 @@
 * Resources
     * [[Class]]
     * [[Collection]]
+    * [[Comment]]
     * [[Concept]]
     * [[Datatype]]
     * [[Mapping]]
     * [[Maptype]]
+    * [[Resource]]
     * [[Source]]
     * [[Star]]
     * [[User]]
-* Postponed Resources
-    * [[Comment]]
-    * [[Resource]]

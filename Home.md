@@ -17,17 +17,17 @@ The Open Concept Lab API is an open definition for searching concepts and sharin
 The API exposes the following resources:
 * `/rest/v1/class` - Concept classes (e.g. symptom, finding, procedure, drug, diagnosis, etc.)
 * `/rest/v1/collection` - Concept subsets
-* `/rest/v1/comment` - Comments on a concept or collection
 * `/rest/v1/concept` - Access to all concepts/terms/indicators in all sources
-    * `/rest/v1/concept/[conceptid]/description`
-    * `/rest/v1/concept/[conceptid]/name`
 * `/rest/v1/datatype` - Concept datatypes (e.g. numeric, text, coded, percentage, etc.)
 * `/rest/v1/mapping` - A mapping between 2 concepts of the same or different sources
 * `/rest/v1/maptype` - Defines relationship between two concepts/terms (e.g. "same as", "narrower than")
-* `/rest/v1/resource` - Access to resources in the repository, such as a dashboard, report, pdf, etc.
 * `/rest/v1/source` - Any source of concepts/terms/indicators (OpenMRS dictionary, reference dictionary e.g. ICD-10 or SNOMED, indicator repository e.g. WHO Indicator and Measurement Registry)
 * `/rest/v1/star` - User stars for concepts, collections, and repository resources
 * `/rest/v1/user` - OCL user
+
+Postponed resources:
+* `/rest/v1/comment` - Comments on a concept or collection
+* `/rest/v1/resource` - Access to resources in the repository, such as a dashboard, report, pdf, etc.
 
 ## Pagination and Limiting the Number of Returned Results
 Which results are returned can be controlled using the `count` and `startIndex` parameters as follows:
