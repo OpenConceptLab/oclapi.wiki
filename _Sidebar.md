@@ -10,5 +10,5 @@
     * [[Star]]
     * [[User]]
 * Postponed Resources
-    * [[Resource]]
     * [[Comment]]
+    * [[Resource]]
