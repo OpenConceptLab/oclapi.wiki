@@ -120,16 +120,7 @@ URL | Description | Response Code
         }
     ],
     "auditInfo": {
-        "creator": {
-            "uuid": "3c023ab8-82ff-11e2-96ef-f0def12f7061",
-            "display": "admin",
-            "links": [
-                {
-                    "uri": "/rest/v1/user/3c023ab8-82ff-11e2-96ef-f0def12f7061",
-                    "rel": "self"
-                }
-            ]
-        },
+        "creator": "admin",
         "dateCreated": "2005-02-17T00:00:00.000+0300",
         "changedBy": null,
         "dateChanged": null
