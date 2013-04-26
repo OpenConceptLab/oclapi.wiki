@@ -16,17 +16,18 @@ Example uses:
 id
 uuid
 url
-display        # preferred name of current locale
+display         # preferred name of current locale
 displayLocale
 names 
 descriptions
 datatype
 class
-mappings { source, mapType, mapCode, url }         # include inverse mappings (not initial default return)
-source         # e.g. "ciel", "loinc", etc. A collection (uuid/name/url) will be treated as a source
 answers
-isSet          # True or False
+isSet           # True or False
 setMembers
+mappings        # include inverse mappings (not initial default return)
+sources         # returns other concepts that have a similar concept
+collections     # returns the collections for which this concept is a member of 
 retired
 version
 star    
@@ -48,7 +49,7 @@ resourceVersion
 
 GET ref | GET default | GET full | POST create | POST update
 --- | --- | --- | --- | --- 
-uuid <br> source <br> display <br> links <id> | name <br> nameUuid <br> locale <br> localePreferred <br> conceptNameType <br> nameUrl <br> resourceVersion <br> datatypeName <br> datatypeUrl <br> datatypeDescription <br> classUrl <br> className <br> classDescription <br> retired <br> version <br> starCount <br> sourceId <br> sourceName <br> descriptionName <br> descriptionUrl <br> mappingsDisplay <br> mappingsUrl <br> ConceptReferenceTerm (name,uuid,link) <br> conceptMapType (uuid,display,links) <br> answers (uuid,display,url) <br> setMembers (name,url,uuid) <br> userIds <br> properties | name <br> nameUuid <br> locale <br> localePreferred <br> conceptNameType <br> nameUrl <br> resourceVersion <br> datatypeName <br> datatypeUrl <br> datatypeDescription <br> datatypeUuid<br> hl7Abrreviation <br> retired <br> resourceVersion <br> classUuid <br> classUrl <br> className <br> classDescription classRetired <br> classResourceVersion <br> retired <br> version <br> starCount <br> sourceId <br> sourceName <br> sourceUuid <br> descriptionName <br> descriptionUrl <br> descriptionUuid <br> descriptionLocale <br> descriptionResourceVersion <br> mappingsDisplay <br> mappingsUrl <br> mappingsUuid<br> ConceptReferenceTerm (name,uuid,link) <br> conceptMapType (uuid,display,links) <br> answers (uuid,display,url) <br> setMembers (name,url,uuid) <br> userIds <br> properties | name <br> source <br> class <br> datatype  | name <br> source <br> class <br> datatype
+id <br> uuid <br> url <br> display <br> source | id <br> uuid <br> url <br> display <br> displayLocale  <br> names  <br> descriptions <br> datatype <br>  class <br> answers <br>  isSet  <br>  setMembers <br>  mappings <br> sources <br> collections <br> retired <br> version <br> star <br> properties <br> links <br> auditInfo <br> resourceVersion  | id <br> uuid <br> url <br> display <br> displayLocale  <br> names  <br> descriptions <br> datatype <br>  class <br> answers <br>  isSet  <br>  setMembers <br>  mappings <br> sources <br> collections <br> retired <br> version <br> star <br> properties <br> links <br> resourceVersion| name <br> source <br> class <br> datatype  | name <br> source <br> class <br> datatype
 
 ### URIs
 
@@ -58,6 +59,8 @@ URL | Description | Response Code
 `GET rest/v1/concept?source={uuid}` | Get/search all non-retired concepts <br> Will show all concepts  in the specified source | OK / Success <br> Not Found
 `GET rest/v1/concept/{uuid}` | Get concept with the specified uuid from CIEL | OK / Success <br> Not Found
 `GET rest/v1/concept/{uuid}?source={uuid}` | Get concept with the specified uuid from the specified SOURCE | OK / Success <br> Not Found
+` GET /rest/v1/concept?q=malaria` | search the default dictionary (CIEL) for concept MALARIA <br> an example of searching for a concept by name | OK / Success <br> Not Found
+` GET /rest/v1/concept?q=malaria&source={uuid}` | search the specified source for concept MALARIA <br> an example of searching for a concept by name | OK / Success <br> Not Found
 `POST rest/v1/concept` | Creates a new concept <br> The message must have a concept name, source, class and datatype at minimum <br> In this case it will update CIEL | OK / Success <br> Not Found <br> Duplicate
 `POST rest/v1/concept?source={uuid}` | Creates a new concept <br> The message must have a concept name, source, class and datatype at minimum <br> In this case it will update source identified by uuid | OK / Success <br> Not Found <br> Duplicate
 `PUT rest/v1/concept/{uuid}` | Updates the existing concept with the specified uuid within CIEL | OK / Success <br> Not Found
@@ -66,48 +69,6 @@ URL | Description | Response Code
 `DELETE rest/v1/concept/{uuid}?purge&source={uuid}` | Deletes the concept with the specified uuid from the source identified  using the uuid| OK / Success <br> Not Found
 `DELETE rest/v1/concept/{uuid}?!purge` | Voids the concept with the specified uuid from CIEL | OK / Success <br> Not Found
 `DELETE rest/v1/concept/{uuid}?!purge&source={uuid}` | Voids the concept with the specified uuid from the source identified by the uuid | OK / Success <br> Not Found
-
-### Concept Names
-
-Below is a demonstration of how to access the concept names from the api. You must pass in the `&source={uuid} ` parameter else it will search CIEL dictionary by default
-
-**URLs**
-
-URL | Description 
---- | --- 
-` GET /rest/v1/concept/{parentUuid}/name/{uuid}&source={uuid} `  |	 Fetch by unique uuid
-` GET /rest/v1/concept/{parentUuid}/name&source={uuid} `  |	 Fetch all non-retired
-` POST /rest/v1/concept/{parentUuid}/name&source={uuid} ` |	 Create with properties in request
-` POST /rest/v1/concept/{parentUuid}/name/{uuid}&source={uuid} `  | Edit with given uuid, only modifying properties in request
-` DELETE /rest/v1/concept/{parentUuid}/name/{uuid}?!purge&source={uuid} ` |	 Retire/Void this object
-` DELETE /rest/v1/concept/{parentUuid}/name/{uuid}?purge&source={uuid} ` |	 Delete this object from the database
-
-**Representations**
-
-GET ref | GET default | GET full | POST create | POST update
---- | --- | --- | --- | --- 
-uuid <br> display <br> links | uuid <br> display <br> links <br> name <br> locale <br> localePreferred <br> conceptNameType <br> resourceVersion | uuid <br> display <br> links <br> name <br> locale <br> localePreferred <br> conceptNameType <br> resourceVersion <br> auditInfo | name <br> locale <br> localePreferred <br> conceptNameType  | name <br> locale <br> localePreferred <br> conceptNameType
-
-### Concept Descriptions
-
-Below is a demonstration of how to access the concept descriptions from the api. You must pass in the `&source={uuid} ` parameter else it will search CIEL dictionary by default
-
-**URLs**
-
-URL | Description 
---- | --- 
-` GET /rest/v1/concept/{parentUuid}/description/{uuid}&source={uuid}` |	 Fetch by unique uuid
-` GET /rest/v1/concept/{parentUuid}/description&source={uuid} ` |	 Fetch all non-retired
-` POST /rest/v1/concept/{parentUuid}/description&source={uuid} ` |	 Create with properties in request
-` POST /rest/v1/concept/{parentUuid}/description/{uuid}&source={uuid}	` | Edit with given uuid, only modifying properties in request
-` DELETE /rest/v1/concept/{parentUuid}/description/{uuid}?!purge&source={uuid} ` |	 Retire/Void this object
-` DELETE /rest/v1/concept/{parentUuid}/description/{uuid}?purge&source={uuid} ` |	 Delete this object from the database
-
-**Representations**
-
-GET ref | GET default | GET full | POST create | POST update
---- | --- | --- | --- | --- 
-uuid <br> display <br> links | uuid <br> display <br> links <br> description <br> locale <br> resourceVersion | uuid <br> links <br> description <br> locale <br> resourceVersion <br> auditInfo | description <br> locale | description <br> locale 
 
 ### Output Sample
 
@@ -625,4 +586,3 @@ OCL will concentrate on the interface terminologies, since the reference termino
 * [RxNorm API](http://rxnav.nlm.nih.gov/RxNormAPI.html)
 * [UMLS API](https://uts.nlm.nih.gov/home.html)
 * [LexEVS API](https://gforge.nci.nih.gov/projects/lexevs)
-
