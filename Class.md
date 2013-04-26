@@ -84,12 +84,14 @@ URL | Description | Response Code
             "rel": "self"
         }
     ],
-    "auditInfo": {
+    "auditInfo": [
+        {
         "creator": "admin",
         "dateCreated": "2005-02-17T00:00:00.000+0300",
         "changedBy": null,
         "dateChanged": null
-    },
+        }
+    ],
     "resourceVersion": "0.9"
 }
 
