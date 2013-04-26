@@ -178,7 +178,6 @@ URL | Description | Response Code
                }
      ],
    "properties" : [
-              {
                   "hiNormal": null,
                   "hiAbsolute": null,
                   "hiCritical": null,
