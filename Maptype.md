@@ -1,6 +1,6 @@
 ### Overview
 
-Terminologies utilise various types of mappings eg SAME AS, NARROWER THAN etc to describe relationships to each other. Both interface and reference terminologies relate to each other using these mapping types. The API exposes a representation of `maptypes` which are normalized across sources.
+Terminologies utilise various types of mappings eg SAME AS, NARROWER THAN etc to describe relationships to each other. Both interface and reference terminologies relate to each other using these mapping types. The API exposes a representation of `maptype` which is normalized across sources.
 
 **URI :** `/rest/v1/maptype `
 
