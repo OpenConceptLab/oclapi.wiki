@@ -2,7 +2,7 @@
 
 The API exposes a representation of a `source` which can be a concept dictionary, reference terminologies, or indicator registry. Custom, user-generated dictionaries may also be supported. OCL aggregates several concept sources e.g from several OpenMRS (OMRS) implementations and several reference terminologies (like LOINC, ICD-10, SNOMED-CT). All these sources are local to the OCL server whereby OCL hosts OpenMRS dictionaries, additional custom dictionaries created by users, and reference terminologies such as SNOMED and ICD-10. Each of these are referred to as **source objects** and below is a proposed JSON representation. For reference terminologies, they are owned by specific persons/organisations that are not necessarily users and can be referred to as an authority. OCL will track the metadata of the various sources eg. when they change with internal versioning.
 
-Regarding data modeling, we will have an OCL table that tracks all our sources(each source will have its own unique ID/uuid). This table will reference all other urls and links to complete details of the sources (like the internal server url) 
+For convenience and easy identification, sources may be referenced using a unique short-code (e.g. "loinc", "snomed", "icd10who") or the full UUID.
 
 Example uses:
 * ` GET rest/v1/source/ciel` - Get the CIEL dictionary source
@@ -14,25 +14,23 @@ Example uses:
 ### Core Properties
 
 ``` 
-id #refers to the unique id of the source in its home location eg the namespace id for ICD10 in LOINC
+id               # (optional) unique short-code for referencing the source
 uuid
-sourceId #refers to the unique id of the source as referenced by OCL
-url #e.g."rest/v1/source/{id}"
-names 
+url              # e.g."rest/v1/source/{id}"
+names
 descriptions
 abbreviation
-type [dictionary or reference terminologies]
-users #a user may subscribe to a source and these will be returned by this variable
+type             # e.g. dictionary, reference, etc.
 retired
 owner
      display
      contactName
      contactEmail
-isEditable #not sure if this is required if we are using the API for internal OCL work, but if other users are sending requests to modify the source who is allowed to edit or not. eg SNOMED should not be editable
+isEditable       # not sure if this is required if we are using the API for internal OCL work, but if other users are sending requests to modify the source who is allowed to edit or not. eg SNOMED should not be editable
 star 
 comments
 properties
-    versionStatus #whether it is the source used in production or test
+    versionStatus # whether it is the source used in production or test
 links
 auditInfo
     creator       # username
@@ -40,7 +38,7 @@ auditInfo
     changedBy     # username
     dateChanged   # datetime
     dateReleased  # datetime
-resourceVersion   #users may keep updating and changing their versions but OCL will track the specific user versions with an internal versioning number
+resourceVersion   # users may keep updating and changing their versions but OCL will track the specific user versions with an internal versioning number
 ```
 
 ### Representations
