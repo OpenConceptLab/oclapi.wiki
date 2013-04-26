@@ -1,13 +1,14 @@
 ### Overview
 
-The API exposes a representation of a `star` resource that denoted users preference for a concept, source or collection. This allows for customization of user preference for continued terminology use eg when the user is logged in and searches for a concept, the index should be searched in order of user preference(i.e search starred sources first). Users may "star" or "unstar" concepts, similar to adding  stars to an email in Gmail. The status of a star is queried or set for a user through GET, POST or DELETE by specifying the object that you wish to request the star for (can be a concept, collection or repository resource)
+The API exposes a representation of a `star` resource that denotes user preference for a concept, source or collection. Users may "star" or "unstar" concepts, similar to stars in Gmail, in that it is an organizational function with a visual reminder. Stars may be used to improve search results through smart sorting if a user is logged in. The status of a star is queried or set for a user through GET, POST or DELETE by specifying the object that you wish to request the star for (can be a concept, collection or repository resource).
 
 Example uses:
 ```
-GET /rest/v1/star?username=jdoe
-GET /rest/v1/star?concept=1234  #default returns the starCount and the urls of the users that starred them
+GET /rest/v1/star?username=jdoe   # get all stars for the user
+GET /rest/v1/star?concept=1234    # get all stars for the concept
 GET /rest/v1/star?collection=1234
 GET /rest/v1/star?resource=1234
+GET /rest/v1/star?username=jdoe&concept=1234   # get star for specific user and concept
 ```
 
 To set the status of a star to "on" for a particular user: <br>
