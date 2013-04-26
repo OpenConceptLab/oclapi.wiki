@@ -15,7 +15,7 @@ names             # All names/synonyms for different locales
 descriptions      # All descriptions for different locales
 sources           # Indicates the sources in which the class is used
 retired
-properties        # Additional custom properties, e.g. hl7Code, link
+properties        # Additional custom properties, e.g. hl7Code, external links
 links
 auditInfo
     creator       # username
@@ -29,7 +29,7 @@ resourceVersion
 ### Representations
 GET ref | GET Default | GET full | POST create | POST update
 --- | --- | --- | --- | --- |
-uuid <br> url <br> display | uuid <br> url <br> display <br> names <br> descriptions <br> sources <br> retired <br> dateCreated <br> lastUpdated <br> properties | uuid <br> url <br> display <br> names <br> descriptions <br> sources <br> retired <br> dateCreated <br> lastUpdated <br> properties <br> resourceVersion <br> auditInfo | name <br> description | name <br> description
+uuid <br> url <br> display | uuid <br> url <br> display <br> names <br> descriptions <br> sources <br> retired <br> properties <br> links <br> auditInfo  | uuid <br> url <br> display <br> names <br> descriptions <br> sources <br> retired <br> properties <br> links <br> auditInfo  <br> resourceVersion  | name <br> description | name <br> description
 
 
 ### URIs
