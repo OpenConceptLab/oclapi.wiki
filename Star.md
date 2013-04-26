@@ -42,8 +42,8 @@ uuid <br> url | uuid <br> url <br> username  <br> dateStarred <br> resource <br>
 
 URL | Description | Response Code
 --- | --- | ---
-`GET /rest/v1/star?username=jdoe&concept=123` | Returns the user's star status for concept 123 (answer is on true or false) | OK / Success <br> Not Found
-`GET /rest/v1/star?username=jdoe&collection=123` | Returns the user's star status for collection 123 | OK / Success <br> Not Found
+`GET /rest/v1/star?username=jdoe& concept=123` | Returns the user's star status for concept 123 (answer is on true or false) | OK / Success <br> Not Found
+`GET /rest/v1/star?username=jdoe& collection=123` | Returns the user's star status for collection 123 | OK / Success <br> Not Found
 `GET /rest/v1/star?concept=123` | Returns a list of stars for the concept in full representation | OK / Success <br> Not Found
 `GET /rest/v1/star?collection=123` | Returns a list of stars for the collection in full representation | OK / Success <br> Not Found
 `GET /rest/v1/star/starCount?concept=123` | Get a total count of the stars selected for concept 123<br>Is it advisable to return this number in the header of a `GET /rest/v1/star?concept=123` ??? | OK / Success <br> Not Found
