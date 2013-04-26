@@ -1,16 +1,6 @@
-OCL has developed in part to provide greater access and functionality to the Columbia International eHealth Laboratory (CIEL) OpenMRS dictionary, which has become the defacto community standard for OMRS implementations worldwide. The dictionary provides interface terminologies, that allow description of the concepts used to collect data in health facilities and in communities using desktops and mobile devices
+### Overview
 
-OCL currently hosts 3 OpenMRS dictionaries: CIEL, AMPATH, and PIH. Each of these source objects are exposed using the OMRS rest service provided as a module by OMRS. 
-
-OCL will concentrate on the interface terminologies, since the reference terminologies have well developed APIs available here:
-
-* [RxNorm API](http://rxnav.nlm.nih.gov/RxNormAPI.html)
-* [UMLS API](https://uts.nlm.nih.gov/home.html)
-* [LexEVS API](https://gforge.nci.nih.gov/projects/lexevs)
-
-Primary concept source for OCL is the CIEL dictionary. The API exposes a representation of a concept. 
-
-**URI:** `/rest/v1/concept` 
+The API exposes a representation of a `concept` resource that provides details of the concept from various sources. Concepts are obtained from various `sources` like CIEL, PIH, AMPATH, SNOMED , ICD10 among others.  The Primary concept source for OCL is the CIEL dictionary. Other resources of OCL use concepts eg collections thus these are accessed by passing in a parameter of collection `?collection={collectionid}`.
 
 Example uses:
 * `GET /rest/v1/concept?q=malaria` - search concepts for malaria
@@ -18,69 +8,28 @@ Example uses:
 * `GET /rest/v1/concept/?source={sourceid}` - get concepts that are part of the specified source
 * `GET /rest/v1/concept/?collection={collectionid}` - get concepts that are part of the specified collection
 
-## Resource Properties
+**URI:** `/rest/v1/concept` 
+
+### Core Properties
+
 ```
 id
 uuid
-display      # preferred name of current locale
 url
+display        # preferred name of current locale
+displayLocale
 names 
-   +display
-   +uuid
-   +name
-   +locale
-   +localePreferred #False or True
-   +conceptNameType #eg FULLY_SPECIFIED
-   +nameUrl/links
-   +resourceVersion
+descriptions
 datatype
-   +uuid
-   +display #just the name of the datatype eg CODED , NUMERIC
-   +datatypeUrl/link
-   +name
-   +description
-   +hl7Abbreviation
-   +retired
-   +resourceVersion
 class
-   +uuid
-   +display
-   +links
-   +name
-   +description
-   +retired
-   +resourceVersion
+mappings { source, mapType, mapCode, url }         # include inverse mappings (not initial default return)
+source         # e.g. "ciel", "loinc", etc. A collection (uuid/name/url) will be treated as a source
+answers
+isSet          # True or False
+setMembers
 retired
 version
-source       # e.g. "ciel", "loinc", etc. A collection (uuid/name/url) will be treated as a source
-starCount    # possibly remove this??
-names { uuid, locale, name, url }
-descriptions 
-    +uuid
-    +display
-    +links
-    +description
-    +locale
-    +url
-    +resourceVersion
-mappings { source, mapType, mapCode, url }         # include inverse mappings (not initial default return)
-    +uuid
-    +display
-    +links
-    +conceptReferenceTerm
-        >uuid
-        >display
-        >link
-    +conceptMapType
-        >uuid
-        >display
-        >links
-answers
-    +uuid
-    +display
-    +links
-setMembers
-userIds
+star    
 properties {          # All additional custom properties, possibly including:
   numeric_hi_absolute
   numeric_hi_critical
@@ -90,6 +39,9 @@ properties {          # All additional custom properties, possibly including:
   numeric_low_normal
   units
 }
+links
+auditInfo
+resourceVersion
 ```
 
 ### Representations
@@ -98,7 +50,8 @@ GET ref | GET default | GET full | POST create | POST update
 --- | --- | --- | --- | --- 
 uuid <br> source <br> display <br> links <id> | name <br> nameUuid <br> locale <br> localePreferred <br> conceptNameType <br> nameUrl <br> resourceVersion <br> datatypeName <br> datatypeUrl <br> datatypeDescription <br> classUrl <br> className <br> classDescription <br> retired <br> version <br> starCount <br> sourceId <br> sourceName <br> descriptionName <br> descriptionUrl <br> mappingsDisplay <br> mappingsUrl <br> ConceptReferenceTerm (name,uuid,link) <br> conceptMapType (uuid,display,links) <br> answers (uuid,display,url) <br> setMembers (name,url,uuid) <br> userIds <br> properties | name <br> nameUuid <br> locale <br> localePreferred <br> conceptNameType <br> nameUrl <br> resourceVersion <br> datatypeName <br> datatypeUrl <br> datatypeDescription <br> datatypeUuid<br> hl7Abrreviation <br> retired <br> resourceVersion <br> classUuid <br> classUrl <br> className <br> classDescription classRetired <br> classResourceVersion <br> retired <br> version <br> starCount <br> sourceId <br> sourceName <br> sourceUuid <br> descriptionName <br> descriptionUrl <br> descriptionUuid <br> descriptionLocale <br> descriptionResourceVersion <br> mappingsDisplay <br> mappingsUrl <br> mappingsUuid<br> ConceptReferenceTerm (name,uuid,link) <br> conceptMapType (uuid,display,links) <br> answers (uuid,display,url) <br> setMembers (name,url,uuid) <br> userIds <br> properties | name <br> source <br> class <br> datatype  | name <br> source <br> class <br> datatype
 
-## URLs
+### URIs
+
 URL | Description | Response Code
 --- | --- | ---
 `GET rest/v1/concept` | Get/search all non-retired concepts <br> By default will search the CIEL dictionary| OK / Success <br> Not Found
@@ -113,10 +66,6 @@ URL | Description | Response Code
 `DELETE rest/v1/concept/{uuid}?purge&source={uuid}` | Deletes the concept with the specified uuid from the source identified  using the uuid| OK / Success <br> Not Found
 `DELETE rest/v1/concept/{uuid}?!purge` | Voids the concept with the specified uuid from CIEL | OK / Success <br> Not Found
 `DELETE rest/v1/concept/{uuid}?!purge&source={uuid}` | Voids the concept with the specified uuid from the source identified by the uuid | OK / Success <br> Not Found
-
-~~## Concept Subresources~~
-
-~~Mappings, stars, and comments for a concept may be accessed as a child resource of the concept.~~
 
 ### Concept Names
 
@@ -665,12 +614,15 @@ Therefore, in the reference terminologies the datatypes are missing , and the co
 
 1. We need to decide if the datatypes can be generic that will include future expansions of OCL into collections, indicators etc
 
+### Normalization across Sources
 
-## ~~Removed~~
-URI : Concepts can be viewed in 2 ways (1) as a **sub resource** for collections and sources OR (2) as a **top level resource** <br>
-* To access concept as a subresource, one must pass in the name of the source or the id of the collection e.g <br>
-` rest/v1/source/ciel/concept ` <br> or <br>
-` rest/v1/collection/{1234}/concept `
-* As a top level resource <br>
-` /rest/v1/concept?source=ciel ` to get concepts in the ciel dictionary <br>
-or <br> ` /rest/v1/concept?collection=1234 `  to get concepts in the collections with id 1234
+OCL has developed in part to provide greater access and functionality to the Columbia International eHealth Laboratory (CIEL) OpenMRS dictionary, which has become the defacto community standard for OMRS implementations worldwide. The dictionary provides interface terminologies, that allow description of the concepts used to collect data in health facilities and in communities using desktops and mobile devices
+
+OCL currently hosts 3 OpenMRS dictionaries: CIEL, AMPATH, and PIH. Each of these source objects are exposed using the OMRS rest service provided as a module by OMRS. 
+
+OCL will concentrate on the interface terminologies, since the reference terminologies have well developed APIs available here:
+
+* [RxNorm API](http://rxnav.nlm.nih.gov/RxNormAPI.html)
+* [UMLS API](https://uts.nlm.nih.gov/home.html)
+* [LexEVS API](https://gforge.nci.nih.gov/projects/lexevs)
+
