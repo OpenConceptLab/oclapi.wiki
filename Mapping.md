@@ -116,7 +116,8 @@ To represent Mapping, OCL will normalise the mappings from all sources into the 
 
 ### Issues
 
-Our ideal API should answer the following questions (This section is here to allow us to think and review the URLs and the API design 
+Our ideal API should answer the following questions (This section is here to allow us to think and review the URLs and the API design <br>
+
 1. Is there a relationship between concept A and B? <br>
 2. How have all OMRS implementations mapped the concept cough?  (Do we search from the concept resource to get these mappings or should we search through mappings? <br>
 3. we use this request `GET rest/v1/mapping?conceptA=123` to Get all mappings for the specified concept (searches in the ciel dictionary) . Is it better to pass in just a concept=uuid, where versus conceptA or conceptB and we can have the results returned for both sets?
