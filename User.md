@@ -1,22 +1,18 @@
-OCL serves to operationalise terminologies for Health IT systems. The users allows interactions with other resources provided by OCL like concepts, mappings, collections dashboards and indicators. The users can be part of  group especially in the situations when they are collaborating on a terminology project. Organisations through their  user accounts can subscribe to receive updates from a concept dictionary eg several implementers that use the CIEL dictionary and await updates from the common dropbox account can subscribe for notifications when the CIEL dictionary is updated. 
+### Overview
 
-To track their preferences, users can star and add their comments to concepts and terminologies. OCL is primarily responsible for tracking the user metadata and actions. Regarding roles, there are few use cases
+The API exposes a representation of an OCL `user`. OCL serves to operationalise terminologies for Health IT systems. The users allows interactions with other resources provided by OCL like concepts, mappings, collections dashboards and indicators. The users can be part of  group especially in the situations when they are collaborating on a terminology project. Organisations through their  user accounts can subscribe to receive updates from a concept dictionary eg several implementers that use the CIEL dictionary and await updates from the common dropbox account can subscribe for notifications when the CIEL dictionary is updated. 
+
+To track their preferences, users can star and add their comments to concepts and terminologies. OCL is primarily responsible for tracking the user metadata and actions. Regarding roles, there are few use cases <br>
 1. For collections owned by users , then they can allow others to modify these collections or allow viewing only of a collection (Edit priviledge)
 Roles - owner, subscriber, Anonymous (eg for a quick search)
-
-The API exposes a representation of an OCL user.
 
 **URI :** `/rest/v1/user `
 
 ### Core Properties
 ```
 uuid
-display
 url
-active
-systemId
-dateCreated
-lastUpdated
+display
 username
 password
 person    
@@ -34,17 +30,26 @@ roles
   +name
   +description
   +privileges
-organization
-starCount
+retired
+star
 comments/annotations
 collections
 sources
+properties
+links
+auditInfo
+   creator      #username
+   dateCreated  #datetime e.g. 2011-11-16T14:26:15Z
+   changedBy    #username
+   dateChanged  #datetime e.g. 2011-11-16T14:26:15Z
+resourceVersion
+
 ```
 
 ### Representations
 GET ref | GET Default | GET full | POST create | POST update
 --- | --- | --- | --- | --- |
-uuid  <br> display <br> links | uuid <br> display <br> username <br> systemId <br> UserProperties <br> person<br> roles <br> retired <br> links<br> resourceVersion | uuid <br> display <br> username <br> systemId <br> UserProperties <br> person<br> roles <br> retired <br> links<br> dateCreated <br>  lastUpdated <br> starCount <br> comments/annotations <br> collections <br> sources | username  <br> password <br> person <br> systemId <br>userProperties <br> roles | username  <br> password <br> person <br> systemId <br>userProperties <br> roles 
+uuid  <br> url <br> display  | uuid <br> url <br> display <br> username <br> person  <br> roles <br> retired <br> star <br> comments <br> collections <br> sources <br> properties <br> links <br> resourceVersion | uuid <br> url <br> display <br> username <br> person  <br> roles <br> retired <br> star <br> comments <br> collections <br> sources <br> properties <br> links <br> auditInfo <br> resourceVersion | username  <br> password <br> person <br> roles | username  <br> password <br> person  <br> roles 
 
 ### URIs
 URL | Description | Response Code
