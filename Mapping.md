@@ -9,9 +9,9 @@ The API exposes a representation of a `mapping` resource to show a relationship 
 ```
 uuid
 url
-conceptA #ref which includes {uuid/display/links}
-conceptB #ref which includes {uuid/display/links}
-mapType
+conceptA      # ref which includes {uuid/display/links}
+conceptB      # ref which includes {uuid/display/links}
+mapType       # ref
 retired
 links
 properties
