@@ -1,44 +1,52 @@
-OCL aggregates several concept sources e.g from several OpenMRS (OMRS) implementations and several reference terminologies(like LOINC, ICD-10, SNOMED-CT). An assumption is made that all these sources are local to the OCL server whereby OCL hosts OpenMRS dictionaries, additional custom dictionaries created by users, and reference terminologies such as SNOMED and ICD-10. Each of these are referred to as **source objects** and below is a proposed JSON representation. For reference terminologies, they are owned by specific persons/organisations that are not necessarily users and can be referred to as an authority. OCL will track the metadata of the various sources eg. when they change with internal versioning.The API exposes a representation of a source. Sources include both dictionaries and reference terminologies.
+### Overview
+
+The API exposes a representation of a `source` which can be a concept dictionary or reference terminologies.OCL aggregates several concept sources e.g from several OpenMRS (OMRS) implementations and several reference terminologies(like LOINC, ICD-10, SNOMED-CT). An assumption is made that all these sources are local to the OCL server whereby OCL hosts OpenMRS dictionaries, additional custom dictionaries created by users, and reference terminologies such as SNOMED and ICD-10. Each of these are referred to as **source objects** and below is a proposed JSON representation. For reference terminologies, they are owned by specific persons/organisations that are not necessarily users and can be referred to as an authority. OCL will track the metadata of the various sources eg. when they change with internal versioning.
 
 Regarding data modeling, we will have an OCL table that tracks all our sources(each source will have its own unique ID/uuid). This table will reference all other urls and links to complete details of the sources (like the internal server url) 
-
-**URI:** ` rest/v1/source `
 
 Example uses:
 * ` GET rest/v1/source/ciel` - Get the CIEL dictionary source
 * ` GET rest/v1/source/loinc ` - Get the LOINC reference source
 * ` GET rest/v1/source/imr ` - Get the WHO IMR reference source
 
+**URI:** ` rest/v1/source `
 
 ### Core Properties
+
 ``` 
 id #refers to the unique id of the source in its home location eg the namespace id for ICD10 in LOINC
 uuid
 sourceId #refers to the unique id of the source as referenced by OCL
-internalVersionNumber #users may keep updating and changing their versions but OCL will track the specific user versions with an internal versioning number
 url #e.g."rest/v1/source/{id}"
-userIds #a user may subscribe to a source and these will be returned by this variable
-versionNumber
-versionStatus #whether it is the source used in production or test
-name 
-description
+names 
+descriptions
 abbreviation
 type [dictionary or reference terminologies]
-dateCreated
-dateReleased
-lastUpdated
-active
+users #a user may subscribe to a source and these will be returned by this variable
+retired
 owner
-contactName
-contactEmail
+     display
+     contactName
+     contactEmail
 isEditable #not sure if this is required if we are using the API for internal OCL work, but if other users are sending requests to modify the source who is allowed to edit or not. eg SNOMED should not be editable
 star 
+comments
+properties
+    versionStatus #whether it is the source used in production or test
+links
+auditInfo
+    creator       # username
+    dateCreated   # datetime
+    changedBy     # username
+    dateChanged   # datetime
+    dateReleased  # datetime
+resourceVersion   #users may keep updating and changing their versions but OCL will track the specific user versions with an internal versioning number
 ```
 
 ### Representations
 GET ref | GET Default | GET full | POST create | POST update
 --- | --- | --- | --- | --- |
-uuid <br> url | id <br> uuid <br> url <br> sourceId <br> internalVersionNumber  <br>  versionNumber <br> versionStatus <br> name <br> description <br> type <br> abbreviation <br>  active <br> owner <br> isEditable <br> starCount | id <br> uuid <br> url <br> sourceId <br> internalVersionNumber  <br>  versionNumber <br> versionStatus <br> name <br> description <br> type <br> abbreviation <br>  dateCreated <br> dateReleased <br>  lastUpdated <br> active <br> owner <br> contactName <br> contactEmail <br> isEditable <br> starCount <br> userIds (both subscribing users and for Stars) | name <br> description <br> type | name <br> description <br> type
+id <br> uuid <br> sourceId <br> url | id <br> uuid <br> sourceId <br> url <br> names  <br> descriptions <br>  abbreviation <br> type <br>  users <br>  retired <br> owner <br> isEditable <br> star <br> comments  <br> properties <br> links <br> resourceVersion | id <br> uuid <br> sourceId <br> url <br> names  <br> descriptions <br>  abbreviation <br> type <br>  users <br>  retired <br> owner <br> isEditable <br> star <br> comments  <br> properties <br> links <br> auditInfo <br> resourceVersion  | name <br> description <br> type | name <br> description <br> type
 
 ### URIs 
 URL | Description | Response Code
@@ -69,44 +77,75 @@ URL | Description | Response Code
 ### OUTPUT SAMPLES
 
 ```
-"success": {
-        "url": "rest/v1/source/{id}",  #is it better to represent the url using id or the name.Our default url suggestion for source is using the name eg /rest/v1/source/ciel  versus /rest/v1/source/1234 . I prefer the is since OCL can track globalID for all the terminology sources
-        "accessDate": "2013-04-12 23:42:34.677 PDT", 
-        "data": [
-            {
                 "source": {
                     "id": 49747,
+                    "uuid" : "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
                     "sourceId": 1158,
-                    "internalVersionNumber": 16,  #users may keep updating and changing their versions but OCL will track the specific user versions with an internal versioning number
-                    "userIds": [
+                    "url" : "http://www.openconceptlab.org/api/rest/v1/source/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+                "names": [
+                     { "name": "Test",
+                       "locale": "en",
+                       "preferred": "True"
+                     }
+                 ],
+                 "descriptions": [
+                     { "description": "Acquired during patient encounter",
+                       "locale" "en",
+                       "preferred": "True"
+                     }
+                 ],                    
+                "abbreviation": "CIEL",
+                "type": "dictionary",   
+                "users": [
                         {
-                            "int": 39842 # ?do we need user ids and names or is referencing an authority enough
+                            "username": "judy" 
                         }
                     ],
-                    "versionNumber": "1.0.0",
-                    "versionStatus": "production",
-                    "type": "dictionary",    #?we have 2 types, dictionary and reference terminologies. Do need others
-                    "active" : "true",
-                    "dateCreated": "2013-02-07 13:29:15.0 PST",
-                    "dateReleased": "2013-02-07 00:00:00.0 PST",
-                    "name": "CIEL Concept Dictionary",
-                    "description": "The CIEL concept dictionary is adopted from the MVP and serves as the main curated source for OCl.",
-                    "abbreviation": "CIEL",
-                    "owner": "Columbia University International eHealth Laboratory",
-                    "contactName": "Judy",  #?should this be separate or given as a url from the users object
-                    "contactEmail": "judy@indiana.edu",
-                    "isEditable": false, #not sure if this is required if we are using the API for internal OCL work, but if other users are sending requests to modify the source who is allowed to edit or not. eg SNOMED should not be editable
-                     "star" : [
-                             "starCount" : 2
-                             "userid" : 123
-                             "userid" : 3456
-                     ],
-                }
-            }
-        ]
-    }
-}
+                "retired" : "true",
+                "owner": [
+                        {
+                            "display": "Columbia University International eHealth Laboratory" ,
+                            "contactName": "Judy",  
+                            "contactEmail": "judy@indiana.edu"                            
+                        }
+                    ],
+                 "isEditable": false, #not sure if this is required if we are using the API for internal OCL work, but if other users are sending requests to modify the source who is allowed to edit or not. eg SNOMED should not be editable
+                 "star" : [
+			{
+				"starCount": "4",
+				"username": "judy1",
+				"username": "judy2",
+				"username": "judy3",
+				"username": "judy4",
+			}
+		   ],
+                  "comments" : [
+                        { 
+                                "username" : "john",
+                                "comment" : "this is the best source i have ever seen"
+                        }
+                   ],
+                  "properties": [
+                        {
+                           "versionStatus": "production"
+                        }
+                   ],
+                  "links": [
+                     {
+                               "uri": "/rest/v1/source/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+                               "rel": "self"
+                     }
+                    ],                
+                   "auditInfo": {
+                               "creator": "admin",
+                               "dateCreated": "2005-02-17T00:00:00.000+0300",
+                               "changedBy": null,
+                               "dateChanged": null,
+                               "dateReleased": null
+                     },
+                   "resourceVersion": "0.9"
 
+                }
 
 ```
 
