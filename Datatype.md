@@ -306,6 +306,6 @@ Time Series
    TQ	 Timing/quantity
 - See more at: http://www.corepointhealth.com/resource-center/hl7-resources/hl7-data-types#sthash.BFf38jpz.dpuf
 
-From the interface terminologies for the various sources we utilise as OCL, datatypes remain at a higher less granular level  eg Numeric , Coded etc. The reference terminologies like LOINC, ICD and SNOMED have no specified data types, and will mainly extend the Hl7 datatypes during an implementation. LOINC allows mapping the result of to a datatype of numeric, alpha or alphanumeric.  This API exposes a representation of datatypes as a top level resource. Datatypes are normalized across sources.
-
 ```
+
+From the interface terminologies for the various sources we utilise as OCL, datatypes remain at a higher less granular level  eg Numeric , Coded etc. The reference terminologies like LOINC, ICD and SNOMED have no specified data types, and will mainly extend the Hl7 datatypes during an implementation. LOINC allows mapping the result of to a datatype of numeric, alpha or alphanumeric.  This API exposes a representation of datatypes as a top level resource. Datatypes are normalized across sources.
