@@ -1,8 +1,6 @@
-### Star
+### Overview
 
-**URI:** `/rest/v1/star`
-
-Users may "star" or "unstar" concepts, similar to adding  stars to an email in Gmail. The status of a star is queried or set for a user through GET, POST or DELETE by specifying the object that you wish to request the star for (can be a concept, collection or repository resource)
+The API exposes a representation of a `star` resource that denoted users preference for a concept, source or collection. This allows for customization of user preference for continued terminology use eg when the user is logged in and searches for a concept, the index should be searched in order of user preference(i.e search starred sources first). Users may "star" or "unstar" concepts, similar to adding  stars to an email in Gmail. The status of a star is queried or set for a user through GET, POST or DELETE by specifying the object that you wish to request the star for (can be a concept, collection or repository resource)
 
 Example uses:
 ```
@@ -18,25 +16,28 @@ To set the status of a star to "on" for a particular user: <br>
 To remove a star for a user: <br>
 `DELETE /rest/v1/star?username=jdoe&concept=12345`
 
-#### Core properties
+**URI:** `/rest/v1/star`
+
+### Core properties
 
 ```
 uuid
+url
 username
-userUrl
 dateStarred
-lastUpdated
-state {true/false}
-starCount
+resource # can be concept/collection or source .. that was starred by user. Return ref {type/url}
+properties        
+links
+resourceVersion
 ```
 
 ### Representations
 
 GET Ref | GET Default | GET Full | POST Create | PUT Update
 --- | --- | --- | --- | ---
-uuid <br> username | uuid <br> username <br> userUrl <br> dateStarred <br> lastUpdated <br> state <br> starCount | uuid <br> username <br> userUrl <br> dateStarred <br> lastUpdated <br> state <br> starCount  | resourceId (eg concept UUID) <br> state <br> username | resourceId (eg concept UUID <br> state <br> username 
+uuid <br> url | uuid <br> url <br> username  <br> dateStarred <br> resource <br> state <br> properties <br> links  <br> resourceVersion  | uuid <br> url <br> username  <br> dateStarred <br> resource <br> state <br> properties <br> links  <br> resourceVersion  | resource (eg concept UUID) <br> state <br> username | resource (eg concept UUID <br> state <br> username 
 
-#### Star URIs
+### URIs
 
 URL | Description | Response Code
 --- | --- | ---
@@ -52,8 +53,7 @@ URL | Description | Response Code
 `DELETE /rest/v1/star?username=jdoe&concept=12345` |Sets the star state to "off" for the concept/user.| OK / Success <br> Not Found 
 `DELETE /rest/v1/star/jdoe?collection=12345` |Sets the star state to "off" for the collection/user.| OK / Success <br> Not Found 
 
-
-#### Samples
+### Output Samples
 
 A sample GET request 
 
@@ -62,15 +62,24 @@ A sample GET request
  "starCount": "4", #Star count
      {
          "uuid" : "bwhefw82-ur2usdmf-ndefwee",
-         "conceptuuid": "1wqeqwe-asdd-asdad", #can be collection uuid or source uuid
-         "uri" : "/rest/v1/star/bwhefw82-ur2usdmf-ndefwee",
-         "user": {
-               "username": "judy",
-               "uri" : "/rest/v1/user/useruuid"
-         }
-         "state": false,
+         "url" : "http://www.openconceptlab.org/api/rest/v1/star/bwhefw82-ur2usdmf-ndefwee",
+         "username": "judy",
          "dateStarred": "2011-04-14T16:00:49Z",
-         "lastUpdated": "2011-04-14T16:00:49Z"
+         "resource": [
+               { 
+                  "type" : "collection",
+                  "display" : "Rapid SMS default",
+                  "url" : "http://www.openconceptlab.org/api/rest/v1/collection/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+               }
+         ],
+         "properties":  [],
+         "links": [
+                     {
+                               "uri": "http://www.openconceptlab.org/api/rest/v1/star/bwhefw82-ur2usdmf-ndefwee",
+                               "rel": "self"
+                     }
+           ],                
+          "resourceVersion": "0.9"
      }
 }
 
