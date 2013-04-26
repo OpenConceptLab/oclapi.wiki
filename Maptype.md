@@ -1,4 +1,6 @@
-Terminologies utilise various types of mappings eg SAME AS, NARROWER THAN etc. both interface and reference terminologies relate to each other using these mapping types. The API exposes a representation of map types. Map types are normalized across sources.
+### Overview
+
+Terminologies utilise various types of mappings eg SAME AS, NARROWER THAN etc to describe relationships to each other. Both interface and reference terminologies relate to each other using these mapping types. The API exposes a representation of `maptypes` which are normalized across sources.
 
 **URI :** `/rest/v1/maptype `
 
@@ -7,22 +9,27 @@ Terminologies utilise various types of mappings eg SAME AS, NARROWER THAN etc. b
 uuid
 url
 display
+displayLocale
 names            # Synonyms, abbreviations, etc.
-description
+descriptions
+sources           # Indicates sources in which mapType is used
 retired
 isHidden
-creator (uuid,display,url)
-dateCreated
-lastUpdated
-dateChanged
-sources            # Indicates sources in which mapType is used
+properties
+links
+auditInfo
+    creator       # username
+    dateCreated   # datetime
+    changedBy     # username
+    dateChanged   # datetime
 resourceVersion
+
 ```
 
 ### Representations
 GET ref | GET Default | GET full | POST create | POST update
 --- | --- | --- | --- | --- |
-uuid <br> url <br> display | uuid <br> url <br> display <br> names <br> descriptions <br> sources <br> retired <br> dateCreated <br> lastUpdated <br> retired <br> isHidden <br> dateChanged <br> sources <br> resourceVersion | uuid <br> url <br> display <br> names <br> descriptions <br> sources <br> retired <br> dateCreated <br> lastUpdated <br> retired <br> isHidden <br> dateChanged <br> sources <br> resourceVersion <br> creator | name <br> description | name <br> description
+uuid <br> url <br> display | uuid <br> url <br> display <br> displayLocale <br> names <br> descriptions <br> sources <br> retired <br> isHidden <br> properties <br> links  <br> resourceVersion |  uuid <br> url <br> display <br> displayLocale <br> names <br> descriptions <br> sources <br> retired <br> isHidden <br> properties <br> links  <br> resourceVersion <br> auditInfo | name <br> description | name <br> description
 
 ### URIs
 URL | Description | Response Code
@@ -42,11 +49,21 @@ URL | Description | Response Code
    "maptype": [
         {
             "uuid": "35543629-7d8c-11e1-909d-c80aa9edcf4e",
+            "url" : "http://www.openconceptlab.org/api/rest/v1/maptype/35543629-7d8c-11e1-909d-c80aa9edcf4e"
             "display": "SAME-AS",
-            "name": "SAME-AS",
-            "description": null,
-            "isHidden": false,
-            "retired": false,
+            "displayLocale": "en",
+            "names": [
+                  { "name": "SAME-AS",
+                    "locale": "en",
+                    "preferred": "True"
+                  }
+             ],
+            "descriptions": [
+                    { "description": "equal to ",
+                      "locale" "en",
+                      "preferred": "True"
+                    }
+             ],
             "sources": [
                  { "uuid" : "{uuid}",
                    "name" : "ciel" ,
@@ -57,30 +74,44 @@ URL | Description | Response Code
                    "link" : "rest/v1/source/{pihuuid}"
                  }
              ],
-            "auditInfo": {
-                "creator": {
-                    "uuid": "3c023ab8-82ff-11e2-96ef-f0def12f7061",
-                    "display": "admin",
-                    "links": [
-                        {
-                            "uri": "/rest/v1/user/3c023ab8-82ff-11e2-96ef-f0def12f7061",
-                            "rel": "self"
-                        }
-                    ]
-                },
-                "dateCreated": "2013-03-02T00:00:00.000+0300",
-                "changedBy": null,
-                "dateChanged": null
-            },
+            "retired": false,
+            "isHidden": false,
+            "properties" : [],
             "links": [
                 {
                     "uri": "/rest/v1/maptype/35543629-7d8c-11e1-909d-c80aa9edcf4e",
                     "rel": "self"
                 }
             ],
+            "auditInfo": [
+                {
+                    "creator": "admin",
+                    "dateCreated": "2005-02-17T00:00:00.000+0300",
+                    "changedBy": null,
+                    "dateChanged": null
+                }
+           ],
             "resourceVersion": "1.9"
         }
    ]
 }
 
 ```
+
+### Normalization across sources
+
+**SNOMED CT** provides a mechanism for mapping concepts to other terminologies and classifications. This mapping mechanism consists  of three tables: Cross Map Sets Table, Cross Maps Table and Cross Map Targets Table. A Relationship is an association between two Concepts. The nature of the association  is indicated by a Relationship Type. Each Relationship is represented  by a row in the Relationships Table.
+
+The nature of a Relationship between two Concepts is referred to as the relationship type. The 
+RelationshipType field indicates the ConceptID for the concept in  SNOMED that forms the relationship between two other concepts  (ConceptID1 and ConceptID2) 
+SNOMED CT has four types of relationships: 
+• Defining characteristics are IS_A relationships and defining  attributes. 
+Example: “PROCEDURE-SITE = Liver” is a defining  characteristic of Liver biopsy. 
+• Qualifying characteristics are non-defining, qualifying attributes. 
+• Historical relationships relate inactive concepts to active concepts. For example, a concept may be inactivated because it is a duplicate. In this example a relationship is created when one concept is inactivated and stated to be the “same-as” another concept. 
+• Additional relationships are other non-defining characteristics, like PART OF which is retained for backward compatibility with SNOMED RT.
+
+No maptype information was obtained for LOINC and ICD10 to contribute to the API design
+
+These datatypes are already normalized within the OCL adopted model of the various maptypes
+
