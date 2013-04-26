@@ -105,13 +105,13 @@ URL | Description | Response Code
 The nature of a Relationship between two Concepts is referred to as the relationship type. The 
 RelationshipType field indicates the ConceptID for the concept in  SNOMED that forms the relationship between two other concepts  (ConceptID1 and ConceptID2) 
 SNOMED CT has four types of relationships: 
-• Defining characteristics are IS_A relationships and defining  attributes. 
-Example: “PROCEDURE-SITE = Liver” is a defining  characteristic of Liver biopsy. 
-• Qualifying characteristics are non-defining, qualifying attributes. 
-• Historical relationships relate inactive concepts to active concepts. For example, a concept may be inactivated because it is a duplicate. In this example a relationship is created when one concept is inactivated and stated to be the “same-as” another concept. 
+
+• Defining characteristics are IS_A relationships and defining  attributes. <br>
+Example: “PROCEDURE-SITE = Liver” is a defining  characteristic of Liver biopsy. <br>
+• Qualifying characteristics are non-defining, qualifying attributes. <br>
+• Historical relationships relate inactive concepts to active concepts. For example, a concept may be inactivated because it is a duplicate. In this example a relationship is created when one concept is inactivated and stated to be the “same-as” another concept. <br>
 • Additional relationships are other non-defining characteristics, like PART OF which is retained for backward compatibility with SNOMED RT.
 
 No maptype information was obtained for LOINC and ICD10 to contribute to the API design
 
 These datatypes are already normalized within the OCL adopted model of the various maptypes
-
