@@ -120,4 +120,4 @@ Our ideal API should answer the following questions (This section is here to all
 
 1. Is there a relationship between concept A and B? <br>
 2. How have all OMRS implementations mapped the concept cough?  (Do we search from the concept resource to get these mappings or should we search through mappings? <br>
-3. we use this request `GET rest/v1/mapping?conceptA=123` to Get all mappings for the specified concept (searches in the ciel dictionary) . Is it better to pass in just a concept=uuid, where versus conceptA or conceptB and we can have the results returned for both sets?
+3. `GET rest/v1/mapping?concept={uuid}` will get all direct or inverse mappings that contain the specified concept. Use `conceptA` or `conceptB` to capture only direct or only indirect mappings.
