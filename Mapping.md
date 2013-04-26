@@ -69,13 +69,30 @@ URL | Description | Response Code
                           "links": "/rest/v1/maptype/35543629-7d8c-11e1-909d-c80aa9edcf4e"
                      }
              ],
+            "retired" : "false",
             "links": [
-                   
+                     {
+                          "uri":"/rest/v1/mapping/133983ABBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+                          "rel":"self"
+                     },
+                     {
+                          "uri":"/rest/v1/mapping/133983ABBBBBBBBBBBBBBBBBBBBBBBBBBBBB?v=full",
+                          "rel":"full"
+                     }
                 ],
+            "properties" : [],
+            "auditInfo" :  [
+                    {
+                           "creator": "admin",
+                           "dateCreated": "2005-02-17T00:00:00.000+0300",
+                           "changedBy": null,
+                           "dateChanged": null
+                    }
+             ],
             "resourceVersion": "1.0"
             },
-           
-           
+        ]
+   }        
 ```
 
 Mapping is at the core of OCL in operationalising terminologies and make them functional. For example how does organisation A share data with organisation B ? In the strict sense of mapping , the interface concepts are mapped to reference terminologies eg AMPATH dictionary mapped to SNOMED CT. the CIEL dictionary is the defacto of mapping for OCL and for the larger OMRS community.
@@ -96,6 +113,7 @@ OCL does not support this granular level of mapping (for which there are other b
 To represent Mapping, OCL will normalise the mappings from all sources into the above format(under core properties) by aggregating data from various sources specifically apelon server, LOINC database, and various OMRS implementations 
 
 ### Issues
+
 Our ideal API should answer the following questions (This section is here to allow us to think and review the URLs and the API design 
 1. Is there a relationship between concept A and B?
 2. How have all OMRS implementations mapped the concept cough?  (Do we search from the concept resource to get these mappings or should we search through mappings?
