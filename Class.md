@@ -53,7 +53,7 @@ URL | Description | Response Code
     "displayLocale": "en",
     "names": [
          { "name": "Test",
-           "locale": "en"
+           "locale": "en",
            "preferred": "True"
          }
        ],
