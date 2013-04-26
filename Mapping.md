@@ -95,6 +95,8 @@ URL | Description | Response Code
    }        
 ```
 
+### Normalization across Sources
+
 Mapping is at the core of OCL in operationalising terminologies and make them functional. For example how does organisation A share data with organisation B ? In the strict sense of mapping , the interface concepts are mapped to reference terminologies eg AMPATH dictionary mapped to SNOMED CT. the CIEL dictionary is the defacto of mapping for OCL and for the larger OMRS community.
 
 The use cases for OCL map be an implementing organisation that is keen on mapping their concepts to other organisations as well as standardized terminologies. For reference terminologies, they are normalized to show direct and inverse mappings as well the position of the current concept in the terminology tree.An example mapping request for LOINC to a local laboratory system would contain
