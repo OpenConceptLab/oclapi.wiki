@@ -31,6 +31,7 @@ collections     # returns the collections for which this concept is a member of
 retired
 version
 star    
+comments
 properties {          # All additional custom properties, possibly including:
   numeric_hi_absolute
   numeric_hi_critical
@@ -75,140 +76,117 @@ URL | Description | Response Code
 ```
 {
    "uuid":"5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-   "id": "ciel_5959",   #do we need this when we already have the uuid?
+   "id": "ciel_5959",   
+   "url" : "http://www.openconceptlab.org/api/rest/v1/concept/5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", #rem this is default for CIEL else  "http://www.openconceptlab.org/api/rest/v1/concept/5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA&source={sourceuuid}"
    "display":"COUGH DURATION",  #refers to the default concept name for local locale
-   "name":{
-      "display":"COUGH DURATION",
-      "uuid":"3101BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
-      "name":"COUGH DURATION",
-      "locale":"en",
-      "localePreferred":false,
-      "conceptNameType":"FULLY_SPECIFIED",
-      "links":[
-         {
-            "uri":"/rest/v1/concept/5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/name/3101BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
-            "rel":"self" #format is rest/v1/concept/{conceptuuid}/conceptName/{conceptNameuuid}
-         },
-         {
-            "uri":"/rest/v1/concept/5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/name/3101BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"?v=full",
-            "rel":"full"
-         }
-      ],
-      "resourceVersion":"1.9"
-   },
-   "datatype":{
-      "uuid":"8d4a48b6-c2cc-11de-8d13-0010c6dffd0f",
-      "display":"Coded",
-      "links":[
-         {
-            "uri":"/rest/v1/datatype/8d4a48b6-c2cc-11de-8d13-0010c6dffd0f",
-            "rel":"self"
-         }
-      ]
-   },
-   "conceptClass":{
-      "uuid":"8d491e50-c2cc-11de-8d13-0010c6dffd0f",
-      "display":"Question",
-      "links":[
-         {
-            "uri":"/rest/v1/conceptclass/8d491e50-c2cc-11de-8d13-0010c6dffd0f",
-            "rel":"self"
-         }
-      ]
-   },
-   "set":false,
-   "version":"",
-   "retired":false,
-   "names":[   #point where we capture several locales
+   "displayLocale" : "en",
+   "names":[
       {
-         "uuid":"3101BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
-         "display":"COUGH DURATION",
-         "links":[
-            {
-               "uri":"/rest/v1/concept/5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/name/3101BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
-               "rel":"self"
-            }
-         ]
+        "uuid":"3101BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "name":"COUGH DURATION",
+        "locale":"en",
+        "localePreferred":false,
+        "conceptNameType":"FULLY_SPECIFIED"
       }
    ],
    "descriptions":[
       {
-         "uuid":"2588FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
-         "display":"Question on encounter form, describes cough duration on review of systems.",
-         "links":[
-            {
-               "uri":"/rest/v1/concept/5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/description/2588FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
-               "rel":"self"
-            }
-         ]
+         "description":"Question on encounter form, describes cough duration on review of systems.",
+         "locale":"en",
+         "localePreferred":false
+      }
+    ],
+   "datatype": [
+      {
+         "uuid":"8d4a48b6-c2cc-11de-8d13-0010c6dffd0f",
+         "display":"Coded"
       }
    ],
-   "mappings":[  #initial thoughts were mapping should be a subresource but this was moved to a top level resource. Of note is that we have direct and indirect mappings to represent here
+   "class": [
       {
-         "uuid":"137788ABBBBBBBBBBBBBBBBBBBBBBBBBBBBB",  
-         "display":"SNOMED NP: 162442009",
-         "links":[
-            {
-               "uri":"/rest/v1/maptype?conceptuuid=5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", # ? is it better to pass in the uuid of the maptype or to pass in the concept id as a parameter as shown? Follow up with Jon on thoughts of this,..Default format in OMRS is /ws/rest/v1/concept/{conceptuuid}/mapping/{mappinguuid}
-               "rel":"self"
-            }
-         ]
-      },
-      {
-         "uuid":"141683ABBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
-         "display":"SNOMED MVP: 59591000105007",
-         "links":[
-            {
-               "uri":"/rest/v1/maptype?conceptuuid=5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-               "rel":"self"
-            }
-         ]
-      },
-      {
-         "uuid":"136108ABBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
-         "display":"AMPATH: 5959",
-         "links":[
-            {
-               "uri":"/rest/v1/maptype?conceptuuid=5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-               "rel":"self"
-            }
-         ]
-      }
-   ],
+          "uuid":"8d491e50-c2cc-11de-8d13-0010c6dffd0f",
+          "display":"Question"
+   },
    "answers":[
       {
          "uuid":"1072AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
          "display":"DAYS",
-         "links":[
-            {
-               "uri":"/rest/v1/concept/1072AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",  #in this case its a coded answer.. so the answer is basically the URI of the concept returned a s default. When full then the concept details of the  answer will be displayed
-               "rel":"self"
-            }
-         ]
       },
       {
          "uuid":"1073AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
          "display":"WEEKS",
-         "links":[
-            {
-               "uri":"/rest/v1/concept/1073AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-               "rel":"self"
-            }
-         ]
       },
       {
          "uuid":"1074AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
          "display":"MONTHS",
-         "links":[
-            {
-               "uri":"/rest/v1/concept/1074AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-               "rel":"self"
-            }
-         ]
       }
    ],
-   "setMembers":[
-
+   "isSet":false,
+   "setMembers" : [],
+   "mappings":[ 
+      {
+         "uuid":"137788ABBBBBBBBBBBBBBBBBBBBBBBBBBBBB",  #can you use this id to get full mapping details from rest/v1/mapping/{uuid}
+         "display":"SNOMED NP: 162442009",
+         "conceptMapType": "SAME-AS"
+      },
+      {
+         "uuid":"141683ABBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+         "display":"SNOMED MVP: 59591000105007",
+         "conceptMapType": "SAME-AS"
+      },
+      {
+         "uuid":"136108ABBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+         "display":"AMPATH: 5959",
+         "conceptMapType": "SAME-AS"
+      }
+   ],
+   "sources": [
+          { "uuid" : "{uuid}",
+            "name" : "ciel" ,
+            "link" : "rest/v1/source/{cieluuid}"
+          }, 
+          { "uuid" : "{uuid}",
+            "name" : "pih" ,
+            "link" : "rest/v1/source/{pihuuid}"
+          }
+    ],
+    "collections": [
+          { "uuid" : "{uuid}",
+            "name" : "rapidSMS default" ,
+            "link" : "rest/v1/collection/{uuid}"
+          }, 
+          { "uuid" : "{uuid}",
+            "name" : "TEST collection" ,
+            "link" : "rest/v1/collection/{uuid}"
+          }
+    ],
+   "retired":false,
+   "version":"",
+   "star" : [
+	   {
+	        "starCount": "4",
+		"username": "judy1",
+		"username": "judy2",
+		"username": "judy3",
+		"username": "judy4",
+	    }
+     ],
+    "comments" : [
+              { 
+                 "username" : "john",
+                 "comment" : "what is this?"
+               }
+     ],
+   "properties" : [
+              {
+                  "hiNormal": null,
+                  "hiAbsolute": null,
+                  "hiCritical": null,
+                  "lowNormal": null,
+                  "lowAbsolute": null,
+                  "lowCritical": null,
+                  "units": "",
+                  "precise": false,
    ],
    "links":[
       {
@@ -220,237 +198,32 @@ URL | Description | Response Code
          "rel":"full"
       }
    ],
-   "resourceVersion":"1.9"
+   "auditInfo": [
+       {
+        "creator": "admin",
+        "dateCreated": "2005-02-17T00:00:00.000+0300",
+        "changedBy": null,
+        "dateChanged": null
+       }
+   ],
+   "resourceVersion":"0.9"
 }
 
 ```
 
-Depending on the concept datatype, variations may be observed in the fields returned. For example the data in a numeric concept (e.g. weight) will have additional parameters for acceptable numeric range and units. This example also demonstrates a **FULL representation** of making a REST call on the URI:
+### Normalization across Sources
 
-```
+OCL has developed in part to provide greater access and functionality to the Columbia International eHealth Laboratory (CIEL) OpenMRS dictionary, which has become the defacto community standard for OMRS implementations worldwide. The dictionary provides interface terminologies, that allow description of the concepts used to collect data in health facilities and in communities using desktops and mobile devices
 
-{
-    "uuid": "159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-    "id": "ciel_159428",
-    "display": "Weight percentile",
-    "name": {
-        "display": "Weight percentile",
-        "uuid": "106514BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
-        "name": "Weight percentile",
-        "locale": "en",
-        "localePreferred": false,
-        "conceptNameType": "FULLY_SPECIFIED",
-        "links": [
-            {
-                "uri": "/rest/v1/concept/159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/name/106514BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
-                "rel": "self"
-            },
-            {
-                "uri": "/rest/v1/concept/159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/name/106514BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB?v=full",
-                "rel": "full"
-            }
-        ],
-        "resourceVersion": "1.9"
-    },
-    "datatype": {
-        "uuid": "8d4a4488-c2cc-11de-8d13-0010c6dffd0f",
-        "display": "Numeric",
-        "name": "Numeric",
-        "description": "Numeric value, including integer or float (e.g., creatinine, weight)",
-        "hl7Abbreviation": "NM",
-        "retired": false,
-        "links": [
-            {
-                "uri": "/rest/v1/datatype/8d4a4488-c2cc-11de-8d13-0010c6dffd0f",
-                "rel": "self"
-            },
-            {
-                "uri": "/rest/v1/datatype/8d4a4488-c2cc-11de-8d13-0010c6dffd0f?v=full",
-                "rel": "full"
-            }
-        ],
-        "resourceVersion": "1.8"
-    },
-    "conceptClass": {
-        "uuid": "8d491a9a-c2cc-11de-8d13-0010c6dffd0f",
-        "display": "Finding",
-        "name": "Finding",
-        "description": "Practitioner observation/finding",
-        "retired": false,
-        "links": [
-            {
-                "uri": "/rest/v1/class/8d491a9a-c2cc-11de-8d13-0010c6dffd0f",
-                "rel": "self"
-            },
-            {
-                "uri": "/rest/v1/class/8d491a9a-c2cc-11de-8d13-0010c6dffd0f?v=full",
-                "rel": "full"
-            }
-        ],
-        "resourceVersion": "1.8"
-    },
-    "set": false,
-    "version": "",
-    "retired": false,
-    "names": [
-        {
-            "display": "Weight percentile",
-            "uuid": "106514BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
-            "name": "Weight percentile",
-            "locale": "en",
-            "localePreferred": false,
-            "conceptNameType": "FULLY_SPECIFIED",
-            "links": [
-                {
-                    "uri": "/rest/v1/concept/159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/name/106514BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
-                    "rel": "self"
-                },
-                {
-                    "uri": "/rest/v1/concept/159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/name/106514BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB?v=full",
-                    "rel": "full"
-                }
-            ],
-            "resourceVersion": "1.9"
-        }
-    ],
-    "descriptions": [
-        {
-            "display": "Weight measured in terms of percentile to compare with the standard.",
-            "uuid": "16060FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
-            "description": "Weight measured in terms of percentile to compare with the standard.",
-            "locale": "en",
-            "links": [
-                {
-                    "uri": "/rest/v1/concept/159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/description/16060FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
-                    "rel": "self"
-                },
-                {
-                    "uri": "/rest/v1/concept/159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/description/16060FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF?v=full",
-                    "rel": "full"
-                }
-            ],
-            "resourceVersion": "1.9"
-        }
-    ],
-    "mappings": [  #displays the term that the concept is mapped to , with details of the Mapping type.
-        {
-            "display": "SNOMED CT: 248353000",
-            "uuid": "132880ABBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
-            "conceptReferenceTerm": {
-                "uuid": "70a5bab9-1a39-35d5-b54e-fe2fe9ace872",
-                "display": "SNOMED CT: 248353000",
-                "links": [
-                    {
-                        "uri": "/rest/v1/mapping/70a5bab9-1a39-35d5-b54e-fe2fe9ace872", #in OMRS 1.9 this is referred to as conceptReferenceTerm
-                        "rel": "self"
-                    }
-                ]
-            },
-            "conceptMapType": {
-                "uuid": "35543629-7d8c-11e1-909d-c80aa9edcf4e",
-                "display": "SAME-AS",
-                "links": [
-                    {
-                        "uri": "/rest/v1/maptype/35543629-7d8c-11e1-909d-c80aa9edcf4e",
-                        "rel": "self"
-                    }
-                ]
-            },
-            "links": [  #that show the mappings of a concept are ...TO DO ...refine these links for the specific concept
-                {
-                    "uri": "/rest/v1/mapping?conceptUuid=159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", #OMRS represents this as concept/{uuid}/mapping/{mappinguuid}
-                    "rel": "self"
-                },
-                {
-                    "uri": "/rest/v1/mapping?conceptUuid=159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA&v=full",
-                    "rel": "full"
-                }
-            ],
-            "resourceVersion": "1.9"
-        },
-        {
-            "display": "PIH: 2217",
-            "uuid": "132841ABBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
-            "conceptReferenceTerm": {
-                "uuid": "bd3f91f4-67f8-3770-b3fd-b189d7eddc63",
-                "display": "PIH: 2217",
-                "links": [
-                    {
-                        "uri": "/rest/v1/mapping/bd3f91f4-67f8-3770-b3fd-b189d7eddc63",
-                        "rel": "self"
-                    }
-                ]
-            },
-            "conceptMapType": {
-                "uuid": "35543629-7d8c-11e1-909d-c80aa9edcf4e",
-                "display": "SAME-AS",
-                "links": [
-                    {
-                        "uri": "/rest/v1/maptype/35543629-7d8c-11e1-909d-c80aa9edcf4e",
-                        "rel": "self"
-                    }
-                ]
-            },
-            "links": [
-                {
-                    "uri": "/rest/v1/mapping?conceptUuid=159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "rel": "self"
-                },
-                {
-                    "uri": "/rest/v1/mapping?conceptUuid=159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA?v=full",
-                    "rel": "full"
-                }
-            ],
-            "resourceVersion": "1.9"
-        }
-    ],
-    "answers": [],
-    "setMembers": [],
-    "auditInfo": {
-        "creator": {
-            "uuid": "3c023ab8-82ff-11e2-96ef-f0def12f7061",
-            "display": "admin",
-            "links": [
-                {
-                    "uri": "rest/v1/user/3c023ab8-82ff-11e2-96ef-f0def12f7061",
-                    "rel": "self"
-                }
-            ]
-        },
-        "dateCreated": "2010-08-25T19:34:08.000+0300",
-        "changedBy": {
-            "uuid": "3c023ab8-82ff-11e2-96ef-f0def12f7061",
-            "display": "admin",
-            "links": [
-                {
-                    "uri": "/rest/v1/user/3c023ab8-82ff-11e2-96ef-f0def12f7061",
-                    "rel": "self"
-                }
-            ]
-        },
-        "dateChanged": "2010-08-28T22:01:45.000+0300"
-    },
-    "hiNormal": null,
-    "hiAbsolute": null,
-    "hiCritical": null,
-    "lowNormal": null,
-    "lowAbsolute": null,
-    "lowCritical": null,
-    "units": "",
-    "precise": false,
-    "links": [
-        {
-            "uri": "/rest/v1/concept/159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-            "rel": "self"
-        }
-    ],
-    "resourceVersion": "1.9"
+OCL currently hosts 3 OpenMRS dictionaries: CIEL, AMPATH, and PIH. Each of these source objects are exposed using the OMRS rest service provided as a module by OMRS. 
 
-```
+OCL will concentrate on the interface terminologies, since the reference terminologies have well developed APIs available here:
 
-**ISSUES**
+* [RxNorm API](http://rxnav.nlm.nih.gov/RxNormAPI.html)
+* [UMLS API](https://uts.nlm.nih.gov/home.html)
+* [LexEVS API](https://gforge.nci.nih.gov/projects/lexevs)
 
-Datatypes are a top level resource normalized all OCL sources. In the Apelon search and LOINC search, the data types are not specified. A typical concept search appears as below using Apelon:
+A typical concept search appears as below using **Apelon search** :
 
 ```
 **Cough (finding)**
@@ -571,18 +344,5 @@ BASIC ATTRIBUTES
 
 ```
 
-Therefore, in the reference terminologies the datatypes are missing , and the concept classes are implied eg RxNorm will be of Drug, and LOINC is likely to be of the type Procedures,Tests. 
+### ISSUES
 
-1. We need to decide if the datatypes can be generic that will include future expansions of OCL into collections, indicators etc
-
-### Normalization across Sources
-
-OCL has developed in part to provide greater access and functionality to the Columbia International eHealth Laboratory (CIEL) OpenMRS dictionary, which has become the defacto community standard for OMRS implementations worldwide. The dictionary provides interface terminologies, that allow description of the concepts used to collect data in health facilities and in communities using desktops and mobile devices
-
-OCL currently hosts 3 OpenMRS dictionaries: CIEL, AMPATH, and PIH. Each of these source objects are exposed using the OMRS rest service provided as a module by OMRS. 
-
-OCL will concentrate on the interface terminologies, since the reference terminologies have well developed APIs available here:
-
-* [RxNorm API](http://rxnav.nlm.nih.gov/RxNormAPI.html)
-* [UMLS API](https://uts.nlm.nih.gov/home.html)
-* [LexEVS API](https://gforge.nci.nih.gov/projects/lexevs)
