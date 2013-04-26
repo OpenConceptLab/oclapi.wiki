@@ -31,7 +31,7 @@ roles
   +description
   +privileges
 retired
-star
+starCount
 comments/annotations
 collections
 sources
@@ -49,7 +49,7 @@ resourceVersion
 ### Representations
 GET ref | GET Default | GET full | POST create | POST update
 --- | --- | --- | --- | --- |
-uuid  <br> url <br> display  | uuid <br> url <br> display <br> username <br> person  <br> roles <br> retired <br> star <br> comments <br> collections <br> sources <br> properties <br> links <br> resourceVersion | uuid <br> url <br> display <br> username <br> person  <br> roles <br> retired <br> star <br> comments <br> collections <br> sources <br> properties <br> links <br> auditInfo <br> resourceVersion | username  <br> password <br> person <br> roles | username  <br> password <br> person  <br> roles 
+uuid  <br> url <br> display  | uuid <br> url <br> display <br> username <br> person  <br> roles <br> retired <br> starCount <br> comments <br> collections <br> sources <br> properties <br> links <br> resourceVersion | uuid <br> url <br> display <br> username <br> person  <br> roles <br> retired <br> starCount <br> comments <br> collections <br> sources <br> properties <br> links <br> auditInfo <br> resourceVersion | username  <br> password <br> person <br> roles | username  <br> password <br> person  <br> roles 
 
 ### URIs
 URL | Description | Response Code
@@ -65,13 +65,12 @@ URL | Description | Response Code
 ```
 {
   "user": [
-    { "systemId" : "jgichoya",
-      "display" : "jgichoya",
-      "username": "",
-      "userProperties": {},
+    { 
       "uuid" : "8d94f280-c2cc-11de-8d13-0010c6dffd0f",
-      "url" : "http://api.openconceptlab.org/rest/user/8d94f280-c2cc-11de-8d13-0010c6dffd0f"
-      "person": {
+      "url" : "http://www.openconceptlab.org/api/rest/user/8d94f280-c2cc-11de-8d13-0010c6dffd0f",
+      "display" : "jgichoya",
+      "username": "jgichoya",    
+      "person": [
                 "uuid": "15b9f947-82ff-11e2-96ef-f0def12f7061",
                 "firstName": "Judy",
                 "lastName": "Wawira",
@@ -81,36 +80,52 @@ URL | Description | Response Code
                 "phone": "12323233",
                 "email": "me@me.com",
                 "address": "p.O.Box 123",
-        },
+        ],
        "roles": [
-                {
+                  {
                     "uuid": "8d94f280-c2cc-11de-8d13-0010c6dffd0f",
                     "display": "Owner",
                     "name": "Owner",
                     "description": "All users with the 'Owner' role will appear in collection userIds ",
                     "retired": false,
                     "privileges": [],
-            },
-      "organization" : "AMPATH",
+                  }
+            ],
       "retired" : "FALSE",
-      "dateCreated" : "2012-11-15 15:03:01",
-      "lastUpdated" : "2012-11-15 15:03:01",
-      "starCount" : {
+      "starCount" : [
             "collections" : "23",
             "concepts" : "3" ,
             "sources" : "5"
-       },
+       ],
       "comments" : { 
           [   
              {
-                 "uuid" : "8d94f852-c2cc-11de-8d13-0010c6dffd0f"
+                 "uuid" : "8d94f852-c2cc-11de-8d13-0010c6dffd0f",
+                 "display" : " this is not good" ,
                  "url" : "/rest/v1/comment?user=8d94f852-c2cc-11de-8d13-0010c6dffd0f&source={uid}"
              },
-                 "uuid" : "8d94f852-c2cc-11de-8d13-8d94f852"
+                 "uuid" : "8d94f852-c2cc-11de-8d13-8d94f852",
+                 "display" : " this is better" ,
                  "url" : "/rest/v1/comment?user=8d94f852-c2cc-11de-8d13-8d94f852&collection={uid}"
              }
          ]
-       }
+       },
+      "collections": [],
+      "sources": [],
+      "properties": [],
+      "links": [
+                     {
+                               "uri": "/rest/v1/user/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+                               "rel": "self"
+                     }
+                 ],
+      "auditInfo": {
+                     "creator": "admin",
+                     "dateCreated": "2005-02-17T00:00:00.000+0300",
+                     "changedBy": null,
+                     "dateChanged": null
+                 },
+      "resourceVersion": "0.9"
      }
 
    ]
