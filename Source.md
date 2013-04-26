@@ -142,14 +142,12 @@ URL | Description | Response Code
                                "dateReleased": null
                      },
                    "resourceVersion": "0.9"
-
                 }
-
 ```
 
-### issues?
+### Issues
 
-* Can users subscribe to a source?and if yes do they become members and what privileges come with such authority. we have use cases when the users adopt a dictionary for their use eg CIEL implementation, should they do so would their implementation be a new source or seen as users that subscribe to a specific source with certain privileges
+* Can users subscribe to a source? and if yes do they become members and what privileges come with such authority. we have use cases when the users adopt a dictionary for their use eg CIEL implementation, should they do so would their implementation be a new source or seen as users that subscribe to a specific source with certain privileges - JP: Yes! But not only to sources, but also to collections. This should happen similar to how it happens in GitHub. The info should be attached to the User resource, not the source/collection.
 * Due to the changes that occur in the various terminology and dictionary sources, i think version can be a subresource of source. the JSON data will be the same when a user calls /rest/v1/source/version/{gid}/ except updated for the different versions. Other ideas is to show all the versions for a source when this api is called, but common practice is that old versions should be retired(?valid assumption)
 * We have Metrics of various terminologies. These may not be default representations but may be full representation. They are not clearly defined for the dictionaries and OCL would have to compute these, but are they important?. Would these be under properties of the source? Example of SNOMED metrics is shown
 
