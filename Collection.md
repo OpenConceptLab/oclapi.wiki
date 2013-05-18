@@ -9,29 +9,23 @@ URI : `/rest/v1/collection`
 ```
 uuid
 url
-display         # Preferred display name based on current locale
-displayLocale   # Locale of the display name
-names           # All names for different locales
-descriptions    # All descriptions for different locales
-owner           # Username of the collection owner
-publicAccess    # "Edit", "View", "None"
-sharedUsers     # List of usernames and access types - e.g. { [uid]:[accessType={"view"/"edit"}], ... } 
-concepts        # List of concept references within this Collection
+display
+displayLocale
 retired
-isEditable      # if other users can change the collection
-star
-   starCount
-   user         #username
-comments
-resources
-properties      # Additional custom properties
+properties
 links
 auditInfo
-   creator      #username
-   dateCreated  #datetime e.g. 2011-11-16T14:26:15Z
-   changedBy    #username
-   dateChanged  #datetime e.g. 2011-11-16T14:26:15Z
 resourceVersion
+
+names           # All names for different locales
+descriptions    # All descriptions for different locales
+
+owner           # Username of the collection owner
+publicAccess    # "Edit", "View", "None"
+isEditable      # if other users can change the collection
+sharedUsers     # List of usernames and access types - e.g. { [uid]:[accessType={"view"/"edit"}], ... } 
+concepts        # List of concept references within this Collection
+starCount
 ```
 
 ### Representations
@@ -57,89 +51,71 @@ URL | Description | Response Code
 
 ```
 {
-	"collection": {
-		"uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
-		"url": "http://www.openconceptlab.org/api/rest/v1/collection/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
-		"display": "Community Antenatal Care Rwanda",
-                "displayLocale" : "en",
-		"names": [
-			{ "name": "Community Antenatal Care Rwanda",
-			  "locale": "en",
-			  "preferred": "True"
-			}
-		],
-		"descriptions": [
-			{ "description"; "Based on the Rwanda RapidSMS program",
-			  "locale": "en",
-			  "preferred": "True"
-			}
-		],
-		"owner": "jdoe",
-		"publicAccess": "View",
-		"sharedUsers": [
-			{
-				"username": "paynejd",
-				"access": "View",
-			},
-			{
-				"username": "jwawira",
-				"access": "Edit",
-			}
-		],
-                "concepts": [  
-                       {
-				"uuid": "0010c6dffd0f-c2cc-11de-8d13-0010c6dffd0f",
-                                "url" : "/rest/v1/concept?source={uid}/0010c6dffd0f-c2cc-11de-8d13-0010c6dffd0f",
-			},
-			{
-				"uuid": "0010c6dffd0f-c2cc-11de-8d13-0010c6dffd0f",
-                                "url" : "/rest/v1/concept?source={uid}/0010c6dffd0f-c2cc-11de-8d13-0010c6dffd0f",
-			}
-		],
-	        "retired": "False",
-                "isEditable" : "True" ,
-                "star" : [
-			{
-				"starCount": "4",
-				"username": "judy1",
-				"username": "judy2",
-				"username": "judy3",
-				"username": "judy4",
-			}
-		],
-                "comments" : [
-                        { 
-                                "username" : "john",
-                                "comment" : "this is the best collection i have ever seen"
-                        }
-                ],
-                "resources" : [
-                        { 
-                                "uuid" : "0010c6dffd0f-c2cc-11de-8d13-0010c6dffd0f",
-                                "name" : "forms for MCH initial encounter",
-                                "externalLink" : "http://formhub.com/judy/form/123"
-                        }
-                ],
-                "properties":  [
-                               "hl7Code": "9393",
-                               "openmrsResourceVersion": "1.8"
-                ],
-                "links": [
-                     {
-                               "uri": "/rest/v1/collection/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
-                               "rel": "self"
-                     }
-                 ],                
-                "auditInfo": {
-                               "creator": "admin",
-                               "dateCreated": "2005-02-17T00:00:00.000+0300",
-                               "changedBy": null,
-                               "dateChanged": null
-                 },
-                "resourceVersion": "0.9"
-	}
-}
+    "__type__": "OclCollection",
 
+    "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+    "url": "http://www.openconceptlab.org/api/rest/v1/collection/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+    "display": "Community Antenatal Care Rwanda",
+    "displayLocale" : "en",
+    "retired": false,
+    "properties":  {
+        "hl7Code": "9393",
+        "openmrsResourceVersion": "1.8"
+    },
+    "links": [
+        {
+            "uri": "/rest/v1/collection/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+            "rel": "self"
+        }
+    ],
+    "auditInfo": {
+        "creator": "admin",
+        "dateCreated": "2005-02-17T00:00:00.000+0300",
+        "changedBy": null,
+        "dateChanged": null
+     },
+    "resourceVersion": "0.9",
+
+    "names": [
+        { 
+            "name": "Community Antenatal Care Rwanda",
+            "locale": "en",
+            "preferred": true
+        }
+    ],
+    "descriptions": [
+        { 
+            "description": "Based on the Rwanda RapidSMS program",
+            "locale": "en",
+            "preferred": true
+        }
+    ],
+
+    "owner": "jdoe",
+    "publicAccess": "View",
+    "isEditable" : true,
+    "sharedUsers": [
+        {
+            "username": "paynejd",
+            "access": "View"
+        },
+        {
+            "username": "jwawira",
+            "access": "Edit"
+        }
+    ],
+    "concepts": [  
+        {
+            "uuid": "0010c6dffd0f-c2cc-11de-8d13-0010c6dffd0f",
+            "url" : "/rest/v1/concept?source={uid}/0010c6dffd0f-c2cc-11de-8d13-0010c6dffd0f"
+        },
+        {
+            "uuid": "0010c6dffd0f-c2cc-11de-8d13-0010c6dffd0f",
+            "url" : "/rest/v1/concept?source={uid}/0010c6dffd0f-c2cc-11de-8d13-0010c6dffd0f"
+        }
+    ],
+    "starCount": "4"
+}
 ```
 
 ### Normalization across Sources
