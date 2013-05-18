@@ -13,37 +13,35 @@ Example uses:
 ### Core Properties
 
 ```
-id
 uuid
 url
-display         # preferred name of current locale
+display
 displayLocale
-names 
-descriptions
-datatype
-class
-answers
-isSet           # True or False
-setMembers
-mappings        # include inverse mappings (not initial default return)
-sources         # returns other concepts that have a similar concept
-collections     # returns the collections for which this concept is a member of 
 retired
-version
-star    
-comments
-properties {          # All additional custom properties, possibly including:
-  numeric_hi_absolute
-  numeric_hi_critical
-  numeric_hi_normal
-  numeric_low_absolute
-  numeric_low_critical
-  numeric_low_normal
-  units
-}
+properties
+    numeric_hi_absolute
+    numeric_hi_critical
+    numeric_hi_normal
+    numeric_low_absolute
+    numeric_low_critical
+    numeric_low_normal
+    units
 links
 auditInfo
 resourceVersion
+
+conceptId
+source
+names
+descriptions
+conceptDataType
+conceptClass
+answers
+questions
+isSet
+mappings
+collections
+starCount
 ```
 
 ### Representations
@@ -75,139 +73,109 @@ URL | Description | Response Code
 
 ```
 {
-   "uuid":"5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-   "id": "ciel_5959",   
-   "url" : "http://www.openconceptlab.org/api/rest/v1/concept/5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", #rem this is default for CIEL else  "http://www.openconceptlab.org/api/rest/v1/concept/5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA&source={sourceuuid}"
-   "display":"COUGH DURATION",  #refers to the default concept name for local locale
-   "displayLocale" : "en",
-   "names":[
-      {
-        "uuid":"3101BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
-        "name":"COUGH DURATION",
-        "locale":"en",
-        "localePreferred":false,
-        "conceptNameType":"FULLY_SPECIFIED"
-      }
-   ],
-   "descriptions":[
-      {
-         "description":"Question on encounter form, describes cough duration on review of systems.",
-         "locale":"en",
-         "localePreferred":false
-      }
+    "__type__": "OclConcept",
+
+    "uuid": "5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "url" : "http://www.openconceptlab.org/api/rest/v1/concept/5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "display":"COUGH DURATION",
+    "displayLocale" : "en",
+    "retired":false,
+    "properties" : {
+        "hiNormal": null,
+        "hiAbsolute": null,
+        "hiCritical": null,
+        "lowNormal": null,
+        "lowAbsolute": null,
+        "lowCritical": null,
+        "units": "",
+        "precise": false
+    },
+    "links": [
+        {
+            "uri":"/rest/v1/concept/5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "rel":"self"
+        },
+        {
+            "uri":"/rest/v1/concept/5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA?v=full",
+            "rel":"full"
+        }
     ],
-   "datatype": [
-      {
-         "uuid":"8d4a48b6-c2cc-11de-8d13-0010c6dffd0f",
-         "display":"Coded"
-      }
-   ],
-   "class": [
-      {
-          "uuid":"8d491e50-c2cc-11de-8d13-0010c6dffd0f",
-          "display":"Question"
-   },
-   "answers":[
-      {
-         "uuid":"1072AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-         "display":"DAYS",
-      },
-      {
-         "uuid":"1073AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-         "display":"WEEKS",
-      },
-      {
-         "uuid":"1074AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-         "display":"MONTHS",
-      }
-   ],
-   "isSet":false,
-   "setMembers" : [],
-   "mappings":[ 
-      {
-         "uuid":"137788ABBBBBBBBBBBBBBBBBBBBBBBBBBBBB",  #can you use this id to get full mapping details from rest/v1/mapping/{uuid}
-         "display":"SNOMED NP: 162442009",
-         "conceptMapType": "SAME-AS"
-      },
-      {
-         "uuid":"141683ABBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
-         "display":"SNOMED MVP: 59591000105007",
-         "conceptMapType": "SAME-AS"
-      },
-      {
-         "uuid":"136108ABBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
-         "display":"AMPATH: 5959",
-         "conceptMapType": "SAME-AS"
-      }
-   ],
-   "sources": [
-          { "uuid" : "{uuid}",
-            "name" : "ciel" ,
-            "link" : "rest/v1/source/{cieluuid}"
-          }, 
-          { "uuid" : "{uuid}",
-            "name" : "pih" ,
-            "link" : "rest/v1/source/{pihuuid}"
-          }
-    ],
-    "collections": [
-          { "uuid" : "{uuid}",
-            "name" : "rapidSMS default" ,
-            "link" : "rest/v1/collection/{uuid}"
-          }, 
-          { "uuid" : "{uuid}",
-            "name" : "TEST collection" ,
-            "link" : "rest/v1/collection/{uuid}"
-          }
-    ],
-   "retired":false,
-   "version":"",
-   "star" : [
-	   {
-	        "starCount": "4",
-		"username": "judy1",
-		"username": "judy2",
-		"username": "judy3",
-		"username": "judy4",
-	    }
-     ],
-    "comments" : [
-              { 
-                 "username" : "john",
-                 "comment" : "what is this?"
-               }
-     ],
-   "properties" : [
-                  "hiNormal": null,
-                  "hiAbsolute": null,
-                  "hiCritical": null,
-                  "lowNormal": null,
-                  "lowAbsolute": null,
-                  "lowCritical": null,
-                  "units": "",
-                  "precise": false,
-   ],
-   "links":[
-      {
-         "uri":"/rest/v1/concept/5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-         "rel":"self"
-      },
-      {
-         "uri":"/rest/v1/concept/5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA?v=full",
-         "rel":"full"
-      }
-   ],
-   "auditInfo": [
-       {
+    "auditInfo": {
         "creator": "admin",
         "dateCreated": "2005-02-17T00:00:00.000+0300",
         "changedBy": null,
         "dateChanged": null
-       }
-   ],
-   "resourceVersion":"0.9"
-}
+    },
+    "resourceVersion":"0.9",
 
+    "concept_id": "ciel_5959",
+    "source": "ciel",
+    "names":[
+        {
+            "uuid":"3101BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+            "name":"COUGH DURATION",
+            "locale":"en",
+            "localePreferred":false,
+            "conceptNameType":"FULLY_SPECIFIED"
+        }
+    ],
+    "descriptions":[
+        {
+            "description":"Question on encounter form, describes cough duration on review of systems.",
+            "locale":"en",
+            "localePreferred":false
+        }
+    ],
+    "datatype": "Coded",
+    "classtype": "Question",
+    "answers":[
+        {
+            "uuid":"1072AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "display":"DAYS"
+        },
+        {
+            "uuid":"1073AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "display":"WEEKS"
+        },
+        {
+            "uuid":"1074AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "display":"MONTHS"
+        }
+    ],
+    "questions": [],
+    "isSet": false,
+    "setMembers" : [],
+    "mappings": [ 
+        {
+            "uuid":"137788ABBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+            "display":"SNOMED NP: 162442009",
+            "conceptMapType": "SAME-AS"
+        },
+        {
+            "uuid":"141683ABBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+            "display":"SNOMED MVP: 59591000105007",
+            "conceptMapType": "SAME-AS"
+        },
+        {
+            "uuid":"136108ABBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+            "display":"AMPATH: 5959",
+            "conceptMapType": "SAME-AS"
+        }
+    ],
+    "collections": [
+        { 
+            "uuid" : "{uuid}",
+            "name" : "rapidSMS default" ,
+            "link" : "rest/v1/collection/{uuid}"
+        }, 
+        { 
+            "uuid" : "{uuid}",
+            "name" : "TEST collection" ,
+            "link" : "rest/v1/collection/{uuid}"
+        }
+    ],
+    "starCount": "4"
+}
 ```
 
 ### Normalization across Sources
@@ -344,4 +312,3 @@ BASIC ATTRIBUTES
 ```
 
 ### ISSUES
-
