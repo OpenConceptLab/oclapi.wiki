@@ -11,18 +11,15 @@ uuid
 url
 display           # Preferred display name based on current locale
 displayLocale     # Locale of the display name
+retired
+properties
+links
+auditInfo
+resourceVersion
+
 names             # All names/synonyms for different locales
 descriptions      # All descriptions for different locales
 sources           # Indicates the sources in which the class is used
-retired
-properties        # Additional custom properties, e.g. hl7Code, external links
-links
-auditInfo
-    creator       # username
-    dateCreated   # datetime
-    changedBy     # username
-    dateChanged   # datetime
-resourceVersion
 ```
 
 
@@ -45,56 +42,51 @@ URL | Description | Response Code
 
 ### Output Samples
 ```
-
 {
+    "__type__": "OclConceptClass",
+
     "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
-    "url": "http://www.openconceptlab.org/api/rest/v1/class/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+    "url": "/rest/v1/class/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
     "display": "Test",
     "displayLocale": "en",
-    "names": [
-         { "name": "Test",
-           "locale": "en",
-           "preferred": "True"
-         }
-       ],
-    "descriptions": [
-         { "description": "Acquired during patient encounter",
-           "locale" "en",
-           "preferred": "True"
-         }
-      ],
-    "sources": [
-          { "uuid" : "{uuid}",
-            "name" : "ciel" ,
-            "link" : "rest/v1/source/{cieluuid}"
-          }, 
-          { "uuid" : "{uuid}",
-            "name" : "pih" ,
-            "link" : "rest/v1/source/{pihuuid}"
-          }
-      ],
     "retired": false,
-    "properties": [
-         "hl7Code": "9393",
-         "openmrsResourceVersion": "1.8"
-       ],
+    "properties": {
+        "hl7Code": "9393",
+        "openmrsResourceVersion": "1.8"
+    },
     "links": [
         {
             "uri": "/rest/v1/class/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
             "rel": "self"
         }
     ],
-    "auditInfo": [
-        {
+    "auditInfo": {
         "creator": "admin",
         "dateCreated": "2005-02-17T00:00:00.000+0300",
         "changedBy": null,
         "dateChanged": null
+    },
+    "resourceVersion": "0.9",
+
+    "names": [
+        {
+            "name": "Test",
+            "locale": "en",
+            "preferred": "True"
         }
     ],
-    "resourceVersion": "0.9"
+    "descriptions": [
+        { 
+            "description": "Acquired during patient encounter",
+            "locale": "en",
+            "preferred": "True"
+        }
+    ],
+    "sources": [
+        "ciel",
+        "pih"
+    ]
 }
-
 ```
 
 
