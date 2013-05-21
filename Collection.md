@@ -18,13 +18,13 @@ resourceVersion
 
 names           # All names for different locales
 descriptions    # All descriptions for different locales
-
+type            # Collection type (? not sure what the options will be yet)
 owner           # Username of the collection owner
 publicAccess    # "Edit", "View", "None"
-isEditable      # if other users can change the collection
 sharedUsers     # List of usernames and access types - e.g. { [uid]:[accessType={"view"/"edit"}], ... } 
+starCount       # Count of stars for this collection
+
 concepts        # List of concept references within this Collection
-starCount
 ```
 
 ### Representations
@@ -57,7 +57,7 @@ URL | Description | Response Code
     "display": "Community Antenatal Care Rwanda",
     "displayLocale" : "en",
     "retired": false,
-    "properties":  {
+    "properties": {
         "hl7Code": "9393",
         "openmrsResourceVersion": "1.8"
     },
@@ -66,7 +66,7 @@ URL | Description | Response Code
         "dateCreated": "2005-02-17T00:00:00.000+0300",
         "changedBy": null,
         "dateChanged": null
-     },
+    },
     "resourceVersion": "0.9",
 
     "names": [
@@ -83,20 +83,21 @@ URL | Description | Response Code
             "preferred": true
         }
     ],
-
+    "type": "Collection",
     "owner": "jdoe",
     "publicAccess": "View",
-    "isEditable" : true,
     "sharedUsers": [
         {
             "username": "paynejd",
-            "access": "View"
+            "access": "None"
         },
         {
             "username": "jwawira",
             "access": "Edit"
         }
     ],
+    "starCount": "4",
+
     "concepts": [  
         {
             "uuid": "0010c6dffd0f-c2cc-11de-8d13-0010c6dffd0f",
@@ -106,8 +107,7 @@ URL | Description | Response Code
             "uuid": "0010c6dffd0f-c2cc-11de-8d13-0010c6dffd0f",
             "url" : "/rest/v1/concept?source={uid}/0010c6dffd0f-c2cc-11de-8d13-0010c6dffd0f"
         }
-    ],
-    "starCount": "4"
+    ]
 }
 ```
 
