@@ -13,7 +13,6 @@ display           # Preferred display name based on current locale
 displayLocale     # Locale of the display name
 retired
 properties
-links
 auditInfo
 resourceVersion
 
