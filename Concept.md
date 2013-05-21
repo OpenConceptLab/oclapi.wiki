@@ -26,11 +26,10 @@ properties
     numeric_low_critical
     numeric_low_normal
     units
-links
 auditInfo
 resourceVersion
 
-conceptId
+conceptId        # is this needed (?)
 source
 names
 descriptions
