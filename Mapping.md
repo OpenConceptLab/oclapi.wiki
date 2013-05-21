@@ -1,6 +1,6 @@
 ### Overview
 
-The API exposes a representation of a `mapping` resource to show a relationship between 2 concepts. Mapping is essentially a link between tow existing concepts eg  conceptA and conceptB. This relationship has various characteristics like the maptype that are exposed by the API. Mapping API resource aids in accessing the Mapping resource (which are both direct and reverse mappings for a concept)
+The API exposes a representation of a `mapping` resource to represent a relationship between 2 concepts. The relationship type is defined by the `mapType` attribute. Relationships are uni-directional from `conceptA` to `conceptB`, even if the inverse mapping is equivalent. `conceptA` must be a concept within an OCL source. `conceptB` may refer to an external code.
 
 **URI:** `/rest/v1/mapping`
 
@@ -9,15 +9,16 @@ The API exposes a representation of a `mapping` resource to show a relationship 
 ```
 uuid
 url
-conceptA      # ref which includes {uuid/display/links}
-conceptB      # ref which includes {uuid/display/links}
-mapType       # ref
+display         # SNOMED: 12345677
+displayLocale   # en
 retired
-links
 properties
 auditInfo
 resourceVersion
 
+conceptA      # ref which includes {uuid/display/links}
+conceptB      # ref which includes {uuid/display/links}
+mapType       # ref
 ```
 
 ### Representations
@@ -44,55 +45,32 @@ URL | Description | Response Code
 
 ```
 {
-    "mapping": [
-        {
-            "uuid": "133983ABBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
-            "url": "http://www.openconceptlab.org/api/rest/v1/mapping/133983ABBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
-            "conceptA": [
-                     {
-                        "uuid": "58a5bab8-3a03-3bad-bc8d-336d0e80b656",
-                        "display": "AMPATH: 120",
-                        "links": "/rest/v1/concept/58a5bab8-3a03-3bad-bc8d-336d0e80b656&source={sourceUuid}"
-                    }
-                ],
-            "conceptB": [
-                     {
-                        "uuid": "58a5bab8-3bad-3bad-3bad-336d0e80b656",
-                        "display": "PIH: 120",
-                        "links": "/rest/v1/concept/58a5bab8-3a03-3bad-bc8d-336d0e80b656&source={sourceUuid}"
-                    }
-                ],
-            "mapType": [
-                     {
-                         "uuid": "35543629-7d8c-11e1-909d-c80aa9edcf4e",
-                         "display": "SAME-AS",                    
-                          "links": "/rest/v1/maptype/35543629-7d8c-11e1-909d-c80aa9edcf4e"
-                     }
-             ],
-            "retired" : "false",
-            "links": [
-                     {
-                          "uri":"/rest/v1/mapping/133983ABBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
-                          "rel":"self"
-                     },
-                     {
-                          "uri":"/rest/v1/mapping/133983ABBBBBBBBBBBBBBBBBBBBBBBBBBBBB?v=full",
-                          "rel":"full"
-                     }
-                ],
-            "properties" : [],
-            "auditInfo" :  [
-                    {
-                           "creator": "admin",
-                           "dateCreated": "2005-02-17T00:00:00.000+0300",
-                           "changedBy": null,
-                           "dateChanged": null
-                    }
-             ],
-            "resourceVersion": "1.0"
-            },
-        ]
-   }        
+    "__type__": "OclMapping",
+
+    "uuid": "133983ABBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "url": "http://www.openconceptlab.org/api/rest/v1/mapping/133983ABBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "display": "PIH: 120",
+    "displayLocale": "en",
+    "retired": false,
+    "properties": {},
+    "auditInfo": {
+        "creator": "admin",
+        "dateCreated": "2005-02-17T00:00:00.000+0300",
+        "changedBy": null,
+        "dateChanged": null
+    },
+    "resourceVersion": "1.0",
+
+    "conceptA": {
+        "source": "AMPATH",
+        "id": "120"
+    },
+    "conceptB": {
+        "source": "PIH",
+        "id": "120"
+    },
+    "mapType": "SAME AS"
+} 
 ```
 
 ### Normalization across Sources
