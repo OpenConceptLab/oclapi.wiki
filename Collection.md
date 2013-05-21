@@ -13,7 +13,6 @@ display
 displayLocale
 retired
 properties
-links
 auditInfo
 resourceVersion
 
