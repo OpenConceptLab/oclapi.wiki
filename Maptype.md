@@ -10,20 +10,14 @@ uuid
 url
 display
 displayLocale
-names            # Synonyms, abbreviations, etc.
-descriptions
-sources           # Indicates sources in which mapType is used
 retired
-isHidden
 properties
-links
 auditInfo
-    creator       # username
-    dateCreated   # datetime
-    changedBy     # username
-    dateChanged   # datetime
 resourceVersion
 
+names            # Synonyms, abbreviations, etc.
+descriptions
+sources          # Indicates sources in which mapType is used
 ```
 
 ### Representations
@@ -46,56 +40,43 @@ URL | Description | Response Code
 ### Output Samples
 ```
 {
-   "maptype": [
-        {
-            "uuid": "35543629-7d8c-11e1-909d-c80aa9edcf4e",
-            "url" : "http://www.openconceptlab.org/api/rest/v1/maptype/35543629-7d8c-11e1-909d-c80aa9edcf4e"
-            "display": "SAME-AS",
-            "displayLocale": "en",
-            "names": [
-                  { "name": "SAME-AS",
-                    "locale": "en",
-                    "preferred": "True"
-                  }
-             ],
-            "descriptions": [
-                    { "description": "equal to ",
-                      "locale" "en",
-                      "preferred": "True"
-                    }
-             ],
-            "sources": [
-                 { "uuid" : "{uuid}",
-                   "name" : "ciel" ,
-                   "link" : "rest/v1/source/{cieluuid}"
-                 }, 
-                 { "uuid" : "{uuid}",
-                   "name" : "pih" ,
-                   "link" : "rest/v1/source/{pihuuid}"
-                 }
-             ],
-            "retired": false,
-            "isHidden": false,
-            "properties" : [],
-            "links": [
-                {
-                    "uri": "/rest/v1/maptype/35543629-7d8c-11e1-909d-c80aa9edcf4e",
-                    "rel": "self"
-                }
-            ],
-            "auditInfo": [
-                {
-                    "creator": "admin",
-                    "dateCreated": "2005-02-17T00:00:00.000+0300",
-                    "changedBy": null,
-                    "dateChanged": null
-                }
-           ],
-            "resourceVersion": "1.9"
-        }
-   ]
-}
+    "__type__": "OclMapType",
 
+    "uuid": "35543629-7d8c-11e1-909d-c80aa9edcf4e",
+    "url": "/rest/v1/maptype/35543629-7d8c-11e1-909d-c80aa9edcf4e",
+    "display": "SAME AS",
+    "displayLocale": "en",
+    "retired": "false",
+    "properties": {
+    	"omrsVersion": "1.9"
+    },
+    "auditInfo": {
+        "creator": "admin",
+        "dateCreated": "2005-02-17T00:00:00.000+0300",
+        "changedBy": null,
+        "dateChanged": null
+    },
+    "resourceVersion": "1.9",
+
+    "names": [
+        {
+            "name": "SAME AS",
+            "locale": "en",
+            "preferred": true
+        }
+    ],
+    "descriptions": [
+        {
+            "description": "equal to",
+            "locale": "en",
+            "preferred": true
+        }
+    ],
+    "sources": [
+    	"ciel",
+    	"pih"
+    ]
+}
 ```
 
 ### Normalization across sources
