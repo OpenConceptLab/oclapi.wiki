@@ -89,16 +89,6 @@ URL | Description | Response Code
         "units": "",
         "precise": false
     },
-    "links": [
-        {
-            "uri":"/rest/v1/concept/5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-            "rel":"self"
-        },
-        {
-            "uri":"/rest/v1/concept/5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA?v=full",
-            "rel":"full"
-        }
-    ],
     "auditInfo": {
         "creator": "admin",
         "dateCreated": "2005-02-17T00:00:00.000+0300",
