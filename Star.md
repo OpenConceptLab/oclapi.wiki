@@ -24,12 +24,16 @@ To remove a star for a user: <br>
 ```
 uuid
 url
+display            # e.g. "Star: Collection: Rapid SMS Default"
+displayLocale
+retired
+properties  
+auditInfo
+resourceVersion
+
+resource           # ref of starred resource
 username
 dateStarred
-resource # can be concept/collection or source .. that was starred by user. Return ref {type/url}
-properties        
-links
-resourceVersion
 ```
 
 ### Representations
@@ -60,30 +64,25 @@ A sample GET request
 
 ```
 {
- "starCount": "4", #Star count
-     {
-         "uuid" : "bwhefw82-ur2usdmf-ndefwee",
-         "url" : "http://www.openconceptlab.org/api/rest/v1/star/bwhefw82-ur2usdmf-ndefwee",
-         "username": "judy",
-         "dateStarred": "2011-04-14T16:00:49Z",
-         "resource": [
-               { 
-                  "type" : "collection",
-                  "display" : "Rapid SMS default",
-                  "url" : "http://www.openconceptlab.org/api/rest/v1/collection/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
-               }
-         ],
-         "properties":  [],
-         "links": [
-                     {
-                               "uri": "http://www.openconceptlab.org/api/rest/v1/star/bwhefw82-ur2usdmf-ndefwee",
-                               "rel": "self"
-                     }
-           ],                
-          "resourceVersion": "0.9"
-     }
-}
+    "__type__": "OclStar",
 
+    "uuid" : "bwhefw82-ur2usdmf-ndefwee",
+    "url" : "/rest/v1/star/bwhefw82-ur2usdmf-ndefwee",
+    "display": "Star: Collection: Rapid SMS Default",
+    "displayLocale": "en",
+    "retired": false,
+    "properties": {},
+    "auditInfo": {},
+    "resourceVersion": "0.9",
+
+    "resource": { 
+        "type" : "collection",
+        "display" : "Rapid SMS Default",
+        "url" : "/rest/v1/collection/8d492ee0-c2cc-11de-8d13-0010c6dffd0f"
+    },
+    "username": "judy",
+    "dateStarred": "2011-04-14T16:00:49Z"
+}
 ```
 
 Sample ` POST /rest/v1/star/jdoe?concept=12345 ` <br>
