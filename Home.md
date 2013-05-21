@@ -54,8 +54,14 @@ GET /rest/v1/source/?sortAsc={property1}
 ```
 
 
+## Filters
+Results may be filtered by most fields using the {field_name}={filter_value} parameter. Read the documentation for each resource for information about which field-level filters are supported.
 
-## Representation and Partial Reponses
+Results may also be filtered by certain common metadata, including:
+* updatedSince
+
+
+## Representation and Fields Lists
 The default representation of a resource is returned when fetching a single object. Web service calls that result in a list of objects use the "reference" representation. Full and custom representations are also supported. Use the `fields` parameter to 
 * **Reference** - Returns a limited amount of information for an object, which must include at minimum the uuid, display name, and url. Specific resources may return additional fields. Set `fields=ref` to explicitly request this representation.
 ```
