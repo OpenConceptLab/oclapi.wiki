@@ -14,31 +14,24 @@ Example uses:
 ### Core Properties
 
 ``` 
-id               # (optional) unique short-code for referencing the source
 uuid
-url              # e.g."rest/v1/source/{id}"
-names
-descriptions
-abbreviation
-type             # e.g. dictionary, reference, etc.
+url
+display
+displayLocale
 retired
-owner
-     display
-     contactName
-     contactEmail
-isEditable       # not sure if this is required if we are using the API for internal OCL work, but if other users are sending requests to modify the source who is allowed to edit or not. eg SNOMED should not be editable
-star 
-comments
 properties
-    versionStatus # whether it is the source used in production or test
-links
 auditInfo
-    creator       # username
-    dateCreated   # datetime
-    changedBy     # username
-    dateChanged   # datetime
-    dateReleased  # datetime
-resourceVersion   # users may keep updating and changing their versions but OCL will track the specific user versions with an internal versioning number
+resourceVersion
+
+shortCode           # ciel
+shortName           # CIEL
+fullName            # Columbia University International eHealth Laboratory
+type                # interface, reference, indicator registry, etc.
+descriptions
+owner
+publicAccess        # View/Edit
+sharedUsers
+starCount
 ```
 
 ### Representations
@@ -75,74 +68,36 @@ URL | Description | Response Code
 ### OUTPUT SAMPLES
 
 ```
-                "source": {
-                    "id": 49747,
-                    "uuid" : "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
-                    "sourceId": 1158,
-                    "url" : "http://www.openconceptlab.org/api/rest/v1/source/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
-                "names": [
-                     { "name": "Test",
-                       "locale": "en",
-                       "preferred": "True"
-                     }
-                 ],
-                 "descriptions": [
-                     { "description": "Acquired during patient encounter",
-                       "locale" "en",
-                       "preferred": "True"
-                     }
-                 ],                    
-                "abbreviation": "CIEL",
-                "type": "dictionary",   
-                "users": [
-                        {
-                            "username": "judy" 
-                        }
-                    ],
-                "retired" : "true",
-                "owner": [
-                        {
-                            "display": "Columbia University International eHealth Laboratory" ,
-                            "contactName": "Judy",  
-                            "contactEmail": "judy@indiana.edu"                            
-                        }
-                    ],
-                 "isEditable": false, #not sure if this is required if we are using the API for internal OCL work, but if other users are sending requests to modify the source who is allowed to edit or not. eg SNOMED should not be editable
-                 "star" : [
-			{
-				"starCount": "4",
-				"username": "judy1",
-				"username": "judy2",
-				"username": "judy3",
-				"username": "judy4",
-			}
-		   ],
-                  "comments" : [
-                        { 
-                                "username" : "john",
-                                "comment" : "this is the best source i have ever seen"
-                        }
-                   ],
-                  "properties": [
-                        {
-                           "versionStatus": "production"
-                        }
-                   ],
-                  "links": [
-                     {
-                               "uri": "/rest/v1/source/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
-                               "rel": "self"
-                     }
-                    ],                
-                   "auditInfo": {
-                               "creator": "admin",
-                               "dateCreated": "2005-02-17T00:00:00.000+0300",
-                               "changedBy": null,
-                               "dateChanged": null,
-                               "dateReleased": null
-                     },
-                   "resourceVersion": "0.9"
-                }
+{
+    "__type__": "OclSource",
+
+    "uuid" : "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+    "url" : "http://www.openconceptlab.org/api/rest/v1/source/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+    "display": "CIEL",
+    "displayLocale": "en",
+    "retired" : "true",
+    "properties": {
+        "versionStatus": "production"
+    },
+    "auditInfo": {
+        "creator": "admin",
+        "dateCreated": "2005-02-17T00:00:00.000+0300",
+        "changedBy": null,
+        "dateChanged": null,
+        "dateReleased": null
+    },
+    "resourceVersion": "0.9",
+
+    "shortCode": "ciel",
+    "shortName": "CIEL",
+    "fullName": "Columbia University International eHealth Laboratory",
+    "type": "dictionary",
+    "descriptions": {},
+    "owner": "paynejd",
+    "publicAccess": "View",
+    "sharedUsers": [],
+    "starCount": "4"
+}
 ```
 
 ### Issues
