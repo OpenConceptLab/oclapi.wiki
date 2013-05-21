@@ -24,14 +24,14 @@ auditInfo
 resourceVersion
 
 shortCode           # ciel
-shortName           # CIEL
-fullName            # Columbia University International eHealth Laboratory
+
+names               # e.g. "CIEL", "Columbia University International eHealth Laboratory"
+descriptions        # All descriptions for different locales
 type                # interface, reference, indicator registry, etc.
-descriptions
-owner
-publicAccess        # View/Edit
-sharedUsers
-starCount
+owner               # Username of the source owner
+publicAccess        # "View", "Edit", "None"
+sharedUsers         # List of usernames and access types
+starCount           # Count of stars for this source
 ```
 
 ### Representations
@@ -89,10 +89,21 @@ URL | Description | Response Code
     "resourceVersion": "0.9",
 
     "shortCode": "ciel",
-    "shortName": "CIEL",
-    "fullName": "Columbia University International eHealth Laboratory",
-    "type": "dictionary",
+    "names": [
+        {
+            "name": "CIEL",
+            "locale": "en",
+            "type": "Short-Name",
+            "preferred": true
+        },
+        {
+            "name": "Columbia University International eHealth Laboratory",
+            "locale": "en",
+            "type": "Full-Name"
+        }
+    ],
     "descriptions": {},
+    "type": "dictionary",
     "owner": "paynejd",
     "publicAccess": "View",
     "sharedUsers": [],
