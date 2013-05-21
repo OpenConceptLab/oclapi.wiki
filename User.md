@@ -13,37 +13,28 @@ Roles - owner, subscriber, Anonymous (eg for a quick search)
 uuid
 url
 display
+displayLocale
+retired
+properties
+auditInfo
+resourceVersion
+
 username
-password
-person    
-  +gender
-  +firstName
-  +lastName
-  +age
-  +birthdate
-  +email
-  +phone
-  +address
+firstName
+lastName
+organization
+location
+email
+
 roles
   +uuid
   +display
   +name
   +description
   +privileges
-retired
 starCount
-comments/annotations
 collections
 sources
-properties
-links
-auditInfo
-   creator      #username
-   dateCreated  #datetime e.g. 2011-11-16T14:26:15Z
-   changedBy    #username
-   dateChanged  #datetime e.g. 2011-11-16T14:26:15Z
-resourceVersion
-
 ```
 
 ### Representations
@@ -63,74 +54,48 @@ URL | Description | Response Code
 
 ### Output Samples
 ```
-{
-  "user": [
-    { 
-      "uuid" : "8d94f280-c2cc-11de-8d13-0010c6dffd0f",
-      "url" : "http://www.openconceptlab.org/api/rest/user/8d94f280-c2cc-11de-8d13-0010c6dffd0f",
-      "display" : "jgichoya",
-      "username": "jgichoya",    
-      "person": [
-                "uuid": "15b9f947-82ff-11e2-96ef-f0def12f7061",
-                "firstName": "Judy",
-                "lastName": "Wawira",
-                "gender": "M",
-                "age": null,
-                "birthdate": null,
-                "phone": "12323233",
-                "email": "me@me.com",
-                "address": "p.O.Box 123",
-        ],
-       "roles": [
-                  {
-                    "uuid": "8d94f280-c2cc-11de-8d13-0010c6dffd0f",
-                    "display": "Owner",
-                    "name": "Owner",
-                    "description": "All users with the 'Owner' role will appear in collection userIds ",
-                    "retired": false,
-                    "privileges": [],
-                  }
-            ],
-      "retired" : "FALSE",
-      "starCount" : [
-            "collections" : "23",
-            "concepts" : "3" ,
-            "sources" : "5"
-       ],
-      "comments" : { 
-          [   
-             {
-                 "uuid" : "8d94f852-c2cc-11de-8d13-0010c6dffd0f",
-                 "display" : " this is not good" ,
-                 "url" : "/rest/v1/comment?user=8d94f852-c2cc-11de-8d13-0010c6dffd0f&source={uid}"
-             },
-                 "uuid" : "8d94f852-c2cc-11de-8d13-8d94f852",
-                 "display" : " this is better" ,
-                 "url" : "/rest/v1/comment?user=8d94f852-c2cc-11de-8d13-8d94f852&collection={uid}"
-             }
-         ]
-       },
-      "collections": [],
-      "sources": [],
-      "properties": [],
-      "links": [
-                     {
-                               "uri": "/rest/v1/user/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
-                               "rel": "self"
-                     }
-                 ],
-      "auditInfo": {
-                     "creator": "admin",
-                     "dateCreated": "2005-02-17T00:00:00.000+0300",
-                     "changedBy": null,
-                     "dateChanged": null
-                 },
-      "resourceVersion": "0.9"
-     }
+{ 
+    "__type__": "OclUser",
 
-   ]
+    "uuid" : "8d94f280-c2cc-11de-8d13-0010c6dffd0f",
+    "url" : "http://www.openconceptlab.org/api/rest/user/8d94f280-c2cc-11de-8d13-0010c6dffd0f",
+    "display" : "jgichoya",
+    "dipslayLocale": "en",
+    "retired" : false,
+    "properties": [],
+    "auditInfo": {
+        "creator": "admin",
+        "dateCreated": "2005-02-17T00:00:00.000+0300",
+        "changedBy": null,
+        "dateChanged": null
+    },
+    "resourceVersion": "0.9",
+
+    "username": "jgichoya",
+    "firstName": "Judy",
+    "lastName": "Wawira",
+    "organization": "AMPATH",
+    "location": "Kenya",
+    "email": "me@me.com",
+
+    "roles": [
+        {
+            "uuid": "8d94f280-c2cc-11de-8d13-0010c6dffd0f",
+            "display": "Owner",
+            "name": "Owner",
+            "description": "All users with the 'Owner' role will appear in collection userIds ",
+            "retired": false,
+            "privileges": []
+        }
+    ],
+    "starCount" : {
+        "collections" : "23",
+        "concepts" : "3" ,
+        "sources" : "5"
+    },
+    "collections": [],
+    "sources": []
 }
-
 ```
 
 ### Questions/ issues
