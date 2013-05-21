@@ -1,8 +1,5 @@
 The Open Concept Lab API is an open definition for searching concepts and sharing and updating data dictionaries. A cloud-based instance will be available at <http://www.openconceptlab.org>. This is the Technical Documentation for the API. 
 
-## Previous Versions
-* [February 2013 - First API draft](https://github.com/OpenConceptLab/oclweb/wiki/API-Documentation)
-
 ## Implementation Notes
 * All dates should follow ISO 8601 and be in UTC. Ex: `2011-11-16T14:26:15Z`
 * All field/properties should follow the `camelCasing` convention
@@ -28,6 +25,9 @@ The API exposes the following resources:
 Postponed resources:
 * `/rest/v1/comment` - Comments on a concept or collection
 * `/rest/v1/resource` - Access to resources in the repository, such as a dashboard, report, pdf, etc.
+
+A catalog of the available resources is available here:
+* `/rest/v1/catalog`
 
 ## Pagination and Limiting the Number of Returned Results
 Which results are returned can be controlled using the `count` and `startIndex` parameters as follows:
@@ -61,8 +61,10 @@ Results may also be filtered by certain common metadata, including:
 * updatedSince
 
 
-## Representation and Fields Lists
-The default representation of a resource is returned when fetching a single object. Web service calls that result in a list of objects use the "reference" representation. Full and custom representations are also supported. Use the `fields` parameter to 
+## Resource Representation and Fields Lists
+
+The `default` representation of a resource is returned when fetching a single object. Web service calls that result in a list of objects use the `reference` representation. `full` and `custom` representations are also supported. Use the `fields` parameter to provide a custom field list.
+
 * **Reference** - Returns a limited amount of information for an object, which must include at minimum the uuid, display name, and url. Specific resources may return additional fields. Set `fields=ref` to explicitly request this representation.
 ```
 GET /rest/v1/source/12345?fields=ref
@@ -79,6 +81,13 @@ GET /rest/v1/source/12345?fields=*
 ```
 GET /rest/v1/source/12345?fields=id,name,type
 ```
+
+When a resource is referenced inside another returned object, the `reference` representation is used, unless the resource's name is guaranteed unique and is the primary means of identification. Currently, the following resources can be referred to using the UUID or the text-based code: 
+
+* `source` - e.g. "snomed" instead of "ud7890d-3948cd9e-f938"
+* `class` - e.g. "Diagnosis"
+* `datatype` - e.g. "Integer"
+* `maptype` - e.g. "same as"
 
 
 ## Common Attributes
@@ -112,6 +121,7 @@ Success differ from errors in that their body may not be a simple response objec
 * `GET`, `PUT`, `DELETE` returns `200 OK` on success
 * `POST` returns `201 Created` on success
 
+
 ### Error
 
 Error responses are simply returning standard [HTTP error codes](http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html) along with some additional information:
@@ -132,10 +142,8 @@ message: 'Resource not found'
 ```
 
 
-
 ## Response Formats
-All API support JSON and XML, although specific resources may support additional formats. JSON is used unless an alternative format is specified in the header.
-
+All API support JSON, although specific resources may support additional formats. JSON is used unless an alternative format is specified in the header. An error occurs if an unsupported format is requested.
 
 
 ## Versioning
@@ -147,6 +155,10 @@ API documentation revisions will be assigned a unique version number in the form
 * **MAJOR** version numbers are incremented when new functionality is introduced which is semantically incompatible with previous versions.
 
 All prior versions still supported by the code should be exposed by its own URL.
+
+
+## Previous Versions
+* [February 2013 - First API draft](https://github.com/OpenConceptLab/oclweb/wiki/API-Documentation)
 
 
 ## Reference Material
