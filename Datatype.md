@@ -10,20 +10,15 @@ The API exposes a representation of a  `datatype` resource that describes concep
 uuid
 url
 display          # Preferred display name based on current locale
-displayLocale
-names            # All names, synonyms for different locales
-descriptions     # All description for different locales
-sources          # Indicates sources in which datatype is used
+displayLocale    # Locale of the display name
 retired
 properties
-links
 auditInfo
-    creator       # username
-    dateCreated   # datetime
-    changedBy     # username
-    dateChanged   # datetime
 resourceVersion
 
+names             # All names/synonyms for different locales
+descriptions      # All descriptions for different locales
+sources           # Indicates the sources in which the class is used
 ```
 
 ### Representations
@@ -48,193 +43,57 @@ URL | Description | Response Code
 
 ### Output Samples
 
-Example of a generic call ` /rest/v1/datatype ` (from the CIEL dictionary)
 ```
 {
-    "results": [
+    "__type__": "OclDataType",
+
+    "uuid": "8d4a4488-c2cc-11de-8d13-0010c6dffd0f",
+    "url": "/rest/v1/datatype/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+    "display": "Numeric",
+    "displayLocale" : "en" ,
+    "retired": false,
+    "properties": {
+        "hl7Abbreviation": "NM",
+        "openmrsResourceVersion": "1.8"
+    },
+    "links": [
         {
-            "uuid": "8d4a4488-c2cc-11de-8d13-0010c6dffd0f",
-            "display": "Numeric",
-            "links": [
-                {
-                    "uri": "/rest/v1/datatype/8d4a4488-c2cc-11de-8d13-0010c6dffd0f",  #do we return the url with the source /rest/v1/datatype?source1234/8d4a4488-c2cc-11de-8d13-0010c6dffd0f}
-                    "rel": "self"
-                }
-            ]
-        },
-        {
-            "uuid": "8d4a48b6-c2cc-11de-8d13-0010c6dffd0f",
-            "display": "Coded",
-            "links": [
-                {
-                    "uri": "/rest/v1/datatype/8d4a48b6-c2cc-11de-8d13-0010c6dffd0f",
-                    "rel": "self"
-                }
-            ]
-        },
-        {
-            "uuid": "8d4a4ab4-c2cc-11de-8d13-0010c6dffd0f",
-            "display": "Text",
-            "links": [
-                {
-                    "uri": "/rest/v1/datatype/8d4a4ab4-c2cc-11de-8d13-0010c6dffd0f",
-                    "rel": "self"
-                }
-            ]
-        },
-        {
-            "uuid": "8d4a4c94-c2cc-11de-8d13-0010c6dffd0f",
-            "display": "N/A",
-            "links": [
-                {
-                    "uri": "/rest/v1/datatype/8d4a4c94-c2cc-11de-8d13-0010c6dffd0f",
-                    "rel": "self"
-                }
-            ]
-        },
-        {
-            "uuid": "8d4a4e74-c2cc-11de-8d13-0010c6dffd0f",
-            "display": "Document",
-            "links": [
-                {
-                    "uri": "/rest/v1/datatype/8d4a4e74-c2cc-11de-8d13-0010c6dffd0f",
-                    "rel": "self"
-                }
-            ]
-        },
-        {
-            "uuid": "8d4a505e-c2cc-11de-8d13-0010c6dffd0f",
-            "display": "Date",
-            "links": [
-                {
-                    "uri": "/rest/v1/datatype/8d4a505e-c2cc-11de-8d13-0010c6dffd0f",
-                    "rel": "self"
-                }
-            ]
-        },
-        {
-            "uuid": "8d4a591e-c2cc-11de-8d13-0010c6dffd0f",
-            "display": "Time",
-            "links": [
-                {
-                    "uri": "/rest/v1/datatype/8d4a591e-c2cc-11de-8d13-0010c6dffd0f",
-                    "rel": "self"
-                }
-            ]
-        },
-        {
-            "uuid": "8d4a5af4-c2cc-11de-8d13-0010c6dffd0f",
-            "display": "Datetime",
-            "links": [
-                {
-                    "uri": "rest/v1/datatype/8d4a5af4-c2cc-11de-8d13-0010c6dffd0f",
-                    "rel": "self"
-                }
-            ]
-        },
-        {
-            "uuid": "8d4a5cca-c2cc-11de-8d13-0010c6dffd0f",
-            "display": "Boolean",
-            "links": [
-                {
-                    "uri": "/rest/v1/datatype/8d4a5cca-c2cc-11de-8d13-0010c6dffd0f",
-                    "rel": "self"
-                }
-            ]
-        },
-        {
-            "uuid": "8d4a5e96-c2cc-11de-8d13-0010c6dffd0f",
-            "display": "Rule",
-            "links": [
-                {
-                    "uri": "/rest/v1/datatype/8d4a5e96-c2cc-11de-8d13-0010c6dffd0f",
-                    "rel": "self"
-                }
-            ]
-        },
-        {
-            "uuid": "8d4a606c-c2cc-11de-8d13-0010c6dffd0f",
-            "display": "Structured Numeric",
-            "links": [
-                {
-                    "uri": "/rest/v1/datatype/8d4a606c-c2cc-11de-8d13-0010c6dffd0f",
-                    "rel": "self"
-                }
-            ]
-        },
-        {
-            "uuid": "8d4a6242-c2cc-11de-8d13-0010c6dffd0f",
-            "display": "Complex",
-            "links": [
-                {
-                    "uri": "/rest/v1/datatype/8d4a6242-c2cc-11de-8d13-0010c6dffd0f",
-                    "rel": "self"
-                }
-            ]
+            "uri": "http://www.openconceptlab.org/api/rest/v1/datatype/8d4a4488-c2cc-11de-8d13-0010c6dffd0f",
+            "rel": "self"
         }
+    ],
+    "auditInfo": {
+        "creator": "admin",
+        "dateCreated": "2005-02-17T00:00:00.000+0300",
+        "changedBy": null,
+        "dateChanged": null
+    },
+    "resourceVersion": "1.2",
+
+    "names": [   
+        { 
+            "name": "Numeric",
+            "locale": "en",
+            "preferred": "True"
+        },
+        {
+            "name": "NM",
+            "locale": "en",
+            "preferred": "False"
+        }
+    ],
+    "descriptions": [
+        { 
+            "description": "Numeric value, including integer or float (e.g., creatinine, weight)",
+            "locale": "en",
+            "preferred": "True"
+        }
+    ],
+    "sources": [
+        "pih",
+        "ciel"
     ]
 }
-
-```
-
-Example of a full datatype JSON representation
-
-```
-"datatype": [
-        {
-            "uuid": "8d4a4488-c2cc-11de-8d13-0010c6dffd0f",
-            "url": "http://www.openconceptlab.org/api/rest/v1/datatype/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
-            "display": "Numeric",
-            "displayLocale" : "en" ,
-            "names": [   
-                  { "name": "Numeric",
-                    "locale": "en",
-                    "preferred": "True"
-                  },
-                  {
-                     "name": "NM",
-                     "locale": "en",
-                     "preferred": "False"
-                  }
-             ],
-            "descriptions": [
-                  { "description": "Numeric value, including integer or float (e.g., creatinine, weight)",
-                    "locale" "en",
-                    "preferred": "True"
-                  }
-             ],
-            "sources": [
-                  { "uuid" : "{uuid}",
-                    "name" : "ciel" ,
-                    "link" : "rest/v1/source/{cieluuid}"
-                  }, 
-                 { "uuid" : "{uuid}",
-                   "name" : "pih" ,
-                   "link" : "rest/v1/source/{pihuuid}"
-                 }
-            ],           
-            "retired": false,
-            "properties": [
-                  "hl7Abbreviation": "NM",
-                  "openmrsResourceVersion": "1.8"
-             ],
-            "links": [
-                {
-                    "uri": "http://www.openconceptlab.org/api/rest/v1/datatype/8d4a4488-c2cc-11de-8d13-0010c6dffd0f",
-                    "rel": "self"
-                }
-            ],
-            "auditInfo": [
-                {
-                    "creator": "admin",
-                    "dateCreated": "2005-02-17T00:00:00.000+0300",
-                    "changedBy": null,
-                    "dateChanged": null
-                }
-             ],
-            "resourceVersion": "1.2"
-        }
-]
 ```
 
 ### Normalization across Sources
@@ -242,7 +101,6 @@ Example of a full datatype JSON representation
 Datatypes are used at very granular level on concepts as properties. Data types are best represented by reviewing the HL7 data types summarized below 
 
 ```
-
 Alphanumeric	  
     ST	 String
     TX	 Text data
