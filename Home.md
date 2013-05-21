@@ -81,6 +81,19 @@ GET /rest/v1/source/12345?fields=id,name,type
 ```
 
 
+## Common Attributes
+
+All resources have the following attributes:
+
+* `uuid` - Universally unique identifier for the resource
+* `url` - RESTful URL to the resource
+* `display` - Preferred display name based on current locale (default 'en')
+* `displayLocale` - Locale of the display name
+* `retired` - Retired status of the resource (true/false)
+* `properties` - Optional dictionary of additional resource properties
+* `auditInfo` - Audit info of the resource, including `creator`, `dateCreated`, `changedBy`, and `dateChanged`
+* `resourceVersion` - Version of the OCL data model with which the returned resource corresponds
+
 
 ## Response Codes
 ###HTTP Status Codes
