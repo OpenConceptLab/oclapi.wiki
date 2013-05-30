@@ -32,9 +32,19 @@ resourceVersion
 conceptId        # is this needed (?)
 source
 names
+    uuid
+    name
+    locale
+    preferred         # true/false - only one per locale
+    nameType          # e.g. fully specified
 descriptions
-conceptDataType
-conceptClass
+    uuid
+    description
+    locale
+    preferred         # true/false - only one per locale
+    descriptionType
+datatype
+classtype
 answers
 questions
 isSet
