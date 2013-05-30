@@ -31,7 +31,7 @@ shortCode           # e.g. ciel
 
 names               # e.g. "CIEL", "Columbia University International eHealth Laboratory"
 descriptions        # All descriptions for different locales
-type                # interface, reference, indicator registry, etc.
+sourceType          # interface, reference, indicator registry, etc.
 owner               # Username of the source owner
 publicAccess        # "View", "Edit", "None"
 sharedUsers         # List of usernames and access types
@@ -41,7 +41,7 @@ starCount           # Count of stars for this source
 ### Representations
 GET ref | GET Default | GET full | POST create | POST update
 --- | --- | --- | --- | --- |
-id <br> uuid <br> sourceId <br> url | id <br> uuid <br> sourceId <br> url <br> names  <br> descriptions <br>  abbreviation <br> type <br>  users <br>  retired <br> owner <br> isEditable <br> star <br> comments  <br> properties <br> links <br> resourceVersion | id <br> uuid <br> sourceId <br> url <br> names  <br> descriptions <br>  abbreviation <br> type <br>  users <br>  retired <br> owner <br> isEditable <br> star <br> comments  <br> properties <br> links <br> auditInfo <br> resourceVersion  | name <br> description <br> type | name <br> description <br> type
+id <br> uuid <br> sourceId <br> url | id <br> uuid <br> sourceId <br> url <br> names  <br> descriptions <br>  abbreviation <br> sourceType <br>  users <br>  retired <br> owner <br> isEditable <br> star <br> comments  <br> properties <br> links <br> resourceVersion | id <br> uuid <br> sourceId <br> url <br> names  <br> descriptions <br>  abbreviation <br> sourceType <br>  users <br>  retired <br> owner <br> isEditable <br> star <br> comments  <br> properties <br> links <br> auditInfo <br> resourceVersion  | name <br> description <br> sourceType | name <br> description <br> sourceType
 
 ### URIs 
 URL | Description | Response Code
@@ -59,8 +59,8 @@ URL | Description | Response Code
 **FILTER** : One can filter the results returned by passing in the following parameters:
 
 * **Type of source** e.g. <br> 
-` GET /rest/v1/source/?type=dictionary`<br>
-` GET /rest/v1/source/?type=reference`
+` GET /rest/v1/source/?sourceType=dictionary`<br>
+` GET /rest/v1/source/?sourceType=reference`
 
 * `activeStatus` : In cases of retired sources then you may want to display these sources by passing a FALSE value to the activestatus parameter as shown <br>
 ` GET /rest/v1/source/?activeStatus="false" `
@@ -97,17 +97,17 @@ URL | Description | Response Code
         {
             "name": "CIEL",
             "locale": "en",
-            "type": "Short-Name",
+            "nameType": "Short-Name",
             "preferred": true
         },
         {
             "name": "Columbia University International eHealth Laboratory",
             "locale": "en",
-            "type": "Full-Name"
+            "nameType": "Full-Name"
         }
     ],
     "descriptions": {},
-    "type": "dictionary",
+    "sourceType": "dictionary",
     "owner": "paynejd",
     "publicAccess": "View",
     "sharedUsers": [],
