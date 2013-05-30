@@ -1,15 +1,19 @@
 ### Overview
 
-The API exposes a representation of a `source` which can be a concept dictionary, reference terminologies, or indicator registry. Custom, user-generated dictionaries may also be supported. OCL aggregates several concept sources e.g from several OpenMRS (OMRS) implementations and several reference terminologies (like LOINC, ICD-10, SNOMED-CT). All these sources are local to the OCL server whereby OCL hosts OpenMRS dictionaries, additional custom dictionaries created by users, and reference terminologies such as SNOMED and ICD-10. Each of these are referred to as **source objects** and below is a proposed JSON representation. For reference terminologies, they are owned by specific persons/organisations that are not necessarily users and can be referred to as an authority. OCL will track the metadata of the various sources eg. when they change with internal versioning.
+The API exposes a representation of a `source` which can be a concept dictionary (e.g. CIEL, AMPATH, PIH), reference terminology or codeset (e.g. SNOMED CT, ICD-10), or indicator registry (e.g. WHO Indicator Registry). Custom, user-generated dictionaries may also be supported. OCL aggregates several concept sources e.g from several OpenMRS (OMRS) implementations and several reference terminologies. Each of these are the source of concepts within OCL. For reference terminologies, they are owned by specific persons/organisations that are not necessarily users and can be referred to as an authority. OCL may track the metadata of the various sources with internal versioning.
 
 For convenience and easy identification, sources may be referenced using a unique short-code (e.g. "loinc", "snomed", "icd10who") or the full UUID.
+
+A `source` is read-only if its concepts are maintained externally to Open Concept Lab, such as CIEL or ICD-10. For a read-only source, only its metadata (e.g. description, owner, etc.) may be edited on OCL by a user with sufficient privileges. A writeable source is one that is being managed on OCL. Its metadata as well as concepts, classes, datatypes, mappings, maptypes, etc. may all be edited by a user with sufficient privileges.
+
+The public's access to a `source` may be set to `Edit`, `View` or `None`. The concepts of a `source` marked as `Edit` or `View` may be searched and added to collections. A private source is one that is marked as `None`- only user's with explicitly shared access may search or perform actions on the concepts in a private source. In the future, more granular access control may be supported.
 
 Example uses:
 * ` GET rest/v1/source/ciel` - Get the CIEL dictionary source
 * ` GET rest/v1/source/loinc ` - Get the LOINC reference source
-* ` GET rest/v1/source/imr ` - Get the WHO IMR reference source
+* ` GET rest/v1/source/who-imr ` - Get the WHO IMR reference source
 
-**URI:** ` rest/v1/source `
+**URI:** `rest/v1/source`
 
 ### Core Properties
 
@@ -23,7 +27,7 @@ properties
 auditInfo
 resourceVersion
 
-shortCode           # ciel
+shortCode           # e.g. ciel
 
 names               # e.g. "CIEL", "Columbia University International eHealth Laboratory"
 descriptions        # All descriptions for different locales
