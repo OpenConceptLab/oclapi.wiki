@@ -32,6 +32,9 @@ auditInfo
 resourceVersion
 
 resource           # ref of starred resource
+    resourceType
+    uuid
+    url
 username
 dateStarred
 ```
@@ -76,9 +79,9 @@ A sample GET request
     "resourceVersion": "0.9",
 
     "resource": { 
-        "type" : "collection",
-        "display" : "Rapid SMS Default",
-        "url" : "/rest/v1/collection/8d492ee0-c2cc-11de-8d13-0010c6dffd0f"
+        "resourceType": "collection",
+        "display": "Rapid SMS Default",
+        "url": "/rest/v1/collection/8d492ee0-c2cc-11de-8d13-0010c6dffd0f"
     },
     "username": "judy",
     "dateStarred": "2011-04-14T16:00:49Z"
