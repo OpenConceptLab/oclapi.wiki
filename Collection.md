@@ -18,7 +18,7 @@ resourceVersion
 
 names           # All names for different locales
 descriptions    # All descriptions for different locales
-type            # Collection type (? not sure what the options will be yet)
+collectionType  # Collection type (? not sure what the options will be yet)
 owner           # Username of the collection owner
 publicAccess    # "Edit", "View", "None"
 sharedUsers     # List of usernames and access types - e.g. { [uid]:[accessType={"view"/"edit"}], ... } 
@@ -83,7 +83,7 @@ URL | Description | Response Code
             "preferred": true
         }
     ],
-    "type": "Collection",
+    "collectionType": "Collection",
     "owner": "jdoe",
     "publicAccess": "View",
     "sharedUsers": [
