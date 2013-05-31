@@ -96,7 +96,7 @@ URL | Description | Response Code
         "lowNormal": null,
         "lowAbsolute": null,
         "lowCritical": null,
-        "units": "",
+        "units": "seconds",
         "precise": false
     },
     "auditInfo": {
@@ -107,22 +107,24 @@ URL | Description | Response Code
     },
     "resourceVersion":"0.9",
 
-    "concept_id": "ciel_5959",
+    "conceptId": "ciel_5959",
     "source": "ciel",
-    "names":[
+    "names": [
         {
             "uuid":"3101BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
             "name":"COUGH DURATION",
             "locale":"en",
-            "localePreferred":false,
-            "conceptNameType":"FULLY_SPECIFIED"
+            "preferred":false,
+            "nameType":"FULLY_SPECIFIED"
         }
     ],
-    "descriptions":[
+    "descriptions": [
         {
+            "uuid":"11066BD9109JD909381AAD93H9390E9BC913",
             "description":"Question on encounter form, describes cough duration on review of systems.",
             "locale":"en",
-            "localePreferred":false
+            "preferred":false,
+            "descriptionType":""
         }
     ],
     "datatype": "Coded",
@@ -165,12 +167,12 @@ URL | Description | Response Code
         { 
             "uuid" : "{uuid}",
             "name" : "rapidSMS default" ,
-            "link" : "rest/v1/collection/{uuid}"
+            "url" : "rest/v1/collection/{uuid}"
         }, 
         { 
             "uuid" : "{uuid}",
             "name" : "TEST collection" ,
-            "link" : "rest/v1/collection/{uuid}"
+            "url" : "rest/v1/collection/{uuid}"
         }
     ],
     "starCount": "4"
