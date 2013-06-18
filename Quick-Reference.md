@@ -76,7 +76,7 @@ URI | Description
 `GET` /stars | Get all stars
 `GET` /stars?user=johndoe | Get all stars for a user
 `GET` /stars?resourceUuid=1234-5678-9012-3456 | Get all stars for a resource
-`POST` /stars <br> Body content: { "resourceType":"concept", "resourceUuid":"1234-5678-9012-3456", "username": "johndoe" } | Create new star
+`POST` /stars | Create new star
 `DELETE` /stars/ABCD-EFGH-IJKL-MNOP | Delete a star
 **users** | 
 `GET` /users | Retrieve all users
