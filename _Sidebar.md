@@ -1,4 +1,5 @@
 * [[Home]]
+* [[Quick Reference]]
 * Resources
     * [[Class]]
     * [[Collection]]
