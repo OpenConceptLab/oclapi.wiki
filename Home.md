@@ -6,9 +6,9 @@ The Open Concept Lab API is an open definition for searching concepts and sharin
 * Use UTF-8 encoding
 
 ## API Endpoints
-1. `api.openconceptlab.org/rest/` - Note that access to terms stored in Apelon also occurs here
-2. `api.openconceptlab.org/search/` - Direct search index API access (i.e. Solr)
-3. `api.openconceptlab.org/openmrs/` - Direct OpenMRS access using REST API Module and MetaData Sharing Module
+1. `www.openconceptlab.org/rest/` - Note that access to terms stored in Apelon also occurs here
+2. `www.openconceptlab.org/search/` - Direct search index API access (i.e. Solr)
+3. `www.openconceptlab.org/openmrs/` - Direct OpenMRS access using REST API Module and MetaData Sharing Module
 
 ## OCL REST Resources
 The API exposes the following resources:
