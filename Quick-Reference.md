@@ -94,8 +94,8 @@ Function | URI | Description
 --- | --- | ---
 View Catalog | `GET` /catalog | Retrieve a list of all supported resources
 List Resource Features | `GET` /catalog/collections | List supported verbs and attributes of a resource
-Pagination | `GET` /concepts?q=blood&count=15&startIndex=30
+Pagination | `GET` /concepts?q=blood&count=15&startIndex=30 | Control which and how many results are shown
 Format | `GET` /concepts?q=blood&format=csv | Supported formats are 'json' (default), 'csv'. More may be added in the future
-Sort Ascending | `GET` /concepts?q=blood&sortAsc=class
-Sort Descending | `GET` /concepts?q=blood&sortDesc=display
+Sort Ascending | `GET` /concepts?q=blood&sortAsc=class | Sort by the specified field in ascending order (see the resource documentation for supported fields)
+Sort Descending | `GET` /concepts?q=blood&sortDesc=display | Sort by the specified field in descending order (see the resource documentation for supported fields)
 Updated Since | `GET` /concepts?source=ciel&updatedSince=2011-11-16T14:26:15Z
