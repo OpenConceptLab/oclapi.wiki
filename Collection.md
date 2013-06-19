@@ -16,7 +16,7 @@ properties
 auditInfo
 resourceVersion
 
-names           # All names for different locales
+names           # All names for different locales (only one preferred name required)
 descriptions    # All descriptions for different locales
 collectionType  # Collection type (? not sure what the options will be yet)
 owner           # Username of the collection owner
@@ -84,15 +84,15 @@ URL | Description | Response Code
         }
     ],
     "collectionType": "Collection",
-    "owner": "jdoe",
+    "owner": "johndoe",
     "publicAccess": "View",
     "sharedUsers": [
         {
-            "username": "paynejd",
+            "username": "janedoe",
             "access": "None"
         },
         {
-            "username": "jwawira",
+            "username": "racheldoe",
             "access": "Edit"
         }
     ],
@@ -100,12 +100,12 @@ URL | Description | Response Code
 
     "concepts": [  
         {
-            "uuid": "0010c6dffd0f-c2cc-11de-8d13-0010c6dffd0f",
-            "url" : "/rest/v1/concept?source={uid}/0010c6dffd0f-c2cc-11de-8d13-0010c6dffd0f"
+            "uuid": "0010c6dffd0f-c2cc-11de-8d13-0010c6dffd01",
+            "url" : "/rest/v1/sources/ciel/concepts/0010c6dffd0f-c2cc-11de-8d13-0010c6dffd01"
         },
         {
-            "uuid": "0010c6dffd0f-c2cc-11de-8d13-0010c6dffd0f",
-            "url" : "/rest/v1/concept?source={uid}/0010c6dffd0f-c2cc-11de-8d13-0010c6dffd0f"
+            "uuid": "0010c6dffd0f-c2cc-11de-8d13-0010c6dffd02",
+            "url" : "/rest/v1/sources/ciel/concepts/0010c6dffd0f-c2cc-11de-8d13-0010c6dffd02"
         }
     ]
 }
