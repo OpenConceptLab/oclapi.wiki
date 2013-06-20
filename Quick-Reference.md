@@ -1,5 +1,7 @@
 **API Endpoint:** http://www.openconceptlab.org/rest/v1
 
+NOTE: ~~Crossed-out~~ items will not be included in the initial prototype of the OCL API, but are planned for future versions.
+
 URI | Description
 --- | ---
 **sources** |
