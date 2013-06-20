@@ -58,12 +58,14 @@ URI | Description
 `GET` /classes | Retrieve all classes
 `GET` /classes?q=diagnosis | Search classes
 `GET` /classes?source=snomed | Filter classes by source
-`GET` /classes/Diagnosis | Get class by short-code
+`GET` ~~/classes/Diagnosis~~ | ~~Get class by short-code~~
 `GET` /classes/1234-5678-9012-3456 | Get class by UUID
 `POST` /classes | Create new class
 `POST` ~~/classes/Diagnosis~~ | ~~Partial update of specified class by short-code~~
-`PUT` /classes/Diagnosis | Full update of specified class by short-code
-`DELETE` /classes/Diagnosis | Delete specified class by short-code
+`PUT` ~~/classes/Diagnosis~~ | ~~Full update of specified class by short-code~~
+`PUT` /classes/1234-5678-9012-3456 | Full update of specified class by UUID
+`DELETE` ~~/classes/Diagnosis~~ | ~~Delete specified class by short-code~~
+`DELETE` /classes/1234-5678-9012-3456 | Delete specified class by UUID
 **datatypes** | 
 `GET` /datatypes | Retrieve all datatypes
 `GET` /datatypes?q=number | Search datatypes
