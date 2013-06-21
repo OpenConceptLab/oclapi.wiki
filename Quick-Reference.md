@@ -5,88 +5,82 @@ NOTE: ~~Crossed-out~~ items will not be included in the initial prototype of the
 URI | Description
 --- | ---
 **sources** |
-`GET` /source | Retrieve all sources
-`GET` /source?q=icd | Search sources
-`GET` ~~/source/snomed~~ | ~~Retrieve source by short-code~~
-`GET` /source/1234-5678-9012-3456 | Retrieve source by UUID
-`POST` /source | Create new source
-`POST` ~~/source/1234-5678-9012-3456~~ | ~~Partial update of specified source~~
-`PUT` /source/1234-5678-9012-3456 | Full update of specified source
-`DELETE` /source/1234-5678-9012-3456 | Delete specified source
+`GET` /sources | Retrieve all sources
+`GET` /sources?q=icd | Search sources
+`GET` /sources/snomed | Retrieve source by short-code
+`GET` /sources/1234-5678-9012-3456 | Retrieve source by UUID
+`POST` /sources | Create new source
+`POST` ~~/sources/1234-5678-9012-3456~~ | ~~Partial update of specified source~~
+`PUT` /sources/1234-5678-9012-3456 | Full update of specified source
+`DELETE` /sources/1234-5678-9012-3456 | Delete specified source
 **concepts** | 
-`GET` /concept | Retrieve all concepts across all sources
-`GET` /concept?q=cough | Search concepts across all sources
-`GET` ~~/concept?q=cough&class=Diagnosis~~ | ~~Search concepts with filter across all sources~~
-`GET` ~~/concept?collections=1234-5678-9012-3456~~ | ~~Retrieve all concepts in a collection~~
-`GET` /source/snomed/concept/12845003 | Retrieve one concept by SNOMED ID
-`GET` /source/snomed/concept/1234-5678-9012-3456 | Retrieve one concept by UUID
-`POST` /source/my-source/concept | Create a new concept
-`POST` ~~/source/my-source/concept/1234-5678-9012-3456~~ | ~~Partial update of specified concept~~
-`PUT` /sources/my-source/concept/1234-5678-9012-3456 | Full update of specified concept
-`DELETE` /sources/my-source/concept/1234-5678-9012-3456 | Delete the specified concept
+`GET` /concepts | Retrieve all concepts across all sources
+`GET` /concepts?q=cough | Search concepts across all sources
+`GET` /concepts?q=cough&class=Diagnosis | Search concepts with filter across all sources
+`GET` /concepts?collections=1234-5678-9012-3456 | Retrieve all concepts in a collection
+`GET` /sources/snomed/concepts/12845003 | Retrieve one concept by SNOMED ID
+`GET` /sources/snomed/concepts/1234-5678-9012-3456 | Retrieve one concept by UUID
+`POST` /sources/my-source/concepts | Create a new concept
+`POST` ~~/sources/my-source/concepts/1234-5678-9012-3456~~ | ~~Partial update of specified concept~~
+`PUT` /sources/my-source/concepts/1234-5678-9012-3456 | Full update of specified concept
+`DELETE` /sources/my-source/concepts/1234-5678-9012-3456 | Delete the specified concept
 **collections** | 
-`GET` /collection | Retrieve all collections
-`GET` /collection?q=antenatal | Search collections
-`GET` /collection?owner=johndoe | Get collections with filter
-`GET` /collection?concept=1234-5678-9012-3456 | Search collections by concept
-`POST` /collection | Create new collection
-`POST` ~~/collection/1234-5678-9012-3456~~ | ~~Partial update of specified collection~~
-`PUT` /collection/1234-5678-9012-3456 | Full update of specified collection
-`DELETE` /collection/1234-5678-9012-3456 | Delete specified collection
+`GET` /collections | Retrieve all collections
+`GET` /collections?q=antenatal | Search collections
+`GET` /collections?owner=johndoe | Get collections with filter
+`GET` /collections?concept=1234-5678-9012-3456 | Search collections by concept
+`POST` /collections | Create new collection
+`POST` ~~/collections/1234-5678-9012-3456~~ | ~~Partial update of specified collection~~
+`PUT` /collections/1234-5678-9012-3456 | Full update of specified collection
+`DELETE` /collections/1234-5678-9012-3456 | Delete specified collection
 **mappings** | 
-`GET` /mapping | Retrieve all concept mappings
-`GET` /mapping?concept=1234-5678-9012-3456 | Retrieve mappings **FROM** or **TO** a concept
-`GET` /mapping?conceptA=1234-5678-9012-3456 | Retrieve mappings **FROM** a concept
-`GET` /mapping?conceptB=1234-5678-9012-3456 | Retrieve mappings **TO** a concept
-`GET` ~~/mapping?concept=1234-5678-9012-3456,ABCD-EFGH-IJKL-MNOP~~ | ~~Retrieve mappings (any direction) between 2 concepts~~
-`GET` ~~/mapping?conceptA=1234-5678-9012-3456&conceptB=ABCD-EFGH-IJKL-MNOP~~ | ~~Retrieve mappings from a specified concept to a specified concept~~
-`POST` /mapping | Create new mapping
-`POST` ~~/mapping/1234-5678-9012-3456~~ | ~~Partial update of the specified mapping~~
-`PUT` /mapping/1234-5678-9012-3456 | Full update of the specified mapping
-`DELETE` /mapping/1234-5678-9012-3456 | Delete the specified mapping by UUID
+`GET` /mappings | Retrieve all concept mappings
+`GET` /mappings?concept=1234-5678-9012-3456 | Retrieve mappings **FROM** or **TO** a concept
+`GET` /mappings?conceptA=1234-5678-9012-3456 | Retrieve mappings **FROM** a concept
+`GET` /mappings?conceptB=1234-5678-9012-3456 | Retrieve mappings **TO** a concept
+`GET` ~~/mappings?concept=1234-5678-9012-3456,ABCD-EFGH-IJKL-MNOP~~ | ~~Retrieve mappings (any direction) between 2 concepts~~
+`GET` ~~/mappings?conceptA=1234-5678-9012-3456&conceptB=ABCD-EFGH-IJKL-MNOP~~ | ~~Retrieve mappings from a specified concept to a specified concept~~
+`POST` /mappings | Create new mapping
+`POST` ~~/mappings/1234-5678-9012-3456~~ | ~~Partial update of the specified mapping~~
+`PUT` /mappings/1234-5678-9012-3456 | Full update of the specified mapping
+`DELETE` /mappings/1234-5678-9012-3456 | Delete the specified mapping by UUID
 **maptypes** | 
-`GET` /maptype | Retrieve all mapping types (e.g. "SAME AS")
-`GET` /maptype?q=narrow | Search mapping types
-`GET` /maptype?source=snomed | Filter mapping types by source
-`GET` ~~/maptype/SameAs~~ | ~~Get mapping type by short-code~~
-`GET` /maptype/1234-5678-9012-3456 | Get mapping type by UUID
-`POST` /maptype | Create new mapping type
-`POST` ~~/maptype/SameAs~~ | ~~Partial update of specified mapping type by short-code~~
-`PUT` /maptype/1234-5678-9012-3456 | Full update of specified mapping type by UUID
-`PUT` ~~/maptype/SameAs~~ | ~~Full update of specified mapping type by short-code~~
-`DELETE` /maptype/1234-5678-9012-3456 | Delete specified mapping type by UUID
-`DELETE` ~~/maptype/SameAs~~ | ~~Delete specified mapping type by short-code~~
+`GET` /maptypes | Retrieve all mapping types (e.g. "SAME AS")
+`GET` /maptypes?q=narrow | Search mapping types
+`GET` /maptypes?source=snomed | Filter mapping types by source
+`GET` /maptypes/SameAs | Get mapping type by short-code
+`GET` /maptypes/1234-5678-9012-3456 | Get mapping type by UUID
+`POST` /maptypes | Create new mapping type
+`POST` ~~/maptypes/SameAs~~ | ~~Partial update of specified mapping type by short-code~~
+`PUT` /maptypes/SameAs | Full update of specified mapping type by short-code
+`DELETE` /maptypes/SameAs | Delete specified mapping type by short-code
 **classes** | 
-`GET` /class | Retrieve all classes
-`GET` /class?q=diagnosis | Search classes
-`GET` /class?source=snomed | Filter classes by source
-`GET` ~~/class/Diagnosis~~ | ~~Get class by short-code~~
-`GET` /class/1234-5678-9012-3456 | Get class by UUID
-`POST` /class | Create new class
-`POST` ~~/class/Diagnosis~~ | ~~Partial update of specified class by short-code~~
-`PUT` ~~/class/Diagnosis~~ | ~~Full update of specified class by short-code~~
-`PUT` /class/1234-5678-9012-3456 | Full update of specified class by UUID
-`DELETE` ~~/class/Diagnosis~~ | ~~Delete specified class by short-code~~
-`DELETE` /class/1234-5678-9012-3456 | Delete specified class by UUID
+`GET` /classes | Retrieve all classes
+`GET` /classes?q=diagnosis | Search classes
+`GET` /classes?source=snomed | Filter classes by source
+`GET` /classes/Diagnosis | Get class by short-code
+`GET` /classes/1234-5678-9012-3456 | Get class by UUID
+`POST` /classes | Create new class
+`POST` ~~/classes/Diagnosis~~ | ~~Partial update of specified class by short-code~~
+`PUT` /classes/Diagnosis | Full update of specified class by short-code
+`DELETE` /classes/Diagnosis | Delete specified class by short-code
 **datatypes** | 
-`GET` /datatype | Retrieve all datatypes
-`GET` /datatype?q=number | Search datatypes
-`GET` /datatype?source=snomed | Filter datatypes by source
-`GET` ~~/datatype/Numeric~~ | ~~Get datatype by short-code~~
-`GET` /datatype/1234-5678-9012-3456 | Get datatype by UUID
-`POST` /datatype | Create new datatype
-`POST` ~~/datatype/Numeric~~ | ~~Partial update of specified datatype by short-code~~
-`PUT` ~~/datatype/Numeric~~ | ~~Full update of specified datatype by short-code~~
-`PUT` /datatype/1234-5678-9012-3456 | Full update of specified datatype by UUID
-`DELETE` ~~/datatype/Numeric~~ | ~~Delete specified datatype by short-code~~
-`DELETE` /datatype/1234-5678-9012-3456 | Delete specified datatype by UUID
-~~**stars**~~  | 
+`GET` /datatypes | Retrieve all datatypes
+`GET` /datatypes?q=number | Search datatypes
+`GET` /datatypes?source=snomed | Filter datatypes by source
+`GET` /datatypes/Numeric | Get datatype by short-code
+`GET` /datatypes/1234-5678-9012-3456 | Get datatype by UUID
+`POST` /datatypes | Create new datatype
+`POST` ~~/datatypes/Numeric~~ | ~~Partial update of specified datatype by short-code~~
+`PUT` /datatypes/Numeric | Full update of specified datatype by short-code
+`DELETE` /datatypes/Numeric | Delete specified datatype by short-code
+**stars**  | 
 `GET` /stars | Get all stars
 `GET` /stars?user=johndoe | Get all stars for a user
 `GET` /stars?resourceUuid=1234-5678-9012-3456 | Get all stars for a resource
 `POST` /stars | Create new star
 `DELETE` /stars/ABCD-EFGH-IJKL-MNOP | Delete a star
-~~**users**~~ | 
+**users** | 
 `GET` /users | Retrieve all users
 `GET` /users?q=john | Search users
 `GET` /users/johndoe | Get specified user by username (preferred)
