@@ -7,7 +7,7 @@ URI | Description
 **sources** |
 `GET` /sources | Retrieve all sources
 `GET` /sources?q=icd | Search sources
-`GET` /sources/snomed | Retrieve source by short-code
+`GET` ~~/sources/snomed~~ | ~~Retrieve source by short-code~~
 `GET` /sources/1234-5678-9012-3456 | Retrieve source by UUID
 `POST` /sources | Create new source
 `POST` ~~/sources/1234-5678-9012-3456~~ | ~~Partial update of specified source~~
