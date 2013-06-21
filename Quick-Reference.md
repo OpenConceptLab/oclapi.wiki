@@ -48,12 +48,14 @@ URI | Description
 `GET` /maptypes | Retrieve all mapping types (e.g. "SAME AS")
 `GET` /maptypes?q=narrow | Search mapping types
 `GET` /maptypes?source=snomed | Filter mapping types by source
-`GET` /maptypes/SameAs | Get mapping type by short-code
+`GET` ~~/maptypes/SameAs~~ | ~~Get mapping type by short-code~~
 `GET` /maptypes/1234-5678-9012-3456 | Get mapping type by UUID
 `POST` /maptypes | Create new mapping type
 `POST` ~~/maptypes/SameAs~~ | ~~Partial update of specified mapping type by short-code~~
-`PUT` /maptypes/SameAs | Full update of specified mapping type by short-code
-`DELETE` /maptypes/SameAs | Delete specified mapping type by short-code
+`PUT` /maptypes/1234-5678-9012-3456 | Full update of specified mapping type by UUID
+`PUT` ~~/maptypes/SameAs~~ | ~~Full update of specified mapping type by short-code~~
+`DELETE` /maptypes/1234-5678-9012-3456 | Delete specified mapping type by UUID
+`DELETE` ~~/maptypes/SameAs~~ | ~~Delete specified mapping type by short-code~~
 **classes** | 
 `GET` /classes | Retrieve all classes
 `GET` /classes?q=diagnosis | Search classes
