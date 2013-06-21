@@ -14,10 +14,10 @@ URI | Description
 `PUT` /source/1234-5678-9012-3456 | Full update of specified source
 `DELETE` /source/1234-5678-9012-3456 | Delete specified source
 **concepts** | 
-`GET` /concepts | Retrieve all concepts across all sources
-`GET` /concepts?q=cough | Search concepts across all sources
-`GET` /concepts?q=cough&class=Diagnosis | Search concepts with filter across all sources
-`GET` /concepts?collections=1234-5678-9012-3456 | Retrieve all concepts in a collection
+`GET` /concept | Retrieve all concepts across all sources
+`GET` /concept?q=cough | Search concepts across all sources
+`GET` ~~/concept?q=cough&class=Diagnosis~~ | ~~Search concepts with filter across all sources~~
+`GET` ~~/concept?collections=1234-5678-9012-3456~~ | ~~Retrieve all concepts in a collection~~
 `GET` /sources/snomed/concepts/12845003 | Retrieve one concept by SNOMED ID
 `GET` /sources/snomed/concepts/1234-5678-9012-3456 | Retrieve one concept by UUID
 `POST` /sources/my-source/concepts | Create a new concept
@@ -80,13 +80,13 @@ URI | Description
 `PUT` /datatypes/1234-5678-9012-3456 | Full update of specified datatype by UUID
 `DELETE` ~~/datatypes/Numeric~~ | ~~Delete specified datatype by short-code~~
 `DELETE` /datatypes/1234-5678-9012-3456 | Delete specified datatype by UUID
-**stars**  | 
+~~**stars**~~  | 
 `GET` /stars | Get all stars
 `GET` /stars?user=johndoe | Get all stars for a user
 `GET` /stars?resourceUuid=1234-5678-9012-3456 | Get all stars for a resource
 `POST` /stars | Create new star
 `DELETE` /stars/ABCD-EFGH-IJKL-MNOP | Delete a star
-**users** | 
+~~**users**~~ | 
 `GET` /users | Retrieve all users
 `GET` /users?q=john | Search users
 `GET` /users/johndoe | Get specified user by username (preferred)
