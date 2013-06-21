@@ -70,12 +70,14 @@ URI | Description
 `GET` /datatypes | Retrieve all datatypes
 `GET` /datatypes?q=number | Search datatypes
 `GET` /datatypes?source=snomed | Filter datatypes by source
-`GET` /datatypes/Numeric | Get datatype by short-code
+`GET` ~~/datatypes/Numeric~~ | ~~Get datatype by short-code~~
 `GET` /datatypes/1234-5678-9012-3456 | Get datatype by UUID
 `POST` /datatypes | Create new datatype
 `POST` ~~/datatypes/Numeric~~ | ~~Partial update of specified datatype by short-code~~
-`PUT` /datatypes/Numeric | Full update of specified datatype by short-code
-`DELETE` /datatypes/Numeric | Delete specified datatype by short-code
+`PUT` ~~/datatypes/Numeric~~ | ~~Full update of specified datatype by short-code~~
+`PUT` /datatypes/1234-5678-9012-3456 | Full update of specified datatype by UUID
+`DELETE` ~~/datatypes/Numeric~~ | ~~Delete specified datatype by short-code~~
+`DELETE` /datatypes/1234-5678-9012-3456 | Delete specified datatype by UUID
 **stars**  | 
 `GET` /stars | Get all stars
 `GET` /stars?user=johndoe | Get all stars for a user
