@@ -23,16 +23,16 @@ URI | Description
 `POST` /source/my-source/concept | Create a new concept
 `POST` ~~/source/my-source/concept/1234-5678-9012-3456~~ | ~~Partial update of specified concept~~
 `PUT` /sources/my-source/concept/1234-5678-9012-3456 | Full update of specified concept
-`DELETE` /sources/my-source/concepts/1234-5678-9012-3456 | Delete the specified concept
+`DELETE` /sources/my-source/concept/1234-5678-9012-3456 | Delete the specified concept
 **collections** | 
-`GET` /collections | Retrieve all collections
-`GET` /collections?q=antenatal | Search collections
-`GET` /collections?owner=johndoe | Get collections with filter
-`GET` /collections?concept=1234-5678-9012-3456 | Search collections by concept
-`POST` /collections | Create new collection
-`POST` ~~/collections/1234-5678-9012-3456~~ | ~~Partial update of specified collection~~
-`PUT` /collections/1234-5678-9012-3456 | Full update of specified collection
-`DELETE` /collections/1234-5678-9012-3456 | Delete specified collection
+`GET` /collection | Retrieve all collections
+`GET` /collection?q=antenatal | Search collections
+`GET` /collection?owner=johndoe | Get collections with filter
+`GET` /collection?concept=1234-5678-9012-3456 | Search collections by concept
+`POST` /collection | Create new collection
+`POST` ~~/collection/1234-5678-9012-3456~~ | ~~Partial update of specified collection~~
+`PUT` /collection/1234-5678-9012-3456 | Full update of specified collection
+`DELETE` /collection/1234-5678-9012-3456 | Delete specified collection
 **mappings** | 
 `GET` /mapping | Retrieve all concept mappings
 `GET` /mapping?concept=1234-5678-9012-3456 | Retrieve mappings **FROM** or **TO** a concept
