@@ -5,14 +5,14 @@ NOTE: ~~Crossed-out~~ items will not be included in the initial prototype of the
 URI | Description
 --- | ---
 **sources** |
-`GET` /sources | Retrieve all sources
-`GET` /sources?q=icd | Search sources
-`GET` ~~/sources/snomed~~ | ~~Retrieve source by short-code~~
-`GET` /sources/1234-5678-9012-3456 | Retrieve source by UUID
-`POST` /sources | Create new source
-`POST` ~~/sources/1234-5678-9012-3456~~ | ~~Partial update of specified source~~
-`PUT` /sources/1234-5678-9012-3456 | Full update of specified source
-`DELETE` /sources/1234-5678-9012-3456 | Delete specified source
+`GET` /source | Retrieve all sources
+`GET` /source?q=icd | Search sources
+`GET` ~~/source/snomed~~ | ~~Retrieve source by short-code~~
+`GET` /source/1234-5678-9012-3456 | Retrieve source by UUID
+`POST` /source | Create new source
+`POST` ~~/source/1234-5678-9012-3456~~ | ~~Partial update of specified source~~
+`PUT` /source/1234-5678-9012-3456 | Full update of specified source
+`DELETE` /source/1234-5678-9012-3456 | Delete specified source
 **concepts** | 
 `GET` /concepts | Retrieve all concepts across all sources
 `GET` /concepts?q=cough | Search concepts across all sources
