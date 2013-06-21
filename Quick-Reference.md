@@ -34,16 +34,16 @@ URI | Description
 `PUT` /collections/1234-5678-9012-3456 | Full update of specified collection
 `DELETE` /collections/1234-5678-9012-3456 | Delete specified collection
 **mappings** | 
-`GET` /mappings | Retrieve all concept mappings
-`GET` /mappings?concept=1234-5678-9012-3456 | Retrieve mappings **FROM** or **TO** a concept
-`GET` /mappings?conceptA=1234-5678-9012-3456 | Retrieve mappings **FROM** a concept
-`GET` /mappings?conceptB=1234-5678-9012-3456 | Retrieve mappings **TO** a concept
-`GET` ~~/mappings?concept=1234-5678-9012-3456,ABCD-EFGH-IJKL-MNOP~~ | ~~Retrieve mappings (any direction) between 2 concepts~~
-`GET` ~~/mappings?conceptA=1234-5678-9012-3456&conceptB=ABCD-EFGH-IJKL-MNOP~~ | ~~Retrieve mappings from a specified concept to a specified concept~~
-`POST` /mappings | Create new mapping
-`POST` ~~/mappings/1234-5678-9012-3456~~ | ~~Partial update of the specified mapping~~
-`PUT` /mappings/1234-5678-9012-3456 | Full update of the specified mapping
-`DELETE` /mappings/1234-5678-9012-3456 | Delete the specified mapping by UUID
+`GET` /mapping | Retrieve all concept mappings
+`GET` /mapping?concept=1234-5678-9012-3456 | Retrieve mappings **FROM** or **TO** a concept
+`GET` /mapping?conceptA=1234-5678-9012-3456 | Retrieve mappings **FROM** a concept
+`GET` /mapping?conceptB=1234-5678-9012-3456 | Retrieve mappings **TO** a concept
+`GET` ~~/mapping?concept=1234-5678-9012-3456,ABCD-EFGH-IJKL-MNOP~~ | ~~Retrieve mappings (any direction) between 2 concepts~~
+`GET` ~~/mapping?conceptA=1234-5678-9012-3456&conceptB=ABCD-EFGH-IJKL-MNOP~~ | ~~Retrieve mappings from a specified concept to a specified concept~~
+`POST` /mapping | Create new mapping
+`POST` ~~/mapping/1234-5678-9012-3456~~ | ~~Partial update of the specified mapping~~
+`PUT` /mapping/1234-5678-9012-3456 | Full update of the specified mapping
+`DELETE` /mapping/1234-5678-9012-3456 | Delete the specified mapping by UUID
 **maptypes** | 
 `GET` /maptype | Retrieve all mapping types (e.g. "SAME AS")
 `GET` /maptype?q=narrow | Search mapping types
