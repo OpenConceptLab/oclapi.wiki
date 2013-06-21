@@ -18,11 +18,11 @@ URI | Description
 `GET` /concept?q=cough | Search concepts across all sources
 `GET` ~~/concept?q=cough&class=Diagnosis~~ | ~~Search concepts with filter across all sources~~
 `GET` ~~/concept?collections=1234-5678-9012-3456~~ | ~~Retrieve all concepts in a collection~~
-`GET` /source/snomed/concepts/12845003 | Retrieve one concept by SNOMED ID
-`GET` /source/snomed/concepts/1234-5678-9012-3456 | Retrieve one concept by UUID
-`POST` /source/my-source/concepts | Create a new concept
-`POST` ~~/source/my-source/concepts/1234-5678-9012-3456~~ | ~~Partial update of specified concept~~
-`PUT` /sources/my-source/concepts/1234-5678-9012-3456 | Full update of specified concept
+`GET` /source/snomed/concept/12845003 | Retrieve one concept by SNOMED ID
+`GET` /source/snomed/concept/1234-5678-9012-3456 | Retrieve one concept by UUID
+`POST` /source/my-source/concept | Create a new concept
+`POST` ~~/source/my-source/concept/1234-5678-9012-3456~~ | ~~Partial update of specified concept~~
+`PUT` /sources/my-source/concept/1234-5678-9012-3456 | Full update of specified concept
 `DELETE` /sources/my-source/concepts/1234-5678-9012-3456 | Delete the specified concept
 **collections** | 
 `GET` /collections | Retrieve all collections
