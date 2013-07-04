@@ -1,4 +1,4 @@
-**API Endpoint:** http://www.openconceptlab.org/rest/v1
+**API Endpoint:** http://www.openconceptlab.org:5000/rest/v1
 
 NOTE: ~~Crossed-out~~ items will not be included in the initial prototype of the OCL API, but are planned for future versions.
 
@@ -7,7 +7,7 @@ URI | Description
 **sources** |
 `GET` /source | Retrieve all sources
 `GET` /source?q=icd | Search sources
-`GET` ~~/source/snomed~~ | ~~Retrieve source by short-code~~
+`GET` /source/snomed | Retrieve source by short-code
 `GET` /source/1234-5678-9012-3456 | Retrieve source by UUID
 `POST` /source | Create new source
 `POST` ~~/source/1234-5678-9012-3456~~ | ~~Partial update of specified source~~
