@@ -83,20 +83,20 @@ URI | Description
 `DELETE` ~~/datatype/Numeric~~ | ~~Delete specified datatype by short-code~~
 `DELETE` /datatype/1234-5678-9012-3456 | Delete specified datatype by UUID
 ~~**stars**~~  | 
-`GET` /stars | Get all stars
-`GET` /stars?user=johndoe | Get all stars for a user
-`GET` /stars?resourceUuid=1234-5678-9012-3456 | Get all stars for a resource
-`POST` /stars | Create new star
-`DELETE` /stars/ABCD-EFGH-IJKL-MNOP | Delete a star
+`GET` /star | Get all stars
+`GET` /star?user=johndoe | Get all stars for a user
+`GET` /star?resourceUuid=1234-5678-9012-3456 | Get all stars for a resource
+`POST` /star | Create new star
+`DELETE` /star/ABCD-EFGH-IJKL-MNOP | Delete a star
 ~~**users**~~ | 
-`GET` /users | Retrieve all users
-`GET` /users?q=john | Search users
-`GET` /users/johndoe | Get specified user by username (preferred)
-`GET` /users/1234-5678-9012-3456 | Get specified user by UUID (non-preferred)
-`POST` /users | Create new user
-`POST` ~~/users/johndoe~~ | ~~Partial update of user~~
-`PUT` /users/johndoe | Full update of user
-`DELETE` /users/johndoe | Delete user
+`GET` /user | Retrieve all users
+`GET` /user?q=john | Search users
+`GET` /user/johndoe | Get specified user by username (preferred)
+`GET` /user/1234-5678-9012-3456 | Get specified user by UUID (non-preferred)
+`POST` /user | Create new user
+`POST` ~~/user/johndoe~~ | ~~Partial update of user~~
+`PUT` /user/johndoe | Full update of user
+`DELETE` /user/johndoe | Delete user
 
 ##Other Functionality##
 
