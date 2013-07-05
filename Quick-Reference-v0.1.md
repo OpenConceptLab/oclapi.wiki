@@ -16,6 +16,8 @@ URI | Description
 **concepts** | 
 `GET` /concept | Retrieve all concepts across all sources
 `GET` /concept?q=cough | Search concepts across all sources
+`GET` /concept?count=2 | Specify the number of results to return
+`GET` /concept?q=anemia&count=2 | Specify the number of results to return for searching for cough
 `GET` ~~/concept?q=cough&class=Diagnosis~~ | ~~Search concepts with filter across all sources~~
 `GET` ~~/concept?collections=1234-5678-9012-3456~~ | ~~Retrieve all concepts in a collection~~
 `GET` /source/snomed/concept/12845003 | Retrieve one concept by SNOMED ID
