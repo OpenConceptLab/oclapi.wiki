@@ -5,7 +5,7 @@ OCL works by crowdsourcing information from various data sources specifically Op
 OCL concepts holds all the concepts metadata, indexing the following fields. Note more fields can be included in this schema, just remember to add the field you index to the solr schema
 
 ```
-"full_id": "AMPATH_a877c68e-1350-11df-a1f1-0026b9348838",
+        "full_id": "AMPATH_a877c68e-1350-11df-a1f1-0026b9348838",
         "DescUuid": "a8ebe4b0-1350-11df-a1f1-0026b9348838",
         "retired": "false",
         "displayLocale": "en",
