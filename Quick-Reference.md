@@ -86,21 +86,40 @@ URI | Description
 **users** | 
 `GET` /users | Retrieve all users
 `GET` /users?q=[Search-Criteria] | Search users
-`GET` /users/[Username] | Get specified user by username (preferred)
+`GET` /users/[Username] | Get specified user by username
+`GET` /users/[Username]/organizations | Get organizations for the specified user
 `POST` /users | Create new user
 `POST` /users/[Username] | Partial update of user
 `PUT` /users/[Username] | Full update of user
 `DELETE` /users/[Username] | Delete user
 ~~`GET` /users/[User-UUID]~~ | ~~Get specified user by UUID (non-preferred)~~
 **organizations** |
-`GET` /organizations | Retrieve all users
-`GET` /organizations?q=[Search-Criteria] | Search users
-`GET` /users/[Organization-Name] | Get specified user by username (preferred)
-`POST` /users | Create new user
-`POST` /users/[Organization-Name] | Partial update of user
-`PUT` /users/[Organization-Name] | Full update of user
-`DELETE` /users/[Organization-Name] | Delete user
-~~`GET` /users/[Organization-UUID]~~ | ~~Get specified user by UUID (non-preferred)~~
+`GET` /organizations | Retrieve all organizations
+`GET` /organizations?q=[Search-Criteria] | Search organizations
+`GET` /organizations/[Organization-Name] | Get specified organizations by name
+`GET` /organizations/[Organization-Name]/users | Get users that belong to this organization
+`POST` /organizations | Create new organization
+`POST` /organizations/[Organization-Name] | Partial update of organization
+`PUT` /organizations/[Organization-Name] | Full update of organization
+`DELETE` /organizations/[Organization-Name] | Delete organization
+~~`GET` /organizations/[Organization-UUID]~~ | ~~Get specified organization by UUID (non-preferred)~~
+
+##Proposed organization of collections##
+
+Collections are always owned by a single user or organization, much like repositories on GitHub. It may be advantageous to have the primary url for a collection be underneath its owner. This modeling actually promotes the collaborative, user-oriented nature of OCL. Here's an example:
+
+```
+/users/johndoe/collections/Antenatal-Concepts
+/organizations/OpenConceptLab/collections/Community-MCH-Core-Dataset
+```
+
+Or generically:
+
+```
+/users/[Username]/collections/[Collection-Name]
+/organizations/[Organization]/collections/[Collection-Name]
+```
+
 
 ##Other Functionality##
 
