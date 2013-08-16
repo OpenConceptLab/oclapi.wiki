@@ -1,3 +1,7 @@
+```
+Quick Reference v0.1 reflects the current state of the prototype API on staging
+```
+
 **API Endpoint:** http://www.openconceptlab.org:5000/rest/v1
 
 NOTE: ~~Crossed-out~~ items will not be included in the initial prototype of the OCL API, but are planned for future versions.
