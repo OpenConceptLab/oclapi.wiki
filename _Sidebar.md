@@ -1,6 +1,9 @@
 * [[Home]]
-* [[Quick Reference]]
-    * [[Quick Reference v0.1]]
+
+**Quick References**
+* [[Under Development|Quick Reference]]
+* [[Staging Prototype v0.2|Quick Reference v0.2]]
+* [[Staging Prototype v0.1|Quick Reference v0.1]]
 
 **Resources**
 * User Resources
