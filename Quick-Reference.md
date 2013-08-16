@@ -1,4 +1,4 @@
-> **Quick Reference** is the _under development_ version of the API specification that uses a GitHub style modeling in which all sources and collections are owned by users and organizations. Refer to [[Quick Reference v0.2]] and [[Quick Reference 0.1]] for other versions of the API specification.
+> **Quick Reference** is the _under development_ version of the API specification that uses a GitHub style modeling in which all sources and collections are owned by users and organizations. Refer to [[Quick Reference v0.2]] and [[Quick Reference v0.1]] for other versions of the API specification.
 >
 > Documentation will be structured like this:
 > * API Overview
