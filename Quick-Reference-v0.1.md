@@ -1,6 +1,6 @@
-```
-Quick Reference v0.1 reflects the current state of the prototype API on staging
-```
+> **Quick Reference v0.1** reflects the current state of the prototype API on staging
+
+***
 
 **API Endpoint:** http://www.openconceptlab.org:5000/rest/v1
 
