@@ -1,6 +1,6 @@
-```
-Quick Reference v0.2 reflects the latest version of the API specifications before the decision to switch to the GitHub style modeling in which users and organizations own the sources and collections.
-```
+> **Quick Reference v0.2** reflects the latest version of the API specifications before the decision to switch to the GitHub style modeling in which users and organizations own the sources and collections.
+
+***
 
 **API Endpoint:** http://www.openconceptlab.org/rest/v1
 
