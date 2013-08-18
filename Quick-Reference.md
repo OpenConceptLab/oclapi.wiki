@@ -202,9 +202,9 @@ GET /concepts?datatype=:datatype   # List concepts by datatype
 
 
 
-#### Classes, Dataypes, and Maptypes
-* `classes`, `datatypes`, and `maptypes` are normalized across `sources`
-* Use the `/classes`, `/datatypes`, and `maptypes` endpoints to list all available resources
+#### Normalized Resources: Classes, Dataypes, and Maptypes
+* `classes`, `datatypes`, and `maptypes` are normalized across `sources`, meaning that the equivalent Numeric data types in LOINC and SNOMED CT actually point to the same resource
+* Use the `/classes`, `/datatypes`, and `/maptypes` endpoints to list all available resources
 ```
 # Class
 /classes              # List all classes
