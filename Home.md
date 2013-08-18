@@ -1,33 +1,34 @@
 The Open Concept Lab API is an open definition for searching concepts and sharing and updating data dictionaries. A cloud-based instance will be available at <http://www.openconceptlab.org>. This is the Technical Documentation for the API. 
 
+> NOTE: This page is out of date. The latest version of the API specification is currently under development in the [[Quick Reference]] page.
+
 ## Implementation Notes
 * All dates should follow ISO 8601 and be in UTC. Ex: `2011-11-16T14:26:15Z`
 * All field/properties should follow the `camelCasing` convention
 * Use UTF-8 encoding
 
-## API Endpoints
-1. `www.openconceptlab.org/rest/` - Note that access to terms stored in Apelon also occurs here
-2. `www.openconceptlab.org/search/` - Direct search index API access (i.e. Solr)
-3. `www.openconceptlab.org/openmrs/` - Direct OpenMRS access using REST API Module and MetaData Sharing Module
+## API Endpoint
+1. `www.openconceptlab.org/api/v1/` OR `api.openconceptlab.org/v1/` - haven't decided which yet
 
 ## OCL REST Resources
 The API exposes the following resources:
-* `/rest/v1/class` - Concept classes (e.g. symptom, finding, procedure, drug, diagnosis, etc.)
-* `/rest/v1/collection` - Concept subsets
-* `/rest/v1/concept` - Access to all concepts/terms/indicators in all sources
-* `/rest/v1/datatype` - Concept datatypes (e.g. numeric, text, coded, percentage, etc.)
-* `/rest/v1/mapping` - A mapping between 2 concepts of the same or different sources
-* `/rest/v1/maptype` - Defines relationship between two concepts/terms (e.g. "same as", "narrower than")
-* `/rest/v1/source` - Any source of concepts/terms/indicators (OpenMRS dictionary, reference dictionary e.g. ICD-10 or SNOMED, indicator repository e.g. WHO Indicator and Measurement Registry)
-* `/rest/v1/star` - User stars for concepts, collections, and repository resources
-* `/rest/v1/user` - OCL user
+* `/classes` - Concept classes (e.g. symptom, finding, procedure, drug, diagnosis, etc.)
+* `/collections` - Concept subsets
+* `/concepts` - Access to all concepts/terms/indicators in all sources
+* `/datatypes` - Concept datatypes (e.g. numeric, text, coded, percentage, etc.)
+* `/mappings` - A mapping between 2 concepts of the same or different sources
+* `/maptypes` - Defines relationship between two concepts/terms (e.g. "same as", "narrower than")
+* `/orgs` - Group of one or more users that can own sources and collections
+* `/sources` - Any source of concepts/terms/indicators (OpenMRS dictionary, reference dictionary e.g. ICD-10 or SNOMED, indicator repository e.g. WHO Indicator and Measurement Registry)
+* `/stars` - User stars for concepts, collections, and repository resources
+* `/tags` - Unstructured tags for `sources`, `collections`, and `concepts`
+* `/users` - OCL user
 
 Postponed resources:
-* `/rest/v1/comment` - Comments on a concept or collection
-* `/rest/v1/resource` - Access to resources in the repository, such as a dashboard, report, pdf, etc.
+* `/comments` - Comments on a concept or collection
 
 A catalog of the available resources is available here:
-* `/rest/v1/catalog`
+* `/catalog`
 
 ## Pagination and Limiting the Number of Returned Results
 Which results are returned can be controlled using the `count` and `startIndex` parameters as follows:
@@ -37,10 +38,10 @@ Which results are returned can be controlled using the `count` and `startIndex` 
 Examples:
 ```
 # Fetch the first 20 results
-GET /rest/v1/concept?q=malaria&count=20
+GET /concept?q=malaria&count=20
 
 # Fetch the next 20 results
-GET /rest/v1/concept?q=malaria&count=20&startIndex=20
+GET /concept?q=malaria&count=20&startIndex=20
 ```
 
 
@@ -50,7 +51,7 @@ Results may be sorted based on a single field using the `sortAsc` and `sortDesc`
 * `sortDesc` - sort descending
 
 ```
-GET /rest/v1/source/?sortAsc={property1}
+GET /source/?sortAsc={property1}
 ```
 
 
@@ -61,25 +62,26 @@ Results may also be filtered by certain common metadata, including:
 * updatedSince
 
 
+
 ## Resource Representation and Fields Lists
 
 The `default` representation of a resource is returned when fetching a single object. Web service calls that result in a list of objects use the `reference` representation. `full` and `custom` representations are also supported. Use the `fields` parameter to provide a custom field list.
 
 * **Reference** - Returns a limited amount of information for an object, which must include at minimum the uuid, display name, and url. Specific resources may return additional fields. Set `fields=ref` to explicitly request this representation.
 ```
-GET /rest/v1/source/12345?fields=ref
+GET /source/12345?fields=ref
 ```
 * **Default** - Returns most fields of the object along with references (in the `ref` format) to linked resources. Default is returned when the `fields` parameter is not used.
 ```
-GET /rest/v1/source/12345
+GET /source/12345
 ```
 * **Full** - Returns all fields of an object. Set `fields=*` to request this representation.
 ```
-GET /rest/v1/source/12345?fields=*
+GET /source/12345?fields=*
 ```
 * **Custom** - Choose a custom list of fields to 
 ```
-GET /rest/v1/source/12345?fields=id,name,type
+GET /source/12345?fields=id,name,type
 ```
 
 When a resource is referenced inside another returned object, the `reference` representation is used, unless the resource's name is guaranteed unique and is the primary means of identification. Currently, the following resources can be referred to using the UUID or the text-based code: 
