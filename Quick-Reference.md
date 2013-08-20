@@ -63,17 +63,31 @@ A catalog of the available resources is available here:
 * `organizations` cannot edit any content (e.g. `concepts`, `mappings`, etc.) directly since they are unable to login to OCL; instead, authenticated users with appropriate privileges may edit content on behalf of the `organization` that owns it.
 ```
 # users
-`GET` /users                    # List users
+GET /users                    # List all users
+GET /users?q=:search          # Search users
 GET /users/:user              # Get specific user
 GET /users/:user/orgs         # List the specified users organizations
 
 # orgs
-GET /orgs                     # List organizations
+GET /orgs                     # List all organizations
+GET /orgs?q=:search           # Search organizations
 GET /orgs/:org                # Get specific organization
 GET /orgs/:org/members        # List members of an organization
 ```
-
-
+* Editing `users`
+```
+POST /users	                  # Create new user
+POST /users/:user             # Partial update of user
+PUT /users/:user              # Full update of user
+DELETE /users/:user	          # Delete user
+```
+* Editing `orgs`
+```
+POST /orgs                    # Create new organization
+POST /orgs/:org               # Partial update of organization
+PUT /orgs/:org                # Full update of organization
+DELETE /orgs/:org             # Delete organization
+```
 
 #### Sources and Collections
 * `sources` are versioned repositories of concepts (e.g. LOINC v1) - these are the only means of creating new concepts
