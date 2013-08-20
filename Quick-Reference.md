@@ -374,7 +374,7 @@ DELETE /orgs/:org/sources/:source/maptypes/:maptype      # Remove class from a s
 GET /mappings
 
 # Retrieve mappings filtered by `maptype`
-GET ?maptye=:maptype
+GET /mappings?maptye=:maptype
 
 # Retrieve mappings FROM or TO a concept (e.g. GET /mappings?concept=snomed:12845003)
 GET /mappings?concept=:concept
@@ -393,6 +393,10 @@ GET /mappings?concept=:concept1,:concept2
 
 # Retrieve mapping based on UUID
 GET /mappings/:mapping
+```
+* Alternative modeling to consider for querying `mappings` by concept - use `direction` paramter to indicate "to", "from", "any" - need to determine how this would work if querying for 2 concepts
+```
+GET /mappings?concept=:concept&direction=:direction
 ```
 * Editing `mappings`
 ```
