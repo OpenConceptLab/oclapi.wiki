@@ -36,7 +36,7 @@ Definitions:
 * `mappings` - A mapping between 2 concepts of the same or different sources.
 * `maptypes` - Defines the types of relationships between concepts (e.g. "same as", "narrower than")
 * `orgs` - A group of one or more users that can own sources and collections.
-* `sources` - Versioned repositories of concepts, terms, measures, or indicators (e.g. LOINC v2.44, SNOMED CT). These are used to create or edit concepts.
+* `sources` - Versioned repositories of concepts, terms, measures, or indicators (e.g. LOINC v2.44, SNOMED CT). These are used to create or edit concepts. A source of type "reference" is also created for mappings to external dictionaries that are not stored in OCL (e.g. ICPC or RxNorm)
 * `stars` - Users may "star" `concepts`, `collections`, and `sources` to denote preference. Stars are either on or off, rather than, for example a 1 to 5 rating.
 * `tags` - Unstructured tags for `sources`, `collections`, and `concepts`
 * `users` - Individual authentication accounts on OCL
@@ -207,19 +207,22 @@ GET /concepts?datatype=:datatype   # List concepts by datatype
 * Use the `/classes`, `/datatypes`, and `/maptypes` endpoints to list all available resources
 ```
 # Class
-/classes              # List all classes
-/classes?q=:search    # Search classes
-/classes/:class       # Retrieve specific class
+/classes                       # List all classes
+/classes?q=:search             # Search classes
+/classes/:class                # Retrieve a specific class
+/classes/:class/sources        # List sources in which class is a member
 
 # Datatype
-/datatypes            # List all datatypes
-/datatypes?q=:search  # Search datatypes
-/datatypes/:datatype  # Retrieve specific datatype
+/datatypes                     # List all datatypes
+/datatypes?q=:search           # Search datatypes
+/datatypes/:datatype           # Retrieve a specific datatype
+/datatypes/:datatype/sources   # List sources in which datatype is a member
 
 # Maptype
-/maptypes             # List all maptypes
-/maptypes?q=:search   # Search maptypes
-/maptypes/:maptype    # Retrieve specific maptype
+/maptypes                      # List all maptypes
+/maptypes?q=:search            # Search maptypes
+/maptypes/:maptype             # Retrieve a specific maptype
+/maptypes/:maptype/sources     # List sources in which maptype is a member
 ```
 * To list which `classes`, `datatypes`, and `maptypes` are available to a source
 ```
@@ -235,4 +238,32 @@ GET /concepts?datatype=:datatype   # List concepts by datatype
 
 
 #### Mappings
+* `mappings` define a relationship between two concepts in the same or different sources
+* The type of relationship is described by the `maptype` resource
+```
+# List all mappings
+/mappings
+
+# Retrieve mappings filtered by `maptype`
+/mappings?maptye=:maptype
+
+# Retrieve mappings FROM or TO a concept (e.g. GET /mappings?concept=snomed:12845003)
+/mappings?concept=:concept
+
+# Retrieve mappings originating FROM a concept (e.g. GET /mappings?conceptA=ciel:105949)
+/mappings?conceptA=:conceptA
+
+# Retrieve mappings pointing TO a concept (e.g. GET /mappings?concept=snomed:12845003)
+/mappings?conceptB=:conceptB
+
+# Retrieve mappings from a specified concept to a specified concept (e.g. GET /mappings?conceptA=ciel:105949&conceptB=snomed:12845003)
+/mappings?conceptA=:conceptA&conceptB=:conceptB
+
+# Retrieve mappings in any direction between 2 concepts (e.g. GET /mappings?concept=ciel:105949,snomed:12845003)
+/mappings?concept=:concept1,:concept2
+```
+
+
+
+
 
