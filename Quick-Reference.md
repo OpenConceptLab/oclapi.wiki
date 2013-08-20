@@ -58,9 +58,9 @@ A catalog of the available resources is available here:
 
 #### Users and Organizations
 * `users` represent individual authentication accounts on OCL
-* `organizations` contain one or more members (`users`)
-* Both `users` and `organizations` can own `sources` and `collections`
-* `organizations` cannot edit any content (e.g. `concepts`, `mappings`, etc.) directly since they are unable to login to OCL; instead, authenticated users with appropriate privileges may edit content on behalf of the `organization` that owns it.
+* `orgs` contain one or more members (`users`)
+* Both `users` and `orgs` can own `sources` and `collections`
+* `orgs` cannot edit any content (e.g. `concepts`, `mappings`, etc.) directly since they are unable to login to OCL; instead, authenticated users with appropriate privileges may edit content on behalf of the `organization` that owns it.
 ```
 # users
 GET /users                    # List all users
@@ -106,6 +106,42 @@ DELETE /orgs/:org             # Delete organization
 /orgs/:org/collections                  # List collections for the organization
 /orgs/:org/collections/:collection      # Get specific collection for the organization
 ```
+* Editing `sources`
+```
+# Create
+POST /users/:user/sources               # Create new source
+POST /orgs/:org/sources                 # Create new source
+
+# Partial update
+POST /users/:user/sources/:source       # Partial update of specified source
+POST /orgs/:org/sources/:source         # Partial update of specified source
+
+# Full update
+PUT /users/:user/sources/:source        # Full update of specified source
+PUT /orgs/:org/sources/:source          # Full update of specified source
+
+# Delete
+DELETE /users/:user/sources/:source     # Delete specified source
+DELETE /orgs/:org/sources/:source       # Delete specified source
+```
+* Editing `collections`
+```
+# Create
+POST /users/:user/collections                 # Create new collection
+POST /orgs/:org/collections                   # Create new collection
+
+# Partial update
+POST /users/:user/collections/:collection     # Partial update of specified collection
+POST /orgs/:org/collections/:collection       # Partial update of specified collection
+
+# Full update
+PUT /users/:user/collections/:collection      # Full update of specified collection
+PUT /orgs/:org/collections/:collection        # Full update of specified collection
+
+# Delete
+DELETE /users/:user/collections/:collection   # Delete specified collection
+DELETE /orgs/:org/collections/:collection     # Delete specified collection
+```
 
 
 
@@ -121,43 +157,60 @@ GET /collections?q=icd     # Search public collections across all users and orga
 
 
 #### Versioning of Sources and Collections
-* Major new releases (esp. non-backwards compatible releases) are considered a new source or collection, with the relationship between the 2 resources should be indicated in the metadata.
-* Minor releases must be backwards compatible and are 
-* The latest versions of sources and collections are accessed using the "magic" `latest` version number
+* Major new releases (esp. non-backwards compatible releases) are considered a new source or collection. The relationship between the 2 resources should be indicated in the metadata.
+* Minor releases must be backwards compatible.
+* The latest versions of sources and collections are accessed using the "magic" `latest` version number.
 * Specific versions of sources and collections are accessed using the version number (e.g. 1.01)
 ```
 # sources
-/users/:user/sources/:source/latest
-/users/:user/sources/:source/:version
-/orgs/:org/sources/:source/latest
-/orgs/:org/sources/:source/:version
+GET /users/:user/sources/:source/latest             # Retreive metadata for the latest version
+GET /users/:user/sources/:source/:version           # Retreive metadata for specified version
+GET /orgs/:org/sources/:source/latest               # Retreive metadata for the latest version
+GET /orgs/:org/sources/:source/:version             # Retreive metadata for specified version
 
 # collections
-/users/:user/collections/:collection/latest
-/users/:user/collections/:collection/:version
-/orgs/:org/collections/:collection/latest
-/orgs/:org/collections/:collection/:version
+GET /users/:user/collections/:collection/latest     # Retreive metadata for the latest version
+GET /users/:user/collections/:collection/:version   # Retreive metadata for specified version
+GET /orgs/:org/collections/:collection/latest       # Retreive metadata for the latest version
+GET /orgs/:org/collections/:collection/:version     # Retreive metadata for specified version
 ```
+* Use the `versions` sub-resource to list the available versions of a source or collection
+```
+GET /users/:user/sources/:source/versions           # List versions
+GET /orgs/:org/sources/:source/versions             # List versions
+GET /users/:user/collections/:collection/versions   # List versions
+GET /orgs/:org/collections/:collection/versions     # List versions
+```
+* Editing versions
+```
+# sources
+POST /users/:user/sources/:source/versions              # Create a new version
+PUT /users/:user/sources/:source/versions/:version      # Full update of specified version
+DELETE /users/:user/sources/:source/versions/:version   # Delete version
+POST /orgs/:org/sources/:source/versions                # Create a new version
+PUT /orgs/:org/sources/:source/versions/:version        # Full update of specified version
+DELETE /orgs/:org/sources/:source/versions/:version     # Delete version
 
-* An alternative model would organize major version releases with the same resource
+# collections
+POST /users/:user/collections/:collection/versions              # Create a new version
+PUT /users/:user/collections/:collection/versions/:version      # Full update of specified version
+DELETE /users/:user/collections/:collection/versions/:version   # Delete version
+POST /orgs/:org/collections/:collection/versions                # Create a new version
+PUT /orgs/:org/collections/:collection/versions/:version        # Full update of specified version
+DELETE /orgs/:org/collections/:collection/versions/:version     # Delete version
+```
+* An alternative model would organize major version releases within the same resource
 ```
 # only writing out for sources
-/users/:user/sources/:source/:majorVersion/latest
-/users/:user/sources/:source/:majorVersion/:minorVersion
-/orgs/:org/sources/:source/:majorVersion/latest
-/orgs/:org/sources/:source/:majorVersion/:minorVersion
+GET /users/:user/sources/:source/:majorVersion/latest
+GET /users/:user/sources/:source/:majorVersion/:minorVersion
+GET /orgs/:org/sources/:source/:majorVersion/latest
+GET /orgs/:org/sources/:source/:majorVersion/:minorVersion
 
 # examples:
-/orgs/WHO/sources/ICD/10/latest
-/orgs/Regenstrief/sources/LOINC/2/latest
-/orgs/Regenstrief/sources/LOINC/2/44
-```
-* Use the `versions` sub-resource to view the available versions of a source or collection
-```
-/users/:user/sources/:source/versions
-/orgs/:org/sources/:source/versions
-/users/:user/collections/:collection/versions
-/orgs/:org/collections/:collection/versions
+GET /orgs/WHO/sources/ICD/10/latest
+GET /orgs/Regenstrief/sources/LOINC/2/latest
+GET /orgs/Regenstrief/sources/LOINC/2/44
 ```
 
 
@@ -167,23 +220,23 @@ GET /collections?q=icd     # Search public collections across all users and orga
 * To retrieve the details of a concept, it must be accessed through the user or organization that owns it
 ```
 # List concepts
-/users/:user/sources/:source/latest/concepts
-/users/:user/sources/:source/:version/concepts
-/orgs/:org/sources/:source/latest/concepts
-/orgs/:org/sources/:source/:version/concepts
+GET /users/:user/sources/:source/latest/concepts
+GET /users/:user/sources/:source/:version/concepts
+GET /orgs/:org/sources/:source/latest/concepts
+GET /orgs/:org/sources/:source/:version/concepts
 
 # Search
-/users/:user/sources/:source/latest/concepts?q=malaria
-/orgs/:org/sources/:source/latest/concepts?q=malaria
+GET /users/:user/sources/:source/latest/concepts?q=malaria
+GET /orgs/:org/sources/:source/latest/concepts?q=malaria
 
 # Get specific concept
-/users/:user/sources/:source/latest/concepts/:conceptId
-/orgs/:org/sources/:source/latest/concepts/:conceptId
+GET /users/:user/sources/:source/latest/concepts/:conceptId
+GET /orgs/:org/sources/:source/latest/concepts/:conceptId
 ```
 * Parameters
 ```
-/users/:user/sources/:source/latest/concepts?class=:class
-/orgs/:org/sources/:source/latest/concepts?dataytpe=:datatype
+GET /users/:user/sources/:source/latest/concepts?class=:class
+GET /orgs/:org/sources/:source/latest/concepts?dataytpe=:datatype
 ```
 * One of these alternative methods might be more readable by making parts of the URL implicit - this should be determined only after we decide on how other fields and sub-resources within a source are accessed
 ```
@@ -191,8 +244,13 @@ GET /orgs/WHO/sources/ICD-10-WHO/A10.3
 GET /orgs/WHO/sources/ICD-10-WHO/concepts/A10.3
 GET /orgs/WHO/sources/ICD-10-WHO/latest/concepts/A10.3
 ```
-
-
+* Editing `concepts`
+```
+POST /users/:user/sources/:source/latest/concepts/               # Create new concept
+POST /users/:user/sources/:source/latest/concepts/:conceptId     # Partial update
+PUT /users/:user/sources/:source/latest/concepts/:conceptId      # Full update
+DELETE /users/:user/sources/:source/latest/concepts/:conceptId   # Delete concept
+```
 
 #### List Concepts Across Sources
 * The `/concepts` endpoint can be used to list or search concepts across all sources
