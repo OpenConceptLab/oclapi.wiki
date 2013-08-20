@@ -244,13 +244,22 @@ GET /orgs/WHO/sources/ICD-10-WHO/A10.3
 GET /orgs/WHO/sources/ICD-10-WHO/concepts/A10.3
 GET /orgs/WHO/sources/ICD-10-WHO/latest/concepts/A10.3
 ```
-* Editing `concepts`
+* Editing `concepts` in `sources`
 ```
+# users
 POST /users/:user/sources/:source/latest/concepts/               # Create new concept
 POST /users/:user/sources/:source/latest/concepts/:conceptId     # Partial update
 PUT /users/:user/sources/:source/latest/concepts/:conceptId      # Full update
 DELETE /users/:user/sources/:source/latest/concepts/:conceptId   # Delete concept
+
+# orgs
+POST /orgs/:org/sources/:source/latest/concepts/                 # Create new concept
+POST /orgs/:org/sources/:source/latest/concepts/:conceptId       # Partial update
+PUT /orgs/:org/sources/:source/latest/concepts/:conceptId        # Full update
+DELETE /orgs/:org/sources/:source/latest/concepts/:conceptId     # Delete concept
 ```
+
+
 
 #### List Concepts Across Sources
 * The `/concepts` endpoint can be used to list or search concepts across all sources
@@ -265,17 +274,25 @@ GET /concepts?datatype=:datatype   # List concepts by datatype
 
 
 
-#### List Concepts in a Collection
+#### Concepts in a Collection
 * List or search `concepts` in `collections` similar how they are retrieved from `sources`
 * Note that the reference url of the `concepts` are from their `sources`, not the `collections`
 ```
 # List
-/users/:user/collections/:collection/latest/concepts             # List concepts
-/orgs/:org/collections/:collection/latest/concepts               # List concepts
+GET /users/:user/collections/:collection/latest/concepts             # List concepts
+GET /orgs/:org/collections/:collection/latest/concepts               # List concepts
 
 # Search
-/users/:user/collections/:collection/latest/concepts?q=:search   # List concepts
-/orgs/:org/collections/:collection/latest/concepts?q=:search     # List concepts
+GET /users/:user/collections/:collection/latest/concepts?q=:search   # Search concepts
+GET /orgs/:org/collections/:collection/latest/concepts?q=:search     # Search concepts
+```
+* Editing `concepts` in `collections`
+```
+# Add concept to a collection (e.g POST /users/johndoe/collections/my-collection/latest/concepts/ciel:12345)
+POST /users/:user/collections/:collection/latest/concepts/:concept
+
+# Remove concept from a collection (e.g DELETE /users/johndoe/collections/my-collection/latest/concepts/ciel:12345)
+DELETE /users/:user/collections/:collection/latest/concepts/:concept
 ```
 
 
@@ -285,32 +302,66 @@ GET /concepts?datatype=:datatype   # List concepts by datatype
 * Use the `/classes`, `/datatypes`, and `/maptypes` endpoints to list all available resources
 ```
 # Class
-/classes                       # List all classes
-/classes?q=:search             # Search classes
-/classes/:class                # Retrieve a specific class
-/classes/:class/sources        # List sources in which class is a member
+GET /classes                       # List all classes
+GET /classes?q=:search             # Search classes
+GET /classes/:class                # Retrieve a specific class
+GET /classes/:class/sources        # List sources in which class is a member
 
 # Datatype
-/datatypes                     # List all datatypes
-/datatypes?q=:search           # Search datatypes
-/datatypes/:datatype           # Retrieve a specific datatype
-/datatypes/:datatype/sources   # List sources in which datatype is a member
+GET /datatypes                     # List all datatypes
+GET /datatypes?q=:search           # Search datatypes
+GET /datatypes/:datatype           # Retrieve a specific datatype
+GET /datatypes/:datatype/sources   # List sources in which datatype is a member
 
 # Maptype
-/maptypes                      # List all maptypes
-/maptypes?q=:search            # Search maptypes
-/maptypes/:maptype             # Retrieve a specific maptype
-/maptypes/:maptype/sources     # List sources in which maptype is a member
+GET /maptypes                      # List all maptypes
+GET /maptypes?q=:search            # Search maptypes
+GET /maptypes/:maptype             # Retrieve a specific maptype
+GET /maptypes/:maptype/sources     # List sources in which maptype is a member
 ```
 * To list which `classes`, `datatypes`, and `maptypes` are available to a source
 ```
 # User
-/users/:user/sources/:source/latest/classes
-/users/:user/sources/:source/latest/datatypes
+GET /users/:user/sources/:source/latest/classes
+GET /users/:user/sources/:source/latest/datatypes
 
 # Organization
-/orgs/:org/sources/:source/latest/classes
-/orgs/:org/sources/:source/latest/datatypes
+GET /orgs/:org/sources/:source/latest/classes
+GET /orgs/:org/sources/:source/latest/datatypes
+```
+* Editing `classes`, `datatypes`, and `maptypes`
+```
+# Class
+POST /classes                   # Create new class
+POST /classes/:class            # Partial update of class
+PUT /classes/:class             # Full update of class
+DELETE /classes/:class          # Delete class
+
+# Dataype
+POST /datatypes                 # Create new class
+POST /datatypes/:datatype       # Partial update of class
+PUT /datatypes/:datatype        # Full update of class
+DELETE /datatypes/:datatype     # Delete class
+
+# Maptype
+POST /maptypes                  # Create new class
+POST /maptypes/:maptype         # Partial update of class
+PUT /maptypes/:maptype          # Full update of class
+DELETE /maptypes/:maptype       # Delete class
+```
+* Adding or removing from sources - note that you cannot remove `classes`, `datatypes` or `maptypes` from `sources` if they are in use
+```
+# Class
+POST /orgs/:org/sources/:source/classes/:class           # Add class to source
+DELETE /orgs/:org/sources/:source/classes/:class         # Remove class from a source
+
+# Datatype
+POST /orgs/:org/sources/:source/datatypes/:datatype      # Add class to source
+DELETE /orgs/:org/sources/:source/datatypes/:datatype    # Remove class from a source
+
+# Maptype
+POST /orgs/:org/sources/:source/maptypes/:maptype        # Add class to source
+DELETE /orgs/:org/sources/:source/maptypes/:maptype      # Remove class from a source
 ```
 
 
@@ -320,30 +371,72 @@ GET /concepts?datatype=:datatype   # List concepts by datatype
 * The type of relationship is described by the `maptype` resource
 ```
 # List all mappings
-/mappings
+GET /mappings
 
 # Retrieve mappings filtered by `maptype`
-/mappings?maptye=:maptype
+GET ?maptye=:maptype
 
 # Retrieve mappings FROM or TO a concept (e.g. GET /mappings?concept=snomed:12845003)
-/mappings?concept=:concept
+GET /mappings?concept=:concept
 
 # Retrieve mappings originating FROM a concept (e.g. GET /mappings?conceptA=ciel:105949)
-/mappings?conceptA=:conceptA
+GET /mappings?conceptA=:conceptA
 
 # Retrieve mappings pointing TO a concept (e.g. GET /mappings?concept=snomed:12845003)
-/mappings?conceptB=:conceptB
+GET /mappings?conceptB=:conceptB
 
 # Retrieve mappings from a specified concept to a specified concept (e.g. GET /mappings?conceptA=ciel:105949&conceptB=snomed:12845003)
-/mappings?conceptA=:conceptA&conceptB=:conceptB
+GET /mappings?conceptA=:conceptA&conceptB=:conceptB
 
 # Retrieve mappings in any direction between 2 concepts (e.g. GET /mappings?concept=ciel:105949,snomed:12845003)
-/mappings?concept=:concept1,:concept2
+GET /mappings?concept=:concept1,:concept2
+
+# Retrieve mapping based on UUID
+GET /mappings/:mapping
+```
+* Editing `mappings`
+```
+POST /mappings                  # Create new mapping
+POST /mappings/:mapping         # Partial update of mapping
+PUT /mappings/:mapping          # Full update of mapping
+DELETE /mappings/:mapping       # Delete mapping
 ```
 
 
 
 #### Tags and Stars
 * Tags and Stars can be applied to `collections`, `sources`, and `concepts`
-* Still working on these...
+```
+GET /stars                  # Get all stars
+
+# Get all stars for a user
+GET /stars?user=:user
+GET /users/:user/stars
+
+# Filter based on resource type. Supported types are "concept", "source", and "collection"
+GET /stars?resourceType=:resourceType
+
+# Filter stars based on a single resource
+GET /stars?resourceUri=:resourceUri	
+GET /users/:user/sources/:source/latest/concepts/:conceptId/stars
+GET /users/:user/sources/:source/stars
+GET /users/:user/collections/:collection/stars
+
+# Get a single star
+GET /stars?user=:user&resourceUri=:resourceUri
+
+# Support Star UUID?
+GET /stars/:star
+```
+* Edit `stars`
+```
+POST /stars                   # Create new star
+
+# Delete using parameters?
+DELETE /stars?user=:user&resourceUri=:resourceUri
+
+# Support Star UUID?
+DELETE /stars/:star           # Delete a star
+```
+
 
