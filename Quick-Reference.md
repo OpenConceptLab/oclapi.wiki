@@ -63,7 +63,7 @@ A catalog of the available resources is available here:
 * `organizations` cannot edit any content (e.g. `concepts`, `mappings`, etc.) directly since they are unable to login to OCL; instead, authenticated users with appropriate privileges may edit content on behalf of the `organization` that owns it.
 ```
 # users
-GET /users                    # List users
+`GET` /users                    # List users
 GET /users/:user              # Get specific user
 GET /users/:user/orgs         # List the specified users organizations
 
