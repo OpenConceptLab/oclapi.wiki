@@ -194,10 +194,16 @@ GET /concepts?datatype=:datatype   # List concepts by datatype
 
 
 #### List Concepts in a Collection
+* List or search `concepts` in `collections` similar how they are retrieved from `sources`
+* Note that the reference url of the `concepts` are from their `sources`, not the `collections`
 ```
-# collections
-/users/:user/collections/:collection/latest/concepts          # List concepts
-/orgs/:org/collections/:collection/latest/concepts            # List concepts
+# List
+/users/:user/collections/:collection/latest/concepts             # List concepts
+/orgs/:org/collections/:collection/latest/concepts               # List concepts
+
+# Search
+/users/:user/collections/:collection/latest/concepts?q=:search   # List concepts
+/orgs/:org/collections/:collection/latest/concepts?q=:search     # List concepts
 ```
 
 
@@ -265,5 +271,7 @@ GET /concepts?datatype=:datatype   # List concepts by datatype
 
 
 
-
+#### Tags and Stars
+* Tags and Stars can be applied to `collections`, `sources`, and `concepts`
+* Still working on these...
 
