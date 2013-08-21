@@ -13,10 +13,33 @@
 
 
 
-#### API Endpoint
-Haven't decide which of these:
-* http://www.openconceptlab.org/api/v1
+### Overview
+The Open Concept Lab API is an open definition for searching concepts and sharing and updating data dictionaries. A cloud-based instance will be available at http://www.openconceptlab.org. This is the Technical Documentation for the API.
+
+
+
+#### Endpoint
 * http://api.openconceptlab.org/v1
+
+
+
+#### Implementation Notes
+* All data is sent and received as JSON. 
+* All timestamps should follow ISO 8601 and be in UTC. Ex: `2011-11-16T14:26:15Z`
+* All field/properties should follow the `camelCasing` convention
+* Use UTF-8 encoding
+
+
+
+#### Parameters
+* For GET requests, optional parameters not specified as part of the path should be sent in the HTTP request string:
+```
+GET /orgs/WHO/sources/ICD-10-WHO/latest/concepts?q=malaria
+```
+* For all other HTTP verbs (e.g. POST, PUT, DELETE), parameters not specified as part of the path should be encoded as JSON with a Content-Type of 'application/x-www-form-urlencoded':
+```
+need example
+```
 
 
 
@@ -46,13 +69,6 @@ Postponed resources:
 
 A catalog of the available resources is available here:
 * `catalog`
-
-
-
-#### Implementation Notes
-* All dates should follow ISO 8601 and be in UTC. Ex: `2011-11-16T14:26:15Z`
-* All field/properties should follow the `camelCasing` convention
-* Use UTF-8 encoding
 
 
 
@@ -158,7 +174,15 @@ GET /collections?q=icd     # Search public collections across all users and orga
 
 #### Versioning of Sources and Collections
 * Major new releases (esp. non-backwards compatible releases) are considered a new source or collection. The relationship between the 2 resources should be indicated in the metadata.
-* Minor releases must be backwards compatible.
+* Minor releases should be backwards compatible.
+* Use the `versions` sub-resource to list the available versions of a source or collection
+```
+# List versions
+GET /users/:user/sources/:source/versions
+GET /orgs/:org/sources/:source/versions
+GET /users/:user/collections/:collection/versions
+GET /orgs/:org/collections/:collection/versions
+```
 * The latest versions of sources and collections are accessed using the "magic" `latest` version number.
 * Specific versions of sources and collections are accessed using the version number (e.g. 1.01)
 ```
@@ -173,13 +197,6 @@ GET /users/:user/collections/:collection/latest     # Retreive metadata for the 
 GET /users/:user/collections/:collection/:version   # Retreive metadata for specified version
 GET /orgs/:org/collections/:collection/latest       # Retreive metadata for the latest version
 GET /orgs/:org/collections/:collection/:version     # Retreive metadata for specified version
-```
-* Use the `versions` sub-resource to list the available versions of a source or collection
-```
-GET /users/:user/sources/:source/versions           # List versions
-GET /orgs/:org/sources/:source/versions             # List versions
-GET /users/:user/collections/:collection/versions   # List versions
-GET /orgs/:org/collections/:collection/versions     # List versions
 ```
 * Editing versions
 ```
@@ -198,19 +215,6 @@ DELETE /users/:user/collections/:collection/versions/:version   # Delete version
 POST /orgs/:org/collections/:collection/versions                # Create a new version
 PUT /orgs/:org/collections/:collection/versions/:version        # Full update of specified version
 DELETE /orgs/:org/collections/:collection/versions/:version     # Delete version
-```
-* An alternative model would organize major version releases within the same resource
-```
-# only writing out for sources
-GET /users/:user/sources/:source/:majorVersion/latest
-GET /users/:user/sources/:source/:majorVersion/:minorVersion
-GET /orgs/:org/sources/:source/:majorVersion/latest
-GET /orgs/:org/sources/:source/:majorVersion/:minorVersion
-
-# examples:
-GET /orgs/WHO/sources/ICD/10/latest
-GET /orgs/Regenstrief/sources/LOINC/2/latest
-GET /orgs/Regenstrief/sources/LOINC/2/44
 ```
 
 
