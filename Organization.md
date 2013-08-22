@@ -8,6 +8,8 @@ The API exposes a representation of OCL `orgs`. `users` are members of `orgs`. `
 ```
 GET /orgs/:org
 ```
+
+##### Response
 **Response**
 * Status code: 200 OK
 ```JSON
