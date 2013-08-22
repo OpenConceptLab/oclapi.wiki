@@ -9,7 +9,7 @@ The API exposes a representation of OCL `users`. Many of the actions supported b
 
 
 
-#### Get a single user
+.#### Get a single user
 * Get the public version of a user
 ```
 GET /users/:user
@@ -19,7 +19,7 @@ GET /users/:user
 {
     "type": "User",
 
-    "uuid": "8d94f280-c2cc-11de-8d13-0010c6dffd0f",    
+    "uuid": "8d94f280-c2cc-11de-8d13-0010c6dffd0f",
     "username": "johndoe",
     "name": "John Doe",
     "company": "My Company",
@@ -27,10 +27,10 @@ GET /users/:user
     "email": "johndoe@me.com",
     "preferredLocale": "en",
 
-    "url": "http://api.openconceptlab.org/v1/users/johndoe",
-    "collections_url": "http://api.openconceptlab.org/v1/users/johndoe/collections",
-    "sources_url": "http://api.openconceptlab.org/v1/users/johndoe/sources",
-    "orgs_url": "http://api.openconceptlab.org/v1/users/johndoe/orgs",
+    "url": "https://api.openconceptlab.org/v1/users/johndoe",
+    "collections_url": "https://api.openconceptlab.org/v1/users/johndoe/collections",
+    "sources_url": "https://api.openconceptlab.org/v1/users/johndoe/sources",
+    "orgs_url": "https://api.openconceptlab.org/v1/users/johndoe/orgs",
 
     "orgs": 3,
     "publicCollections": 3,

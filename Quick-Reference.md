@@ -84,10 +84,10 @@ GET /users                    # List all users
 GET /users?q=:search          # Search users
 GET /users/:user              # Get specific user
 GET /users/:user/orgs         # List the specified user's organizations
-GET /user/orgs                # Get authenticated user's orgs
 
 # authenticated user
 GET /user                     # Get currently authenticated user
+GET /user/orgs                # Get authenticated user's orgs
 
 # orgs
 GET /orgs                     # List all organizations
@@ -97,7 +97,7 @@ GET /orgs/:org/members        # List members of an organization
 ```
 * Update currently authenticated user
 ```
-POST /user	                  # Create new user
+POST /user                    # Partial update of authenticated user
 ```
 * Editing `orgs`
 ```
