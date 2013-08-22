@@ -4,10 +4,11 @@ The API exposes a representation of OCL `orgs`. `users` are members of `orgs`. `
 
 
 #### Get a single organization
+* Get a single organization - private organizations can only be retrieved with appropriate privileges
 ```
 GET /orgs/:org
 ```
-** Response**
+**Response**
 * Status code: 200 OK
 ```JSON
 {
