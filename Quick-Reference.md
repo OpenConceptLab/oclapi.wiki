@@ -13,7 +13,7 @@
 
 
 
-### Overview
+#### Overview
 The Open Concept Lab API is an open definition for searching concepts and sharing and updating data dictionaries. A cloud-based instance will be available at http://www.openconceptlab.org. This is the Technical Documentation for the API.
 
 
@@ -74,15 +74,20 @@ A catalog of the available resources is available here:
 
 #### Users and Organizations
 * `users` represent individual authentication accounts on OCL
-* `orgs` contain one or more members (`users`)
+* `orgs` contain one or more `users` as members
 * Both `users` and `orgs` can own `sources` and `collections`
 * `orgs` cannot edit any content (e.g. `concepts`, `mappings`, etc.) directly since they are unable to login to OCL; instead, authenticated users with appropriate privileges may edit content on behalf of the `organization` that owns it.
+* Refer to the [[User]] page for administrative editing access to users
 ```
 # users
 GET /users                    # List all users
 GET /users?q=:search          # Search users
 GET /users/:user              # Get specific user
-GET /users/:user/orgs         # List the specified users organizations
+GET /users/:user/orgs         # List the specified user's organizations
+GET /user/orgs                # Get authenticated user's orgs
+
+# authenticated user
+GET /user                     # Get currently authenticated user
 
 # orgs
 GET /orgs                     # List all organizations
@@ -90,20 +95,19 @@ GET /orgs?q=:search           # Search organizations
 GET /orgs/:org                # Get specific organization
 GET /orgs/:org/members        # List members of an organization
 ```
-* Editing `users`
+* Update currently authenticated user
 ```
-POST /users	                  # Create new user
-POST /users/:user             # Partial update of user
-PUT /users/:user              # Full update of user
-DELETE /users/:user	          # Delete user
+POST /user	                  # Create new user
 ```
 * Editing `orgs`
 ```
-POST /orgs                    # Create new organization
+POST /orgs                    # Create new organization for the authenticated user
 POST /orgs/:org               # Partial update of organization
 PUT /orgs/:org                # Full update of organization
 DELETE /orgs/:org             # Delete organization
 ```
+
+
 
 #### Sources and Collections
 * `sources` are versioned repositories of concepts (e.g. LOINC v1) - these are the only means of creating new concepts

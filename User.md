@@ -1,103 +1,139 @@
-### Overview
+#### Overview
 
-The API exposes a representation of an OCL `user`. OCL serves to operationalise terminologies for Health IT systems. The users allows interactions with other resources provided by OCL like concepts, mappings, collections dashboards and indicators. The users can be part of  group especially in the situations when they are collaborating on a terminology project. Organisations through their  user accounts can subscribe to receive updates from a concept dictionary eg several implementers that use the CIEL dictionary and await updates from the common dropbox account can subscribe for notifications when the CIEL dictionary is updated. 
+The API exposes a representation of OCL `users`. Many of the actions supported by the API, such as modifying a collection, require an authenticated user and the authentication information must be passed with the request.
 
-To track their preferences, users can star and add their comments to concepts and terminologies. OCL is primarily responsible for tracking the user metadata and actions. Regarding roles, there are few use cases <br>
-1. For collections owned by users , then they can allow others to modify these collections or allow viewing only of a collection (Edit priviledge)
-Roles - owner, subscriber, Anonymous (eg for a quick search)
 
-**URI :** `/rest/v1/user `
 
-### Core Properties
+#### Endpoint
+* `api.openconceptlab.org/v1/users`
+
+
+
+#### Get a single user
+* Get the public version of a user
 ```
-uuid
-url
-display
-displayLocale
-retired
-properties
-auditInfo
-resourceVersion
-
-username
-firstName
-lastName
-organization
-location
-email
-
-roles
-  +uuid
-  +display
-  +name
-  +description
-  +privileges
-starCount
-collections
-sources
+GET /users/:user
 ```
+**Response**
+```JSON
+{
+    "type": "User",
 
-### Representations
-GET ref | GET Default | GET full | POST create | POST update
---- | --- | --- | --- | --- |
-uuid  <br> url <br> display  | uuid <br> url <br> display <br> username <br> person  <br> roles <br> retired <br> starCount <br> comments <br> collections <br> sources <br> properties <br> links <br> resourceVersion | uuid <br> url <br> display <br> username <br> person  <br> roles <br> retired <br> starCount <br> comments <br> collections <br> sources <br> properties <br> links <br> auditInfo <br> resourceVersion | username  <br> password <br> person <br> roles | username  <br> password <br> person  <br> roles 
-
-### URIs
-URL | Description | Response Code
---- | --- | ---
-`GET /rest/v1/user` | Get/search active users | OK / Success <br> Not Found
-`GET /rest/v1/user/{username}` | Fetch the specified user | OK / Success <br> Not Found
-`POST /rest/v1/user/` | Creates a new user | OK / Success <br> Not Found <br> Duplicate
-`PUT rest/v1/user/{username}` | Updates an existing user | OK / Success <br> Not Found
-`DELETE /rest/v1/user/{username}?!purge`  | Retire/Void the specified user | OK / Success <br> Not Found
-`DELETE /rest/v1/user/{username}?purge`  | Delete the specified user | OK / Success <br> Not Found
-
-### Output Samples
-```
-{ 
-    "__type__": "OclUser",
-
-    "uuid" : "8d94f280-c2cc-11de-8d13-0010c6dffd0f",
-    "url" : "http://www.openconceptlab.org/api/rest/user/8d94f280-c2cc-11de-8d13-0010c6dffd0f",
-    "display" : "jgichoya",
-    "dipslayLocale": "en",
-    "retired" : false,
-    "properties": [],
-    "auditInfo": {
-        "creator": "admin",
-        "dateCreated": "2005-02-17T00:00:00.000+0300",
-        "changedBy": null,
-        "dateChanged": null
-    },
-    "resourceVersion": "0.9",
-
-    "username": "jgichoya",
-    "firstName": "Judy",
-    "lastName": "Wawira",
-    "organization": "AMPATH",
+    "uuid": "8d94f280-c2cc-11de-8d13-0010c6dffd0f",    
+    "username": "johndoe",
+    "name": "John Doe",
+    "company": "My Company",
     "location": "Kenya",
-    "email": "me@me.com",
+    "email": "johndoe@me.com",
+    "preferredLocale": "en",
 
-    "roles": [
-        {
-            "uuid": "8d94f280-c2cc-11de-8d13-0010c6dffd0f",
-            "display": "Owner",
-            "name": "Owner",
-            "description": "All users with the 'Owner' role will appear in collection userIds ",
-            "retired": false,
-            "privileges": []
-        }
-    ],
-    "starCount" : {
-        "collections" : "23",
-        "concepts" : "3" ,
-        "sources" : "5"
-    },
-    "collections": [],
-    "sources": []
+    "url": "http://api.openconceptlab.org/v1/users/johndoe",
+    "collections_url": "http://api.openconceptlab.org/v1/users/johndoe/collections",
+    "sources_url": "http://api.openconceptlab.org/v1/users/johndoe/sources",
+    "orgs_url": "http://api.openconceptlab.org/v1/users/johndoe/orgs",
+
+    "orgs": 3,
+    "publicCollections": 3,
+    "publicSources": 1,
+    "starredCollections": 14,
+    "starredConcepts": 9,
+    "starredSources": 2,
+
+    "createdOn": "2008-01-14T04:33:35Z",
+    "updatedOn": "2008-02-18T09:10:16Z"
 }
 ```
 
-### Questions/ issues
 
-* Is user-generated content accessed through the user resource? Examples include stars, comments, ownership of resources, shared resources, etc.
+
+#### Get the authenticated user
+* Get the non-public version of the authenticated user
+* Note that authentication information must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/user"`
+```
+GET /user
+```
+**Response**
+* Status Code: 200 OK
+* Currently this returns the same JSON response as `GET /users/:user`, but this will change as non-public functionality is added
+
+
+
+#### Partial update of the authenticated user
+```
+POST /user
+```
+* For the partial update, pass only the fields that will be updated
+* Note that authentication information for the user to be updated must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/user"`
+* Input
+    * **name** (optional) string - public name
+    * **email** (optional) string - public email address
+    * **company** (optional) string - public company name
+    * **location** (optional) string - public location (e.g. Boston, MA, USA)
+    * **preferredLocale** (optional) string - ordered, comma-separated list of preferred locales (e.g. "en", "es", "en,es")
+```
+{
+    "name": "Johnny Doe",
+    "email": "jdoe@me.com",
+    "company": "My New Company",
+    "location": "Eldoret, Kenya",
+    "preferredLocale": "en,sw"
+}
+```
+**Response**
+* Status Code: 200 OK
+* Returns the full, non-public JSON representation of the updated user object, same as `GET /user`.
+
+
+
+#### Get all users
+* List all users 
+* Returns the reference JSON representation only
+* Default sort is createdOn ascending - meaning the order in which users were created (???)
+```
+GET /users
+```
+**Parameters**
+* "q" (optional) - search criteria to filter users
+**Response**
+```JSON
+[
+    {
+        "username": "johndoe",
+        "url": "https://api.openconceptlab.org/v1/users/johndoe"
+    }
+]
+```
+
+
+
+#### Administrative editing of users
+* Create new user - this must be done through the web application and will use the web app's user account
+```
+POST /users
+```
+* Update user
+```
+POST /users/:user
+```
+* Deactivates a user account - this must be done through the web application and will use the web app's user account
+```
+DELETE /users/:user
+```
+
+
+
+#### Versioning of users
+* OCL does not store version history for `users` - edits are in-place and only "createdOn" and "updatedOn" are maintained
+
+
+
+#### Considerations
+* Include OCL's internal UUID in the GET responses? If this isn't used anywhere, let's remove
+* Include "name" in the response from `GET /users`?
+* Should all returned resources have the standard `display`, `displayLocale`, `properties`, and `auditInfo` fields like I was originally planning?
+* Also support `GET /user` to get the currently authenticated user? (this is similar to GitHub) - note that this would return additional non-public metadata
+* Sharing of collections and sources is not here yet - previously these were modeled using `"roles": { "uuid","display","name","description","privileges"}`
+* How to retire and/or delete users?
+* Possible future functionality:
+    * Optional gravatar image for the user
+
