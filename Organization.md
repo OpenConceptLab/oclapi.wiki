@@ -10,7 +10,7 @@ GET /orgs/:org
 ```
 
 ##### Response
-* Status code: 200 OK
+* Status: 200 OK
 ```JSON
 {
 	"type": "Organization",
@@ -54,7 +54,7 @@ GET /user/orgs
 	* "q" (optional) - search criteria
 
 ##### Response
-* Status code: 200 OK
+* Status: 200 OK
 ```JSON
 [
 	{
@@ -86,17 +86,17 @@ POST /orgs
 ```
 
 ##### Response
-* Status Code: 200 OK
+* Status: 201 Created
 * Returns the full, non-public JSON representation of the new organization object
 
 
 
 #### Update organization
 * Update metadata for an organization. Authenticated user must be a member of the organization.
-* Note that modifying "name" does not change the value of "id"
 ```
 POST /orgs/:org
 ```
+* Note that modifying "name" does not change the value of "id"
 * Input
 	* "name" (optional) string
 	* "company" (optional) string
@@ -109,16 +109,78 @@ POST /orgs/:org
 }
 ```
 
+##### Response
+* Status: 200 OK
+* Returns the updated version of the organization - same as `GET /orgs/:org`
+
+
+
+#### List members of an organization
+* Get the list of members for an organization - Organization must be public or the authenticated user is also a member
+```
+GET /orgs/:org/members
+```
+
+##### Response
+* Status: 200 OK
+```JSON
+[
+    {
+        "username": "johndoe",
+        "name": "John Doe",
+        "url": "https://api.openconceptlab.org/v1/users/johndoe"
+    }
+]
+```
+
+
+
+#### Get organization member
+* Get whether a specific user is a member of an organization - authenticated user must be a member of the organization to do this
+```
+GET /orgs/:org/members/:user
+```
+
+##### Response if user is a member
+* Status: 204 No Content
+
+##### Response if user is not a member
+* Status: 404 Not Found
+
 
 
 #### Add new member to organization
+* Add a new member to an organization - in order to add a new member, the authenticated user must be an administrative member of the organization
+```
+PUT /orgs/:org/members/:user
+```
+
+##### Response
+* Status: 204 No Content
 
 
 
 #### Remove member from organization
+* Authenticated user must be an administrative member of the organization in order to remove an organization member
+```
+DELETE /orgs/:org/members/:user
+```
+* Note that this does not delete the user account, it only removes them from the organization
+
+##### Response
+Status: 204 No Content
 
 
 
-#### Delete an organization
+#### Deactivate an organization
+* Authenticated user must be an administrative member of the organization in order to deactivate an organization
+```
+DELETE /orgs/:org
+```
+* Note that this only **deactivates** the organization using an internal flag. This effectively hides the organization and any data or metadata it owns, but does not delete it from the system.
+
+##### Response
+* Status: 204 No Content
+
 
 

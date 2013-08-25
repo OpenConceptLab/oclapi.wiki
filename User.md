@@ -100,6 +100,7 @@ GET /users
 [
     {
         "username": "johndoe",
+        "name": "John Doe",
         "url": "https://api.openconceptlab.org/v1/users/johndoe"
     }
 ]
