@@ -10,7 +10,8 @@ GET /users/:user
 ```
 
 ##### Response
-    ```JSON
+* Status code: 200 OK
+```JSON
 {
     "type": "User",
 
