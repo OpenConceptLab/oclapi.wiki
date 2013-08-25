@@ -13,22 +13,22 @@ GET /orgs/:org
 * Status: 200 OK
 ```JSON
 {
-	"type": "Organization",
+    "type": "Organization",
 
     "uuid": "8d94f280-c2cc-11de-8d13-0010c6dffd0f",
     "id": "My-Organization",
-	"name": "My Organization",
-	"company": "Company Name",
-	"website": "http://myorganization.com/",
+    "name": "My Organization",
+    "company": "Company Name",
+    "website": "http://myorganization.com/",
 
-	"url": "https://api.openconceptlab.org/v1/orgs/My-Organization",
+    "url": "https://api.openconceptlab.org/v1/orgs/My-Organization",
     "members_url": "https://api.openconceptlab.org/v1/orgs/My-Organization/members",
     "sources_url": "https://api.openconceptlab.org/v1/orgs/My-Organization/sources",
     "collections_url": "https://api.openconceptlab.org/v1/orgs/My-Organization/collections",
 
-	"members": 2,
-	"publicCollections": 1,
-	"publicSources": 1,
+    "members": 2,
+    "publicCollections": 1,
+    "publicSources": 1,
 
     "createdOn": "2008-01-14T04:33:35Z",
     "updatedOn": "2008-02-18T09:10:16Z"
@@ -51,17 +51,17 @@ GET /users/:user/orgs
 GET /user/orgs
 ```
 * Parameters
-	* "q" (optional) - search criteria
+    * "q" (optional) - search criteria
 
 ##### Response
 * Status: 200 OK
 ```JSON
 [
-	{
-		"id": "My-Organization",
-		"name": "My Organization",
-		"url": "https://api.openconceptlab.org/v1/orgs/My-Organization"
-	}
+    {
+        "id": "My-Organization",
+        "name": "My Organization",
+        "url": "https://api.openconceptlab.org/v1/orgs/My-Organization"
+    }
 ]
 ```
 
@@ -74,14 +74,14 @@ GET /user/orgs
 POST /orgs
 ```
 * Input
-	* "name" (required) string
-	* "company" (optional) string
-	* "website" (optional) string
+    * "name" (required) string
+    * "company" (optional) string
+    * "website" (optional) string
 ```JSON
 {
-	"name": "My New Org",
-	"company": "My Company Name",
-	"website": "http://mycompany.com/"
+    "name": "My New Org",
+    "company": "My Company Name",
+    "website": "http://mycompany.com/"
 }
 ```
 
@@ -98,14 +98,14 @@ POST /orgs/:org
 ```
 * Note that modifying "name" does not change the value of "id"
 * Input
-	* "name" (optional) string
-	* "company" (optional) string
-	* "website" (optional) string
+    * "name" (optional) string
+    * "company" (optional) string
+    * "website" (optional) string
 ```JSON
 {
-	"name": "My New Organization Name",
-	"company": "My Company Name",
-	"website": "http://mycompany.com/"
+    "name": "My New Organization Name",
+    "company": "My Company Name",
+    "website": "http://mycompany.com/"
 }
 ```
 

@@ -436,7 +436,7 @@ GET /users/:user/stars
 GET /stars?resourceType=:resourceType
 
 # Filter stars based on a single resource
-GET /stars?resourceUri=:resourceUri	
+GET /stars?resourceUri=:resourceUri 
 GET /users/:user/sources/:source/latest/concepts/:conceptId/stars
 GET /users/:user/sources/:source/stars
 GET /users/:user/collections/:collection/stars
