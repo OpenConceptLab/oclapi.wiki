@@ -1,20 +1,15 @@
 #### Overview
-
 The API exposes a representation of OCL `users`. Many of the actions supported by the API, such as modifying a collection, require an authenticated user and the authentication information must be passed with the request.
 
 
 
-#### Endpoint
-* `api.openconceptlab.org/v1/users`
-
-
-
-.#### Get a single user
+#### Get a single user
 * Get the public version of a user
 ```
 GET /users/:user
 ```
-**Response**
+
+##### Response
 ```JSON
 {
     "type": "User",
@@ -52,7 +47,8 @@ GET /users/:user
 ```
 GET /user
 ```
-**Response**
+
+##### Response
 * Status Code: 200 OK
 * Currently this returns the same JSON response as `GET /users/:user`, but this will change as non-public functionality is added
 
@@ -79,7 +75,8 @@ POST /user
     "preferredLocale": "en,sw"
 }
 ```
-**Response**
+
+##### Response
 * Status Code: 200 OK
 * Returns the full, non-public JSON representation of the updated user object, same as `GET /user`.
 
@@ -92,9 +89,10 @@ POST /user
 ```
 GET /users
 ```
-**Parameters**
-* "q" (optional) - search criteria to filter users
-**Response**
+* Parameters
+    * "q" (optional) - search criteria to filter users
+
+##### Response
 ```JSON
 [
     {

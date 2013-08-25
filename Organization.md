@@ -10,7 +10,6 @@ GET /orgs/:org
 ```
 
 ##### Response
-**Response**
 * Status code: 200 OK
 ```JSON
 {
@@ -51,9 +50,10 @@ GET /users/:user/orgs
 ```
 GET /user/orgs
 ```
-** Parameters **
-* "q" (optional) - search criteria
-** Response **
+* Parameters
+	* "q" (optional) - search criteria
+
+##### Response
 * Status code: 200 OK
 ```JSON
 [
@@ -84,7 +84,8 @@ POST /orgs
 	"website": "http://mycompany.com/"
 }
 ```
-**Response**
+
+##### Response
 * Status Code: 200 OK
 * Returns the full, non-public JSON representation of the new organization object
 
