@@ -34,11 +34,18 @@ The Open Concept Lab API is an open definition for searching concepts and sharin
 #### Parameters
 * For GET requests, optional parameters not specified as part of the path should be sent in the HTTP request string:
 ```
-GET /orgs/WHO/sources/ICD-10-WHO/latest/concepts?q=malaria
+GET https://www.openconceptlab.org/v1/orgs/WHO/sources/ICD-10-WHO/latest/concepts?q=malaria
 ```
 * For all other HTTP verbs (e.g. POST, PUT, DELETE), parameters not specified as part of the path should be encoded as JSON with a Content-Type of 'application/x-www-form-urlencoded':
 ```
-need example
+POST https://www.openconceptlab.org/v1/user
+{
+    "name": "Johnny Doe",
+    "email": "jdoe@me.com",
+    "company": "My New Company",
+    "location": "Eldoret, Kenya",
+    "preferredLocale": "en,sw"
+}
 ```
 
 
