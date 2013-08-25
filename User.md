@@ -10,7 +10,7 @@ GET /users/:user
 ```
 
 ##### Response
-```JSON
+    ```JSON
 {
     "type": "User",
 
