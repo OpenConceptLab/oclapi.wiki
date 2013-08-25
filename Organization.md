@@ -14,9 +14,9 @@ GET /orgs/:org
 ```JSON
 {
     "type": "Organization",
-
     "uuid": "8d94f280-c2cc-11de-8d13-0010c6dffd0f",
     "id": "My-Organization",
+
     "name": "My Organization",
     "company": "Company Name",
     "website": "http://myorganization.com/",

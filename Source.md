@@ -1,5 +1,4 @@
-### Overview
-
+#### Overview
 The API exposes a representation of a `source` which can be a concept dictionary (e.g. CIEL, AMPATH, PIH), reference terminology or codeset (e.g. SNOMED CT, ICD-10), or indicator registry (e.g. WHO Indicator Registry). Custom, user-generated dictionaries may also be supported. OCL aggregates several concept sources e.g from several OpenMRS (OMRS) implementations and several reference terminologies. Each of these are the source of concepts within OCL. For reference terminologies, they are owned by specific persons/organisations that are not necessarily users and can be referred to as an authority. OCL may track the metadata of the various sources with internal versioning.
 
 For convenience and easy identification, sources may be referenced using a unique short-code (e.g. "loinc", "snomed", "icd10who") or the full UUID.
@@ -13,197 +12,349 @@ Example uses:
 * ` GET rest/v1/source/loinc ` - Get the LOINC reference source
 * ` GET rest/v1/source/who-imr ` - Get the WHO IMR reference source
 
-**URI:** `rest/v1/source`
 
-### Core Properties
 
-``` 
-uuid
-url
-display
-displayLocale
-retired
-properties
-auditInfo
-resourceVersion
-
-shortCode           # e.g. ciel
-
-names               # e.g. "CIEL", "Columbia University International eHealth Laboratory"
-descriptions        # All descriptions for different locales
-sourceType          # interface, reference, indicator registry, etc.
-owner               # Username of the source owner
-publicAccess        # "View", "Edit", "None"
-sharedUsers         # List of usernames and access types
-starCount           # Count of stars for this source
+#### Get a single source
+* Get a public source owned by a user
+```
+GET /users/:user/sources/:source
+```
+* Get a public source owned by an organization
+```
+GET /orgs/:org/sources/:source
+```
+* Get a public or private source owned by the authenticated user
+```
+GET /user/sources/:source
 ```
 
-### Representations
-GET ref | GET Default | GET full | POST create | POST update
---- | --- | --- | --- | --- |
-id <br> uuid <br> sourceId <br> url | id <br> uuid <br> sourceId <br> url <br> names  <br> descriptions <br>  abbreviation <br> sourceType <br>  users <br>  retired <br> owner <br> isEditable <br> star <br> comments  <br> properties <br> links <br> resourceVersion | id <br> uuid <br> sourceId <br> url <br> names  <br> descriptions <br>  abbreviation <br> sourceType <br>  users <br>  retired <br> owner <br> isEditable <br> star <br> comments  <br> properties <br> links <br> auditInfo <br> resourceVersion  | name <br> description <br> sourceType | name <br> description <br> sourceType
-
-### URIs 
-URL | Description | Response Code
---- | --- | ---
-`GET /rest/v1/source` | Get/search active sources | OK / Success <br> Not Found
-`GET /rest/v1/source/{uuid}` | Fetch the specified source identified by the uuid | OK / Success <br> Not Found
-`GET /rest/v1/source?name='ciel' ` | Get/search sources by name where source name is ciel | OK / Success <br> Not Found
-`POST /rest/v1/source` | Creates a new source <br> The message must have a name, description and type for the source at minimum | OK / Success <br> Not Found <br> Duplicate
-`PUT /rest/v1/source/{uuid}` | Updates the source specified by the uuid | OK / Success <br> Not Found
-`DELETE /rest/v1/source/{uuid}?purge`  | Deletes the source specified by the uuid | OK / Success <br> Not Found
-`DELETE /rest/v1/source/{uuid}?!purge`  | Voids the source specified by the uuid. Active property will become False | OK / Success <br> Not Found
-
-### Parameters
-
-**FILTER** : One can filter the results returned by passing in the following parameters:
-
-* **Type of source** e.g. <br> 
-` GET /rest/v1/source/?sourceType=dictionary`<br>
-` GET /rest/v1/source/?sourceType=reference`
-
-* `activeStatus` : In cases of retired sources then you may want to display these sources by passing a FALSE value to the activestatus parameter as shown <br>
-` GET /rest/v1/source/?activeStatus="false" `
-
-* Updated since: return sources updated since a particular date expressed in ISO 8601 format<br>
-`GET /rest/v1/source/?updatedSince=2011-11-16T00:00:00Z`
-
-
-### OUTPUT SAMPLES
-
-```
+##### Response
+* Status: 200 OK
+```JSON
 {
-    "__type__": "OclSource",
+    "type": "Source",
+    "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+    "id": "ICD-10",
 
-    "uuid" : "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
-    "url" : "http://www.openconceptlab.org/api/rest/v1/source/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
-    "display": "CIEL",
-    "displayLocale": "en",
-    "retired" : "true",
-    "properties": {
-        "versionStatus": "production"
-    },
-    "auditInfo": {
-        "creator": "admin",
-        "dateCreated": "2005-02-17T00:00:00.000+0300",
-        "changedBy": null,
-        "dateChanged": null,
-        "dateReleased": null
-    },
-    "resourceVersion": "0.9",
-
-    "shortCode": "ciel",
-    "names": [
-        {
-            "name": "CIEL",
-            "locale": "en",
-            "nameType": "Short-Name",
-            "preferred": true
-        },
-        {
-            "name": "Columbia University International eHealth Laboratory",
-            "locale": "en",
-            "nameType": "Full-Name"
-        }
-    ],
-    "descriptions": {},
+    "shortCode": "ICD-10",
+    "name": "ICD-10-WHO",
+    "fullName": "International Classification of Diseases v10",
     "sourceType": "dictionary",
-    "owner": "paynejd",
     "publicAccess": "View",
-    "sharedUsers": [],
-    "starCount": "4"
+    "defaultLocale": "en",
+    "supportedLocales": "en,fr",
+    "website": "http://www.who.int/classifications/icd/",
+    "description": "The International Classification of Diseases (ICD) is the standard diagnostic tool for epidemiology, health management and clinical purposes. This includes the analysis of the general health situation of population groups.",
+
+    "owner": "WHO",
+    "ownerType": "organization",
+    "ownerUrl": "https://api.openconceptlab.org/v1/orgs/WHO",
+
+    "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10",
+    "versions_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/versions",
+    "latestConcepts_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/latest/concepts",
+
+    "versions": 3,
+    "activeConcepts": 15000,
+    "stars": 11,
+
+    "createdOn": "2008-01-14T04:33:35Z",
+    "updatedOn": "2008-02-18T09:10:16Z"
 }
 ```
 
-### Issues
 
-* Can users subscribe to a source? and if yes do they become members and what privileges come with such authority. we have use cases when the users adopt a dictionary for their use eg CIEL implementation, should they do so would their implementation be a new source or seen as users that subscribe to a specific source with certain privileges - JP: Yes! But not only to sources, but also to collections. This should happen similar to how it happens in GitHub. The info should be attached to the User resource, not the source/collection.
-* Due to the changes that occur in the various terminology and dictionary sources, i think version can be a subresource of source. the JSON data will be the same when a user calls /rest/v1/source/version/{gid}/ except updated for the different versions. Other ideas is to show all the versions for a source when this api is called, but common practice is that old versions should be retired(?valid assumption)
-* We have Metrics of various terminologies. These may not be default representations but may be full representation. They are not clearly defined for the dictionaries and OCL would have to compute these, but are they important?. Would these be under properties of the source? Example of SNOMED metrics is shown
 
+#### List all sources for specific user or organization
+* List public sources for specific user
 ```
+GET /users/:user/sources
+```
+* List public sources for specific organization 
+```
+GET /orgs/:org/sources
+```
+* List public and private sources for authenticated user
+```
+GET /user/sources
+```
+* Parameters
+    * **q** (optional) string - Search criteria
+
+
+
+#### List all public sources
+* Use the `/sources` endpoint to list or search public sources across users and organizations
+```
+GET /sources
+```
+* Parameters
+    * **q** (optional) string - Search criteria
+    * **sourceType** (optional) string - e.g. "dictionary", "reference"
+
+##### Response
+* Status: 200 OK
+```JSON
+[
+    {
+        "id": "ICD-10",
+        "name": "ICD-10-WHO",
+        "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10",
+    }
+]
+```
+
+
+
+#### Create source
+* Create new source owned by the authenticated user
+```
+POST /user/sources
+```
+* Create new source owned by the specified organization - Note that authenticated user must have admin access to the organization
+```
+POST /orgs/:org/sources
+```
+* Note that "id" is automatically set based on the value of "shortCode" - "id" cannot be modified after the source has been created
+* Input
+    * **name** (required) string - Commonly used name for the source
+    * **shortCode** (required) string - short version of the source name (usually an acronym e.g. ICD-10 or LOINC) used to identify the source in the URL
+    * **fullName** (optional) string - fully specified name of the source; automatically set to the value of "name" if blank
+    * **sourceType** (optional) string - "dictionary" (default), "reference", "externalDictionary"
+    * **publicAccess** (optional) string - "View" (default), "Edit", "None"
+    * **defaultLocale** (optional) string - 2-letter code for the default language of the source; default is "en"
+    * **supportedLocales** (required) string - comma-separated list of 2-letter language codes supported by the source (e.g. "en,es,sw"); default is "en"
+    * **website** (optional) string - website for more information on the source
+    * **description** (optional) string - description of the source
+```JSON
 {
-    "success": {
-        "accessedResource": "/bioportal/ontologies/metrics/46896",
-        "accessDate": "2013-04-13 01:00:39.203 PDT",
-        "data": [
+    "name": "LOINC v2",
+    "shortCode": "loinc2",
+    "fullName": "Logical Observation Identifiers Names and Codes",
+    "sourceType": "dictionary",
+    "pulicAccess": "View",
+    "defaultLocale": "en",
+    "supportedLocales": "en",
+    "website": "http://loinc.org/",
+    "description": "A universal code system for identifying laboratory and clinical observations."
+}
+```
+
+
+
+#### Edit source
+* Partial update of a source owned by the authenticated user
+```
+POST /user/sources/:source
+```
+* Partial update of a source owned by an organization - Note that authenticated user must have admin access to the organization
+```
+POST /orgs/:org/sources/:source
+```
+* Note that you cannot change the "id" of the source after it has been created, even if the "shortCode" is modified
+* Input
+    * **name** (optional) string - Commonly used name for the source
+    * **shortCode** (optional) string - short version of the source name (usually an acronym e.g. ICD-10 or LOINC) used to identify the source in the URL
+    * **fullName** (optional) string - fully specified name of the source; automatically set to the value of "name" if blank
+    * **sourceType** (optional) string - "dictionary" (default), "reference", "externalDictionary"
+    * **publicAccess** (optional) string - "View" (default), "Edit", "None"
+    * **defaultLocale** (optional) string - 2-letter code for the default language of the source; default is "en"
+    * **supportedLocales** (optional) string - comma-separated list of 2-letter language codes supported by the source (e.g. "en,es,sw"); default is "en"
+    * **website** (optional) string - website for more information on the source
+    * **description** (optional) string - description of the source
+```JSON
+{
+    "name": "LOINC v2",
+    "shortCode": "loinc2",
+    "fullName": "Logical Observation Identifiers Names and Codes",
+    "sourceType": "dictionary",
+    "pulicAccess": "View",
+    "defaultLocale": "en",
+    "supportedLocales": "en,es",
+    "website": "http://loinc.org/",
+    "description": "A universal code system for identifying laboratory and clinical observations."
+}
+```
+
+##### Response
+* Status: 
+* Returns the updated JSON representation of the source - same as `GET /user/sources/:source`
+
+
+
+#### Get the latest version of source
+```
+GET /user/sources/:source/latest
+GET /users/:user/sources/:source/versions/latest
+GET /orgs/:org/sources/:source/versions/latest
+```
+
+##### Response
+* Status: 200 OK
+```JSON
+{
+    "type": "Version",
+    "id": "2.44",
+    "description": "50 new codes, etc.",
+
+    "url": "https://api.openconceptlab.org/v1/Regenstrief/sources/loinc2/2.44",
+    "parentVersionUrl": "https://api.openconceptlab.org/v1/Regenstrief/sources/loinc2/2.0",
+    "rootVersionUrl": "https://api.openconceptlab.org/v1/Regenstrief/sources/loinc2/1.0"
+}
+```
+
+
+
+#### Get single version of a source
+```
+GET /user/sources/:source/versions/:version
+GET /users/:user/sources/:source/versions/:version
+GET /orgs/:org/sources/:source/versions/:version
+```
+
+
+
+#### List children of a source version
+```
+GET /user/sources/:source/versions/:version/children
+GET /users/:user/sources/:source/versions/:version/children
+GET /orgs/:org/sources/:source/versions/:version/children
+```
+
+
+
+#### List all versions of a source
+* List versions of a source owned by the authenticated user, any user, or an organization
+```
+GET /user/sources/:source/versions
+GET /users/:user/sources/:source/versions
+GET /orgs/:org/sources/:source/versions
+```
+
+
+
+#### Create new version
+```
+POST /user/sources/:source/versions
+POST /users/:user/sources/:source/versions
+POST /orgs/:org/sources/:source/versions
+```
+
+
+
+#### Edit a version (???)
+```
+POST /user/sources/:source/versions/:version
+POST /users/:user/sources/:source/versions/:version
+POST /orgs/:org/sources/:source/versions/:version
+```
+
+
+
+#### Deactivate a version
+* Deactivate a version so that it can no longer be accessed
+```
+DELETE /user/sources/:source/versions/:version
+DELETE /users/:user/sources/:source/versions/:version
+DELETE /orgs/:org/sources/:source/versions/:version
+```
+
+
+
+#### Deactivate a source
+* Deactivate the specified source owned by the authenticated user
+```
+DELETE /user/sources/:source
+```
+* Deactivate the specified source owned by an organization - the authenticated user must have admin privileges for the organization
+```
+DELETE /orgs/:org/sources/:source
+```
+* Note that this only **deactivates** the source using an internal flag. This effectively hides the organization and any data or metadata it owns, but does not delete it from the system.
+
+
+
+#### Considerations
+* Include multi-language support for the names/descriptions of sources?
+* Need the ability to "release" versions, so that the version returned by "latest" is controlled by the authors rather than always pointing to the most recently created version - this would allow the authors to be working on a newer version while keeping a different version live
+* Allow editing of the "shortCode" field after creation? If "id" read-only, then it might make sense to force "shortCode" to be read-only as well
+* How would an authenticated user list all the sources that it has access to, regardless of owner?
+* What about a "metrics" sub-resource (e.g. `GET /user/sources/:source/metrics`) that returned additional statistics about a source, such as the breakdown of versions, concepts, class types, data types, etc. See this example from SNOMED:
+```JSON
+{
+    "ontologyMetricsBean": {
+        "id": 46896,
+        "numberOfAxioms": 0,
+        "numberOfClasses": 395036,
+        "numberOfIndividuals": 0,
+        "numberOfProperties": 41,
+        "maximumDepth": 32,
+        "maximumNumberOfSiblings": 20010,
+        "averageNumberOfSiblings": 1,
+        "classesWithOneSubclass": [
             {
-                "ontologyMetricsBean": {
-                    "id": 46896,
-                    "numberOfAxioms": 0,
-                    "numberOfClasses": 395036,
-                    "numberOfIndividuals": 0,
-                    "numberOfProperties": 41,
-                    "maximumDepth": 32,
-                    "maximumNumberOfSiblings": 20010,
-                    "averageNumberOfSiblings": 1,
-                    "classesWithOneSubclass": [
-                        {
-                            "string": [
-                                10026001,
-                                10035008,
-                                10036009,
-                                10042008,
-                                10047002,
-                                10048007,
-                                9901000,
-                                9907001,
-                                9951005,
-                                996007,
-                                9970000,
-                                997003,
-                                9977002,
-                                998008,
-                                9984005,
-                                9994000
-                            ]
-                        }
-                    ],
-                    "classesWithMoreThanXSubclasses": [
-                        {
-                            "entry": [
-                                {
-                                    "string": [
-                                        91175000,
-                                        30
-                                    ]
-                                },
-                                {
-                                    "string": [
-                                        48537004,
-                                        39
-                                    ]
-                                },
-                                {
-                                    "string": [
-                                        49130001,
-                                        30
-                                    ]
-                                },
-                                {
-                                    "string": [
-                                        118856009,
-                                        34
-                                    ]
-                                }
-                            ]
-                        }
-                    ],
-                    "classesWithNoDocumentation": [
-                        {
-                            "string": "limitpassed:394352"
-                        }
-                    ],
-                    "classesWithNoAuthor": [
-                        {
-                            "string": "limitpassed:395036"
-                        }
-                    ],
-                    "classesWithMoreThanOnePropertyValue": [
-                        ""
-                    ]
-                }
+                "string": [
+                    10026001,
+                    10035008,
+                    10036009,
+                    10042008,
+                    10047002,
+                    10048007,
+                    9901000,
+                    9907001,
+                    9951005,
+                    996007,
+                    9970000,
+                    997003,
+                    9977002,
+                    998008,
+                    9984005,
+                    9994000
+                ]
             }
+        ],
+        "classesWithMoreThanXSubclasses": [
+            {
+                "entry": [
+                    {
+                        "string": [
+                            91175000,
+                            30
+                        ]
+                    },
+                    {
+                        "string": [
+                            48537004,
+                            39
+                        ]
+                    },
+                    {
+                        "string": [
+                            49130001,
+                            30
+                        ]
+                    },
+                    {
+                        "string": [
+                            118856009,
+                            34
+                        ]
+                    }
+                ]
+            }
+        ],
+        "classesWithNoDocumentation": [
+            {
+                "string": "limitpassed:394352"
+            }
+        ],
+        "classesWithNoAuthor": [
+            {
+                "string": "limitpassed:395036"
+            }
+        ],
+        "classesWithMoreThanOnePropertyValue": [
+            ""
         ]
     }
 }

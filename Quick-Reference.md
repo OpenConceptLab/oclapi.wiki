@@ -253,12 +253,6 @@ GET /orgs/:org/sources/:source/latest/concepts/:conceptId
 GET /users/:user/sources/:source/latest/concepts?class=:class
 GET /orgs/:org/sources/:source/latest/concepts?dataytpe=:datatype
 ```
-* One of these alternative methods might be more readable by making parts of the URL implicit - this should be determined only after we decide on how other fields and sub-resources within a source are accessed
-```
-GET /orgs/WHO/sources/ICD-10-WHO/A10.3
-GET /orgs/WHO/sources/ICD-10-WHO/concepts/A10.3
-GET /orgs/WHO/sources/ICD-10-WHO/latest/concepts/A10.3
-```
 * Editing `concepts` in `sources`
 ```
 # users
