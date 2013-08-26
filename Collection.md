@@ -1,5 +1,5 @@
 #### Overview
-The API exposes a representation of `collections` which are versioned containers of concepts from one or more soruces. These are used to organize existing concepts into useful groupings (e.g. Community Maternal-Child Health Concepts).
+The API exposes a representation of `collections` which are versioned containers of concepts from one or more sources. These are used to organize existing concepts into useful groupings (e.g. Community Maternal-Child Health Concepts). Use `sources` to create/edit concepts.
 
 
 
@@ -53,14 +53,31 @@ GET /orgs/:org/collections/:collection
 
 
 #### List all collections for a specific user or organization
+* List public collections for specific user
 ```
 GET /user/collections
 ```
+* List public collections for specific organization 
 ```
 GET /users/:user/collections
 ```
+* List public and private collections for authenticated user
 ```
 GET /orgs/:org/collections
+```
+* Parameters
+    * **q** (optional) string - Search criteria
+
+##### Response
+Status: 200 OK
+```JSON
+[
+    {
+        "id": "ICD-10",
+        "name": "ICD-10-WHO",
+        "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH",
+    }
+]
 ```
 
 
@@ -71,13 +88,52 @@ GET /orgs/:org/collections
 GET /collections
 ```
 * If authenticated, non-public collections to which the user has access will also be returned
+* Parameters
+    * **q** (optional) string - Search criteria
+
+##### Response
+* Status: 200 OK
+```JSON
+[
+    {
+        "id": "ICD-10",
+        "name": "ICD-10-WHO",
+        "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH",
+    }
+]
+```
 
 
 
 #### Create collection
+* Create new collection owned by the authenticated user
 ```
 POST /user/collections
+```
+* Create new collection owned by the specified organization - Note that authenticated user must have admin access to the organization
+```
 POST /orgs/:org/collections
+```
+* Note that "id" is automatically set based on the value of "shortCode" - "id" cannot be modified after the collection has been created
+* Input
+    * **name** (required) string - Commonly used name for the collection
+    * **shortCode** (required) string - short version of the collection name (usually an acronym e.g. Community-MCH) used to identify the collection in the URL
+    * **fullName** (optional) string - fully specified name of the collection; automatically set to the value of "name" if blank
+    * **publicAccess** (optional) string - "View" (default), "Edit", "None"
+    * **supportedLocales** (required) string - comma-separated list of 2-letter language codes supported by the collection (e.g. "en,es,sw"); default is "en"
+    * **website** (optional) string - website for more information on the collection
+    * **description** (optional) string - description of the collection
+```JSON
+{
+    "name": "LOINC v2",
+    "shortCode": "loinc2",
+    "fullName": "Logical Observation Identifiers Names and Codes",
+    "pulicAccess": "View",
+    "defaultLocale": "en",
+    "supportedLocales": "en",
+    "website": "http://loinc.org/",
+    "description": "A universal code system for identifying laboratory and clinical observations."
+}
 ```
 
 

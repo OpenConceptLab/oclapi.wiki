@@ -78,6 +78,19 @@ GET /user/sources
 ```
 * Parameters
     * **q** (optional) string - Search criteria
+    * **sourceType** (optional) string - e.g. "dictionary", "reference"
+
+##### Response
+Status: 200 OK
+```JSON
+[
+    {
+        "id": "ICD-10",
+        "name": "ICD-10-WHO",
+        "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10",
+    }
+]
+```
 
 
 
@@ -136,6 +149,23 @@ POST /orgs/:org/sources
     "supportedLocales": "en",
     "website": "http://loinc.org/",
     "description": "A universal code system for identifying laboratory and clinical observations."
+}
+```
+
+##### Response
+* Status: 201 Created
+* Location: https://api.openconceptlab.org/v1/WHO/sources
+```JSON
+{
+    "shortCode": "ICD-10",
+    "name": "ICD-10-WHO",
+    "fullName": "International Classification of Diseases v10",
+    "sourceType": "dictionary",
+    "publicAccess": "View",
+    "defaultLocale": "en",
+    "supportedLocales": "en,fr",
+    "website": "http://www.who.int/classifications/icd/",
+    "description": "The International Classification of Diseases (ICD) is the standard diagnostic tool for epidemiology, health management and clinical purposes. This includes the analysis of the general health situation of population groups.",
 }
 ```
 
