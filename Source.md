@@ -1,5 +1,5 @@
 #### Overview
-The API exposes a representation of a `source` which can be a concept dictionary (e.g. CIEL, AMPATH, PIH), reference terminology or codeset (e.g. SNOMED CT, ICD-10), or indicator registry (e.g. WHO Indicator Registry). Custom, user-generated dictionaries are also be supported. OCL aggregates several concept sources e.g from several OpenMRS (OMRS) implementations and several reference terminologies. Each of these are the source of concepts within OCL. For reference terminologies, they are owned by specific persons/organisations that are not necessarily users and can be referred to as an authority. OCL may track the metadata of the various sources with internal versioning.
+The API exposes a representation of `sources` which are versioned repositories of concepts (e.g. terms, measures, or indicators). Sources are used to create and edit concepts. Examples of sources include an OpenMRS concept dictionary (e.g. CIEL, AMPATH, PIH), reference terminology or codeset (e.g. SNOMED CT, ICD-10), or indicator registry (e.g. WHO Indicator Registry). Custom, user-generated dictionaries are also be supported. OCL aggregates several concept sources e.g from several OpenMRS (OMRS) implementations and several reference terminologies. Each of these are the source of concepts within OCL. For reference terminologies, they are owned by specific persons/organisations that are not necessarily users and can be referred to as an authority. OCL may track the metadata of the various sources with internal versioning.
 
 A `source` is read-only if its concepts are maintained externally to Open Concept Lab, such as ICD-10. For a read-only source, only its metadata (e.g. description, owner, etc.) may be edited on OCL by a user with sufficient privileges. A writeable source is one that is being managed on OCL. Its metadata as well as concepts, classes, datatypes, mappings, maptypes, etc. may all be edited by a user with sufficient privileges.
 
@@ -13,7 +13,7 @@ Example uses:
 
 
 #### Get a single source
-* Get a public source owned by a user
+* Get a public source owned by an user
 ```
 GET /users/:user/sources/:source
 ```
@@ -49,8 +49,8 @@ GET /user/sources/:source
     "ownerUrl": "https://api.openconceptlab.org/v1/orgs/WHO",
 
     "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10",
-    "versions_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/versions",
-    "latestConcepts_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/latest/concepts",
+    "versionsUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/versions",
+    "latestConceptsUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/latest/concepts",
 
     "versions": 3,
     "activeConcepts": 15000,
@@ -86,6 +86,7 @@ GET /user/sources
 ```
 GET /sources
 ```
+* If authenticated, non-public sources to which the user has access will also be returned
 * Parameters
     * **q** (optional) string - Search criteria
     * **sourceType** (optional) string - e.g. "dictionary", "reference"
@@ -195,9 +196,10 @@ GET /orgs/:org/sources/:source/versions/latest
     "id": "2.44",
     "description": "50 new codes, etc.",
 
-    "url": "https://api.openconceptlab.org/v1/Regenstrief/sources/loinc2/2.44",
-    "parentVersionUrl": "https://api.openconceptlab.org/v1/Regenstrief/sources/loinc2/2.0",
-    "rootVersionUrl": "https://api.openconceptlab.org/v1/Regenstrief/sources/loinc2/1.0"
+    "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.44",
+    "parentVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.0",
+    "previousVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.43",
+    "rootVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/1.0"
 }
 ```
 
@@ -231,7 +233,7 @@ GET /orgs/:org/sources/:source/versions
 
 
 
-#### Create new version
+#### Create new version of a collection
 ```
 POST /user/sources/:source/versions
 POST /users/:user/sources/:source/versions
@@ -240,7 +242,7 @@ POST /orgs/:org/sources/:source/versions
 
 
 
-#### Edit a version (???)
+#### Edit a version of a collection (???)
 ```
 POST /user/sources/:source/versions/:version
 POST /users/:user/sources/:source/versions/:version
@@ -249,7 +251,7 @@ POST /orgs/:org/sources/:source/versions/:version
 
 
 
-#### Deactivate a version
+#### Deactivate a version of a collection
 * Deactivate a version so that it can no longer be accessed
 ```
 DELETE /user/sources/:source/versions/:version
@@ -276,7 +278,6 @@ DELETE /orgs/:org/sources/:source
 * Include multi-language support for the names/descriptions of sources?
 * Need the ability to "release" versions, so that the version returned by "latest" is controlled by the authors rather than always pointing to the most recently created version - this would allow the authors to be working on a newer version while keeping a different version live
 * Allow editing of the "shortCode" field after creation? If "id" read-only, then it might make sense to force "shortCode" to be read-only as well
-* How would an authenticated user list all the sources that it has access to, regardless of owner?
 * What about a "metrics" sub-resource (e.g. `GET /user/sources/:source/metrics`) that returned additional statistics about a source, such as the breakdown of versions, concepts, class types, data types, etc. See this example from SNOMED:
 ```JSON
 {

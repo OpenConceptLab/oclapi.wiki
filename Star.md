@@ -1,6 +1,6 @@
 ### Overview
 
-The API exposes a representation of a `star` resource that denotes user preference for a concept, source or collection. Users may "star" or "unstar" concepts, similar to stars in Gmail, in that it is an organizational function with a visual reminder. Stars may be used to improve search results through smart sorting if a user is logged in. The status of a star is queried or set for a user through GET, POST or DELETE by specifying the object that you wish to request the star for (can be a concept, collection or repository resource).
+The API exposes a representation of a `star` resource that denotes user preference for a concept, source or collection. Users may "star" or "unstar" concepts, similar to stars in Gmail, in that it is an organizational function with a visual reminder. Stars may be used to improve search results through smart sorting if a user is logged in. The status of a star is queried or set for a user through GET, POST or DELETE by specifying the object that you wish to request the star for (can be a concept, source, or collection).
 
 Example uses:
 ```
