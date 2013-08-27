@@ -87,7 +87,7 @@ Status: 200 OK
     {
         "id": "ICD-10",
         "name": "ICD-10-WHO",
-        "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10",
+        "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10"
     }
 ]
 ```
@@ -111,7 +111,7 @@ GET /sources
     {
         "id": "ICD-10",
         "name": "ICD-10-WHO",
-        "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10",
+        "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10"
     }
 ]
 ```
@@ -257,10 +257,10 @@ GET /orgs/:org/sources/:source/versions/latest
     "sourceUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2",
     "parentVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.0",
     "previousVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.43",
-    "rootVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/1.0"
+    "rootVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/1.0",
 
     "createdOn": "2008-01-14T04:33:35Z",
-    "updatedOn": "2010-02-14T04:33:35Z",
+    "updatedOn": "2010-02-14T04:33:35Z"
 }
 ```
 
@@ -293,10 +293,10 @@ GET /orgs/:org/sources/:source/versions/:version
     "sourceUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2",
     "parentVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.0",
     "previousVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.1",
-    "rootVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/1.0"
+    "rootVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/1.0",
 
     "createdOn": "2008-01-14T04:33:35Z",
-    "updatedOn": "2010-02-14T04:33:35Z",
+    "updatedOn": "2010-02-14T04:33:35Z"
 }
 ```
 
@@ -366,43 +366,126 @@ GET /orgs/:org/sources/:source/versions
 
 
 
-#### Create new version of a collection
+#### Create new version of a source
+* Create new version of a source owned by the authenticated user
 ```
 POST /user/sources/:source/versions
 ```
+* Create new version of a source owned by a user
 ```
 POST /users/:user/sources/:source/versions
 ```
+* Create new version of a source owned by an organization
 ```
 POST /orgs/:org/sources/:source/versions
 ```
+* Note that "id" cannot be changed after a version is created
+* Inputs
+    * **id** (required) string
+    * **released** (optional) string - "true" or "false"
+    * **description** (optional) string
+    * **previousVersion** (optional) string
+    * **parentVersion** (optional) string
+```JSON
+{
+    "id": "2.45",
+    "released": "false",
+    "description": "next version",
+    "previousVersion": "2.44",
+    "parentVersion": "2.0"
+}
+```
+
+##### Response
+* Status: 201 Created
+* Location: https://api.openconceptlab.org/v1/Regenstrief/collections/loinc2/2.45
+```JSON
+{
+    "type": "Version",
+    "id": "2.45",
+    "released": "false",
+    "description": "new version",
+
+    "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.45",
+    "collectionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2",
+    "parentVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.0",
+    "previousVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.44",
+    "rootVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/1.0",
+
+    "createdOn": "2008-01-14T04:33:35Z",
+    "updatedOn": "2008-01-14T04:33:35Z"
+}
+```
 
 
-
-#### Edit a version of a collection (???)
+#### Edit a version of a source
+* Edit version of a source owned by the authenticated user
 ```
 POST /user/sources/:source/versions/:version
 ```
+* Edit version of a source owned by a user
 ```
 POST /users/:user/sources/:source/versions/:version
 ```
+* Edit version of a source owned by an organization
 ```
 POST /orgs/:org/sources/:source/versions/:version
 ```
+* Note that "id" cannot be changed after a version is created
+* Inputs
+    * **released** (optional) string - "true" or "false"
+    * **description** (optional) string
+    * **previousVersion** (optional) string
+    * **parentVersion** (optional) string
+```JSON
+{
+    "released": "true",
+    "description": "officially released version",
+    "previousVersion": "2.44",
+    "parentVersion": "2.0"
+}
+```
+
+##### Response
+* Status: 200 OK
+```JSON
+{
+    "type": "Version",
+    "id": "2.45",
+    "released": "true",
+    "description": "officially released version",
+
+    "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.45",
+    "collectionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2",
+    "parentVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.0",
+    "previousVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.44",
+    "rootVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/1.0",
+
+    "createdOn": "2008-01-14T04:33:35Z",
+    "updatedOn": "2008-01-14T04:33:35Z"
+}
+```
 
 
 
-#### Deactivate a version of a collection
-* Deactivate a version so that it can no longer be accessed
+#### Deactivate a version of a source
+* Deactivate a version of source owned by the auythenticated user
 ```
 DELETE /user/sources/:source/versions/:version
 ```
+* Deactivate a version of source owned by a user
 ```
 DELETE /users/:user/sources/:source/versions/:version
 ```
+* Deactivate a version of source owned by an organization
 ```
 DELETE /orgs/:org/sources/:source/versions/:version
 ```
+* A deactivated version can no longer be accessed
+* Note that authentication information for a user with administrative access to the source must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/users/johndoe"`
+
+##### Response
+* Status: 204 No Content
 
 
 
@@ -416,6 +499,10 @@ DELETE /user/sources/:source
 DELETE /orgs/:org/sources/:source
 ```
 * Note that this only **deactivates** the source using an internal flag. This effectively hides the organization and any data or metadata it owns, but does not delete it from the system.
+* Note that authentication information for a user with administrative access to the source must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/users/johndoe"`
+
+##### Response
+* Status: 204 No Content
 
 
 

@@ -75,7 +75,7 @@ Status: 200 OK
     {
         "id": "Community-MCH",
         "name": "Community-MCH Core Dataset",
-        "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH",
+        "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH"
     }
 ]
 ```
@@ -98,7 +98,7 @@ GET /collections
     {
         "id": "Community-MCH",
         "name": "Community-MCH Core Dataset",
-        "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH",
+        "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH"
     }
 ]
 ```
@@ -129,7 +129,7 @@ POST /orgs/:org/collections
     "name": "Community-MCH Core Dataset",
     "fullName": "Community Maternal-Child Health Core Dataset",
     "publicAccess": "View",
-    "supportedLocales": "en,es",
+    "supportedLocales": "en,es"
 }
 ```
 
@@ -163,7 +163,7 @@ POST /orgs/:org/collections
     "stars": 0,
 
     "createdOn": "2008-01-14T04:33:35Z",
-    "updatedOn": "2008-01-14T04:33:35Z",
+    "updatedOn": "2008-01-14T04:33:35Z"
 }
 ```
 
@@ -193,7 +193,7 @@ GET /orgs/:org/collections/:collection
     "name": "Community-MCH Core Dataset",
     "fullName": "Community Maternal-Child Health Core Dataset",
     "publicAccess": "View",
-    "supportedLocales": "en,es",
+    "supportedLocales": "en,es"
 }
 ```
 
@@ -230,10 +230,10 @@ GET /orgs/:org/collections/:collection/latest
     "collectionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH",
     "parentVersionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.0",
     "previousVersionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.3",
-    "rootVersionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.0"
+    "rootVersionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.0",
 
     "createdOn": "2008-01-14T04:33:35Z",
-    "updatedOn": "2010-02-14T04:33:35Z",
+    "updatedOn": "2010-02-14T04:33:35Z"
 }
 ```
 
@@ -266,10 +266,10 @@ GET /orgs/:org/collections/:collection/versions/:version
     "collectionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH",
     "parentVersionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.0",
     "previousVersionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.1",
-    "rootVersionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.0"
+    "rootVersionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.0",
 
     "createdOn": "2008-01-14T04:33:35Z",
-    "updatedOn": "2010-02-14T04:33:35Z",
+    "updatedOn": "2010-02-14T04:33:35Z"
 }
 ```
 
@@ -365,7 +365,7 @@ POST /orgs/:org/collections/:collection/versions
     "released": "false",
     "description": "new version",
     "previousVersion": "1.4",
-    "parentVersion": "1.0",
+    "parentVersion": "1.0"
 }
 ```
 
@@ -383,10 +383,10 @@ POST /orgs/:org/collections/:collection/versions
     "collectionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH",
     "parentVersionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.0",
     "previousVersionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.4",
-    "rootVersionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.0"
+    "rootVersionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.0",
 
     "createdOn": "2008-01-14T04:33:35Z",
-    "updatedOn": "2008-01-14T04:33:35Z",
+    "updatedOn": "2008-01-14T04:33:35Z"
 }
 ```
 
@@ -405,6 +405,40 @@ POST /users/:user/collections/:collection/versions/:version
 ```
 POST /orgs/:org/collections/:collection/versions/:version
 ```
+* Note that "id" cannot be changed after a version is created
+* Inputs
+    * **released** (optional) string - "true" or "false"
+    * **description** (optional) string
+    * **previousVersion** (optional) string
+    * **parentVersion** (optional) string
+```JSON
+{
+    "released": "true",
+    "description": "updated version description",
+    "previousVersion": "1.4",
+    "parentVersion": "1.0",
+}
+```
+
+##### Response
+* Status: 200 OK
+```JSON
+{
+    "type": "Version",
+    "id": "1.5",
+    "released": "false",
+    "description": "new version",
+
+    "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.5",
+    "collectionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH",
+    "parentVersionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.0",
+    "previousVersionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.4",
+    "rootVersionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.0",
+
+    "createdOn": "2008-01-14T04:33:35Z",
+    "updatedOn": "2008-01-14T04:33:35Z"
+}
+```
 
 
 
@@ -422,6 +456,10 @@ DELETE /users/:user/collections/:collection/versions/:version
 DELETE /orgs/:org/collections/:collection/versions/:version
 ```
 * A deactivated version can no longer be accessed
+* Note that authentication information for a user with administrative access to the collection must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/users/johndoe"`
+
+##### Response
+* Status: 204 No Content
 
 
 
@@ -435,11 +473,16 @@ DELETE /user/collections/:collection
 DELETE /orgs/:org/collections/:collection
 ```
 * Note that this only **deactivates** the collection using an internal flag. This effectively hides the organization and any data or metadata it owns, but does not delete it from the system.
+* Note that authentication information for a user with administrative access to the collection must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/users/johndoe"`
+
+##### Response
+* Status: 204 No Content
 
 
 
 #### Considerations
-
+* Not sure if versions should be able to be edited other than descriptions - there are probably big implications of changing the version tree
+* I stubbed "released" into the versions, but haven't thought through how that works yet
 * Include sort order, annotation, and other metadata, etc. in phase 1 or wait?
 * "collectionType" ??
 * multi-lingual support for names/descriptions?
