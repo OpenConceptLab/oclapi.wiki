@@ -64,15 +64,15 @@ GET /user/sources/:source
 
 
 #### List all sources for specific user or organization
-* List public sources for specific user
+* List public sources owned by a user
 ```
 GET /users/:user/sources
 ```
-* List public sources for specific organization 
+* List public sources owned by an organization 
 ```
 GET /orgs/:org/sources
 ```
-* List public and private sources for authenticated user
+* List public and private sources owend by the authenticated user
 ```
 GET /user/sources
 ```
@@ -127,7 +127,7 @@ POST /user/sources
 ```
 POST /orgs/:org/sources
 ```
-* Note that "id" is automatically set based on the value of "shortCode" - "id" cannot be modified after the source has been created
+* "id" is automatically set based on the value of "shortCode" - "id" cannot be modified after the source has been created
 * Input
     * **name** (required) string - Commonly used name for the source
     * **shortCode** (required) string - short version of the source name (usually an acronym e.g. ICD-10 or LOINC) used to identify the source in the URL
@@ -154,9 +154,13 @@ POST /orgs/:org/sources
 
 ##### Response
 * Status: 201 Created
-* Location: https://api.openconceptlab.org/v1/WHO/sources
+* Location: https://api.openconceptlab.org/v1/WHO/sources/ICD-10
 ```JSON
 {
+    "type": "Source",
+    "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+    "id": "ICD-10",
+
     "shortCode": "ICD-10",
     "name": "ICD-10-WHO",
     "fullName": "International Classification of Diseases v10",
@@ -166,6 +170,21 @@ POST /orgs/:org/sources
     "supportedLocales": "en,fr",
     "website": "http://www.who.int/classifications/icd/",
     "description": "The International Classification of Diseases (ICD) is the standard diagnostic tool for epidemiology, health management and clinical purposes. This includes the analysis of the general health situation of population groups.",
+
+    "owner": "WHO",
+    "ownerType": "organization",
+    "ownerUrl": "https://api.openconceptlab.org/v1/orgs/WHO",
+
+    "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10",
+    "versionsUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/versions",
+    "latestConceptsUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/latest/concepts",
+
+    "versions": 3,
+    "activeConcepts": 15000,
+    "stars": 11,
+
+    "createdOn": "2008-01-14T04:33:35Z",
+    "updatedOn": "2012-02-18T09:10:16Z"
 }
 ```
 
@@ -206,15 +225,22 @@ POST /orgs/:org/sources/:source
 ```
 
 ##### Response
-* Status: 
+* Status: 200 OK
 * Returns the updated JSON representation of the source - same as `GET /user/sources/:source`
 
 
 
-#### Get the latest version of source
+#### Get the latest released version of source
+* Get the latest **released** version of the authenticated user's source
 ```
 GET /user/sources/:source/latest
+```
+* Get the latest **released** version of a user's source
+```
 GET /users/:user/sources/:source/versions/latest
+```
+* Get the latest **released** version of an organization's source
+```
 GET /orgs/:org/sources/:source/versions/latest
 ```
 
@@ -225,48 +251,129 @@ GET /orgs/:org/sources/:source/versions/latest
     "type": "Version",
     "id": "2.44",
     "description": "50 new codes, etc.",
+    "released": "true",
 
     "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.44",
+    "sourceUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2",
     "parentVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.0",
     "previousVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.43",
     "rootVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/1.0"
+
+    "createdOn": "2008-01-14T04:33:35Z",
+    "updatedOn": "2010-02-14T04:33:35Z",
 }
 ```
 
 
 
 #### Get single version of a source
+* Get a specific version of the authenticated user's source
 ```
 GET /user/sources/:source/versions/:version
+```
+* Get a specific version of a user's source
+```
 GET /users/:user/sources/:source/versions/:version
+```
+* Get a specific version of an organization's source
+```
 GET /orgs/:org/sources/:source/versions/:version
+```
+
+##### Response
+* Status: 200 OK
+```JSON
+{
+    "type": "Version",
+    "id": "2.1",
+    "description": "50 new codes, etc.",
+    "released": "false",
+
+    "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.2",
+    "sourceUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2",
+    "parentVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.0",
+    "previousVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.1",
+    "rootVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/1.0"
+
+    "createdOn": "2008-01-14T04:33:35Z",
+    "updatedOn": "2010-02-14T04:33:35Z",
+}
 ```
 
 
 
 #### List children of a source version
+* Get the children of a specific version of the authenticated user's source
 ```
 GET /user/sources/:source/versions/:version/children
+```
+* Get the children of a specific version of a user's source
+```
 GET /users/:user/sources/:source/versions/:version/children
+```
+* Get the children of a specific version of an organization's source
+```
 GET /orgs/:org/sources/:source/versions/:version/children
 ```
+
+##### Example
+```JSON
+GET /orgs/Regenstrief/sources/loinc2/2.0/children
+```
+
+##### Response
+* Status: 200 OK
+```JSON
+[
+    {
+        "id": "2.1",
+        "released": "false",
+        "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.1"
+    },
+    {
+        "id": "2.2",
+        "released": "false",
+        "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.2"
+    }
+]
 
 
 
 #### List all versions of a source
-* List versions of a source owned by the authenticated user, any user, or an organization
+* List all versions of a source owned by the authenticated user
 ```
 GET /user/sources/:source/versions
+```
+* List all versions of a source owned by a user
+```
 GET /users/:user/sources/:source/versions
+```
+* List all versions of a source owned by an organization
+```
 GET /orgs/:org/sources/:source/versions
 ```
+
+##### Response
+* Status: 200 OK
+```JSON
+[
+    {
+        "id": "2.1",
+        "released": "false",
+        "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.1"
+    }
+]
 
 
 
 #### Create new version of a collection
 ```
 POST /user/sources/:source/versions
+```
+```
 POST /users/:user/sources/:source/versions
+```
+```
 POST /orgs/:org/sources/:source/versions
 ```
 
@@ -275,7 +382,11 @@ POST /orgs/:org/sources/:source/versions
 #### Edit a version of a collection (???)
 ```
 POST /user/sources/:source/versions/:version
+```
+```
 POST /users/:user/sources/:source/versions/:version
+```
+```
 POST /orgs/:org/sources/:source/versions/:version
 ```
 
@@ -285,7 +396,11 @@ POST /orgs/:org/sources/:source/versions/:version
 * Deactivate a version so that it can no longer be accessed
 ```
 DELETE /user/sources/:source/versions/:version
+```
+```
 DELETE /users/:user/sources/:source/versions/:version
+```
+```
 DELETE /orgs/:org/sources/:source/versions/:version
 ```
 

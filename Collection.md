@@ -19,7 +19,7 @@ GET /orgs/:org/collections/:collection
 
 ##### Response
 * Status: 200 OK
-```
+```JSON
 {
     "type": "Collection",
     "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
@@ -53,15 +53,15 @@ GET /orgs/:org/collections/:collection
 
 
 #### List all collections for a specific user or organization
-* List public collections for specific user
+* List public collections owned by a user
 ```
 GET /user/collections
 ```
-* List public collections for specific organization 
+* List public collections owned by an organization 
 ```
 GET /users/:user/collections
 ```
-* List public and private collections for authenticated user
+* List public and private collections owned by the authenticated user
 ```
 GET /orgs/:org/collections
 ```
@@ -73,8 +73,8 @@ Status: 200 OK
 ```JSON
 [
     {
-        "id": "ICD-10",
-        "name": "ICD-10-WHO",
+        "id": "Community-MCH",
+        "name": "Community-MCH Core Dataset",
         "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH",
     }
 ]
@@ -96,8 +96,8 @@ GET /collections
 ```JSON
 [
     {
-        "id": "ICD-10",
-        "name": "ICD-10-WHO",
+        "id": "Community-MCH",
+        "name": "Community-MCH Core Dataset",
         "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH",
     }
 ]
@@ -114,42 +114,106 @@ POST /user/collections
 ```
 POST /orgs/:org/collections
 ```
-* Note that "id" is automatically set based on the value of "shortCode" - "id" cannot be modified after the collection has been created
+* "id" is automatically set based on the value of "shortCode" - "id" cannot be modified after the collection has been created
 * Input
     * **name** (required) string - Commonly used name for the collection
     * **shortCode** (required) string - short version of the collection name (usually an acronym e.g. Community-MCH) used to identify the collection in the URL
     * **fullName** (optional) string - fully specified name of the collection; automatically set to the value of "name" if blank
     * **publicAccess** (optional) string - "View" (default), "Edit", "None"
-    * **supportedLocales** (required) string - comma-separated list of 2-letter language codes supported by the collection (e.g. "en,es,sw"); default is "en"
+    * **supportedLocales** (optional) string - comma-separated list of 2-letter language codes supported by the collection (e.g. "en,es,sw"); default is "en"
     * **website** (optional) string - website for more information on the collection
     * **description** (optional) string - description of the collection
 ```JSON
 {
-    "name": "LOINC v2",
-    "shortCode": "loinc2",
-    "fullName": "Logical Observation Identifiers Names and Codes",
-    "pulicAccess": "View",
-    "defaultLocale": "en",
-    "supportedLocales": "en",
-    "website": "http://loinc.org/",
-    "description": "A universal code system for identifying laboratory and clinical observations."
+    "shortCode": "Community-MCH",
+    "name": "Community-MCH Core Dataset",
+    "fullName": "Community Maternal-Child Health Core Dataset",
+    "publicAccess": "View",
+    "supportedLocales": "en,es",
+}
+```
+
+##### Response
+* Status: 201 Created
+* Location: https://api.openconceptlab.org/v1/MCL/collections/Community-MCH
+```JSON
+{
+    "type": "Collection",
+    "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+    "id": "Community-MCH",
+
+    "shortCode": "Community-MCH",
+    "name": "Community-MCH Core Dataset",
+    "fullName": "Community Maternal-Child Health Core Dataset",
+    "publicAccess": "View",
+    "supportedLocales": "en,es",
+    "website": "",
+    "description": "",
+
+    "owner": "MCL",
+    "ownerType": "organization",
+    "ownerUrl": "https://api.openconceptlab.org/v1/orgs/MCL",
+
+    "url": "https://www.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH",
+    "versionsUrl": "https://www.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/versions",
+    "latestConceptsUrl": "https://www.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/latest/concepts",
+
+    "versions": 0,
+    "activeConcepts": 0,
+    "stars": 0,
+
+    "createdOn": "2008-01-14T04:33:35Z",
+    "updatedOn": "2008-01-14T04:33:35Z",
 }
 ```
 
 
 
 #### Edit collection
+* Partial update of a collection owned by the authenticated user
 ```
 GET /user/collections/:collection
+```
+* Partial update of a collection owned by an organization - Note that authenticated user must have admin access to the organization
+```
 GET /orgs/:org/collections/:collection
 ```
+* Note that you cannot change the "id" of the source after it has been created, even if the "shortCode" is modified
+* Input
+    * **name** (optional) string - Commonly used name for the collection
+    * **shortCode** (optional) string - short version of the collection name (usually an acronym e.g. Community-MCH) used to identify the collection in the URL
+    * **fullName** (optional) string - fully specified name of the collection; automatically set to the value of "name" if blank
+    * **publicAccess** (optional) string - "View" (default), "Edit", "None"
+    * **supportedLocales** (optional) string - comma-separated list of 2-letter language codes supported by the collection (e.g. "en,es,sw"); default is "en"
+    * **website** (optional) string - website for more information on the collection
+    * **description** (optional) string - description of the collection
+```JSON
+{
+    "shortCode": "Community-MCH",
+    "name": "Community-MCH Core Dataset",
+    "fullName": "Community Maternal-Child Health Core Dataset",
+    "publicAccess": "View",
+    "supportedLocales": "en,es",
+}
+```
+
+##### Response
+* Status: 200 OK
+* Returns the updated JSON representation of the collection - same as `GET /user/collections/:collection`
 
 
 
 #### Get the latest version of a collection
+* Get the latest **released** version of the authenticated user's collection
 ```
 GET /user/collections/:collection/latest
+```
+* Get the latest **released** version of a user's collection
+```
 GET /users/:user/collections/:collection/latest
+```
+* Get the latest **released** version of an organization's collection
+```
 GET /orgs/:org/collections/:collection/latest
 ```
 
@@ -159,70 +223,205 @@ GET /orgs/:org/collections/:collection/latest
 {
     "type": "Version",
     "id": "1.4",
+    "released": "true",
     "description": "Released a new iteration",
 
     "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.4",
+    "collectionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH",
     "parentVersionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.0",
     "previousVersionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.3",
-    "rootVersionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.4"
+    "rootVersionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.0"
+
+    "createdOn": "2008-01-14T04:33:35Z",
+    "updatedOn": "2010-02-14T04:33:35Z",
 }
 ```
 
 
 
 #### Get single version of a collection
+* Get a specific version of the authenticated user's collection
 ```
 GET /user/collections/:collection/versions/:version
+```
+* Get a specific version of a user's collection
+```
 GET /users/:user/collections/:collection/versions/:version
+```
+* Get a specific version of an organization's collection
+```
 GET /orgs/:org/collections/:collection/versions/:version
+```
+
+##### Response
+* Status: 200 OK
+```JSON
+{
+    "type": "Version",
+    "id": "1.2",
+    "released": "false",
+    "description": "Released a new iteration",
+
+    "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.2",
+    "collectionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH",
+    "parentVersionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.0",
+    "previousVersionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.1",
+    "rootVersionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.0"
+
+    "createdOn": "2008-01-14T04:33:35Z",
+    "updatedOn": "2010-02-14T04:33:35Z",
+}
 ```
 
 
 
 #### List children of a collection version
+* Get the children of a specific version of the authenticated user's collection
 ```
 GET /user/collections/:collection/versions/:version/children
+```
+* Get the children of a specific version of a user's collection
+```
 GET /users/:user/collections/:collection/versions/:version/children
+```
+* Get the children of a specific version of an organization's collection
+```
 GET /orgs/:org/collections/:collection/versions/:version/children
 ```
+
+##### Example
+```JSON
+GET /orgs/MCL/collections/Community-MCH/1.0/children
+```
+
+##### Response
+* Status: 200 OK
+```JSON
+[
+    {
+        "id": "1.1",
+        "released": "false",
+        "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.1"
+    },
+    {
+        "id": "1.2",
+        "released": "false",
+        "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.2"
+    }
+]
 
 
 
 #### List all versions of a collection
-* List versions of a collection owned by the authenticated user, any user, or an organization
+* List all versions of a collection owned by the authenticated user
 ```
 GET /user/collections/:collection/versions
+```
+* List all versions of a collection owned by a user
+```
 GET /users/:user/collections/:collection/versions
+```
+* List all versions of a collection owned by an organization
+```
 GET /orgs/:org/collections/:collection/versions
 ```
+
+##### Response
+* Status: 200 OK
+```JSON
+[
+    {
+        "id": "1.1",
+        "released": "false",
+        "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.1"
+    }
+]
 
 
 
 #### Create new version of a collection
+* Create new version of a collection owned by the authenticated user
 ```
 POST /user/collections/:collection/versions
+```
+* Create new version of a collection owned by a user
+```
 POST /users/:user/collections/:collection/versions
+```
+* Create new version of a collection owned by an organization
+```
 POST /orgs/:org/collections/:collection/versions
 ```
+* Note that "id" cannot be changed after a version is created
+* Inputs
+    * **id** (required) string
+    * **released** (optional) string - "true" or "false"
+    * **description** (optional) string
+    * **previousVersion** (optional) string
+    * **parentVersion** (optional) string
+```JSON
+{
+    "id": "1.5",
+    "released": "false",
+    "description": "new version",
+    "previousVersion": "1.4",
+    "parentVersion": "1.0",
+}
+```
+
+##### Response
+* Status: 201 Created
+* Location: https://api.openconceptlab.org/v1/MCL/collections/Community-MCH/2.5
+```JSON
+{
+    "type": "Version",
+    "id": "1.5",
+    "released": "false",
+    "description": "new version",
+
+    "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.5",
+    "collectionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH",
+    "parentVersionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.0",
+    "previousVersionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.4",
+    "rootVersionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.0"
+
+    "createdOn": "2008-01-14T04:33:35Z",
+    "updatedOn": "2008-01-14T04:33:35Z",
+}
+```
 
 
 
-#### Edit a version of a collection (???)
+#### Edit a version of a collection
+* Edit a version of a collection owned by the authenticated user
 ```
 POST /user/collections/:collection/versions/:version
+```
+* Edit a version of a collection owned by a user
+```
 POST /users/:user/collections/:collection/versions/:version
+```
+* Edit a version of a collection owned by an organization
+```
 POST /orgs/:org/collections/:collection/versions/:version
 ```
 
 
 
 #### Deactivate a version of a collection
-* Deactivate a version so that it can no longer be accessed
+* Deactivate a version of collection owned by the auythenticated user
 ```
 DELETE /user/collections/:collection/versions/:version
+```
+* Deactivate a version of collection owned by a user
+```
 DELETE /users/:user/collections/:collection/versions/:version
+```
+* Deactivate a version of collection owned by an organization
+```
 DELETE /orgs/:org/collections/:collection/versions/:version
 ```
+* A deactivated version can no longer be accessed
 
 
 
