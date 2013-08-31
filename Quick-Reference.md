@@ -60,7 +60,7 @@ User<br>Organization | Collection<br>Tag<br>Star<br>~~Comment~~ | Source<br>Conc
 
 Definitions:
 * `classes` - Identifies a concept as a symptom, finding, procedure, drug, diagnosis, etc. OCL provides a normalized view of classes across concept sources.
-* `collections` - Versioned containers of concepts contained in one or more sources. These are used to organize existing concepts into useful groupings.
+* `collections` - Versioned containers of concepts from one or more sources. These are used to organize existing concepts into useful groupings.
 * `concepts` - List concepts, terms, measures, and indicators across all sources
 * `datatypes` - Identifies the value associated with a concept as numeric, text, coded, percentage, etc. OCL provides a normalized view of datatypes across concept sources.
 * `mappings` - A mapping between 2 concepts of the same or different sources.
@@ -235,6 +235,8 @@ DELETE /orgs/:org/collections/:collection/versions/:version     # Delete version
 * To retrieve the details of a concept, it must be accessed through the user or organization that owns it
 ```
 # List concepts
+GET /user/sources/:source/latest/concepts
+GET /user/sources/:source/:version/concepts
 GET /users/:user/sources/:source/latest/concepts
 GET /users/:user/sources/:source/:version/concepts
 GET /orgs/:org/sources/:source/latest/concepts
@@ -245,8 +247,8 @@ GET /users/:user/sources/:source/latest/concepts?q=malaria
 GET /orgs/:org/sources/:source/latest/concepts?q=malaria
 
 # Get specific concept
-GET /users/:user/sources/:source/latest/concepts/:conceptId
-GET /orgs/:org/sources/:source/latest/concepts/:conceptId
+GET /users/:user/sources/:source/latest/concepts/:concept
+GET /orgs/:org/sources/:source/latest/concepts/:concept
 ```
 * Parameters
 ```
@@ -257,15 +259,15 @@ GET /orgs/:org/sources/:source/latest/concepts?dataytpe=:datatype
 ```
 # users
 POST /users/:user/sources/:source/latest/concepts/               # Create new concept
-POST /users/:user/sources/:source/latest/concepts/:conceptId     # Partial update
-PUT /users/:user/sources/:source/latest/concepts/:conceptId      # Full update
-DELETE /users/:user/sources/:source/latest/concepts/:conceptId   # Delete concept
+POST /users/:user/sources/:source/latest/concepts/:concept       # Partial update
+PUT /users/:user/sources/:source/latest/concepts/:concept        # Full update
+DELETE /users/:user/sources/:source/latest/concepts/:concept     # Delete concept
 
 # orgs
 POST /orgs/:org/sources/:source/latest/concepts/                 # Create new concept
-POST /orgs/:org/sources/:source/latest/concepts/:conceptId       # Partial update
-PUT /orgs/:org/sources/:source/latest/concepts/:conceptId        # Full update
-DELETE /orgs/:org/sources/:source/latest/concepts/:conceptId     # Delete concept
+POST /orgs/:org/sources/:source/latest/concepts/:concept         # Partial update
+PUT /orgs/:org/sources/:source/latest/concepts/:concept          # Full update
+DELETE /orgs/:org/sources/:source/latest/concepts/:concept       # Delete concept
 ```
 
 
@@ -295,11 +297,12 @@ GET /orgs/:org/collections/:collection/latest/concepts               # List conc
 GET /users/:user/collections/:collection/latest/concepts?q=:search   # Search concepts
 GET /orgs/:org/collections/:collection/latest/concepts?q=:search     # Search concepts
 ```
-* Editing `concepts` in `collections`
+* Adding `concepts` to `collections`
 ```
-# Add concept to a collection (e.g POST /users/johndoe/collections/my-collection/latest/concepts/ciel:12345)
 POST /users/:user/collections/:collection/latest/concepts/:concept
-
+POST /users/johndoe/collections/my-collection/latest/concepts/ciel:12345
+```
+* Removing `concepts` from `collections`
 # Remove concept from a collection (e.g DELETE /users/johndoe/collections/my-collection/latest/concepts/ciel:12345)
 DELETE /users/:user/collections/:collection/latest/concepts/:concept
 ```
@@ -431,7 +434,7 @@ GET /stars?resourceType=:resourceType
 
 # Filter stars based on a single resource
 GET /stars?resourceUri=:resourceUri 
-GET /users/:user/sources/:source/latest/concepts/:conceptId/stars
+GET /users/:user/sources/:source/latest/concepts/:concept/stars
 GET /users/:user/sources/:source/stars
 GET /users/:user/collections/:collection/stars
 
