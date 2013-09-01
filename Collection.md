@@ -1,9 +1,38 @@
-#### Overview
+* [Overview](Collection#overview)
+* [Get a single collection](Collection#get-a-single-collection)
+* [List all collections for a specific user or organization](Collection#list-all-collections-for-a-specific-user-or-organization)
+* [List all public collections](Collection#list-all-public-collections)
+* [Create collection](Collection#create-collection)
+* [Edit collection](Collection#edit-collection)
+* [Get the latest version of a collection](Collection#get-the-latest-version-of-a-collection)
+* [Get single version of a collection](Collection#get-single-version-of-a-collection)
+* [List children of a collection version](Collection#list-children-of-a-collection-version)
+* [List all versions of a collection](Collection#list-all-versions-of-a-collection)
+* [Create new version of a collection](Collection#create-new-version-of-a-collection)
+* [Edit a version of a collection](Collection#edit-a-version-of-a-collection)
+* [Deactivate a version of a collection](Collection#deactivate-a-version-of-a collection)
+* [Deactivate a collection](Collection#deactivate-a-collection)
+
+
+
+## Overview
 The API exposes a representation of `collections` which are versioned containers of concepts from one or more sources. These are used to organize existing concepts into useful groupings (e.g. Community Maternal-Child Health Concepts). Use `sources` to create/edit concepts.
 
+### Versioning of collections
+* (add in description here)
+
+### Considerations
+* Not sure if versions should be able to be edited other than descriptions - there are probably big implications of changing the version tree
+* I stubbed "released" into the versions, but haven't thought through how that works yet
+* Include sort order, annotation, and other metadata, etc. in phase 1 or wait?
+* "collectionType" ??
+* multi-lingual support for names/descriptions?
+* Need to support "released" versions same as for sources
 
 
-#### Get a single collection
+
+
+## Get a single collection
 * Get a public collection owned by an user
 ```
 GET /user/collections/:collection
@@ -17,7 +46,7 @@ GET /users/:user/collections/:collection
 GET /orgs/:org/collections/:collection
 ```
 
-##### Response
+### Response
 * Status: 200 OK
 ```JSON
 {
@@ -52,7 +81,7 @@ GET /orgs/:org/collections/:collection
 
 
 
-#### List all collections for a specific user or organization
+## List all collections for a specific user or organization
 * List public collections owned by a user
 ```
 GET /user/collections
@@ -68,7 +97,7 @@ GET /orgs/:org/collections
 * Parameters
     * **q** (optional) string - Search criteria
 
-##### Response
+### Response
 Status: 200 OK
 ```JSON
 [
@@ -82,7 +111,7 @@ Status: 200 OK
 
 
 
-#### List all public collections
+## List all public collections
 * Use the `/collections` endpoint to list or search public collections across users and organizations
 ```
 GET /collections
@@ -91,7 +120,7 @@ GET /collections
 * Parameters
     * **q** (optional) string - Search criteria
 
-##### Response
+### Response
 * Status: 200 OK
 ```JSON
 [
@@ -105,7 +134,7 @@ GET /collections
 
 
 
-#### Create collection
+## Create collection
 * Create new collection owned by the authenticated user
 ```
 POST /user/collections
@@ -133,7 +162,7 @@ POST /orgs/:org/collections
 }
 ```
 
-##### Response
+### Response
 * Status: 201 Created
 * Location: https://api.openconceptlab.org/v1/MCL/collections/Community-MCH
 ```JSON
@@ -169,7 +198,7 @@ POST /orgs/:org/collections
 
 
 
-#### Edit collection
+## Edit collection
 * Partial update of a collection owned by the authenticated user
 ```
 GET /user/collections/:collection
@@ -197,13 +226,13 @@ GET /orgs/:org/collections/:collection
 }
 ```
 
-##### Response
+### Response
 * Status: 200 OK
 * Returns the updated JSON representation of the collection - same as `GET /user/collections/:collection`
 
 
 
-#### Get the latest version of a collection
+## Get the latest version of a collection
 * Get the latest **released** version of the authenticated user's collection
 ```
 GET /user/collections/:collection/latest
@@ -217,7 +246,7 @@ GET /users/:user/collections/:collection/latest
 GET /orgs/:org/collections/:collection/latest
 ```
 
-##### Response
+### Response
 * Status: 200 OK
 ```JSON
 {
@@ -239,7 +268,7 @@ GET /orgs/:org/collections/:collection/latest
 
 
 
-#### Get single version of a collection
+## Get single version of a collection
 * Get a specific version of the authenticated user's collection
 ```
 GET /user/collections/:collection/versions/:version
@@ -253,7 +282,7 @@ GET /users/:user/collections/:collection/versions/:version
 GET /orgs/:org/collections/:collection/versions/:version
 ```
 
-##### Response
+### Response
 * Status: 200 OK
 ```JSON
 {
@@ -275,7 +304,7 @@ GET /orgs/:org/collections/:collection/versions/:version
 
 
 
-#### List children of a collection version
+## List children of a collection version
 * Get the children of a specific version of the authenticated user's collection
 ```
 GET /user/collections/:collection/versions/:version/children
@@ -289,12 +318,12 @@ GET /users/:user/collections/:collection/versions/:version/children
 GET /orgs/:org/collections/:collection/versions/:version/children
 ```
 
-##### Example
+### Example
 ```JSON
 GET /orgs/MCL/collections/Community-MCH/1.0/children
 ```
 
-##### Response
+### Response
 * Status: 200 OK
 ```JSON
 [
@@ -312,7 +341,7 @@ GET /orgs/MCL/collections/Community-MCH/1.0/children
 
 
 
-#### List all versions of a collection
+## List all versions of a collection
 * List all versions of a collection owned by the authenticated user
 ```
 GET /user/collections/:collection/versions
@@ -326,7 +355,7 @@ GET /users/:user/collections/:collection/versions
 GET /orgs/:org/collections/:collection/versions
 ```
 
-##### Response
+### Response
 * Status: 200 OK
 ```JSON
 [
@@ -339,7 +368,7 @@ GET /orgs/:org/collections/:collection/versions
 
 
 
-#### Create new version of a collection
+## Create new version of a collection
 * Create new version of a collection owned by the authenticated user
 ```
 POST /user/collections/:collection/versions
@@ -369,7 +398,7 @@ POST /orgs/:org/collections/:collection/versions
 }
 ```
 
-##### Response
+### Response
 * Status: 201 Created
 * Location: https://api.openconceptlab.org/v1/MCL/collections/Community-MCH/2.5
 ```JSON
@@ -392,7 +421,7 @@ POST /orgs/:org/collections/:collection/versions
 
 
 
-#### Edit a version of a collection
+## Edit a version of a collection
 * Edit a version of a collection owned by the authenticated user
 ```
 POST /user/collections/:collection/versions/:version
@@ -420,7 +449,7 @@ POST /orgs/:org/collections/:collection/versions/:version
 }
 ```
 
-##### Response
+### Response
 * Status: 200 OK
 ```JSON
 {
@@ -442,7 +471,7 @@ POST /orgs/:org/collections/:collection/versions/:version
 
 
 
-#### Deactivate a version of a collection
+## Deactivate a version of a collection
 * Deactivate a version of collection owned by the auythenticated user
 ```
 DELETE /user/collections/:collection/versions/:version
@@ -458,12 +487,12 @@ DELETE /orgs/:org/collections/:collection/versions/:version
 * A deactivated version can no longer be accessed
 * Note that authentication information for a user with administrative access to the collection must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/users/johndoe"`
 
-##### Response
+### Response
 * Status: 204 No Content
 
 
 
-#### Deactivate a collection
+## Deactivate a collection
 * Deactivate the specified collection owned by the authenticated user
 ```
 DELETE /user/collections/:collection
@@ -475,17 +504,8 @@ DELETE /orgs/:org/collections/:collection
 * Note that this only **deactivates** the collection using an internal flag. This effectively hides the organization and any data or metadata it owns, but does not delete it from the system.
 * Note that authentication information for a user with administrative access to the collection must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/users/johndoe"`
 
-##### Response
+### Response
 * Status: 204 No Content
 
-
-
-#### Considerations
-* Not sure if versions should be able to be edited other than descriptions - there are probably big implications of changing the version tree
-* I stubbed "released" into the versions, but haven't thought through how that works yet
-* Include sort order, annotation, and other metadata, etc. in phase 1 or wait?
-* "collectionType" ??
-* multi-lingual support for names/descriptions?
-* Need to support "released" versions same as for sources
 
 
