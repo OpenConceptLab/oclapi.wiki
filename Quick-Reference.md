@@ -1,15 +1,20 @@
 > **Quick Reference** is the _under development_ version of the API specification that uses a GitHub style modeling in which all sources and collections are owned by users and organizations. Refer to [[Quick Reference v0.2]] and [[Quick Reference v0.1]] for other versions of the API specification.
->
-> Documentation will be structured like this:
-> * API Overview
-> * Quick Reference Guide - broken up into logical groups
-> * One page per resource that includes:
->     * Each REST verb that can performed on it, with a complete list of parameters for each
->     * Each sub-resource on this
->     * All references to this resource from other resources
->
 
-***
+* [Overview](Quick-Reference#overview)
+* [Endpoint](Quick-Reference#endpoint)
+* [Implementation Notes](Quick-Reference#implementation-notes)
+* [Parameters](Quick-Reference#parameters)
+* [Resource Summary](Quick-Reference#resource-summary)
+* [Users and Organizations](Quick-Reference#users-and-organizations)
+* [Sources and Collections](Quick-Reference#sources-and-collections)
+* [List Sources and Collections Across Users and Organizations](Quick-Reference#list-sources-and-collections-across-users-and-organizations)
+* [Versioning of Sources and Collections](Quick-Reference#versioning-of-sources-and-collections)
+* [Concepts](Quick-Reference#concepts)
+* [List Concepts Across Sources](Quick-Reference#list-concepts-across-sources)
+* [Concepts in a Collection](Quick-Reference#concepts-in-a-collection)
+* [Normalized Resources](Quick-Reference#normalized-resources)
+* [Mappings](Quick-Reference#mappings)
+* [Tags and Stars](Quick-Reference#tags-and-stars)
 
 
 
@@ -51,7 +56,6 @@ POST https://www.openconceptlab.org/v1/user
 
 
 #### Resource Summary
-
 The API exposes 12 resources that can be split into 4 categories (Note that `comments` have been postponed to a future release). 
 
 User Resources | User-Generated Resources | Terminology Resources | Normalized Concept<br>Resources
@@ -309,7 +313,7 @@ DELETE /users/:user/collections/:collection/latest/concepts/:concept
 
 
 
-#### Normalized Resources: Classes, Dataypes, and Maptypes
+#### Normalized Resources
 * `classes`, `datatypes`, and `maptypes` are normalized across `sources`, meaning that the equivalent Numeric data types in LOINC and SNOMED CT actually point to the same resource
 * Use the `/classes`, `/datatypes`, and `/maptypes` endpoints to list all available resources
 ```
