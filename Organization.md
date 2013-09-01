@@ -1,15 +1,34 @@
-#### Overview
+* [Overview](User#overview)
+* [Get a single organization](Organization#get-a-single-organization)
+* [List organizations](Organization#list-organizations)
+* [Create new organization](Organization#create-new-organization)
+* [Update organization](Organization#update-organization)
+* [List members of an organization](Organization#list-members-of-an-organization)
+* [Get organization member status](Organization#get-organization-member-status)
+* [Add new member to organization](Organization#add-new-member-to-organization)
+* [Remove member from organization](Organization#remove-member-from-organization)
+* [Deactivate an organization](Organization#deactivate-an-organization)
+
+
+
+## Overview
 The API exposes a representation of OCL `orgs`. `users` are members of `orgs`. `orgs` may "own" `collections` and `sources` in the same way that `users` may. However, `orgs` do not actually perform any edits since they cannot authenticate; instead, `users` which are members of an organization may create new `sources` and `collections` on behalf of an organization.
 
+### Versioning
+* Version history is not stored for `orgs` - edits are in-place and only "createdOn" and "updatedOn" are maintained
+
+### Considerations
+* 
 
 
-#### Get a single organization
+
+## Get a single organization
 * Get a single organization - private organizations can only be retrieved with appropriate privileges
 ```
 GET /orgs/:org
 ```
 
-##### Response
+### Response
 * Status: 200 OK
 ```JSON
 {
@@ -37,7 +56,7 @@ GET /orgs/:org
 
 
 
-#### List organizations
+## List organizations
 * List all public organizations
 ```
 GET /orgs
@@ -53,7 +72,7 @@ GET /user/orgs
 * Parameters
     * "q" (optional) - search criteria
 
-##### Response
+### Response
 * Status: 200 OK
 ```JSON
 [
@@ -67,7 +86,7 @@ GET /user/orgs
 
 
 
-#### Create new organization
+## Create new organization
 * Creates a new organization with the currently authenticated user as a member
 * "id" is automatically set based on the submitted "name" field
 ```
@@ -85,13 +104,13 @@ POST /orgs
 }
 ```
 
-##### Response
+### Response
 * Status: 201 Created
 * Returns the full, non-public JSON representation of the new organization object
 
 
 
-#### Update organization
+## Update organization
 * Update metadata for an organization. Authenticated user must be a member of the organization.
 ```
 POST /orgs/:org
@@ -109,19 +128,19 @@ POST /orgs/:org
 }
 ```
 
-##### Response
+### Response
 * Status: 200 OK
 * Returns the updated version of the organization - same as `GET /orgs/:org`
 
 
 
-#### List members of an organization
+## List members of an organization
 * Get the list of members for an organization - Organization must be public or the authenticated user is also a member
 ```
 GET /orgs/:org/members
 ```
 
-##### Response
+### Response
 * Status: 200 OK
 ```JSON
 [
@@ -135,51 +154,51 @@ GET /orgs/:org/members
 
 
 
-#### Get organization member
+## Get organization member status
 * Get whether a specific user is a member of an organization - authenticated user must be a member of the organization to do this
 ```
 GET /orgs/:org/members/:user
 ```
 
-##### Response if user is a member
+### Response if user is a member
 * Status: 204 No Content
 
-##### Response if user is not a member
+### Response if user is not a member
 * Status: 404 Not Found
 
 
 
-#### Add new member to organization
+## Add new member to organization
 * Add a new member to an organization - in order to add a new member, the authenticated user must be an administrative member of the organization
 ```
 PUT /orgs/:org/members/:user
 ```
 
-##### Response
+### Response
 * Status: 204 No Content
 
 
 
-#### Remove member from organization
+## Remove member from organization
 * Authenticated user must be an administrative member of the organization in order to remove an organization member
 ```
 DELETE /orgs/:org/members/:user
 ```
 * Note that this does not delete the user account, it only removes them from the organization
 
-##### Response
+### Response
 Status: 204 No Content
 
 
 
-#### Deactivate an organization
+## Deactivate an organization
 * Authenticated user must be an administrative member of the organization in order to deactivate an organization
 ```
 DELETE /orgs/:org
 ```
 * Note that this only **deactivates** the organization using an internal flag. This effectively hides the organization and any data or metadata it owns, but does not delete it from the system.
 
-##### Response
+### Response
 * Status: 204 No Content
 
 

@@ -2,7 +2,7 @@
 * [Get a single user](User#get-a-single-user)
 * [Get the authenticated user](User#get-the-authenticated-user)
 * [Partial update of the authenticated user](User#partial-update-of-the-authenticated-user)
-* [Get all users](User#get-all-users)
+* [List all users](User#list-all-users)
 * [Create new user](User#create-new-user)
 * [Update user](User#update-user)
 * [Deactivates a user account](User#deactivates-a-user-account)
@@ -12,12 +12,8 @@
 ## Overview
 The API exposes a representation of OCL `users`. Many of the actions supported by the API, such as modifying a collection, require an authenticated user and the authentication information must be passed with the request.
 
-
-
 ### Versioning of users
-* OCL does not store version history for `users` - edits are in-place and only "createdOn" and "updatedOn" are maintained
-
-
+* Version history is not stored for `users` - edits are in-place and only "createdOn" and "updatedOn" are maintained
 
 ### Considerations
 * Support administrative access to edit users through `POST /users/:user`?
@@ -112,7 +108,7 @@ POST /user
 
 
 
-## Get all users
+## List all users
 * List all users 
 * Returns the reference JSON representation only
 * Default sort is "createdOn" ascending - meaning the order in which users were created (???)
