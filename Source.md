@@ -1,4 +1,21 @@
-#### Overview
+* [Overview](Source#overview)
+* [Get a single source](Source#get-a-single-source)
+* [List all sources for specific user or organization](Source#list-all-sources-for-specific-user-or-organization)
+* [List all public sources](Source#list-all-public-sources)
+* [Create source](Source#create-source)
+* [Edit source](Source#edit-source)
+* [Get the latest released version of source](Source#get-the-latest-released-version-of-source)
+* [Get single version of a source](Source#get-single-version-of-a-source)
+* [List children of a source version](Source#list-children-of-a-source-version)
+* [List all versions of a source](Source#list-all-versions-of-a-source)
+* [Create new version of a source](Source#create-new-version-of-a-source)
+* [Edit a version of a source](Source#edit-a-version-of-a-source)
+* [Deactivate a version of a source](Source#deactivate-a-version-of-a-source)
+* [Deactivate a source](Source#deactivate-a-source)
+
+
+
+## Overview
 The API exposes a representation of `sources` which are versioned repositories of concepts (e.g. terms, measures, or indicators). Sources are used to create and edit concepts. Examples of sources include an OpenMRS concept dictionary (e.g. CIEL, AMPATH, PIH), reference terminology or codeset (e.g. SNOMED CT, ICD-10), or indicator registry (e.g. WHO Indicator Registry). Custom, user-generated dictionaries are also be supported. OCL aggregates several concept sources e.g from several OpenMRS (OMRS) implementations and several reference terminologies. Each of these are the source of concepts within OCL. For reference terminologies, they are owned by specific persons/organisations that are not necessarily users and can be referred to as an authority. OCL may track the metadata of the various sources with internal versioning.
 
 A `source` is read-only if its concepts are maintained externally to Open Concept Lab, such as ICD-10. For a read-only source, only its metadata (e.g. description, owner, etc.) may be edited on OCL by a user with sufficient privileges. A writeable source is one that is being managed on OCL. Its metadata as well as concepts, classes, datatypes, mappings, maptypes, etc. may all be edited by a user with sufficient privileges.
@@ -10,9 +27,18 @@ Example uses:
 * `GET /users/johndoe/sources/my-source ` - Get a user's source
 * `GET /user/sources/my-source` - Get the authenticated user's source
 
+### Versioning of concepts
+* (add details here)
+
+### Considerations
+* Include multi-language support for the names/descriptions of sources?
+* Need the ability to "release" versions, so that the version returned by "latest" is controlled by the authors rather than always pointing to the most recently created version - this would allow the authors to be working on a newer version while keeping a different version live
+* Allow editing of the "shortCode" field after creation? If "id" read-only, then it might make sense to force "shortCode" to be read-only as well
+* What about a "metrics" sub-resource (e.g. `GET /user/sources/:source/metrics`) that returned additional statistics about a source, such as the breakdown of versions, concepts, class types, data types, etc. (see the GitHub Issue on this topic for more details)
 
 
-#### Get a single source
+
+## Get a single source
 * Get a public source owned by an user
 ```
 GET /users/:user/sources/:source
@@ -26,7 +52,7 @@ GET /orgs/:org/sources/:source
 GET /user/sources/:source
 ```
 
-##### Response
+### Response
 * Status: 200 OK
 ```JSON
 {
@@ -63,7 +89,7 @@ GET /user/sources/:source
 
 
 
-#### List all sources for specific user or organization
+## List all sources for specific user or organization
 * List public sources owned by a user
 ```
 GET /users/:user/sources
@@ -80,7 +106,7 @@ GET /user/sources
     * **q** (optional) string - Search criteria
     * **sourceType** (optional) string - e.g. "dictionary", "reference"
 
-##### Response
+### Response
 Status: 200 OK
 ```JSON
 [
@@ -94,7 +120,7 @@ Status: 200 OK
 
 
 
-#### List all public sources
+## List all public sources
 * Use the `/sources` endpoint to list or search public sources across users and organizations
 ```
 GET /sources
@@ -104,7 +130,7 @@ GET /sources
     * **q** (optional) string - Search criteria
     * **sourceType** (optional) string - e.g. "dictionary", "reference"
 
-##### Response
+### Response
 * Status: 200 OK
 ```JSON
 [
@@ -118,7 +144,7 @@ GET /sources
 
 
 
-#### Create source
+## Create source
 * Create new source owned by the authenticated user
 ```
 POST /user/sources
@@ -152,7 +178,7 @@ POST /orgs/:org/sources
 }
 ```
 
-##### Response
+### Response
 * Status: 201 Created
 * Location: https://api.openconceptlab.org/v1/WHO/sources/ICD-10
 ```JSON
@@ -190,7 +216,7 @@ POST /orgs/:org/sources
 
 
 
-#### Edit source
+## Edit source
 * Partial update of a source owned by the authenticated user
 ```
 POST /user/sources/:source
@@ -224,13 +250,13 @@ POST /orgs/:org/sources/:source
 }
 ```
 
-##### Response
+### Response
 * Status: 200 OK
 * Returns the updated JSON representation of the source - same as `GET /user/sources/:source`
 
 
 
-#### Get the latest released version of source
+## Get the latest released version of source
 * Get the latest **released** version of the authenticated user's source
 ```
 GET /user/sources/:source/latest
@@ -244,7 +270,7 @@ GET /users/:user/sources/:source/versions/latest
 GET /orgs/:org/sources/:source/versions/latest
 ```
 
-##### Response
+### Response
 * Status: 200 OK
 ```JSON
 {
@@ -266,7 +292,7 @@ GET /orgs/:org/sources/:source/versions/latest
 
 
 
-#### Get single version of a source
+## Get single version of a source
 * Get a specific version of the authenticated user's source
 ```
 GET /user/sources/:source/versions/:version
@@ -280,7 +306,7 @@ GET /users/:user/sources/:source/versions/:version
 GET /orgs/:org/sources/:source/versions/:version
 ```
 
-##### Response
+### Response
 * Status: 200 OK
 ```JSON
 {
@@ -302,7 +328,7 @@ GET /orgs/:org/sources/:source/versions/:version
 
 
 
-#### List children of a source version
+## List children of a source version
 * Get the children of a specific version of the authenticated user's source
 ```
 GET /user/sources/:source/versions/:version/children
@@ -316,12 +342,12 @@ GET /users/:user/sources/:source/versions/:version/children
 GET /orgs/:org/sources/:source/versions/:version/children
 ```
 
-##### Example
+### Example
 ```JSON
 GET /orgs/Regenstrief/sources/loinc2/2.0/children
 ```
 
-##### Response
+### Response
 * Status: 200 OK
 ```JSON
 [
@@ -339,7 +365,7 @@ GET /orgs/Regenstrief/sources/loinc2/2.0/children
 
 
 
-#### List all versions of a source
+## List all versions of a source
 * List all versions of a source owned by the authenticated user
 ```
 GET /user/sources/:source/versions
@@ -353,7 +379,7 @@ GET /users/:user/sources/:source/versions
 GET /orgs/:org/sources/:source/versions
 ```
 
-##### Response
+### Response
 * Status: 200 OK
 ```JSON
 [
@@ -366,7 +392,7 @@ GET /orgs/:org/sources/:source/versions
 
 
 
-#### Create new version of a source
+## Create new version of a source
 * Create new version of a source owned by the authenticated user
 ```
 POST /user/sources/:source/versions
@@ -396,7 +422,7 @@ POST /orgs/:org/sources/:source/versions
 }
 ```
 
-##### Response
+### Response
 * Status: 201 Created
 * Location: https://api.openconceptlab.org/v1/Regenstrief/collections/loinc2/2.45
 ```JSON
@@ -418,7 +444,7 @@ POST /orgs/:org/sources/:source/versions
 ```
 
 
-#### Edit a version of a source
+## Edit a version of a source
 * Edit version of a source owned by the authenticated user
 ```
 POST /user/sources/:source/versions/:version
@@ -446,7 +472,7 @@ POST /orgs/:org/sources/:source/versions/:version
 }
 ```
 
-##### Response
+### Response
 * Status: 200 OK
 ```JSON
 {
@@ -468,7 +494,7 @@ POST /orgs/:org/sources/:source/versions/:version
 
 
 
-#### Deactivate a version of a source
+## Deactivate a version of a source
 * Deactivate a version of source owned by the auythenticated user
 ```
 DELETE /user/sources/:source/versions/:version
@@ -484,12 +510,12 @@ DELETE /orgs/:org/sources/:source/versions/:version
 * A deactivated version can no longer be accessed
 * Note that authentication information for a user with administrative access to the source must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/users/johndoe"`
 
-##### Response
+### Response
 * Status: 204 No Content
 
 
 
-#### Deactivate a source
+## Deactivate a source
 * Deactivate the specified source owned by the authenticated user
 ```
 DELETE /user/sources/:source
@@ -501,92 +527,7 @@ DELETE /orgs/:org/sources/:source
 * Note that this only **deactivates** the source using an internal flag. This effectively hides the organization and any data or metadata it owns, but does not delete it from the system.
 * Note that authentication information for a user with administrative access to the source must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/users/johndoe"`
 
-##### Response
+### Response
 * Status: 204 No Content
 
 
-
-#### Considerations
-* Include multi-language support for the names/descriptions of sources?
-* Need the ability to "release" versions, so that the version returned by "latest" is controlled by the authors rather than always pointing to the most recently created version - this would allow the authors to be working on a newer version while keeping a different version live
-* Allow editing of the "shortCode" field after creation? If "id" read-only, then it might make sense to force "shortCode" to be read-only as well
-* What about a "metrics" sub-resource (e.g. `GET /user/sources/:source/metrics`) that returned additional statistics about a source, such as the breakdown of versions, concepts, class types, data types, etc. See this example from SNOMED:
-```JSON
-{
-    "ontologyMetricsBean": {
-        "id": 46896,
-        "numberOfAxioms": 0,
-        "numberOfClasses": 395036,
-        "numberOfIndividuals": 0,
-        "numberOfProperties": 41,
-        "maximumDepth": 32,
-        "maximumNumberOfSiblings": 20010,
-        "averageNumberOfSiblings": 1,
-        "classesWithOneSubclass": [
-            {
-                "string": [
-                    10026001,
-                    10035008,
-                    10036009,
-                    10042008,
-                    10047002,
-                    10048007,
-                    9901000,
-                    9907001,
-                    9951005,
-                    996007,
-                    9970000,
-                    997003,
-                    9977002,
-                    998008,
-                    9984005,
-                    9994000
-                ]
-            }
-        ],
-        "classesWithMoreThanXSubclasses": [
-            {
-                "entry": [
-                    {
-                        "string": [
-                            91175000,
-                            30
-                        ]
-                    },
-                    {
-                        "string": [
-                            48537004,
-                            39
-                        ]
-                    },
-                    {
-                        "string": [
-                            49130001,
-                            30
-                        ]
-                    },
-                    {
-                        "string": [
-                            118856009,
-                            34
-                        ]
-                    }
-                ]
-            }
-        ],
-        "classesWithNoDocumentation": [
-            {
-                "string": "limitpassed:394352"
-            }
-        ],
-        "classesWithNoAuthor": [
-            {
-                "string": "limitpassed:395036"
-            }
-        ],
-        "classesWithMoreThanOnePropertyValue": [
-            ""
-        ]
-    }
-}
-```

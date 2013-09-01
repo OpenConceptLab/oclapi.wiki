@@ -1,4 +1,17 @@
-#### Overview
+* [Overview](Concept#overview)
+* [Get a single concept](Concept#get-a-single-concept)
+* [List concepts for a specific source](Concept#list-concepts-for-a-specific-source)
+* [List concepts across sources](Concept#list-concepts-across-sources)
+* [Create new concept](Concept#create-new-concept)
+* [Edit concept](Concept#edit-concept)
+* [Concept names](Concept#concept names)
+* [Concept descriptions](Concept#concept-descriptions)
+* [Concept versions](Concept#concept-versions)
+* [Retire concept](Concept#retire-concept)
+
+
+
+## Overview
 The API exposes a representation of `concepts`. Concepts are stored in [[Sources]], such as CIEL, ICD-10, or WHO-IMR. [[Collections]] provide a versioned container of concepets across sources.
 
 In certain cases, concepts are referred to in shorthand, rather than their fully specified URL:
@@ -26,9 +39,7 @@ WHO:ICD-10:A10.9:a39nvie9j3IaA0o7
 https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/latest/concepts/A10.9/a39nvie9j3IaA0o7
 ```
 
-
-
-#### Note on documentation
+### Note on documentation
 * This documentation would be too long if it provided examples for each of the methods of accessing concepts. To keep things simple, all examples will use a concept from the latest version of source owned by an organization. Meaning, instead of all this:
 ```
 GET /user/sources/:source/latest/concepts
@@ -43,21 +54,36 @@ GET /orgs/:org/sources/:source/:version/concepts
 GET /orgs/:org/sources/:source/latest/concepts
 ```
 
+### Considerations
+* What should be returned for the "reference" version?
+* Searching concepts by mapcode was an important feature in MCL, this needs to be retained, but not clear how with this architecture
+* Return mappings with a concept? e.g. superconcepts, sub-concepts, inverse concept associations, etc.
+* How to retire concepts?
+* Need to double/triple check versioning of concepts...
+* IDs and type for names and descriptions?
+* Note that "answers" and "questions" are moved to "mappings" with special maptypes
+* What about numeric ranges? "hiNormal", "hiAbsolute", "hiCritical", "lowNormal", "lowAbsolute", "lowCritical", "units", "precise"
+
+### Resources
+* [RxNorm API](http://rxnav.nlm.nih.gov/RxNormAPI.html)
+* [UMLS API](https://uts.nlm.nih.gov/home.html)
+* [LexEVS API](https://gforge.nci.nih.gov/projects/lexevs)
 
 
-#### Get a single concept
+
+## Get a single concept
 * Get a single concept from the latest version of a source owned by an organization
 ```
 GET /orgs/:org/sources/:source/latest/concepts/:concept
 ```
 
-##### Example Request
+### Example Request
 * Get the current version of a concept from the latest release of WHO:ICD-10
 ```
 GET /orgs/WHO/sources/ICD-10/latest/concepts/A15.1
 ```
 
-##### Response
+### Response
 * Status: 200 OK
 ```JSON
 {
@@ -113,7 +139,7 @@ GET /orgs/WHO/sources/ICD-10/latest/concepts/A15.1
 
 
 
-#### List concepts for a specific source
+## List concepts for a specific source
 * List all concepts for the latest release of an organization's source
 ```
 GET /orgs/:org/sources/:source/latest/concepts/:concept
@@ -125,12 +151,12 @@ GET /orgs/:org/sources/:source/latest/concepts/:concept
     * **includeRetired** (optional) integer - 1 or 0, default 0
     * (??) **mapcode** (optional) string - e.g. IHTSDO:SNOMED-CT:123455 - not clear on the implementation of this using current architecture
 
-##### Example
+### Example
 ```
 GET /orgs/WHO/sources/ICD-10/latest/concepts?q=tuberculosis
 ```
 
-##### Response
+### Response
 * Status: 200 OK
 ```JSON
 [
@@ -150,7 +176,7 @@ GET /orgs/WHO/sources/ICD-10/latest/concepts?q=tuberculosis
 
 
 
-#### List concepts across sources
+## List concepts across sources
 * List concepts across sources from all users and organizations
 ```
 GET /concepts
@@ -164,12 +190,12 @@ GET /concepts
     * **org** (optional) string - organization name; cannot be used with user
     * (??) **mapcode** (optional) string - e.g. IHTSDO:SNOMED-CT:123455 - not clear on the implementation of this using current architecture
 
-##### Example
+### Example
 ```
 GET /concepts?q=tuberculosis
 ```
 
-##### Response
+### Response
 * Status: 200 OK
 ```JSON
 [
@@ -189,7 +215,7 @@ GET /concepts?q=tuberculosis
 
 
 
-#### Create new concept
+## Create new concept
 * Create a new concept on the latest version of a source
 ```
 POST /orgs/:org/sources/:source/latest/concepts
@@ -213,7 +239,7 @@ POST /user/sources/:source/latest/concepts
         * **localePreferred** (optional) - default is "false"
         * **type** (optional) - additional name descriptor, such as those used in SNOMED CT
 
-##### Example
+### Example
 * `POST /orgs/IHTSDO/sources/SNOMED-CT/latest/concepts`
 ```JSON
 {
@@ -237,7 +263,7 @@ POST /user/sources/:source/latest/concepts
 }
 ```
 
-##### Response
+### Response
 * Status: 201 Created
 * Location: https://api.openconceptlab.org/v1/orgs/IHTSDO/sources/SNOMED-CT/latest/concepts/12845003
 ```JSON
@@ -286,7 +312,7 @@ POST /user/sources/:source/latest/concepts
 
 
 
-#### Edit concept
+## Edit concept
 * Edit a concept - this creates a new version of the concept
 ```
 POST /orgs/:org/sources/:source/latest/concepts/:concept
@@ -310,42 +336,27 @@ POST /user/sources/:source/latest/concepts/:concept
         * **type** (optional) - additional name descriptor, such as those used in SNOMED CT
 * For names and descriptions, it looks like these need to be handled as sub-resources
 
-##### Response
+### Response
 * Status: 200 OK
 * Returns the updated JSON representation of the source (same as above)
 
 
 
-#### Sub-resources (names, descriptions)
+## Concept names
 
 
 
-#### Versions???
+## Concept descriptions
 
 
 
-#### Delete concept
+## Concept versions
+
+
+
+## Retire concept
 ```
 DELETE /orgs/:org/sources/:source/latest/concepts/:concept
 ```
-
-
-
-#### Resources
-* [RxNorm API](http://rxnav.nlm.nih.gov/RxNormAPI.html)
-* [UMLS API](https://uts.nlm.nih.gov/home.html)
-* [LexEVS API](https://gforge.nci.nih.gov/projects/lexevs)
-
-
-
-#### Considerations
-* What should be returned for the "reference" version?
-* Searching concepts by mapcode was an important feature in MCL, this needs to be retained, but not clear how with this architecture
-* Return mappings with a concept? e.g. superconcepts, sub-concepts, inverse concept associations, etc.
-* How to retire concepts?
-* Need to double/triple check versioning of concepts...
-* IDs and type for names and descriptions?
-* Note that "answers" and "questions" are moved to "mappings" with special maptypes
-* What about numeric ranges? "hiNormal", "hiAbsolute", "hiCritical", "lowNormal", "lowAbsolute", "lowCritical", "units", "precise"
 
 
