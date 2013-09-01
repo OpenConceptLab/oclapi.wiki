@@ -25,7 +25,7 @@ The API exposes a representation of OCL `users`. Many of the actions supported b
 GET /users/:user
 ```
 
-### Response
+#### Response
 * Status: 200 OK
 ```JSON
 {
