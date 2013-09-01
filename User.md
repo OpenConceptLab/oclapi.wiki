@@ -19,13 +19,13 @@ The API exposes a representation of OCL `users`. Many of the actions supported b
 
 ## APIs
 
-#### Get a single user
+### Get a single user
 * Get the public version of a user
 ```
 GET /users/:user
 ```
 
-##### Response
+### Response
 * Status: 200 OK
 ```JSON
 {
@@ -58,20 +58,20 @@ GET /users/:user
 
 
 
-#### Get the authenticated user
+### Get the authenticated user
 * Get the non-public version of the authenticated user
 ```
 GET /user
 ```
 * Note that authentication information must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/user"`
 
-##### Response
+#### Response
 * Status: 200 OK
 * Currently this returns the same JSON response as `GET /users/:user`, but this will change as non-public functionality is added
 
 
 
-#### Partial update of the authenticated user
+### Partial update of the authenticated user
 * Use to update selected fields in the currently authenticated user - Note that there is no support for `POST /users/:user` (although possibly support this for administrative users?)
 ```
 POST /user
@@ -94,13 +94,13 @@ POST /user
 }
 ```
 
-##### Response
+#### Response
 * Status: 200 OK
 * Returns the full, non-public JSON representation of the updated user object, same as `GET /user`.
 
 
 
-#### Get all users
+### Get all users
 * List all users 
 * Returns the reference JSON representation only
 * Default sort is "createdOn" ascending - meaning the order in which users were created (???)
@@ -110,7 +110,7 @@ GET /users
 * Parameters
     * "q" (optional) - search criteria to filter users
 
-##### Response
+#### Response
 * Status: 200 OK
 ```JSON
 [
@@ -124,7 +124,7 @@ GET /users
 
 
 
-#### Create new user
+### Create new user
 * Create new user - requires administrative rights - standard users will do this through the web application and will use the web app's user account
 ```
 POST /users
@@ -147,7 +147,7 @@ POST /users
 }
 ```
 
-##### Response
+#### Response
 * Status: 201 Created
 * Location: https://api.openconceptlab.org/v1/users/johnnydoe
 ```JSON
@@ -181,7 +181,7 @@ POST /users
 
 
 
-#### Update user
+### Update user
 * Update the specified user - this requires administrative rights
 ```
 POST /users/:user
@@ -204,13 +204,13 @@ POST /users/:user
 }
 ```
 
-##### Response
+#### Response
 * Status: 200 OK
 * Returns the full, non-public JSON representation of the updated user object, same as `GET /user`.
 
 
 
-#### Deactivates a user account
+### Deactivates a user account
 * A user account is deactivated through the web application and will use the web app's administrative user account
 * This requires administrative rights
 ```
@@ -219,17 +219,17 @@ DELETE /users/:user
 * Note that this only **deactivates** the account using an internal flag. This effectively hides the user account and any data or metadata it owns, but does not delete it from the system.
 * Note that authentication information for a user with administrative access must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/users/johndoe"`
 
-##### Response
+#### Response
 * Status: 204 No Content
 
 
 
-#### Versioning of users
+## Versioning of users
 * OCL does not store version history for `users` - edits are in-place and only "createdOn" and "updatedOn" are maintained
 
 
 
-#### Considerations
+## Considerations
 * Support administrative access to edit users through `POST /users/:user`?
 * Include OCL's internal UUID in the GET responses? If this isn't used anywhere, let's remove
 * Which fields should be included in the `GET /users` response?
