@@ -1,24 +1,31 @@
-**Not sure...**
 * [Overview](User#overview)
-* [Get a single user](User#get-a-single-user)
-* [Get a single user](User#Get-a-single-user)
-* [Get the authenticated user](User#Get-the-authenticated-user)
-* [Get the authenticated user](User#get-the-authenticated-user)
+* [APIs](User#apis)
+    * [Get a single user](User#get-a-single-user)
+    * [Get the authenticated user](User#get-the-authenticated-user)
+    * [Partial update of the authenticated user](User#partial-update-of-the-authenticated-user)
+    * [Get all users](User#get-all-users)
+    * [Create new user](User#create-new-user)
+    * [Update user](User#update-user)
+    * [Deactivates a user account](User#deactivates-a-user-account)
+* [Versioning of users](User#versioning-of-users)
+* [Considerations](User#considerations)
 
 
 
-####Overview
+## Overview
 The API exposes a representation of OCL `users`. Many of the actions supported by the API, such as modifying a collection, require an authenticated user and the authentication information must be passed with the request.
 
 
 
-####Get a single user
+## APIs
+
+#### Get a single user
 * Get the public version of a user
 ```
 GET /users/:user
 ```
 
-#####Response
+##### Response
 * Status: 200 OK
 ```JSON
 {
@@ -51,14 +58,14 @@ GET /users/:user
 
 
 
-####Get the authenticated user
+#### Get the authenticated user
 * Get the non-public version of the authenticated user
 ```
 GET /user
 ```
 * Note that authentication information must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/user"`
 
-#####Response
+##### Response
 * Status: 200 OK
 * Currently this returns the same JSON response as `GET /users/:user`, but this will change as non-public functionality is added
 
@@ -117,8 +124,8 @@ GET /users
 
 
 
-#### Create new user (Admin Users Only)
-* Create new user - this must be done through the web application and will use the web app's user account
+#### Create new user
+* Create new user - requires administrative rights - standard users will do this through the web application and will use the web app's user account
 ```
 POST /users
 ```
@@ -174,8 +181,8 @@ POST /users
 
 
 
-#### Update user (Admin Users Only)
-* Update the specified user
+#### Update user
+* Update the specified user - this requires administrative rights
 ```
 POST /users/:user
 ```
@@ -203,8 +210,9 @@ POST /users/:user
 
 
 
-#### Deactivates a user account (Admin Users Only)
+#### Deactivates a user account
 * A user account is deactivated through the web application and will use the web app's administrative user account
+* This requires administrative rights
 ```
 DELETE /users/:user
 ```
