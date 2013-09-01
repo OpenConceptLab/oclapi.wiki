@@ -1,34 +1,9 @@
 **Not sure...**
-* [Overview](#overview)
-* [Overview](####overview)
-* [Get a single user](#get-a-single-user)
-* [Get a single user](####get-a-single-user)
-* [Get a single user](#Get-a-single-user)
-* [Get a single user](####Get-a-single-user)
-* [Get the authenticated user](#Get-the-authenticated-user)
-* [Get the authenticated user](####Get-the-authenticated-user)
-* [Get the authenticated user](#get-the-authenticated-user)
-* [Get the authenticated user](####get-the-authenticated-user)
-
-**These don't work:**
-* [Overview](#overview)
-* [Overview](####overview)
-* [Get a single user](#get a single user)
-* [Get a single user](####get a single user)
-* [[User#Overview]]
-* [[User####Overview]]
-* [[User#Get a single user]]
-* [[User####Get a single user]]
-* [Overview]
-* [Get a single user]
-* [[#Overview]]
-* [[####Overview]]
-* [[#Get a single user]]
-* [[####Get a single user]]
-* [[Overview|#overview]]
-* [[Overview|####overview]]
-* [[Get a single user|#get a single user]]
-* [[Get a single user|####get a single user]]
+* [Overview](User#overview)
+* [Get a single user](User#get-a-single-user)
+* [Get a single user](User#Get-a-single-user)
+* [Get the authenticated user](User#Get-the-authenticated-user)
+* [Get the authenticated user](User#get-the-authenticated-user)
 
 
 
