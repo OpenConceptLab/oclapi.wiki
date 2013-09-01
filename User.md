@@ -1,16 +1,26 @@
 **Not sure...**
-* [Overview]
-* [Get a single user]
-* [[User#Overview]]
-* [[User####Overview]]
-* [[User#Get a single user]]
-* [[User####Get a single user]]
+* [Overview](#overview)
+* [Overview](####overview)
+* [Get a single user](#get-a-single-user)
+* [Get a single user](####get-a-single-user)
+* [Get a single user](#Get-a-single-user)
+* [Get a single user](####Get-a-single-user)
+* [Get the authenticated user](#Get-the-authenticated-user)
+* [Get the authenticated user](####Get-the-authenticated-user)
+* [Get the authenticated user](#get-the-authenticated-user)
+* [Get the authenticated user](####get-the-authenticated-user)
+
+**These don't work:**
 * [Overview](#overview)
 * [Overview](####overview)
 * [Get a single user](#get a single user)
 * [Get a single user](####get a single user)
-
-**These don't work:**
+* [[User#Overview]]
+* [[User####Overview]]
+* [[User#Get a single user]]
+* [[User####Get a single user]]
+* [Overview]
+* [Get a single user]
 * [[#Overview]]
 * [[####Overview]]
 * [[#Get a single user]]
@@ -22,18 +32,18 @@
 
 
 
-#### Overview
+####Overview
 The API exposes a representation of OCL `users`. Many of the actions supported by the API, such as modifying a collection, require an authenticated user and the authentication information must be passed with the request.
 
 
 
-#### Get a single user
+####Get a single user
 * Get the public version of a user
 ```
 GET /users/:user
 ```
 
-##### Response
+#####Response
 * Status: 200 OK
 ```JSON
 {
@@ -66,14 +76,14 @@ GET /users/:user
 
 
 
-#### Get the authenticated user
+####Get the authenticated user
 * Get the non-public version of the authenticated user
 ```
 GET /user
 ```
 * Note that authentication information must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/user"`
 
-##### Response
+#####Response
 * Status: 200 OK
 * Currently this returns the same JSON response as `GET /users/:user`, but this will change as non-public functionality is added
 
