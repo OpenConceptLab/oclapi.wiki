@@ -1,3 +1,6 @@
+[[User|Overview]]
+
+
 #### Overview
 The API exposes a representation of OCL `users`. Many of the actions supported by the API, such as modifying a collection, require an authenticated user and the authentication information must be passed with the request.
 
@@ -14,8 +17,8 @@ GET /users/:user
 ```JSON
 {
     "type": "User",
-
     "uuid": "8d94f280-c2cc-11de-8d13-0010c6dffd0f",
+
     "username": "johndoe",
     "name": "John Doe",
     "company": "My Company",
