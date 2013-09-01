@@ -18,17 +18,17 @@
 
 
 
-#### Overview
+## Overview
 The Open Concept Lab API is an open definition for searching concepts and sharing and updating data dictionaries. A cloud-based instance will be available at http://www.openconceptlab.org. This is the Technical Documentation for the API.
 
 
 
-#### Endpoint
+## Endpoint
 * http://api.openconceptlab.org/v1
 
 
 
-#### Implementation Notes
+## Implementation Notes
 * All data is sent and received as JSON. 
 * All timestamps should follow ISO 8601 and be in UTC. Ex: `2011-11-16T14:26:15Z`
 * All field/properties should follow the `camelCasing` convention
@@ -36,7 +36,7 @@ The Open Concept Lab API is an open definition for searching concepts and sharin
 
 
 
-#### Parameters
+## Parameters
 * For GET requests, optional parameters not specified as part of the path should be sent in the HTTP request string:
 ```
 GET https://www.openconceptlab.org/v1/orgs/WHO/sources/ICD-10-WHO/latest/concepts?q=malaria
@@ -55,7 +55,7 @@ POST https://www.openconceptlab.org/v1/user
 
 
 
-#### Resource Summary
+## Resource Summary
 The API exposes 12 resources that can be split into 4 categories (Note that `comments` have been postponed to a future release). 
 
 User Resources | User-Generated Resources | Terminology Resources | Normalized Concept<br>Resources
@@ -83,7 +83,7 @@ A catalog of the available resources is available here:
 
 
 
-#### Users and Organizations
+## Users and Organizations
 * `users` represent individual authentication accounts on OCL
 * `orgs` contain one or more `users` as members
 * Both `users` and `orgs` can own `sources` and `collections`
@@ -120,7 +120,7 @@ DELETE /orgs/:org             # Delete organization
 
 
 
-#### Sources and Collections
+## Sources and Collections
 * `sources` are versioned repositories of concepts (e.g. LOINC v1) - these are the only means of creating new concepts
 * `collections` are versioned containers of concepts contained in one or more sources - these are how users organize concepts into useful lists
 * `sources` and `collections` are accessed through the users or organizations that own them
@@ -176,7 +176,7 @@ DELETE /orgs/:org/collections/:collection     # Delete specified collection
 
 
 
-#### List Sources and Collections Across Users and Organizations
+## List Sources and Collections Across Users and Organizations
 * The `/sources` and `/collections` endpoints can be used to list or search sources and collections across all users and organizations
 ```
 GET /sources               # List public sources across all users and organizations
@@ -187,7 +187,7 @@ GET /collections?q=icd     # Search public collections across all users and orga
 
 
 
-#### Versioning of Sources and Collections
+## Versioning of Sources and Collections
 * Major new releases (esp. non-backwards compatible releases) are considered a new source or collection. The relationship between the 2 resources should be indicated in the metadata.
 * Minor releases should be backwards compatible.
 * Use the `versions` sub-resource to list the available versions of a source or collection
@@ -234,7 +234,7 @@ DELETE /orgs/:org/collections/:collection/versions/:version     # Delete version
 
 
 
-#### Concepts
+## Concepts
 * `concepts` are owned by `sources` and are referenced by several other resources (e.g. `collections` and `mappings`)
 * To retrieve the details of a concept, it must be accessed through the user or organization that owns it
 ```
@@ -276,7 +276,7 @@ DELETE /orgs/:org/sources/:source/latest/concepts/:concept       # Delete concep
 
 
 
-#### List Concepts Across Sources
+## List Concepts Across Sources
 * The `/concepts` endpoint can be used to list or search concepts across all sources
 ```
 GET /concepts                      # List sources across all users and organizations
@@ -289,7 +289,7 @@ GET /concepts?datatype=:datatype   # List concepts by datatype
 
 
 
-#### Concepts in a Collection
+## Concepts in a Collection
 * List or search `concepts` in `collections` similar how they are retrieved from `sources`
 * Note that the reference url of the `concepts` are from their `sources`, not the `collections`
 ```
@@ -313,7 +313,7 @@ DELETE /users/:user/collections/:collection/latest/concepts/:concept
 
 
 
-#### Normalized Resources
+## Normalized Resources
 * `classes`, `datatypes`, and `maptypes` are normalized across `sources`, meaning that the equivalent Numeric data types in LOINC and SNOMED CT actually point to the same resource
 * Use the `/classes`, `/datatypes`, and `/maptypes` endpoints to list all available resources
 ```
@@ -382,7 +382,7 @@ DELETE /orgs/:org/sources/:source/maptypes/:maptype      # Remove class from a s
 
 
 
-#### Mappings
+## Mappings
 * `mappings` define a relationship between two concepts in the same or different sources
 * The type of relationship is described by the `maptype` resource
 ```
@@ -424,7 +424,7 @@ DELETE /mappings/:mapping       # Delete mapping
 
 
 
-#### Tags and Stars
+## Tags and Stars
 * Tags and Stars can be applied to `collections`, `sources`, and `concepts`
 ```
 GET /stars                  # Get all stars
