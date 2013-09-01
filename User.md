@@ -1,22 +1,24 @@
+**Not sure...**
+* [Overview]
+* [Get a single user]
+* [[User#Overview]]
+* [[User####Overview]]
+* [[User#Get a single user]]
+* [[User####Get a single user]]
+* [Overview](#overview)
+* [Overview](####overview)
+* [Get a single user](#get a single user)
+* [Get a single user](####get a single user)
+
 **These don't work:**
 * [[#Overview]]
 * [[####Overview]]
 * [[#Get a single user]]
 * [[####Get a single user]]
-
-**Not sure...**
-* [[User#Overview]]
-* [[User####Overview]]
-* [[User#Get a single user]]
-* [[User####Get a single user]]
 * [[Overview|#overview]]
-* [Overview](#overview)
 * [[Overview|####overview]]
-* [Overview](####overview)
 * [[Get a single user|#get a single user]]
-* [Get a single user](#get a single user)
 * [[Get a single user|####get a single user]]
-* [Get a single user](####get a single user)
 
 
 
