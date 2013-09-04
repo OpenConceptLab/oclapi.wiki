@@ -12,13 +12,13 @@
 
 
 ## Overview
-The API exposes a representation of `concepts`. Concepts are stored in [[Sources]], such as CIEL, ICD-10, or WHO-IMR. [[Collections]] provide a versioned container of concepets across sources.
+The API exposes a representation of `concepts`. Concepts are stored in [[Sources]], such as CIEL, ICD-10, or WHO-IMR. [[Collections]] provide versioned references to one or more concepts across sources.
 
 In certain cases, concepts are referred to in shorthand, rather than their fully specified URL:
 ```
-[org]:[source]:[concept]
+[:org]:[:source]:[:concept]:[:version]
 ```
-For example, these are equivalent:
+Note that `:version` is optional. For example, these are equivalent:
 ```
 # Shorthand
 WHO:ICD-10:A10.9
@@ -40,18 +40,17 @@ https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/latest/concepts/A10.9/
 ```
 
 ### Note on documentation
-* This documentation would be too long if it provided examples for each of the methods of accessing concepts. To keep things simple, all examples will use a concept from the latest version of source owned by an organization. Meaning, instead of all this:
+* To improve readability of the documentation, all examples referring to concepts within a source use only the authenticated user form:
 ```
-GET /user/sources/:source/latest/concepts
-GET /user/sources/:source/:version/concepts
-GET /users/:user/sources/:source/latest/concepts
-GET /users/:user/sources/:source/:version/concepts
-GET /orgs/:org/sources/:source/latest/concepts
-GET /orgs/:org/sources/:source/:version/concepts
+/orgs/:org/sources/:source/latest/concepts
 ```
-* ...we will only do this:
-```
-GET /orgs/:org/sources/:source/latest/concepts
+* ...otherwise, we would have to do this for all examples:
+/user/sources/:source/latest/concepts
+/user/sources/:source/:version/concepts
+/users/:user/sources/:source/latest/concepts
+/users/:user/sources/:source/:version/concepts
+/orgs/:org/sources/:source/latest/concepts
+/orgs/:org/sources/:source/:version/concepts
 ```
 
 ### Considerations
