@@ -39,7 +39,7 @@ The Open Concept Lab API is an open definition for searching concepts and sharin
 ## Parameters
 * For GET requests, optional parameters not specified as part of the path should be sent in the HTTP request string:
 ```
-GET https://www.openconceptlab.org/v1/orgs/WHO/sources/ICD-10-WHO/latest/concepts?q=malaria
+GET https://www.openconceptlab.org/v1/orgs/WHO/sources/ICD-10-WHO/concepts?q=malaria
 ```
 * For all other HTTP verbs (e.g. POST, PUT, DELETE), parameters not specified as part of the path should be encoded as JSON with a Content-Type of 'application/x-www-form-urlencoded':
 ```
@@ -80,6 +80,23 @@ Postponed resources:
 
 A catalog of the available resources is available here:
 * `catalog`
+
+
+
+## Notes on Documentation
+* There are two generic forms of referring to concepts:
+```
+/user/:dictionaryType/:dictionary(/:dictionaryVersion)/concepts/:concept(/:conceptVersion)
+/:ownerType/:owner/:dictionaryType/:dictionary(/:dictionaryVersion)/concepts/:concept(/:conceptVersion)
+```
+* Where fields are defined as:
+	* **:ownerType** - "users" or "orgs"
+	* **:owner** - **username** or **orgname**
+	* **:dictionaryType** - "sources" or "collections"
+	* **:dictionary** - **id** of the source or collection
+	* **:dictionaryVersion** (optional) - version number of the source or collection; if ommitted, the latest version is returned; cannot be used in conjunction with "conceptVersion"
+	* **:concept** - **id** of the concept
+	* **:conceptVersion** (optional) - version of a specific concept; cannot be used in conjunction with "dictionaryVersion"
 
 
 
@@ -198,7 +215,7 @@ GET /orgs/:org/sources/:source/versions
 GET /users/:user/collections/:collection/versions
 GET /orgs/:org/collections/:collection/versions
 ```
-* The latest versions of sources and collections are accessed using the "magic" `latest` version number.
+* The latest **released** versions of sources and collections are accessed using the "magic" `latest` version identifier.
 * Specific versions of sources and collections are accessed using the version number (e.g. 1.01)
 ```
 # sources
@@ -239,39 +256,39 @@ DELETE /orgs/:org/collections/:collection/versions/:version     # Delete version
 * To retrieve the details of a concept, it must be accessed through the user or organization that owns it
 ```
 # List concepts
-GET /user/sources/:source/latest/concepts
-GET /user/sources/:source/:version/concepts
-GET /users/:user/sources/:source/latest/concepts
+GET /user/sources/:source/concepts						# Latest version of concepts
+GET /user/sources/:source/:version/concepts				# Concept for specific version of source
+GET /users/:user/sources/:source/concepts
 GET /users/:user/sources/:source/:version/concepts
-GET /orgs/:org/sources/:source/latest/concepts
+GET /orgs/:org/sources/:source/concepts
 GET /orgs/:org/sources/:source/:version/concepts
 
 # Search
-GET /users/:user/sources/:source/latest/concepts?q=malaria
-GET /orgs/:org/sources/:source/latest/concepts?q=malaria
+GET /users/:user/sources/:source/concepts?q=malaria
+GET /orgs/:org/sources/:source/concepts?q=malaria
 
 # Get specific concept
-GET /users/:user/sources/:source/latest/concepts/:concept
-GET /orgs/:org/sources/:source/latest/concepts/:concept
+GET /users/:user/sources/:source/concepts/:concept
+GET /orgs/:org/sources/:source/concepts/:concept
 ```
 * Parameters
 ```
-GET /users/:user/sources/:source/latest/concepts?class=:class
-GET /orgs/:org/sources/:source/latest/concepts?dataytpe=:datatype
+GET /users/:user/sources/:source/concepts?class=:class
+GET /orgs/:org/sources/:source/concepts?dataytpe=:datatype
 ```
 * Editing `concepts` in `sources`
 ```
 # users
-POST /users/:user/sources/:source/latest/concepts/               # Create new concept
-POST /users/:user/sources/:source/latest/concepts/:concept       # Partial update
-PUT /users/:user/sources/:source/latest/concepts/:concept        # Full update
-DELETE /users/:user/sources/:source/latest/concepts/:concept     # Delete concept
+POST /users/:user/sources/:source/concepts/               # Create new concept
+POST /users/:user/sources/:source/concepts/:concept       # Partial update
+PUT /users/:user/sources/:source/concepts/:concept        # Full update
+DELETE /users/:user/sources/:source/concepts/:concept     # Delete concept
 
 # orgs
-POST /orgs/:org/sources/:source/latest/concepts/                 # Create new concept
-POST /orgs/:org/sources/:source/latest/concepts/:concept         # Partial update
-PUT /orgs/:org/sources/:source/latest/concepts/:concept          # Full update
-DELETE /orgs/:org/sources/:source/latest/concepts/:concept       # Delete concept
+POST /orgs/:org/sources/:source/concepts/                 # Create new concept
+POST /orgs/:org/sources/:source/concepts/:concept         # Partial update
+PUT /orgs/:org/sources/:source/concepts/:concept          # Full update
+DELETE /orgs/:org/sources/:source/concepts/:concept       # Delete concept
 ```
 
 
@@ -294,21 +311,21 @@ GET /concepts?datatype=:datatype   # List concepts by datatype
 * Note that the reference url of the `concepts` are from their `sources`, not the `collections`
 ```
 # List
-GET /users/:user/collections/:collection/latest/concepts             # List concepts
-GET /orgs/:org/collections/:collection/latest/concepts               # List concepts
+GET /users/:user/collections/:collection/concepts             # List concepts
+GET /orgs/:org/collections/:collection/concepts               # List concepts
 
 # Search
-GET /users/:user/collections/:collection/latest/concepts?q=:search   # Search concepts
-GET /orgs/:org/collections/:collection/latest/concepts?q=:search     # Search concepts
+GET /users/:user/collections/:collection/concepts?q=:search   # Search concepts
+GET /orgs/:org/collections/:collection/concepts?q=:search     # Search concepts
 ```
 * Adding `concepts` to `collections`
 ```
-POST /users/:user/collections/:collection/latest/concepts/:concept
-POST /users/johndoe/collections/my-collection/latest/concepts/ciel:12345
+POST /users/:user/collections/:collection/concepts/:concept
+POST /users/johndoe/collections/my-collection/concepts/ciel:12345
 ```
 * Removing `concepts` from `collections`
-# Remove concept from a collection (e.g DELETE /users/johndoe/collections/my-collection/latest/concepts/ciel:12345)
-DELETE /users/:user/collections/:collection/latest/concepts/:concept
+# Remove concept from a collection (e.g DELETE /users/johndoe/collections/my-collection/concepts/ciel:12345)
+DELETE /users/:user/collections/:collection/concepts/:concept
 ```
 
 
@@ -338,12 +355,12 @@ GET /maptypes/:maptype/sources     # List sources in which maptype is a member
 * To list which `classes`, `datatypes`, and `maptypes` are available to a source
 ```
 # User
-GET /users/:user/sources/:source/latest/classes
-GET /users/:user/sources/:source/latest/datatypes
+GET /users/:user/sources/:source/classes
+GET /users/:user/sources/:source/datatypes
 
 # Organization
-GET /orgs/:org/sources/:source/latest/classes
-GET /orgs/:org/sources/:source/latest/datatypes
+GET /orgs/:org/sources/:source/classes
+GET /orgs/:org/sources/:source/datatypes
 ```
 * Editing `classes`, `datatypes`, and `maptypes`
 ```
@@ -438,7 +455,7 @@ GET /stars?resourceType=:resourceType
 
 # Filter stars based on a single resource
 GET /stars?resourceUri=:resourceUri 
-GET /users/:user/sources/:source/latest/concepts/:concept/stars
+GET /users/:user/sources/:source/concepts/:concept/stars
 GET /users/:user/sources/:source/stars
 GET /users/:user/collections/:collection/stars
 

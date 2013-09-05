@@ -12,49 +12,31 @@
 
 
 ## Overview
-The API exposes a representation of `concepts`. Concepts are stored in [[Sources]], such as CIEL, ICD-10, or WHO-IMR. [[Collections]] provide versioned references to one or more concepts across sources.
+The API exposes a representation of `concepts`. Concepts are stored in [[Sources]], such as CIEL, ICD-10, or WHO-IMR. [[Collections]] provide versioned containers of references to concepts across sources.
 
-In certain cases, concepts are referred to in shorthand, rather than their fully specified URL:
+### Shorthand
+Concepts are sometimes referred to in shorthand, rather than their fully specified URL:
 ```
-[:org]:[:source]:[:concept]:[:version]
+# Get the latest version of a concept - IHTSDO:SNOMED-CT:12845003
+:org\::source\::concept
+
+# Get the concept from a specific version of the source - Regenstrief:LOINC[2.43]:32700-7
+:org\::source([:sourceVersion])\::concept
+
+# Get a specific version of a concept - MySDO:RainMED:2962[1d35]
+:org\::source\::concept([:conceptVersion])
 ```
-Note that `:version` is optional. For example, these are equivalent:
+For example, these both refer to the same concept:
 ```
+# URL
+https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/latest/concepts/A10.9
+
 # Shorthand
 WHO:ICD-10:A10.9
-
-# REST API url
-https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/latest/concepts/A10.9
-```
-
-Previous versions of concepts are automatically saved. To refer to a specific version, use the following notation:
-```
-# Generic
-[org]:[source]:[concept]:[version]
-
-# Shorthand
-WHO:ICD-10:A10.9:a39nvie9j3IaA0o7
-
-# REST API url
-https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/latest/concepts/A10.9/a39nvie9j3IaA0o7
-```
-
-### Note on documentation
-* To improve readability of the documentation, all examples referring to concepts within a source use only the authenticated user form:
-```
-/orgs/:org/sources/:source/latest/concepts
-```
-* ...otherwise, we would have to do this for all examples:
-/user/sources/:source/latest/concepts
-/user/sources/:source/:version/concepts
-/users/:user/sources/:source/latest/concepts
-/users/:user/sources/:source/:version/concepts
-/orgs/:org/sources/:source/latest/concepts
-/orgs/:org/sources/:source/:version/concepts
 ```
 
 ### Considerations
-* What should be returned for the "reference" version?
+* Which fields should be returned for the "reference" version?
 * Searching concepts by mapcode was an important feature in MCL, this needs to be retained, but not clear how with this architecture
 * Return mappings with a concept? e.g. superconcepts, sub-concepts, inverse concept associations, etc.
 * How to retire concepts?
@@ -115,6 +97,14 @@ GET /orgs/WHO/sources/ICD-10/latest/concepts/A15.1
             "languagePreferred": "true"
         }
     ],
+    "mappings": [
+        {
+            "mapType": "Same As",
+            "fromConceptUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1",
+            "toConceptUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/concepts/A73",
+            "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+        }
+    ]
 
     "source": "ICD-10",
     "owner": "WHO",
@@ -124,9 +114,9 @@ GET /orgs/WHO/sources/ICD-10/latest/concepts/A15.1
     "previousVersion": "10393930df3",
     "rootVersion": "193nf3nkf939r",
 
-    "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/latest/concepts/A15.1",
-    "sourceUrl": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10",
-    "ownerUrl": "https://api.openconceptlab.org/orgs/WHO",
+    "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/latest/concepts/A15.1",
+    "sourceUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10",
+    "ownerUrl": "https://api.openconceptlab.org/v1/orgs/WHO",
 
     "versions": 9,
     "stars": 6,

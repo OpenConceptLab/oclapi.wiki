@@ -68,7 +68,7 @@ GET /orgs/:org/collections/:collection
 
     "url": "https://www.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH",
     "versionsUrl": "https://www.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/versions",
-    "latestConceptsUrl": "https://www.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/latest/concepts",
+    "conceptsUrl": "https://www.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts",
 
     "versions": 4,
     "activeConcepts": 92,
@@ -185,7 +185,7 @@ POST /orgs/:org/collections
 
     "url": "https://www.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH",
     "versionsUrl": "https://www.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/versions",
-    "latestConceptsUrl": "https://www.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/latest/concepts",
+    "conceptsUrl": "https://www.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts",
 
     "versions": 0,
     "activeConcepts": 0,

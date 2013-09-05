@@ -27,12 +27,13 @@ Example uses:
 * `GET /users/johndoe/sources/my-source ` - Get a user's source
 * `GET /user/sources/my-source` - Get the authenticated user's source
 
-### Versioning of concepts
-* (add details here)
+### Versioning of sources
+* Versions of a source are most nearly equivalent to "tags" in GitHub, meaning they are a frozen pointer to the state of the source at a specific point in time. The "frozen" data includes the source metadata (name, descriptions, etc.) and the 
+* Version history is maintained for `sources`, meaning that the state of the source's metadata (name, descriptions, etc.) and all of its concepts are saved at a specific poitn in time for each version created
 
 ### Considerations
 * Include multi-language support for the names/descriptions of sources?
-* Need the ability to "release" versions, so that the version returned by "latest" is controlled by the authors rather than always pointing to the most recently created version - this would allow the authors to be working on a newer version while keeping a different version live
+* Need the ability to "release" versions, so that the version returned by latest is controlled by the authors rather than always pointing to the most recently created version - this would allow the authors to be working on a newer version while keeping a different version live
 * Allow editing of the "shortCode" field after creation? If "id" read-only, then it might make sense to force "shortCode" to be read-only as well
 * What about a "metrics" sub-resource (e.g. `GET /user/sources/:source/metrics`) that returned additional statistics about a source, such as the breakdown of versions, concepts, class types, data types, etc. (see the GitHub Issue on this topic for more details)
 
@@ -76,7 +77,7 @@ GET /user/sources/:source
 
     "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10",
     "versionsUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/versions",
-    "latestConceptsUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/latest/concepts",
+    "conceptsUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts",
 
     "versions": 3,
     "activeConcepts": 15000,
@@ -203,7 +204,7 @@ POST /orgs/:org/sources
 
     "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10",
     "versionsUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/versions",
-    "latestConceptsUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/latest/concepts",
+    "conceptsUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts",
 
     "versions": 3,
     "activeConcepts": 15000,
@@ -263,11 +264,11 @@ GET /user/sources/:source/latest
 ```
 * Get the latest **released** version of a user's source
 ```
-GET /users/:user/sources/:source/versions/latest
+GET /users/:user/sources/:source/latest
 ```
 * Get the latest **released** version of an organization's source
 ```
-GET /orgs/:org/sources/:source/versions/latest
+GET /orgs/:org/sources/:source/latest
 ```
 
 ### Response
@@ -295,15 +296,15 @@ GET /orgs/:org/sources/:source/versions/latest
 ## Get single version of a source
 * Get a specific version of the authenticated user's source
 ```
-GET /user/sources/:source/versions/:version
+GET /user/sources/:source/:version
 ```
 * Get a specific version of a user's source
 ```
-GET /users/:user/sources/:source/versions/:version
+GET /users/:user/sources/:source/:version
 ```
 * Get a specific version of an organization's source
 ```
-GET /orgs/:org/sources/:source/versions/:version
+GET /orgs/:org/sources/:source/:version
 ```
 
 ### Response
@@ -331,15 +332,15 @@ GET /orgs/:org/sources/:source/versions/:version
 ## List children of a source version
 * Get the children of a specific version of the authenticated user's source
 ```
-GET /user/sources/:source/versions/:version/children
+GET /user/sources/:source/:version/children
 ```
 * Get the children of a specific version of a user's source
 ```
-GET /users/:user/sources/:source/versions/:version/children
+GET /users/:user/sources/:source/:version/children
 ```
 * Get the children of a specific version of an organization's source
 ```
-GET /orgs/:org/sources/:source/versions/:version/children
+GET /orgs/:org/sources/:source/:version/children
 ```
 
 ### Example
@@ -447,15 +448,15 @@ POST /orgs/:org/sources/:source/versions
 ## Edit a version of a source
 * Edit version of a source owned by the authenticated user
 ```
-POST /user/sources/:source/versions/:version
+POST /user/sources/:source/:version
 ```
 * Edit version of a source owned by a user
 ```
-POST /users/:user/sources/:source/versions/:version
+POST /users/:user/sources/:source/:version
 ```
 * Edit version of a source owned by an organization
 ```
-POST /orgs/:org/sources/:source/versions/:version
+POST /orgs/:org/sources/:source/:version
 ```
 * Note that "id" cannot be changed after a version is created
 * Inputs
@@ -497,15 +498,15 @@ POST /orgs/:org/sources/:source/versions/:version
 ## Deactivate a version of a source
 * Deactivate a version of source owned by the auythenticated user
 ```
-DELETE /user/sources/:source/versions/:version
+DELETE /user/sources/:source/:version
 ```
 * Deactivate a version of source owned by a user
 ```
-DELETE /users/:user/sources/:source/versions/:version
+DELETE /users/:user/sources/:source/:version
 ```
 * Deactivate a version of source owned by an organization
 ```
-DELETE /orgs/:org/sources/:source/versions/:version
+DELETE /orgs/:org/sources/:source/:version
 ```
 * A deactivated version can no longer be accessed
 * Note that authentication information for a user with administrative access to the source must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/users/johndoe"`
