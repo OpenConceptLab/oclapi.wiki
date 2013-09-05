@@ -35,6 +35,9 @@ https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/latest/concepts/A10.9
 WHO:ICD-10:A10.9
 ```
 
+### Versioning of concepts
+All changes to concepts are tracked internally. The latest version of a concept is retrieved if no other version identifiers (for the source or concept) are specified. If a source version identifier is specified, then version of the concept at the time the source version was created is used. Alternatively, specific versions of concepts may also be retreived.
+
 ### Considerations
 * Which fields should be returned for the "reference" version?
 * Searching concepts by mapcode was an important feature in MCL, this needs to be retained, but not clear how with this architecture
@@ -53,15 +56,23 @@ WHO:ICD-10:A10.9
 
 
 ## Get a single concept
-* Get a single concept from the latest version of a source owned by an organization
+* Get the latest version of a single concept of a source owned by an organization
 ```
-GET /orgs/:org/sources/:source/latest/concepts/:concept
+GET /orgs/:org/sources/:source/concepts/:concept
+```
+* Get the concept from the specified version of the source
+```
+GET /orgs/:org/sources/:source/:sourceVersion/concepts/:concept
+```
+* Get a specific version of a concept
+```
+GET /orgs/:org/sources/:source/concepts/:concept/:conceptVersion
 ```
 
 ### Example Request
-* Get the current version of a concept from the latest release of WHO:ICD-10
+* Get the current version of a concept from the WHO:ICD-10
 ```
-GET /orgs/WHO/sources/ICD-10/latest/concepts/A15.1
+GET /orgs/WHO/sources/ICD-10/concepts/A15.1
 ```
 
 ### Response
@@ -114,7 +125,7 @@ GET /orgs/WHO/sources/ICD-10/latest/concepts/A15.1
     "previousVersion": "10393930df3",
     "rootVersion": "193nf3nkf939r",
 
-    "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/latest/concepts/A15.1",
+    "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1",
     "sourceUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10",
     "ownerUrl": "https://api.openconceptlab.org/v1/orgs/WHO",
 
@@ -129,9 +140,13 @@ GET /orgs/WHO/sources/ICD-10/latest/concepts/A15.1
 
 
 ## List concepts for a specific source
-* List all concepts for the latest release of an organization's source
+* List all concepts for an organization's source based on its current state
 ```
-GET /orgs/:org/sources/:source/latest/concepts/:concept
+GET /orgs/:org/sources/:source/concepts/:concept
+```
+* List all concepts for a specific vesion of a source
+```
+GET /orgs/:org/sources/:source/:sourceVersion/concepts/:concept
 ```
 * Parameters
     * **q** (optional) string - search criteria
@@ -142,7 +157,7 @@ GET /orgs/:org/sources/:source/latest/concepts/:concept
 
 ### Example
 ```
-GET /orgs/WHO/sources/ICD-10/latest/concepts?q=tuberculosis
+GET /orgs/WHO/sources/ICD-10/concepts?q=tuberculosis
 ```
 
 ### Response
@@ -158,7 +173,7 @@ GET /orgs/WHO/sources/ICD-10/latest/concepts?q=tuberculosis
         "ownerType": "organization",
         "displayName": "Tuberculosis of lung, confirmed by culture only",
         "displayLocale": "en",
-        "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/latest/concepts/A15.1"
+        "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1"
     }
 ]
 ```
@@ -197,7 +212,27 @@ GET /concepts?q=tuberculosis
         "ownerType": "organization",
         "displayName": "Tuberculosis of lung, confirmed by culture only",
         "displayLocale": "en",
-        "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/latest/concepts/A15.1"
+        "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1"
+    }
+]
+```
+
+
+
+## List versions of a concept
+* List all versions of a specific concept
+```
+GET /orgs/:org/source/:source/concepts/:concept/versions
+```
+
+### Response
+* Status: 200 OK
+```JSON
+[
+    {
+        "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/a93-3j8083-d993mf",
+        "versionCreatedOn": "2008-01-14T04:33:35Z",
+        "versionReplacedOn": "2008-02-18T09:10:16Z"
     }
 ]
 ```
@@ -205,13 +240,12 @@ GET /concepts?q=tuberculosis
 
 
 ## Create new concept
-* Create a new concept on the latest version of a source
+* Create a new concept in a source
 ```
-POST /orgs/:org/sources/:source/latest/concepts
-POST /users/:user/sources/:source/latest/concepts
-POST /user/sources/:source/latest/concepts
+POST /orgs/:org/sources/:source/concepts
+POST /users/:user/sources/:source/concepts
+POST /user/sources/:source/concepts
 ```
-* Do we support creating concepts on previous versions of a source or only "latest"?
 * Note that additional properties may be stored in the concept
 * Input
     * **id** (required) string - unique identifier for concept, e.g. 145939019, A15.1, etc.
@@ -229,7 +263,7 @@ POST /user/sources/:source/latest/concepts
         * **type** (optional) - additional name descriptor, such as those used in SNOMED CT
 
 ### Example
-* `POST /orgs/IHTSDO/sources/SNOMED-CT/latest/concepts`
+* `POST /orgs/IHTSDO/sources/SNOMED-CT/concepts`
 ```JSON
 {
     "id": "12845003",
@@ -254,7 +288,7 @@ POST /user/sources/:source/latest/concepts
 
 ### Response
 * Status: 201 Created
-* Location: https://api.openconceptlab.org/v1/orgs/IHTSDO/sources/SNOMED-CT/latest/concepts/12845003
+* Location: https://api.openconceptlab.org/v1/orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003
 ```JSON
 {
     "type": "Concept",
@@ -284,7 +318,7 @@ POST /user/sources/:source/latest/concepts
     "version": "73jifjibL83",
     "rootVersion": "73jifjibL83",
 
-    "url": "https://api.openconceptlab.org/orgs/IHTSDO/sources/SNOMED-CT/latest/concepts/12845003",
+    "url": "https://api.openconceptlab.org/orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003",
     "sourceUrl": "https://api.openconceptlab.org/orgs/IHTSDO/sources/SNOMED-CT",
     "ownerUrl": "https://api.openconceptlab.org/orgs/IHTSDO",
 
@@ -304,11 +338,10 @@ POST /user/sources/:source/latest/concepts
 ## Edit concept
 * Edit a concept - this creates a new version of the concept
 ```
-POST /orgs/:org/sources/:source/latest/concepts/:concept
-POST /users/:user/sources/:source/latest/concepts/:concept
-POST /user/sources/:source/latest/concepts/:concept
+POST /orgs/:org/sources/:source/concepts/:concept
+POST /users/:user/sources/:source/concepts/:concept
+POST /user/sources/:source/concepts/:concept
 ```
-* Do we support editing concepts on previous versions of a source or only "latest"?
 * Note that additional properties may be stored in the concept
 * Input
     * **class** (optional) string - classification of the concept (e.g. Diagnosis, Procedure, etc.)
@@ -339,13 +372,9 @@ POST /user/sources/:source/latest/concepts/:concept
 
 
 
-## Concept versions
-
-
-
 ## Retire concept
 ```
-DELETE /orgs/:org/sources/:source/latest/concepts/:concept
+DELETE /orgs/:org/sources/:source/concepts/:concept
 ```
 
 
