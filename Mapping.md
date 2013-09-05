@@ -1,83 +1,130 @@
-### Overview
 
-The API exposes a representation of a `mapping` resource to represent a relationship between 2 concepts. The relationship type is defined by the `mapType` attribute. Relationships are uni-directional from `conceptA` to `conceptB`, even if the inverse mapping is equivalent. `conceptA` must be a concept within an OCL source. `conceptB` may refer to an external code.
 
-**URI:** `/rest/v1/mapping`
+## Overview
+The API exposes a representation of a `mapping` resource to represent a relationship between 2 concepts. The relationship type is defined by the `mapType` attribute. Relationships are uni-directional from the `fromConcept` to the `toConcpet`, even if the inverse mapping is equivalent (e.g. "Same As" relationship). `toConcept` must be a concept within an OCL source. 
 
-#### Core Properties
+While the `fromConcept` may refer to a concept stored in OCL or to an external code, the definition for the source must be defined in OCL. If the `fromConcept` refers to a concept in OCL, it is referenced using the `fromConceptUrl` field. If the `fromConcept` refers to an external concept, it is referenced using the `toSourceUrl`, `toConceptCode`, and `toConceptName` fields.
 
+### Versioning of mappings
+`mappings` are attributes of the `toConcept`, therefore when a mapping is added, modified, or removed, a new version of the `toConcept` is created.
+
+### Considerations
+
+
+
+## Get a single mapping
+* Get mapping using an authenticated user
 ```
-uuid
-url
-display         # SNOMED: 12345677
-displayLocale   # en
-retired
-properties
-auditInfo
-resourceVersion
-
-conceptA      # ref which includes {uuid/display/links}
-conceptB      # ref which includes {uuid/display/links}
-mapType       # ref
+GET /user/:dictionaryType/:dictionary/concepts/:concept/mappings/:mapping
+```
+* Get a mapping using a public dictionary
+```
+GET /:ownerType/:owner/:dictionaryType/:dictionary/concepts/:concept/mappings/:mapping
 ```
 
-### Representations
-
-GET ref | GET Default | GET full | POST create | POST update
---- | --- | --- | --- | --- |
-uuid <br> url | uuid <br> url <br> conceptA <br> conceptB <br> mapType <br> retired <br> links <br> properties <br> resourceVersion | uuid <br> url <br> conceptA <br> conceptB <br> mapType <br> retired <br> links <br> properties <br> auditInfo <br> resourceVersion | **conceptA <br> conceptB <br> mapType** <br> properties  | **conceptA <br> conceptB <br> mapType** <br> properties 
-
-#### Mapping URIs
-
-URL | Description | Response Code
---- | --- | ---
-`GET rest/v1/mapping` | Get all active mappings from the CIEL dictionary (default) | OK / Success <br> Not Found
-`GET rest/v1/mapping?conceptA=123` | Get all mappings for the specified concept (searches in the ciel dictionary) | OK / Success <br> Not Found
-`GET rest/v1/mapping?conceptA=123&source={sourceid}` | Get all mappings for the specified concept (searches in the specified source) | OK / Success <br> Not Found
-`GET /rest/v1/mapping?conceptA=123&name=loinc` | Get all Loinc mappings for the concept 123 in the ciel dictionary| OK / Success <br> Not Found 
-`GET /rest/v1/mapping?conceptA=123&source={sourceid}&name=loinc` | Get all Loinc mappings for the concept 123 in the ciel dictionary| OK / Success <br> Not Found 
-`GET /rest/v1/mapping?conceptA=123&maptype={mapType}` | Get all mappings of specified map type for concept identified by id 123 in the default source (CIEL)| OK / Success <br> Not Found
-`POST rest/v1/mapping?conceptA=123` | Creates new mapping for the specified concept in the default source; Message body must contain the source, map type, and map code | OK / Success <br> Not Found <br> Duplicate
-`DELETE rest/v1/mapping/uuid?!purge` | Retire/voids mapping identified by the uuid | OK / Success <br> Not Found
-`DELETE rest/v1/mapping/uuid?purge` | Deletes mapping identified by the uuid | OK / Success <br> Not Found
-
-### Sample Output
-
-```
+### Response
+* Status: 200 OK
+```JSON
 {
-    "__type__": "OclMapping",
+    "type": "Mapping",
+    "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
 
-    "uuid": "133983ABBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
-    "url": "http://www.openconceptlab.org/api/rest/v1/mapping/133983ABBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
-    "display": "PIH: 120",
-    "displayLocale": "en",
-    "retired": false,
-    "properties": {},
-    "auditInfo": {
-        "creator": "admin",
-        "dateCreated": "2005-02-17T00:00:00.000+0300",
-        "changedBy": null,
-        "dateChanged": null
-    },
-    "resourceVersion": "1.0",
+    "mapType": "Same As",
 
-    "conceptA": {
-        "source": "AMPATH",
-        "id": "120"
-    },
-    "conceptB": {
-        "source": "PIH",
-        "id": "120"
-    },
-    "mapType": "SAME AS"
+    "fromSourceOnwer": "Regenstrief",
+    "fromSourceName": "LOINC",
+    "fromConceptCode": "32700-7",
+    "fromSourceUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC",
+    "fromConceptUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/concepts/32700-7",
+
+    "toSourceOnwer": "WHO",
+    "toSourceName": "ICPC-2",
+    "toConceptCode": "A73",
+    "toConceptName": "Malaria",
+    "toSourceUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2",
+
+    "url": "https://api.openconceptlab.org//v1/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+
+    "createdOn": "2008-01-14T04:33:35Z",
+    "updatedOn": "2008-02-18T09:10:16Z"
 } 
 ```
 
-### Normalization across Sources
 
-Mapping is at the core of OCL in operationalising terminologies and make them functional. For example how does organisation A share data with organisation B ? In the strict sense of mapping , the interface concepts are mapped to reference terminologies eg AMPATH dictionary mapped to SNOMED CT. the CIEL dictionary is the defacto of mapping for OCL and for the larger OMRS community.
 
-The use cases for OCL map be an implementing organisation that is keen on mapping their concepts to other organisations as well as standardized terminologies. For reference terminologies, they are normalized to show direct and inverse mappings as well the position of the current concept in the terminology tree.An example mapping request for LOINC to a local laboratory system would contain
+## List mappings or inverse mappings for a concept
+* List mappings for a concept
+```
+GET /user/:dictionaryType/:dictionary/concepts/:concept/mappings
+GET /:ownerType/:owner/:dictionaryType/:dictionary/concepts/:concept/mappings
+```
+* Parameters
+    * **includeInverseMappings** (optional) - 0 or 1; default is 0
+
+### Response
+* Status: 200 OK
+```JSON
+[
+    {
+        "mapType": "Same As",
+        "fromConceptUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/concepts/32700-7",
+        "toConceptUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/concepts/A73",
+        "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/concepts/32700-7/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+    },
+    {
+        "mapType": "Narrower Than",
+        "fromConceptUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/concepts/32700-7",
+        "toSourceCode": "A73",
+        "toSourceName": "Malaria",
+        "toSourceUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2",
+        "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/concepts/32700-7/def3fe-c2cc-11de-8d13-asdf9393930",
+    },
+    {
+        "mapType": "Same As",
+        "toConceptUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/concepts/32700-7",
+        "fromConceptUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/concepts/A73",
+        "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/concepts/32700-7/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffdea",
+    }
+]
+```
+
+
+
+## List mappings across concepts and sources
+* List mappings across all concepts and sources
+```
+GET /mappings
+```
+* Parameters
+    * **q** (optional) string - ??
+    * **maptype** (optional) string - mapType descriptor
+    * **includeInverseMappings** (optional) - 0 or 1; default is 0
+    * Sources
+        * **source** (optional) string - comma-separated list of shorthand sources (e.g. IHTSDO:SNOMED-CT) for the "from" or "to" source
+        * **fromSource** (optional) string - comma-separated list of sources in shorthand for the "from" source
+        * **toSource** (optional) string - comma-separated list of sources in shorthand for the "to" source
+    * Concepts
+        * **concept** (optional) string - comma-separated list of concepts in shorthand for the "from" or "to" concept
+        * **fromConcept** (optional) string - comma-separated list of concepts in shorthand for the "from" concept
+        * **toConcept** (optional) string - comma-separated list of concepts in shorthand for the "to" concept
+
+### Response
+* Status: 200 OK
+```JSON
+[
+    {
+        "mapType": "Same As",
+        "fromConceptUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/concepts/32700-7",
+        "toConceptUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/concepts/A73",
+        "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/concepts/32700-7/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+    }
+]
+```
+
+
+## Notes on RELMA mappings
+
+An example mapping request for LOINC to a local laboratory system would contain:
 * Lab’s unique order/result code that will be used for mapping
 * Orderable test/result name
 * Orderable test/result long description
@@ -88,14 +135,4 @@ The use cases for OCL map be an implementing organisation that is keen on mappin
 * Test method
 * Result data type (numeric, alpha, alphanumeric)
 
-OCL does not support this granular level of mapping (for which there are other better tools like RELMA for matching ) OCL will allow to retrieve the reference mappings with their inverse mappings too. Moreover, an organisation can retrieve information about how a concept is mapped from all sources available to OCL.
-
-To represent Mapping, OCL will normalise the mappings from all sources into the above format(under core properties) by aggregating data from various sources specifically apelon server, LOINC database, and various OMRS implementations 
-
-### Issues
-
-Our ideal API should answer the following questions (This section is here to allow us to think and review the URLs and the API design <br>
-
-1. Is there a relationship between concept A and B? <br>
-2. How have all OMRS implementations mapped the concept cough?  (Do we search from the concept resource to get these mappings or should we search through mappings? <br>
-3. `GET rest/v1/mapping?concept={uuid}` will get all direct or inverse mappings that contain the specified concept. Use `conceptA` or `conceptB` to capture only direct or only indirect mappings.
+OCL is able to the additional fields in the mapping, however, there is no built-in support for these.
