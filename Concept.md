@@ -2,11 +2,11 @@
 * [Get a single concept](Concept#get-a-single-concept)
 * [List concepts for a specific source](Concept#list-concepts-for-a-specific-source)
 * [List concepts across sources](Concept#list-concepts-across-sources)
+* [List versions of a concept](Concept#list-versions-of-a-concept)
 * [Create new concept](Concept#create-new-concept)
 * [Edit concept](Concept#edit-concept)
 * [Concept names](Concept#concept names)
 * [Concept descriptions](Concept#concept-descriptions)
-* [Concept versions](Concept#concept-versions)
 * [Retire concept](Concept#retire-concept)
 
 
@@ -48,7 +48,11 @@ All changes to concepts are tracked internally. The latest version of a concept 
 * Note that "answers" and "questions" are moved to "mappings" with special maptypes
 * What about numeric ranges? "hiNormal", "hiAbsolute", "hiCritical", "lowNormal", "lowAbsolute", "lowCritical", "units", "precise"
 
-### Resources
+### Considerations
+* Should "deleting a concept" return the updated version set as retired?
+* Would be great to allow additional annotation when concepts are retired to indicate to the user which concepts they should use instead. E.g. "retireReason", "alternativeConcepts" fields?
+
+### Additional Resources
 * [RxNorm API](http://rxnav.nlm.nih.gov/RxNormAPI.html)
 * [UMLS API](https://uts.nlm.nih.gov/home.html)
 * [LexEVS API](https://gforge.nci.nih.gov/projects/lexevs)
@@ -373,8 +377,12 @@ POST /user/sources/:source/concepts/:concept
 
 
 ## Retire concept
+* Retire a concept - note that this does not actually delete the concept; a retired concept is a new version of the concept with "retired" set to true, so that by default it is not returned in searches unless specifically requested. This also indicates to users that the concept should not be used.
 ```
 DELETE /orgs/:org/sources/:source/concepts/:concept
 ```
+
+### Response
+* Should "deleting a concept" return the updated version set as retired?
 
 

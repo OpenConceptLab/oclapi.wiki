@@ -14,7 +14,7 @@
 ## Overview
 The API exposes a representation of OCL `orgs`. `users` are members of `orgs`. `orgs` may "own" `collections` and `sources` in the same way that `users` may. However, `orgs` do not actually perform any edits since they cannot authenticate; instead, `users` which are members of an organization may create new `sources` and `collections` on behalf of an organization.
 
-### Versioning
+### Versioning of organizations
 * Version history is not stored for `orgs` - edits are in-place and only "createdOn" and "updatedOn" are maintained
 
 ### Considerations

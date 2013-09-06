@@ -4,7 +4,7 @@
 * [List all public sources](Source#list-all-public-sources)
 * [Create source](Source#create-source)
 * [Edit source](Source#edit-source)
-* [Get the latest released version of source](Source#get-the-latest-released-version-of-source)
+* [Get the latest released version of a source](Source#get-the-latest-released-version-of-a-source)
 * [Get single version of a source](Source#get-single-version-of-a-source)
 * [List children of a source version](Source#list-children-of-a-source-version)
 * [List all versions of a source](Source#list-all-versions-of-a-source)
@@ -257,7 +257,7 @@ POST /orgs/:org/sources/:source
 
 
 
-## Get the latest released version of source
+## Get the latest released version of a source
 * Get the latest **released** version of the authenticated user's source
 ```
 GET /user/sources/:source/latest

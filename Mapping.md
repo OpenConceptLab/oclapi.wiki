@@ -1,3 +1,11 @@
+* [Overview](Mapping#overview)
+* [Get a single mapping](Mapping#get-a-single-mapping)
+* [List mappings for a concept](Mapping#list-mappings-for-a-concept)
+* [List mappings across concepts and sources](Mapping#list-mappings-across-concepts-and-sources)
+* [Create a new mapping](Mapping#create-a-new-mapping)
+* [Edit a mapping](Mapping#edit-a-mapping)
+* [Delete mapping](Mapping#delete-mapping)
+
 
 
 ## Overview
@@ -52,8 +60,8 @@ GET /:ownerType/:owner/:dictionaryType/:dictionary/concepts/:concept/mappings/:m
 
 
 
-## List mappings or inverse mappings for a concept
-* List mappings for a concept
+## List mappings for a concept
+* List mappings or inverse mappings for a concept
 ```
 GET /user/:dictionaryType/:dictionary/concepts/:concept/mappings
 GET /:ownerType/:owner/:dictionaryType/:dictionary/concepts/:concept/mappings
@@ -105,7 +113,7 @@ GET /mappings
         * **toSource** (optional) string - comma-separated list of sources in shorthand for the "to" source
     * Concepts
         * **concept** (optional) string - comma-separated list of concepts in shorthand for the "from" or "to" concept
-        * **fromConcept** (optional) string - comma-separated list of concepts in shorthand for the "from" concept
+        * **fromConcept** (optional) string - comma-separated list of con   cepts in shorthand for the "from" concept
         * **toConcept** (optional) string - comma-separated list of concepts in shorthand for the "to" concept
 
 ### Response
@@ -122,17 +130,91 @@ GET /mappings
 ```
 
 
-## Notes on RELMA mappings
 
-An example mapping request for LOINC to a local laboratory system would contain:
-* Lab’s unique order/result code that will be used for mapping
-* Orderable test/result name
-* Orderable test/result long description
-* An indicator if the test is for an order, a result or both
-* Panel indicator
-* Specimen type/source
-* Unit of measure
-* Test method
-* Result data type (numeric, alpha, alphanumeric)
+## Create a new mapping
+* Create a new mapping originating from the specified concept
+```
+POST /user/:dictionaryType/:dictionary/concepts/:concept/mappings
+POST /:ownerType/:owner/:dictionaryType/:dictionary/concepts/:concept/mappings
+```
+* Note that creating a mapping creates a new version of the "toConcept"
+* Input
+    * `toConcept` is stored in OCL
+        * **mapType** (required) string
+        * **toConcept** (required) string - fully specified url for the concept
+```JSON
+{
+    "mapType": "Same As",
+    "toConcept": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/concepts/32700-7"
+}
+```
+    * `toConcept` is not stored in OCL
+        * **mapType** (required) string
+        * **toSourceUrl** (required) string - fully specified url for the source - note that the source must be defined in OCL
+        * **toConceptCode** (required) string - code for the toConcept
+        * **toConceptName** (optional) string - name of the toConcept
+```JSON
+{
+    "mapType": "Narrower Than",
+    "toSourceUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2",
+    "toSourceCode": "A73",
+    "toSourceName": "Malaria",
+}
+```
 
-OCL is able to the additional fields in the mapping, however, there is no built-in support for these.
+### Response
+* Status: 201 Created
+* Location: https://api.openconceptlab.org/v1/orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f
+* Returns the JSON representation of the new mapping in the same format as [Get a single mapping](Mapping#get-a-single-mapping)
+
+
+
+## Edit a mapping
+* Edit a mapping
+```
+POST /user/:dictionaryType/:dictionary/concepts/:concept/mappings/:mapping
+POST /:ownerType/:owner/:dictionaryType/:dictionary/concepts/:concept/mappings/:mapping
+```
+* Note that editing a mapping creates a new version of the "toConcept"
+* Input
+    * `toConcept` is stored in OCL
+        * **mapType** (optional) string
+        * **toConcept** (optional) string - fully specified url for the concept
+```JSON
+{
+    "mapType": "Same As",
+    "toConcept": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/concepts/32700-7"
+}
+```
+    * `toConcept` is not stored in OCL
+        * **mapType** (optional) string
+        * **toSourceUrl** (optional) string - fully specified url for the source - note that the source must be defined in OCL
+        * **toConceptCode** (optional) string - code for the toConcept
+        * **toConceptName** (optional) string - name of the toConcept
+```JSON
+{
+    "mapType": "Narrower Than",
+    "toSourceUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2",
+    "toSourceCode": "A73",
+    "toSourceName": "Malaria",
+}
+```
+
+### Response
+* Status: 200 OK
+* Returns the updated JSON representation of the mapping in the same format as [Get a single mapping](Mapping#get-a-single-mapping)
+
+
+
+## Delete mapping
+* Delete a mapping
+```
+DELETE /user/:dictionaryType/:dictionary/concepts/:concept/mappings/:mapping
+DELETE /:ownerType/:owner/:dictionaryType/:dictionary/concepts/:concept/mappings/:mapping
+```
+* Note that deleting a mapping creates a new version of the "toConcept"
+
+### Response
+* Status: 204 No Content
+
+
