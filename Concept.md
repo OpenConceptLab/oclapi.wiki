@@ -17,29 +17,35 @@ The API exposes a representation of `concepts`. Concepts are stored in [[Sources
 ### Shorthand
 Concepts are sometimes referred to in shorthand, rather than their fully specified URL:
 ```
-# Get the latest version of a concept - IHTSDO:SNOMED-CT:12845003
-:org\::source\::concept
+# Get the latest version of a concept
+org:source:concept
 
-# Get the concept from a specific version of the source - Regenstrief:LOINC[2.43]:32700-7
-:org\::source([:sourceVersion])\::concept
+# Get the concept from a specific version of the source
+org:source[sourceVersion]:concept
 
-# Get a specific version of a concept - MySDO:RainMED:2962[1d35]
-:org\::source\::concept([:conceptVersion])
+# Get a specific version of a concept 
+org:source:concept[conceptVersion]
 ```
-For example, these both refer to the same concept:
+For example, each pair of concept references point to the same concepts:
 ```
-# URL
-https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/latest/concepts/A10.9
-
-# Shorthand
 WHO:ICD-10:A10.9
+https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A10.9
+
+Regenstrief:LOINC[2.43]:32700-7
+https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/2.43/concepts/32700-7
+
+MySDO:RainMED:2962[1d35]
+https://api.openconceptlab.org/v1/orgs/MySDO/sources/RainMED/concepts/2962/1d35
 ```
 
 ### Versioning of concepts
 All changes to concepts are tracked internally. The latest version of a concept is retrieved if no other version identifiers (for the source or concept) are specified. If a source version identifier is specified, then version of the concept at the time the source version was created is used. Alternatively, specific versions of concepts may also be retreived.
 
 ### Considerations
-* Which fields should be returned for the "reference" version?
+* Should the standard concept shorthand refer the latest version of the concept or the concept of the latest source released source version? For example, which url should this shorthand refer to:
+    * https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A10.9
+    * https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/latest/concepts/A10.9
+* Which fields should be returned for the "reference" version of a concept?
 * Searching concepts by mapcode was an important feature in MCL, this needs to be retained, but not clear how with this architecture
 * Return mappings with a concept? e.g. superconcepts, sub-concepts, inverse concept associations, etc.
 * How to retire concepts?
@@ -47,15 +53,8 @@ All changes to concepts are tracked internally. The latest version of a concept 
 * IDs and type for names and descriptions?
 * Note that "answers" and "questions" are moved to "mappings" with special maptypes
 * What about numeric ranges? "hiNormal", "hiAbsolute", "hiCritical", "lowNormal", "lowAbsolute", "lowCritical", "units", "precise"
-
-### Considerations
 * Should "deleting a concept" return the updated version set as retired?
 * Would be great to allow additional annotation when concepts are retired to indicate to the user which concepts they should use instead. E.g. "retireReason", "alternativeConcepts" fields?
-
-### Additional Resources
-* [RxNorm API](http://rxnav.nlm.nih.gov/RxNormAPI.html)
-* [UMLS API](https://uts.nlm.nih.gov/home.html)
-* [LexEVS API](https://gforge.nci.nih.gov/projects/lexevs)
 
 
 
@@ -384,5 +383,12 @@ DELETE /orgs/:org/sources/:source/concepts/:concept
 
 ### Response
 * Should "deleting a concept" return the updated version set as retired?
+
+
+
+## Some Additional Resources
+* [RxNorm API](http://rxnav.nlm.nih.gov/RxNormAPI.html)
+* [UMLS API](https://uts.nlm.nih.gov/home.html)
+* [LexEVS API](https://gforge.nci.nih.gov/projects/lexevs)
 
 
