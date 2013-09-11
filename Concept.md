@@ -14,7 +14,7 @@
 ## Overview
 The API exposes a representation of `concepts`. Concepts are stored in [[Sources]], such as CIEL, ICD-10, or WHO-IMR. [[Collections]] provide versioned containers of references to concepts across sources.
 
-### Shorthand
+### Concept Shorthand
 Concepts are sometimes referred to in shorthand, rather than their fully specified URL:
 ```
 # Get the latest version of a concept
@@ -42,6 +42,7 @@ https://api.openconceptlab.org/v1/orgs/MySDO/sources/RainMED/concepts/2962/1d35
 All changes to concepts are tracked internally. The latest version of a concept is retrieved if no other version identifiers (for the source or concept) are specified. If a source version identifier is specified, then version of the concept at the time the source version was created is used. Alternatively, specific versions of concepts may also be retreived.
 
 ### Considerations
+* What is the appropriate modeling for the concept sub-resources? (names, descriptions, mappings)?
 * Should the standard concept shorthand refer the latest version of the concept or the concept of the latest source released source version? For example, which url should this shorthand refer to:
     * https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A10.9
     * https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/latest/concepts/A10.9
@@ -59,17 +60,23 @@ All changes to concepts are tracked internally. The latest version of a concept 
 
 
 ## Get a single concept
-* Get the latest version of a single concept of a source owned by an organization
+* Get the latest version of a single concept of a source owned by an organization or user
 ```
 GET /orgs/:org/sources/:source/concepts/:concept
+GET /users/:user/sources/:source/concepts/:concept
+GET /user/sources/:source/concepts/:concept
 ```
 * Get the concept from the specified version of the source
 ```
 GET /orgs/:org/sources/:source/:sourceVersion/concepts/:concept
+GET /users/:user/sources/:source/:sourceVersion/concepts/:concept
+GET /user/sources/:source/:sourceVersion/concepts/:concept
 ```
 * Get a specific version of a concept
 ```
 GET /orgs/:org/sources/:source/concepts/:concept/:conceptVersion
+GET /users/:user/sources/:source/concepts/:concept/:conceptVersion
+GET /user/sources/:source/concepts/:concept/:conceptVersion
 ```
 
 ### Example Request
@@ -131,6 +138,7 @@ GET /orgs/WHO/sources/ICD-10/concepts/A15.1
     "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1",
     "sourceUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10",
     "ownerUrl": "https://api.openconceptlab.org/v1/orgs/WHO",
+    "mappingsUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/mappings",
 
     "versions": 9,
     "stars": 6,
