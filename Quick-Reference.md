@@ -323,8 +323,8 @@ GET /orgs/:org/collections/:collection/concepts?q=:search     # Search concepts
 POST /users/:user/collections/:collection/concepts/:concept
 POST /users/johndoe/collections/my-collection/concepts/ciel:12345
 ```
-* Removing `concepts` from `collections`
-# Remove concept from a collection (e.g DELETE /users/johndoe/collections/my-collection/concepts/ciel:12345)
+* Removing `concepts` from `collections` (e.g DELETE /users/johndoe/collections/my-collection/concepts/ciel:12345)
+```
 DELETE /users/:user/collections/:collection/concepts/:concept
 ```
 
@@ -435,7 +435,6 @@ GET /mappings?concept=:concept&direction=:direction
 ```
 POST /mappings                  # Create new mapping
 POST /mappings/:mapping         # Partial update of mapping
-PUT /mappings/:mapping          # Full update of mapping
 DELETE /mappings/:mapping       # Delete mapping
 ```
 
