@@ -1,0 +1,1 @@
+stub for the descriptions sub-resource of concepts
