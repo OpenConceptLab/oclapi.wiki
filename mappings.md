@@ -9,9 +9,9 @@
 
 
 ## Overview
-The API exposes a representation of a `mapping` resource to represent a relationship between 2 concepts. The relationship type is defined by the `mapType` attribute. Relationships are uni-directional from the `fromConcept` to the `toConcpet`, even if the inverse mapping is equivalent (e.g. "Same As" relationship). `toConcept` must be a concept within an OCL source. 
+The API exposes a representation of `mappings` to represent relationships between 2 concepts. The type of relationship is defined by the `mapType` attribute. Relationships are uni-directional from the `fromConcept` to the `toConcept`, even if the inverse mapping is equivalent (e.g. "Same As" relationship). Each `mapping` is a sub-resource of the `toConcept`. 
 
-While the `fromConcept` may refer to a concept stored in OCL or to an external code, the definition for the source must be defined in OCL. If the `fromConcept` refers to a concept in OCL, it is referenced using the `fromConceptUrl` field. If the `fromConcept` refers to an external concept, it is referenced using the `toSourceUrl`, `toConceptCode`, and `toConceptName` fields.
+The `toConcept` must be a concept within an OCL source, while the `fromConcept` may refer to a concept stored in OCL or to an external code. Regardless, the definition for the source must be defined in OCL. If the `fromConcept` refers to a concept in OCL, it is referenced using the `fromConceptUrl` field. If the `fromConcept` refers to an external concept, it is referenced using the `toSourceUrl`, `toConceptCode`, and `toConceptName` fields.
 
 ### Versioning of mappings
 `mappings` are attributes of the `toConcept`, therefore when a mapping is added, modified, or removed, a new version of the `toConcept` is created.
