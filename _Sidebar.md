@@ -14,11 +14,3 @@
     * [[mappings]]
     * [[names]]
     * [[descriptions]]
-
-**Old resources**
-* [[User]]
-* [[Organization]]
-* [[Source]]
-* [[Collection]]
-* [[Concept]]
-* [[Mapping]]
