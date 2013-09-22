@@ -1,11 +1,11 @@
-* [Overview](User#overview)
-* [Get a single user](User#get-a-single-user)
-* [Get the authenticated user](User#get-the-authenticated-user)
-* [Partial update of the authenticated user](User#partial-update-of-the-authenticated-user)
-* [List all users](User#list-all-users)
-* [Create new user](User#create-new-user)
-* [Update user](User#update-user)
-* [Deactivates a user account](User#deactivates-a-user-account)
+* [Overview](users#overview)
+* [Get a single user](users#get-a-single-user)
+* [Get the authenticated user](users#get-the-authenticated-user)
+* [Partial update of the authenticated user](users#partial-update-of-the-authenticated-user)
+* [List all users](users#list-all-users)
+* [Create new user](users#create-new-user)
+* [Update user](users#update-user)
+* [Deactivates a user account](users#deactivates-a-user-account)
 
 
 
@@ -218,6 +218,32 @@ POST /users/:user
 
 
 
+## List organizations that user is a member of
+* List organizations for the currently authenticated user
+```
+GET /user/orgs
+```
+* List organizations for the specified user
+```
+GET /users/:user/orgs
+```
+* Parameters
+    * "q" (optional) - search criteria
+
+### Response
+* Status: 200 OK
+```JSON
+[
+    {
+        "id": "My-Organization",
+        "name": "My Organization",
+        "url": "https://api.openconceptlab.org/v1/orgs/My-Organization"
+    }
+]
+```
+
+
+
 ## Deactivates a user account
 * A user account is deactivated through the web application and will use the web app's administrative user account
 * This requires administrative rights
@@ -229,4 +255,3 @@ DELETE /users/:user
 
 ### Response
 * Status: 204 No Content
-
