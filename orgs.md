@@ -1,13 +1,13 @@
-* [Overview](User#overview)
-* [Get a single organization](Organization#get-a-single-organization)
-* [List organizations](Organization#list-organizations)
-* [Create new organization](Organization#create-new-organization)
-* [Update organization](Organization#update-organization)
-* [List members of an organization](Organization#list-members-of-an-organization)
-* [Get organization member status](Organization#get-organization-member-status)
-* [Add new member to organization](Organization#add-new-member-to-organization)
-* [Remove member from organization](Organization#remove-member-from-organization)
-* [Deactivate an organization](Organization#deactivate-an-organization)
+* [Overview](orgs#overview)
+* [Get a single organization](orgs#get-a-single-organization)
+* [List organizations](orgs#list-organizations)
+* [Create new organization](orgs#create-new-organization)
+* [Update organization](orgs#update-organization)
+* [List members of an organization](orgs#list-members-of-an-organization)
+* [Get organization member status](orgs#get-organization-member-status)
+* [Add new member to organization](orgs#add-new-member-to-organization)
+* [Remove member from organization](orgs#remove-member-from-organization)
+* [Deactivate an organization](orgs#deactivate-an-organization)
 
 
 
@@ -61,7 +61,7 @@ GET /orgs/:org
 ```
 GET /orgs
 ```
-* List all public organiztions for a user
+* List all organizations for a user
 ```
 GET /users/:user/orgs
 ```
@@ -200,6 +200,5 @@ DELETE /orgs/:org
 
 ### Response
 * Status: 204 No Content
-
 
 
