@@ -58,6 +58,7 @@ GET /users/:user
     "starredCollections": 14,
     "starredConcepts": 9,
     "starredSources": 2,
+    "followers": 2,
 
     "createdOn": "2008-01-14T04:33:35Z",
     "updatedOn": "2008-02-18T09:10:16Z"
@@ -181,6 +182,7 @@ POST /users
     "starredCollections": 0,
     "starredConcepts": 0,
     "starredSources": 0,
+    "followers": 0,
 
     "createdOn": "2008-01-14T04:33:35Z",
     "updatedOn": "2008-01-14T04:33:35Z",
