@@ -78,6 +78,7 @@ GET /orgs/:org/sources/:source/concepts/:concept/:conceptVersion
 GET /users/:user/sources/:source/concepts/:concept/:conceptVersion
 GET /user/sources/:source/concepts/:concept/:conceptVersion
 ```
+* Note that the field "currentVersion" is `true` if returned concept is the latest version of the concept, and `false` otherwise
 
 ### Example Request
 * Get the current version of a concept from the WHO:ICD-10
@@ -131,6 +132,7 @@ GET /orgs/WHO/sources/ICD-10/concepts/A15.1
     "owner": "WHO",
     "ownerType": "organization",
 
+    "currentVersion": "true",
     "version": "abc345jf9fj",
     "previousVersion": "10393930df3",
     "rootVersion": "193nf3nkf939r",
@@ -240,6 +242,8 @@ GET /concepts?q=tuberculosis
 ```
 GET /orgs/:org/source/:source/concepts/:concept/versions
 ```
+* Note that the field "currentVersion" is set to `true` if the version is the latest version of the concept
+* Note that the field "rootVersion" is set to `true` if the version is the initial submission (the "root") of the concept
 
 ### Response
 * Status: 200 OK
@@ -247,12 +251,15 @@ GET /orgs/:org/source/:source/concepts/:concept/versions
 [
     {
         "version": "a93-3j8083-d993mf",
+        "previousVersion": "abc345jf9fj",
         "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/a93-3j8083-d993mf",
+        "previousVersionUrl": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj",
         "versionCreatedOn": "2009-01-14T04:33:35Z",
-        "latestVersion": True
+        "currentVersion": "true"
     },
     {
         "version": "abc345jf9fj",
+        "rootVersion": "true",
         "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj",
         "versionCreatedOn": "2008-01-14T04:33:35Z",
         "versionReplacedOn": "2009-01-14T04:33:35Z"
