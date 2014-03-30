@@ -145,6 +145,7 @@ GET /orgs/WHO/sources/ICD-10/concepts/A15.1
 
     "versions": 9,
     "stars": 6,
+    "collections": 2,
 
     "createdOn": "2008-01-14T04:33:35Z",
     "updatedOn": "2008-02-18T09:10:16Z"
@@ -358,6 +359,7 @@ POST /user/sources/:source/concepts
 
     "versions": 1,
     "stars": 0,
+    "collections": 0,
 
     "createdOn": "2008-01-14T04:33:35Z",
     "updatedOn": "2008-01-14T04:33:35Z"
