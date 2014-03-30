@@ -39,6 +39,7 @@ GET /orgs/:org
     "name": "My Organization",
     "company": "Company Name",
     "website": "http://myorganization.com/",
+    "location": "Boston, MA, USA",
 
     "url": "https://api.openconceptlab.org/v1/orgs/My-Organization",
     "members_url": "https://api.openconceptlab.org/v1/orgs/My-Organization/members",
@@ -96,11 +97,13 @@ POST /orgs
     * "name" (required) string
     * "company" (optional) string
     * "website" (optional) string
+    * "location" (optional) string
 ```JSON
 {
     "name": "My New Org",
     "company": "My Company Name",
-    "website": "http://mycompany.com/"
+    "website": "http://mycompany.com/",
+    "location": "Paris, France"
 }
 ```
 
@@ -120,11 +123,13 @@ POST /orgs/:org
     * "name" (optional) string
     * "company" (optional) string
     * "website" (optional) string
+    * "location" (optional) string
 ```JSON
 {
     "name": "My New Organization Name",
     "company": "My Company Name",
-    "website": "http://mycompany.com/"
+    "website": "http://mycompany.com/",
+    "location": "Mumbai, India"
 }
 ```
 
