@@ -136,6 +136,7 @@ GET /orgs/WHO/sources/ICD-10/concepts/A15.1
     "rootVersion": "193nf3nkf939r",
 
     "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1",
+    "versionUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj",
     "sourceUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10",
     "ownerUrl": "https://api.openconceptlab.org/v1/orgs/WHO",
     "mappingsUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/mappings",
@@ -184,7 +185,9 @@ GET /orgs/WHO/sources/ICD-10/concepts?q=tuberculosis
         "ownerType": "organization",
         "displayName": "Tuberculosis of lung, confirmed by culture only",
         "displayLocale": "en",
+        "version": "abc345jf9fj",
         "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1"
+        "versionUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj",
     }
 ]
 ```
@@ -223,7 +226,9 @@ GET /concepts?q=tuberculosis
         "ownerType": "organization",
         "displayName": "Tuberculosis of lung, confirmed by culture only",
         "displayLocale": "en",
+        "version": "abc345jf9fj",
         "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1"
+        "versionUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj",
     }
 ]
 ```
@@ -241,9 +246,16 @@ GET /orgs/:org/source/:source/concepts/:concept/versions
 ```JSON
 [
     {
+        "version": "a93-3j8083-d993mf",
         "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/a93-3j8083-d993mf",
+        "versionCreatedOn": "2009-01-14T04:33:35Z",
+        "latestVersion": True
+    },
+    {
+        "version": "abc345jf9fj",
+        "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj",
         "versionCreatedOn": "2008-01-14T04:33:35Z",
-        "versionReplacedOn": "2008-02-18T09:10:16Z"
+        "versionReplacedOn": "2009-01-14T04:33:35Z"
     }
 ]
 ```
@@ -330,6 +342,7 @@ POST /user/sources/:source/concepts
     "rootVersion": "73jifjibL83",
 
     "url": "https://api.openconceptlab.org/orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003",
+    "versionUrl": "https://api.openconceptlab.org/orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/73jifjibL83",
     "sourceUrl": "https://api.openconceptlab.org/orgs/IHTSDO/sources/SNOMED-CT",
     "ownerUrl": "https://api.openconceptlab.org/orgs/IHTSDO",
 
@@ -390,7 +403,6 @@ DELETE /orgs/:org/sources/:source/concepts/:concept
 ```
 
 ### Response
-* Should "deleting a concept" return the updated version set as retired?
 
 
 
