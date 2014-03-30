@@ -186,8 +186,8 @@ GET /orgs/WHO/sources/ICD-10/concepts?q=tuberculosis
         "displayName": "Tuberculosis of lung, confirmed by culture only",
         "displayLocale": "en",
         "version": "abc345jf9fj",
-        "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1"
-        "versionUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj",
+        "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1",
+        "versionUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj"
     }
 ]
 ```
@@ -227,8 +227,8 @@ GET /concepts?q=tuberculosis
         "displayName": "Tuberculosis of lung, confirmed by culture only",
         "displayLocale": "en",
         "version": "abc345jf9fj",
-        "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1"
-        "versionUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj",
+        "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1",
+        "versionUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj"
     }
 ]
 ```
