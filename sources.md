@@ -114,7 +114,9 @@ Status: 200 OK
     {
         "id": "ICD-10",
         "name": "ICD-10-WHO",
-        "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10"
+        "owner": "WHO",
+        "ownerType": "Organization",
+        "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10",
     }
 ]
 ```
@@ -138,6 +140,8 @@ GET /sources
     {
         "id": "ICD-10",
         "name": "ICD-10-WHO",
+        "owner": "WHO",
+        "ownerType": "Organization",
         "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10"
     }
 ]
@@ -530,5 +534,4 @@ DELETE /orgs/:org/sources/:source
 
 ### Response
 * Status: 204 No Content
-
 
