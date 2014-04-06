@@ -104,6 +104,8 @@ Status: 200 OK
     {
         "id": "Community-MCH",
         "name": "Community-MCH Core Dataset",
+        "owner": "MCL",
+        "ownerType": "organization",
         "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH"
     }
 ]
@@ -127,6 +129,8 @@ GET /collections
     {
         "id": "Community-MCH",
         "name": "Community-MCH Core Dataset",
+        "owner": "MCL",
+        "ownerType": "organization",
         "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH"
     }
 ]
