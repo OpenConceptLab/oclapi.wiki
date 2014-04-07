@@ -104,19 +104,19 @@ GET /orgs/WHO/sources/ICD-10/concepts/A15.1
         {
             "name": "Tuberculosis of lung, confirmed by culture only",
             "locale": "en",
-            "languagePreferred": "true"
+            "localePreferred": "true"
         },
         {
             "name": "Tuberculose pulmonaire, confirmée par culture seulement",
             "locale": "fr",
-            "languagePreferred": "true"
+            "localePreferred": "true"
         }
     ],
     "descriptions": [
         {
             "description": "Tuberculous bronchiectasis, fibrosis of lung, pneumonia, pneumothorax, confirmed by sputum microscopy with culture only",
             "locale": "en",
-            "languagePreferred": "true"
+            "localePreferred": "true"
         }
     ],
     "mappings": [
