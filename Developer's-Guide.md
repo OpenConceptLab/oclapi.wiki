@@ -18,3 +18,27 @@ which is distinct from:
         website = serializers.CharField(required=False)
 
 because the `id` field is unmodifiable.
+
+#### HyperlinkedResourceSerializer
+
+The next most-widely used serializer is the homegrown `oclapi.serializers.HyperlinkedResourceSerializer`.  It is nearly identical to the REST Framework's `rest_framework.serializers.HyperlinkedModelSerializer`, except that it uses a different field type to render the identity ('url') field.
+
+    class HyperlinkedModelSerializer(ModelSerializer):
+        ...
+        def get_default_fields(self):
+            fields = super(HyperlinkedModelSerializer, self).get_default_fields()
+    
+            if self.opts.view_name is None:
+                self.opts.view_name = self._get_default_view_name(self.opts.model)
+
+            if 'url' not in fields:
+                url_field = **HyperlinkedIdentityField**(
+                    view_name=self.opts.view_name,
+                    lookup_field=self.opts.lookup_field
+                )
+                ret = self._dict_class()
+                ret['url'] = url_field
+                ret.update(fields)
+                fields = ret
+
+        return fields
