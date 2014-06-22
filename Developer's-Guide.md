@@ -42,3 +42,24 @@ The next most-widely used serializer is the homegrown `oclapi.serializers.Hyperl
                 fields = ret
 
         return fields
+
+Note that the `HyperlinkedModelSerializer` uses the REST Framework's `rest_framework.relations.HyperlinkedIdentityField` to render its 'url' field.  This field type merely uses `django.core.urlresolvers.reverse` to generate a URL for the object in question.  `HyperlinkedResourceSerializer` instead uses a `HyperlinkedResourceIdentifyField`:
+
+    class HyperlinkedResourceSerializer(serializers.Serializer):
+        ...
+        def get_default_fields(self):
+            fields = super(HyperlinkedResourceSerializer, self).get_default_fields()
+    
+            if self.opts.view_name is None:
+                self.opts.view_name = self._get_default_view_name(self.opts.model)
+
+            if 'url' not in fields:
+                url_field = HyperlinkedResourceIdentityField(
+                    view_name=self.opts.view_name,
+                )
+                ret = self._dict_class()
+                ret['url'] = url_field
+                ret.update(fields)
+                fields = ret
+
+        return fields
