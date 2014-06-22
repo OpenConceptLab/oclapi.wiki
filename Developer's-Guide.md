@@ -106,8 +106,8 @@ Note that `HyperlinkedSubResourceSerializer` introduces a new field type: `Hyper
 
 #### ResourceVersionSerializer
 
-Many resource types support versioning, so we use the `ResourceVersionSerializer` to render a particular version of a resource. `ResourceVersionSerializer` injects 2 fields: 'url' and 'versioned_resource_url'.
+Many resource types support versioning, so we use the `ResourceVersionSerializer` to render the detail for a particular version of a resource. `ResourceVersionSerializer` injects 2 fields: 'url' and 'versioned_resource_url'.
 
-The 'url' field is of yet another field type: `HyperlinkedResourceVersionIdentityField`.  This differs from `HyperlinkedResourceIdentifyField` in that it uses `reverse_resource_version`, rather than `reverse_resource`, to render the resource URL (which includes a version identifier).
+The 'url' field is of yet another field type: `HyperlinkedResourceVersionIdentityField`.  This differs from `HyperlinkedResourceIdentifyField` in that it uses `reverse_resource_version`, rather than `reverse_resource`, to render the resource URL (which includes a version identifier at the end).
 
 The 'versioned_resource_url' field is of another type as well: `HyperlinkedVersionedResourceIdentityField`.  (Note the subtle difference in naming from the previous field type.)  Much like `HyperlinkedResourceOwnerField`, this field user `oclapi.utils.reverse_resource` to render the resource URL for a related object, but in this case, the related object is the versionless descriptor of this versioned object; not its parent.  The name 'versioned_resource_url' may be overridden.
