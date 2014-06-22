@@ -118,5 +118,5 @@ The 'versioned_resource_url' field is of another type as well: `HyperlinkedVersi
 #### BaseAPIView
 The starting point for most views is the `oclapi.views.BaseAPIView`.  This view is an extension of `rest_framework.generics.GenericAPIView` that adds the following bits of functionality:
 1. A post-initialize hook.
-2. Decoupling of the URL keyword argument (e.g. 'org') from the lookup field name (e.g. 'mnemonic').  (This is necessary when there are multiple entities referenced in a nested URL.)
-3. Performs a soft delete on `destroy()` rather than a hard one.
+1. Decoupling of the URL keyword argument (e.g. 'org') from the lookup field name (e.g. 'mnemonic').  (This is necessary when there are multiple entities referenced in a nested URL.)
+1. Performs a soft delete on `destroy()` rather than a hard one.
