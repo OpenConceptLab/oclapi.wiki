@@ -125,3 +125,10 @@ The starting point for most views is the `oclapi.views.BaseAPIView`.  This view 
 * You implement the post-initialize hook by overriding the `initialize` method.  This prevents you from having to override `views.GenericAPIView.initial`, which can cause problems if not done carefully.
 * In the base framework, the URL keyword argument and the model instance lookup field are assumed to be the same (e.g. 'pk').  This works for non-nested URLs, but breaks down when a URL specifies multiple nested empties with (potentially) the same lookup field.  The introduction of a `pk_field` allows the lookup field to be distinguished from the URL kwarg.
 * By default, the `destroy` method on a generic API view performs a hard delete (`Object.delete()`).  OCL API doesn't do any hard deletes, rather it marks the resource as 'inactive'.
+
+#### PathWalkerMixin
+
+Another commonly used base class for OCL API views is the `PathWalkerMixin`.  This class contains methods that can be used recursively to obtain information about parent objects in a nested URL:
+
+1. `get_parent_in_path`: returns the portion of the URL that corresponds to the current resource's parent.
+1. `get_object_for_path`: walks up the URL to determine the topmost object, and then resolves the nested object relative to its ancestors.
