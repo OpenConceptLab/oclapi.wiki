@@ -164,11 +164,12 @@ In `ocl.urls`:
     url(r'^orgs/', include('orgs.urls')),
     url(r'^users/', include('users.urls')),
 
-In `orgs.urls` (and similarly in `users.urls`):
+In `orgs.urls`: (and similarly in `users.urls`):
 
     url(r'^(?P<org>[a-zA-Z0-9\-\.]+)/sources/', include('sources.urls')),
 
 In `sources.urls`:
+    
     url(r'^(?P<source>[a-zA-Z0-9\-\.]+)/$', SourceRetrieveUpdateDestroyView.as_view(), name='source-detail'),
 
 So a URL that matches the pattern:
