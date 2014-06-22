@@ -67,3 +67,19 @@ Note that the `HyperlinkedModelSerializer` uses the REST Framework's `rest_frame
         return fields
 
 `HyperlinkedResourceIdentityField` uses `oclapi.utils.reverse_resource` to generate the resource URL, which, unlike `django.core.urlresolvers.reverse`, _does_ account for resource nesting.
+
+The `OrganizationDetailSerializer` is an example of a `HyperlinkedResourceSerializer`:
+
+    class OrganizationDetailSerializer(HyperlinkedResourceSerializer):
+        type = serializers.CharField(source='resource_type')
+        uuid = serializers.CharField(source='id')
+        id = serializers.CharField(source='mnemonic')
+        name = serializers.CharField()
+        company = serializers.CharField()
+        website = serializers.CharField()
+        members = serializers.IntegerField(source='num_members')
+        publicSources = serializers.IntegerField(source='public_sources')
+        createdOn = serializers.DateTimeField(source='created_at')
+        updatedOn = serializers.DateTimeField(source='updated_at')
+
+So, in addition to the fields listed above, `OrganizationDetailSerializer` will use `HyperlinkedResourceIdentityField` (which uses `oclapi.utils.reverse_resource`) to render the resource URL for the organization in question.
