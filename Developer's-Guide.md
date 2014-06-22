@@ -136,3 +136,11 @@ Another commonly used base class for OCL API views is the `PathWalkerMixin`.  Th
 #### SubResourceMixin
 
 A `SubResourceMixin` inherits from both `BaseAPIView` and `PathWalkerMixin`.  In the post-initialize step provided by `BaseAPIView`, it calls the methods provided by `PathWalkerMixin` to determine the parent (owner) resource and its URL path.  It also ensures that the base queryset is limited to objects that are sub-resources of the parent resource.
+
+#### VersionedResourceChildMixin
+
+A further specialization of the `SubResourceMixin` is the `VersionedResourceChildMixin`.  It also determines the version of the parent resource and its class name.  It uses the combination of all these attributes to limit the queryset to objects that are sub-resources of a particular version of a parent resource.
+
+#### ResourceVersionMixin
+
+A `ResourceVersionMixin` is similar to a `SubResourceMixin` in that it inherits from both `BaseAPIView` and `PathWalkerMixin`, except that it uses the path-walker methods to infer the versionless base object for a versioned resource.
