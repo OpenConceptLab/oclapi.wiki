@@ -229,3 +229,5 @@ will render:
         url: "http://localhost:8000/orgs/WHO/sources/ICD-10/"
         ownerUrl: "http://localhost:8000/orgs/WHO/"
     }
+
+Note that the last two fields, `url` and `ownerUrl`, are not declared, but rather they are derived from the URL specified by virtue of the fact that this is a `HyperlinkedSubResourceSerializer`.
