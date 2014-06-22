@@ -141,3 +141,91 @@ A further specialization of the `SubResourceMixin` is the `VersionedResourceChil
 #### ResourceVersionMixin
 
 A `ResourceVersionMixin` is similar to a `SubResourceMixin` in that it inherits from both `BaseAPIView` and `PathWalkerMixin`, except that it uses the path-walker methods to infer the version-less base object for a versioned resource.
+
+### Putting it all Together
+
+In this section, we will examine how the components described above are composed to render the CRUD views for concept sources.
+
+#### SourceBaseView
+
+All of the Source CRUD views inherit from the `SourceBaseView`.  `SourceBaseView` inherits from `SubResourceMixin`, which means it is composed of a `BaseAPIView` and a `PathWalkerMixin`.
+
+    class SourceBaseView(SubResourceMixin):
+        lookup_field = 'source'
+        pk_field = 'mnemonic'
+        model = Source
+
+The `lookup_field` is 'source', which means the URL keyword argument named 'source' will specify the identifying field for a given concept source.  The `pk_field` is 'mnemonic', which means that identifying field is 'mnemonic'.  In other words, a URL where the 'source' keyword argument is equal to 'foo' will specify a concept source with a mnemonic equal to 'foo'.
+
+#### SourceRetrieveUpdateDestroyView
+
+In `ocl.urls`:
+
+    url(r'^orgs/', include('orgs.urls')),
+    url(r'^users/', include('users.urls')),
+
+In `orgs.urls` (and similarly in `users.urls`):
+
+    url(r'^(?P<org>[a-zA-Z0-9\-\.]+)/sources/', include('sources.urls')),
+
+In `sources.urls`:
+    url(r'^(?P<source>[a-zA-Z0-9\-\.]+)/$', SourceRetrieveUpdateDestroyView.as_view(), name='source-detail'),
+
+So a URL that matches the pattern:
+
+    r'^orgs/(?P<org>[a-zA-Z0-9\-\.]+)/sources/(?P<source>[a-zA-Z0-9\-\.]+)/$'
+
+will resolve to the `SourceRetrieveUpdateDestroyView`.
+
+In addition to `SourceBaseView`, `SourceRetrieveUpdateDestroyView` also inherits from `rest_framework.generics.RetrieveAPIView`, `rest_framework.generics.UpdateAPIView`, and `rest_framework.generics.DestroyUpdateAPIView`.  This means that the view will respond to:
+
+1. `GET` with the method `retrieve`
+1. `PUT` with the method `update`
+1. `DELETE` with the method `destroy`
+
+based on these three parent classes, respectively.  This is (almost) all the functionality it needs.  By virtue of inheriting from `SubResourceMixin`, its parent resource - either a user or an organization - will be inferred from the URL path, and this particular resource will be resolved based on its mnemonic, relative to its parent.
+
+Now, we just need a serializer to tell us what fields to render.  For example, the `SourceDetailSerializer`:
+
+    class SourceDetailSerializer(HyperlinkedSubResourceSerializer):
+        type = serializers.CharField(required=True, source='resource_type')
+        uuid = serializers.CharField(required=True, source='id')
+        id = serializers.CharField(required=True, source='mnemonic')
+        shortCode = serializers.CharField(required=True, source='mnemonic')
+        name = serializers.CharField(required=True)
+        fullName = serializers.CharField(source='full_name')
+        sourceType = serializers.CharField(required=True, source='source_type')
+        publicAccess = serializers.CharField(source='public_access')
+        defaultLocale = serializers.CharField(source='default_locale')
+        supportedLocales = serializers.CharField(source='supported_locales')
+        website = serializers.CharField()
+        description = serializers.CharField()
+        owner = serializers.CharField(source='parent_resource')
+        ownerType = serializers.CharField(source='parent_resource_type')
+        versions = serializers.IntegerField(source='num_versions')
+        createdOn = serializers.DateTimeField(source='created_at')
+        updatedOn = serializers.DateTimeField(source='updated_at')
+
+will render:
+
+    {
+        type: "Source"
+        uuid: "5289334c1d1e986dfbe55f30"
+        id: "ICD-10"
+        shortCode: "ICD-10"
+        name: "International Classification of Diseases, v10"
+        fullName: null
+        sourceType: "dictionary"
+        publicAccess: "View"
+        defaultLocale: "en"
+        supportedLocales: null
+        website: null
+        description: null
+        owner: "WHO"
+        ownerType: "Organization"
+        versions: 1
+        createdOn: "2013-11-17T16:21:16.303"
+        updatedOn: "2013-11-17T16:21:16.303"
+        url: "http://localhost:8000/orgs/WHO/sources/ICD-10/"
+        ownerUrl: "http://localhost:8000/orgs/WHO/"
+    }
