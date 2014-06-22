@@ -14,3 +14,5 @@
     * [[mappings]]
     * [[names]]
     * [[descriptions]]
+
+* [[Developer's Guide]]
