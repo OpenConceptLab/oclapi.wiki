@@ -1,5 +1,6 @@
 ## Introduction
 The OCL API is implemented as a series of modifications to the [Django REST Framework](http://www.django-rest-framework.org/).  These modifications were necessary to allow for the nesting of resources, and are outlined below.  This guide is intended to be used as a supplement to the Django REST Framework [Tutorials](http://www.django-rest-framework.org/#tutorial), and is structured in a similar fashion.
+
 ### Serializers
 
 Most `CREATE` and `UPDATE` serializers are implemented as standard `rest_framework.serializers.Serializer` classes.  For these operations, the list of fields specified in the class definition describes the set of fields that may be set (or modified) by the corresponding operation.  For most resource types, some subset of fields will be unmodifiable, so the `UPDATE` view will be distinct from the `CREATE` view. For example, consider:
@@ -111,3 +112,11 @@ Many resource types support versioning, so we use the `ResourceVersionSerializer
 The 'url' field is of yet another field type: `HyperlinkedResourceVersionIdentityField`.  This differs from `HyperlinkedResourceIdentifyField` in that it uses `reverse_resource_version`, rather than `reverse_resource`, to render the resource URL (which includes a version identifier at the end).
 
 The 'versioned_resource_url' field is of another type as well: `HyperlinkedVersionedResourceIdentityField`.  (Note the subtle difference in naming from the previous field type.)  Much like `HyperlinkedResourceOwnerField`, this field user `oclapi.utils.reverse_resource` to render the resource URL for a related object, but in this case, the related object is the versionless descriptor of this versioned object; not its parent.  The name 'versioned_resource_url' may be overridden.
+
+### Views
+
+#### BaseAPIView
+The starting point for most views is the `oclapi.views.BaseAPIView`.  This view is an extension of `rest_framework.generics.GenericAPIView` that adds the following bits of functionality:
+1. A post-initialize hook.
+2. Decoupling of the URL keyword argument (e.g. 'org') from the lookup field name (e.g. 'mnemonic').  (This is necessary when there are multiple entities referenced in a nested URL.)
+3. Performs a soft delete on `destroy()` rather than a hard one.
