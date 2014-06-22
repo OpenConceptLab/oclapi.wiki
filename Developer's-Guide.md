@@ -83,3 +83,21 @@ The `OrganizationDetailSerializer` is an example of a `HyperlinkedResourceSerial
         updatedOn = serializers.DateTimeField(source='updated_at')
 
 So, in addition to the fields listed above, `OrganizationDetailSerializer` will use `HyperlinkedResourceIdentityField` (which uses `oclapi.utils.reverse_resource`) to render the resource URL for the organization in question.
+
+`HyperlinkedResourceSerializer` is one example of a serializer that renders a *derived field* ('url') in addition to the set of *declared fields*.  Here are some others:
+
+#### HyperlinkedSubResourceSerializer
+
+A sub-resource is a resource that exists only within the context of another resource.  For example, a Source only exists within the context of a User or an Organization.  That User or Organization is referred to as the Source's parent, or owner.
+
+A `HyperlinkedSubResourceSerializer` is used to render the detail view of a sub-resource.  It inherits from `HyperlinkedResourceSerializer`, so it injects a 'url' field, but in addition to that, it also derives and renders an 'ownerUrl' field, which is the resource URL for the sub-resource's parent.
+
+    class HyperlinkedSubResourceSerializer(HyperlinkedResourceSerializer):
+     
+        def get_default_fields(self):
+            default_fields = super(HyperlinkedSubResourceSerializer, self).get_default_fields()
+            parent_resource = self.object.parent if hasattr(self.object, 'parent') else self.object.versioned_object.parent
+            default_fields.update({
+                'ownerUrl': HyperlinkedResourceOwnerField(view_name=self._get_default_view_name(parent_resource))
+            })
+            return default_fields
