@@ -114,6 +114,7 @@ The 'url' field is of yet another field type: `HyperlinkedResourceVersionIdentit
 The 'versioned_resource_url' field is of another type as well: `HyperlinkedVersionedResourceIdentityField`.  (Note the subtle difference in naming from the previous field type.)  Much like `HyperlinkedResourceOwnerField`, this field user `oclapi.utils.reverse_resource` to render the resource URL for a related object, but in this case, the related object is the versionless descriptor of this versioned object; not its parent.  The name 'versioned_resource_url' may be overridden.
 
 ### Views
+The primary function of a view in the Django REST Framework is to determine the **scope** in which to apply a **serializer**.  Scope is determined by specifying or calculating an initial **QuerySet**.
 
 #### BaseAPIView
 The starting point for most views is the `oclapi.views.BaseAPIView`.  This view is an extension of `rest_framework.generics.GenericAPIView` that adds the following bits of functionality:
@@ -131,12 +132,12 @@ Another commonly used base class for OCL API views is the `PathWalkerMixin`.  Th
 
 #### SubResourceMixin
 
-A `SubResourceMixin` inherits from both `BaseAPIView` and `PathWalkerMixin`.  In the post-initialize step provided by `BaseAPIView`, it calls the methods provided by `PathWalkerMixin` to determine the parent (owner) resource and its URL path.  It also ensures that the base queryset is limited to objects that are sub-resources of the parent resource.
+A `SubResourceMixin` inherits from both `BaseAPIView` and `PathWalkerMixin`.  In the post-initialize step provided by `BaseAPIView`, it calls the methods provided by `PathWalkerMixin` to determine the parent (owner) resource and its URL path.  It also ensures that the base QuerySet is limited to objects that are sub-resources of the parent resource.
 
 #### VersionedResourceChildMixin
 
-A further specialization of the `SubResourceMixin` is the `VersionedResourceChildMixin`.  It also determines the version of the parent resource and its class name.  It uses the combination of all these attributes to limit the queryset to objects that are sub-resources of a particular version of a parent resource.
+A further specialization of the `SubResourceMixin` is the `VersionedResourceChildMixin`.  It also determines the version of the parent resource and its class name.  It uses the combination of all these attributes to limit the QuerySet to objects that are sub-resources of a particular version of a parent resource.
 
 #### ResourceVersionMixin
 
-A `ResourceVersionMixin` is similar to a `SubResourceMixin` in that it inherits from both `BaseAPIView` and `PathWalkerMixin`, except that it uses the path-walker methods to infer the versionless base object for a versioned resource.
+A `ResourceVersionMixin` is similar to a `SubResourceMixin` in that it inherits from both `BaseAPIView` and `PathWalkerMixin`, except that it uses the path-walker methods to infer the version-less base object for a versioned resource.
