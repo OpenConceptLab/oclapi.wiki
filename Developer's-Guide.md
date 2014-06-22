@@ -32,7 +32,7 @@ The next most-widely used serializer is the homegrown `oclapi.serializers.Hyperl
                 self.opts.view_name = self._get_default_view_name(self.opts.model)
 
             if 'url' not in fields:
-                url_field = **HyperlinkedIdentityField**(
+                url_field = HyperlinkedIdentityField(
                     view_name=self.opts.view_name,
                     lookup_field=self.opts.lookup_field
                 )
