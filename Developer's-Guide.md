@@ -43,7 +43,7 @@ The next most-widely used serializer is the homegrown `oclapi.serializers.Hyperl
 
         return fields
 
-Note that the `HyperlinkedModelSerializer` uses the REST Framework's `rest_framework.relations.HyperlinkedIdentityField` to render its 'url' field.  This field type merely uses `django.core.urlresolvers.reverse` to generate a URL for the object in question, but this implementation of `reverse`does not account for nested resource. 
+Note that the `HyperlinkedModelSerializer` uses the REST Framework's `rest_framework.relations.HyperlinkedIdentityField` to render its 'url' field.  This field type merely uses `django.core.urlresolvers.reverse` to generate a URL for the object in question, but this implementation of `reverse`does not account for the nested of resources. 
 
 `HyperlinkedResourceSerializer` instead uses a `HyperlinkedResourceIdentifyField`:
 
