@@ -1,4 +1,4 @@
-## Introduction
+****************## Introduction
 The OCL API is implemented as a series of modifications to the [Django REST Framework](http://www.django-rest-framework.org/).  These modifications were necessary to allow for the nesting of resources, and are outlined below.  This guide is intended to be used as a supplement to the Django REST Framework [Tutorials](http://www.django-rest-framework.org/#tutorial), and is structured in a similar fashion.
 
 ### Serializers
@@ -85,7 +85,7 @@ The `OrganizationDetailSerializer` is an example of a `HyperlinkedResourceSerial
 
 So, in addition to the fields listed above, `OrganizationDetailSerializer` will use `HyperlinkedResourceIdentityField` (which uses `oclapi.utils.reverse_resource`) to render the resource URL for the organization in question.
 
-`HyperlinkedResourceSerializer` is one example of a serializer that renders a *derived field* ('url') in addition to the set of *declared fields*.  Here are some others:
+`HyperlinkedResourceSerializer` is one example of a serializer that renders a **derived field** ('url') in addition to the set of **declared fields**.  Here are some others:
 
 #### HyperlinkedSubResourceSerializer
 
@@ -118,9 +118,9 @@ The 'versioned_resource_url' field is of another type as well: `HyperlinkedVersi
 #### BaseAPIView
 The starting point for most views is the `oclapi.views.BaseAPIView`.  This view is an extension of `rest_framework.generics.GenericAPIView` that adds the following bits of functionality:
 
-1. *A post-initialize hook* - You implement the post-initialize hook by overriding the `initialize` method.  This prevents you from having to override `views.GenericAPIView.initial`, which can cause problems if not done carefully.
-1. *Decoupling of the URL keyword argument from the lookup field name* - In the base framework, the URL keyword argument and the model instance lookup field are assumed to be the same (e.g. 'pk').  This works for non-nested URLs, but breaks down when a URL specifies multiple nested empties with (potentially) the same lookup field.  The introduction of a `pk_field` allows the lookup field to be distinguished from the URL kwarg.
-1. *Performs a soft delete on `destroy()` rather than a hard one* - By default, the `destroy` method on a generic API view performs a hard delete (`Object.delete()`).  OCL API doesn't do any hard deletes, rather it marks the resource as 'inactive'.
+1. **A post-initialize hook** - You implement the post-initialize hook by overriding the `initialize` method.  This prevents you from having to override `views.GenericAPIView.initial`, which can cause problems if not done carefully.
+1. **Decoupling of the URL keyword argument from the lookup field name** - In the base framework, the URL keyword argument and the model instance lookup field are assumed to be the same (e.g. 'pk').  This works for non-nested URLs, but breaks down when a URL specifies multiple nested empties with (potentially) the same lookup field.  The introduction of a `pk_field` allows the lookup field to be distinguished from the URL kwarg.
+1. **Performs a soft delete on `destroy()` rather than a hard one** - By default, the `destroy` method on a generic API view performs a hard delete (`Object.delete()`).  OCL API doesn't do any hard deletes, rather it marks the resource as 'inactive'.
  
 #### PathWalkerMixin
 
