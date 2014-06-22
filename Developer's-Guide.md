@@ -1,2 +1,2 @@
-# Introduction
-The OCL API is implemented as a series of modifications to the [Django REST Framework](http://www.django-rest-framework.org/).  These modifications were necessary to allow for the nesting of resources, and are outlined below.
+## Introduction
+The OCL API is implemented as a series of modifications to the [Django REST Framework](http://www.django-rest-framework.org/).  These modifications were necessary to allow for the nesting of resources, and are outlined below.  This guide is intended to be used as a supplement to the Django REST Framework [Quickstart Guide](http://www.django-rest-framework.org/tutorial/quickstart), and is structured in the same fashion.
