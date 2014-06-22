@@ -66,4 +66,4 @@ Note that the `HyperlinkedModelSerializer` uses the REST Framework's `rest_frame
 
         return fields
 
-`HyperlinkedResourceIdentityField` uses `oclapi.utils.reverse_resource` to generate the resource URL, which, unlike `django.core.urlresolvers.reverse` _does_ account for nesting.
+`HyperlinkedResourceIdentityField` uses `oclapi.utils.reverse_resource` to generate the resource URL, which, unlike `django.core.urlresolvers.reverse`, _does_ account for resource nesting.
