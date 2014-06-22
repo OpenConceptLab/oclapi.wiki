@@ -132,3 +132,7 @@ Another commonly used base class for OCL API views is the `PathWalkerMixin`.  Th
 
 1. `get_parent_in_path`: returns the portion of the URL that corresponds to the current resource's parent.
 1. `get_object_for_path`: walks up the URL to determine the topmost object, and then resolves the nested object relative to its ancestors.
+
+#### SubResourceMixin
+
+A `SubResourceMixin` inherits from both `BaseAPIView` and `PathWalkerMixin`.  In the post-initialize step provided by `BaseAPIView`, it calls the methods provided by `PathWalkerMixin` to determine the parent (owner) resource and its URL path.  It also ensures that the base queryset is limited to objects that are sub-resources of the parent resource.
