@@ -118,14 +118,10 @@ The 'versioned_resource_url' field is of another type as well: `HyperlinkedVersi
 #### BaseAPIView
 The starting point for most views is the `oclapi.views.BaseAPIView`.  This view is an extension of `rest_framework.generics.GenericAPIView` that adds the following bits of functionality:
 
-1. A post-initialize hook.
-1. Decoupling of the URL keyword argument (e.g. 'org') from the lookup field name (e.g. 'mnemonic').  (This is necessary when there are multiple entities referenced in a nested URL.)
-1. Performs a soft delete on `destroy()` rather than a hard one.
-
-* You implement the post-initialize hook by overriding the `initialize` method.  This prevents you from having to override `views.GenericAPIView.initial`, which can cause problems if not done carefully.
-* In the base framework, the URL keyword argument and the model instance lookup field are assumed to be the same (e.g. 'pk').  This works for non-nested URLs, but breaks down when a URL specifies multiple nested empties with (potentially) the same lookup field.  The introduction of a `pk_field` allows the lookup field to be distinguished from the URL kwarg.
-* By default, the `destroy` method on a generic API view performs a hard delete (`Object.delete()`).  OCL API doesn't do any hard deletes, rather it marks the resource as 'inactive'.
-
+1. *A post-initialize hook* - You implement the post-initialize hook by overriding the `initialize` method.  This prevents you from having to override `views.GenericAPIView.initial`, which can cause problems if not done carefully.
+1. *Decoupling of the URL keyword argument from the lookup field name* - In the base framework, the URL keyword argument and the model instance lookup field are assumed to be the same (e.g. 'pk').  This works for non-nested URLs, but breaks down when a URL specifies multiple nested empties with (potentially) the same lookup field.  The introduction of a `pk_field` allows the lookup field to be distinguished from the URL kwarg.
+1. *Performs a soft delete on `destroy()` rather than a hard one* - By default, the `destroy` method on a generic API view performs a hard delete (`Object.delete()`).  OCL API doesn't do any hard deletes, rather it marks the resource as 'inactive'.
+ 
 #### PathWalkerMixin
 
 Another commonly used base class for OCL API views is the `PathWalkerMixin`.  This class contains methods that can be used recursively to obtain information about parent objects in a nested URL:
