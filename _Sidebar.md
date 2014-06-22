@@ -1,4 +1,5 @@
 * [[Overview|Home]]
+* [[Developer's Guide]]
 
 **API Quick References**
 * [[v0.3 - Under Development|Quick Reference]]
@@ -14,5 +15,3 @@
     * [[mappings]]
     * [[names]]
     * [[descriptions]]
-
-* [[Developer's Guide]]
