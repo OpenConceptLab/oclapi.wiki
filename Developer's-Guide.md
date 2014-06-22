@@ -3,15 +3,13 @@ The OCL API is implemented as a series of modifications to the [Django REST Fram
 ### Serializers
 Top-level resources, such as users and organizations, can be handled with standard `rest_framework.serializers.Serializer` classes, with one small caveat: we use separate serializers for the create/list views versus the update/delete views, because the former ones render a smaller subset of fields.  Take the organization serializers, for example.  We have:
 'class OrganizationCreateSerializer(serializers.Serializer):
-    id = serializers.CharField(required=True, validators=[RegexValidator(regex=NAMESPACE_REGEX)], source='mnemonic')
+    id = serializers.CharField(required=True, validators=[RegexValidator(regex=NAMESPACE_REGEX)], source=\'mnemonic\')
     name = serializers.CharField(required=True)
     company = serializers.CharField(required=False)
-    website = serializers.CharField(required=False)
-'
+    website = serializers.CharField(required=False)'
 which is distinct from:
 'class OrganizationUpdateSerializer(serializers.Serializer):
     name = serializers.CharField(required=False)
     company = serializers.CharField(required=False)
-    website = serializers.CharField(required=False)
-'
+    website = serializers.CharField(required=False)'
 because the create/list view renders an additional 'id' field.
