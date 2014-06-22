@@ -124,4 +124,4 @@ The starting point for most views is the `oclapi.views.BaseAPIView`.  This view 
 
 * You implement the post-initialize hook by overriding the `initialize` method.  This prevents you from having to override `views.GenericAPIView.initial`, which can cause problems if not done carefully.
 * In the base framework, the URL keyword argument and the model instance lookup field are assumed to be the same (e.g. 'pk').  This works for non-nested URLs, but breaks down when a URL specifies multiple nested empties with (potentially) the same lookup field.  The introduction of a `pk_field` allows the lookup field to be distinguished from the URL kwarg.
-* By default, the `destroy` method on a generic API view performs a hard delete (`Object.delete()`).  OCL API doesn't do any hard deletes, rather it marks a resource as 'inactive'.
+* By default, the `destroy` method on a generic API view performs a hard delete (`Object.delete()`).  OCL API doesn't do any hard deletes, rather it marks the resource as 'inactive'.
