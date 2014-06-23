@@ -186,7 +186,22 @@ In addition to `SourceBaseView`, `SourceRetrieveUpdateDestroyView` also inherits
 
 based on these three parent classes, respectively.  This is (almost) all the functionality it needs.  By virtue of inheriting from `SubResourceMixin`, its parent resource - either a user or an organization - will be inferred from the URL path, and this particular resource will be resolved based on its mnemonic, relative to its parent.
 
-Now, we just need a serializer to tell us what fields to render.  For example, the `SourceDetailSerializer`:
+Now, we just need a serializer to tell us what fields to render.  Consider the request:
+
+    GET http://localhost:8000/orgs/WHO/sources/ICD-10/
+
+The URL matches the pattern above, so the request will be handled by the `SourceReadUpdateDestroyView`.  Now let's examine what happens in there:
+
+    def initial(self, request, *args, **kwargs):
+        if 'GET' == request.method:
+            self.permission_classes = (CanViewCollection,)
+            self.serializer_class = SourceDetailSerializer
+        else:
+            self.permission_classes = (CanEditCollection,)
+            self.serializer_class = SourceUpdateSerializer
+        super(SourceRetrieveUpdateDestroyView, self).initial(request, *args, **kwargs)
+
+We can ignore the permissioning bit for now.  The key point here is that, if the request method is a `GET` (as it is in our example), the `SourceDetailSerializer` will be used to render the result.  The `SourceDetailSerializer` looks like this:
 
     class SourceDetailSerializer(HyperlinkedSubResourceSerializer):
         type = serializers.CharField(required=True, source='resource_type')
@@ -207,7 +222,7 @@ Now, we just need a serializer to tell us what fields to render.  For example, t
         createdOn = serializers.DateTimeField(source='created_at')
         updatedOn = serializers.DateTimeField(source='updated_at')
 
-will render:
+and will render this:
 
     {
         type: "Source"
