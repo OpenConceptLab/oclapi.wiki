@@ -159,12 +159,12 @@ The `lookup_field` is 'source', which means the URL keyword argument named 'sour
 
 #### SourceRetrieveUpdateDestroyView
 
-In `ocl.urls`:
+In `ocl.urls`, we have:
 
     url(r'^orgs/', include('orgs.urls')),
     url(r'^users/', include('users.urls')),
 
-In `orgs.urls`: (and similarly in `users.urls`):
+In `orgs.urls` (and similarly in `users.urls`):
 
     url(r'^(?P<org>[a-zA-Z0-9\-\.]+)/sources/', include('sources.urls')),
 
