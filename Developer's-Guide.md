@@ -247,3 +247,6 @@ and will render this:
     }
 
 Note that the last two fields, `url` and `ownerUrl`, are not declared, but rather they are derived from the URL specified by virtue of the fact that this is a `HyperlinkedSubResourceSerializer`.
+
+### Permissions
+
