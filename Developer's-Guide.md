@@ -250,3 +250,5 @@ Note that the last two fields, `url` and `ownerUrl`, are not declared, but rathe
 
 ### Permissions
 
+#### Authentication
+The OCL API uses a token-based authentication scheme, as provided by the Django REST Framework (described [here](http://www.django-rest-framework.org/api-guide/authentication#tokenauthentication)).  Tokens are automatically generated and assigned to new users when they are created via the `POST /users` operation.  The are stored in a Mongo collection called `authtoken_token` and are also accessible via the Django admin interface.
