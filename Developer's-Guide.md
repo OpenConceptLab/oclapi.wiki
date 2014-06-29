@@ -252,3 +252,48 @@ Note that the last two fields, `url` and `ownerUrl`, are not declared, but rathe
 
 #### Authentication
 The OCL API uses a token-based authentication scheme, as provided by the Django REST Framework (described [here](http://www.django-rest-framework.org/api-guide/authentication#tokenauthentication)).  Tokens are automatically generated and assigned to new users when they are created via the `POST /users` operation.  They are stored in a Mongo collection called `authtoken_token` and are also accessible via the Django admin interface.
+
+#### Permissions
+The permissioning system employed by the OCL API is also derived from the one provided by the Django REST Framework (described [here](http://www.django-rest-framework.org/tutorial/4-authentication-and-permissions#adding-required-permissions-to-views)).  By default, all API endpoints are protected by the `IsAuthenticated` permission class.
+
+From `settings.py`
+
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+    ]
+
+In other words, a valid authentication token must be provided as a minimal requirement to access any OCL API endpoint.  Permissions may be overridden for a particular view (or a particular operation on a view) by specifying a value for the `permission_classes` instance variable.
+
+Some other permission classes provided by the OCL API are `HasOwnership` and `HasPrivateAccess`.  These are defined in `oclapi.permissions`:
+
+    class HasOwnership(BasePermission):
+        """
+        The request is authenticated, and the user is a member of the referenced organization
+        """
+        def has_object_permission(self, request, view, obj):
+            if request.user.is_staff:
+                return True
+            if request.user.is_authenticated and hasattr(request.user, 'get_profile'):
+                userprofile = request.user.get_profile()
+                if isinstance(obj, UserProfile):
+                    return obj == userprofile
+                elif isinstance(obj, Organization):
+                    return userprofile.id in obj.members
+                return True
+            return False
+
+    class HasPrivateAccess(BasePermission):
+        """
+        Current user is authenticated as a staff user, or is designated as the referenced object's owner,
+        or belongs to an organization that is designated as the referenced object's owner.
+        """
+        def has_object_permission(self, request, view, obj):
+            if request.user.is_staff:
+                return True
+            if request.user == obj.owner:
+                return True
+            if request.user.is_authenticated and hasattr(request.user, 'get_profile'):
+                profile = request.user.get_profile()
+                if obj.parent_id in profile.organizations:
+                    return True
+            return False
