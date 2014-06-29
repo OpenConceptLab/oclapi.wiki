@@ -312,3 +312,17 @@ This means you cannot perform any operations on a Source unless you are one of t
 1. The User who is the owner of that Source
 2. A member of the Organization that is the owner of the Source
 3. An admin user
+
+The usage of `HasOwnership` is a bit more subtle.  Consider the `OrganizationDetailView`:
+
+    class OrganizationDetailView(mixins.UpdateModelMixin,
+                                 OrganizationBaseView):
+        serializer_class = OrganizationDetailSerializer
+        queryset = Organization.objects.filter(is_active=True)
+
+        def initial(self, request, *args, **kwargs):
+            if (request.method == 'DELETE') or (request.method == 'POST'):
+                self.permission_classes = (HasOwnership, )
+            super(OrganizationDetailView, self).initial(request, *args, **kwargs)
+
+In some cases (i.e. the `GET` operation), the base permissions will suffice, but in others (i.e. `DELETE` and `POST`), we override the base permissions with the `HasOwnership` class.  This is to ensure that no one outside of an organization may modify or delete it.
