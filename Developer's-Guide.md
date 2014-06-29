@@ -297,3 +297,18 @@ Some other permission classes provided by the OCL API are `HasOwnership` and `Ha
                 if obj.parent_id in profile.organizations:
                     return True
             return False
+
+`HasPrivateAccess` is used to restrict many views, such as the `SourceBaseView`:
+
+    class SourceBaseView(SubResourceMixin):
+        lookup_field = 'source'
+        pk_field = 'mnemonic'
+        model = Source
+        queryset = Source.objects.filter(is_active=True)
+        permission_classes = (HasPrivateAccess,)
+
+This means you cannot perform any operations on a Source unless you are one of the following:
+
+1. The User who is the owner of that Source
+2. A member of the Organization that is the owner of the Source
+3. An admin user
