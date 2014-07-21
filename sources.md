@@ -354,7 +354,7 @@ GET /orgs/Regenstrief/sources/loinc2/2.0/children
 
 ### Response
 * Status: 200 OK
-```
+```JSON
 [
     {
         "id": "2.1",
@@ -394,7 +394,7 @@ GET /orgs/:org/sources/:source/versions
         "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.1"
     }
 ]
-
+```
 
 
 ## Create new version of a source
