@@ -348,13 +348,13 @@ GET /orgs/:org/sources/:source/:version/children
 ```
 
 ### Example
-```JSON
+```
 GET /orgs/Regenstrief/sources/loinc2/2.0/children
 ```
 
 ### Response
 * Status: 200 OK
-```JSON
+```
 [
     {
         "id": "2.1",
@@ -367,7 +367,7 @@ GET /orgs/Regenstrief/sources/loinc2/2.0/children
         "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.2"
     }
 ]
-
+```
 
 
 ## List all versions of a source
