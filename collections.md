@@ -32,6 +32,7 @@ The API exposes a representation of `collections` which are versioned containers
 * The most recent state of a collection's metadata and concept references are used when no collection version is stated.
 
 ### Considerations
+* Concept IDs in a collection are not guaranteed to be unique because they are being pulled from multiple sources -- therefore, each concept should be given an ID that is specific to the collection, which can default to the ID from its source
 * Not sure if versions should be able to be edited other than descriptions - there are probably big implications of changing the version tree
 * I stubbed "released" into the versions, but haven't thought through how that works yet
 * "collectionType" ??
@@ -588,7 +589,115 @@ Status: 200 OK
 ```
 
 ## Get single concept from a collection
+* Get a single concept from a collection. This request returns the same contents as if the were retrieved directly from the source. Note that the version of the concept returned is determined by the concept reference stored in the collection.
+```
+GET /orgs/:org/collections/:collection/concepts/:concept
+GET /users/:user/collections/:collection/concepts/:concept
+GET /user/collections/:collection/concepts/:concept
+```
+* Get a single concept reference url from a collection.
+```
+GET /orgs/:org/collections/:collection/concepts/:concept?reference=true
+GET /users/:user/collections/:collection/concepts/:concept?reference=true
+GET /user/collections/:collection/concepts/:concept?reference=true
+```
+* Note that the field "isCurrentVersion" is `true` if returned concept is the latest version of the concept, and `false` otherwise
+
+### Example Request
+* Get a single concept from a collection
+```
+GET /orgs/MCL/collections/Community-MCH/concepts/1234
+```
+* Get the concept reference url for a single concept from a collection
+```
+GET /orgs/MCL/collections/Community-MCH/concepts/1234?reference=true
+```
+
+### Response
+* Get a concept reference url for a single concept from a collection
+```
+Request: GET /orgs/:org/collections/:collection/concepts/:concept?reference=true
+Status: 200 OK
+```
+```JSON
+{
+   "conceptReferenceUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/"
+}
+```
+* Get a single concept from a collection
+```
+Request: GET /orgs/:org/collections/:collection/concepts/:concept
+Status: 200 OK
+```
+```JSON
+{
+    "type": "Concept",
+    "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+    "id": "A15.1",
+
+    "conceptClass": "Diagnosis",
+    "datatype": "None",
+
+    "displayName": "Tuberculosis of lung, confirmed by culture only",
+    "displayLocale": "en",
+
+    "names": [
+        {
+            "name": "Tuberculosis of lung, confirmed by culture only",
+            "locale": "en",
+            "localePreferred": "true"
+        },
+        {
+            "name": "Tuberculose pulmonaire, confirmée par culture seulement",
+            "locale": "fr",
+            "localePreferred": "true"
+        }
+    ],
+    "descriptions": [
+        {
+            "description": "Tuberculous bronchiectasis, fibrosis of lung, pneumonia, pneumothorax, confirmed by sputum microscopy with culture only",
+            "locale": "en",
+            "localePreferred": "true"
+        }
+    ],
+    "mappings": [
+        {
+            "mapType": "Same As",
+            "fromConceptUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1",
+            "toConceptUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/concepts/A73",
+            "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+        }
+    ]
+
+    "source": "ICD-10",
+    "owner": "WHO",
+    "ownerType": "organization",
+
+    "isCurrentVersion": "true",
+    "version": "abc345jf9fj",
+    "previousVersion": "10393930df3",
+    "rootVersion": "193nf3nkf939r",
+
+    "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1",
+    "versionUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj",
+    "sourceUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10",
+    "ownerUrl": "https://api.openconceptlab.org/v1/orgs/WHO",
+    "mappingsUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/mappings",
+
+    "versions": 9,
+    "stars": 6,
+    "collections": 2,
+
+    "createdOn": "2008-01-14T04:33:35Z",
+    "updatedOn": "2008-02-18T09:10:16Z"
+}
+```
+
 
 ## Add concept reference to a collection
 
+
+
 ## Remove concept reference from a collection
+
+
