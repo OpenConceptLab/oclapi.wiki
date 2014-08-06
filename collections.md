@@ -26,6 +26,13 @@ The API exposes a representation of `collections` which are versioned containers
     * Latest version of a concept: `/orgs/:org/source/:source/concepts/:concept`
     * Concept from a specific source version: `/orgs/:org/source/:source/:sourceVersion/concepts/:concept`
     * Specific concept version: `/orgs/:org/source/:source/concepts/:concept/:conceptVersion`
+* Concepts retrieved from a collection are the same as if the were retrieved directly from the source, with a couple exceptions:
+    * "url" refers to the location of the concept in the collection
+    * "conceptReferenceUrl" refers to the original location of the concept
+    * "collectionUrl" refers to the location of the parent collection
+    * "conceptReferenceId" is the identifier used for the concept within the collection - this value must be unique within the collection
+    * "id" refers to the concept identifier within the source and remains unchanged
+
 
 ### Versioning of collections
 * The current state of a collection's metadata and all of its referenced concepts may be saved by creating a new collection version (e.g. POST /orgs/:org/collections/:collection/version). Metadata and concept references from a prior version of a collection may be retrieved by explicitly stating a version number (e.g. GET /orgs/:org/collections/:collection/:version or GET /orgs/:org/collections/:collection/:version/concepts)
@@ -589,7 +596,7 @@ Status: 200 OK
 ```
 
 ## Get single concept from a collection
-* Get a single concept from a collection. This request returns the same contents as if the were retrieved directly from the source. Note that the version of the concept returned is determined by the concept reference stored in the collection.
+* Get a single concept from a collection. Note that the version of the concept returned is determined by the concept reference stored in the collection.
 ```
 GET /orgs/:org/collections/:collection/concepts/:concept
 GET /users/:user/collections/:collection/concepts/:concept
@@ -621,7 +628,10 @@ Status: 200 OK
 ```
 ```JSON
 {
-   "conceptReferenceUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/"
+    "conceptReferenceId": "123",
+    "conceptReferenceUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/"
+    "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/123",
+    "collectionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH"
 }
 ```
 * Get a single concept from a collection
@@ -631,6 +641,11 @@ Status: 200 OK
 ```
 ```JSON
 {
+    "conceptReferenceId": "123",
+    "conceptReferenceUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/"
+    "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/123",
+    "collectionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH"
+
     "type": "Concept",
     "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
     "id": "A15.1",
@@ -678,7 +693,6 @@ Status: 200 OK
     "previousVersion": "10393930df3",
     "rootVersion": "193nf3nkf939r",
 
-    "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1",
     "versionUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj",
     "sourceUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10",
     "ownerUrl": "https://api.openconceptlab.org/v1/orgs/WHO",
@@ -695,7 +709,34 @@ Status: 200 OK
 
 
 ## Add concept reference to a collection
+* Add a new concept reference to a collection
+```
+POST /user/collections/:collection/concepts
+POST /users/:user/collections/:collection/concepts
+POST /orgs/:org/collections/:collection/concepts
+```
+* If "conceptReferenceId" is not included, it is automatically set using the ID of the concept from its source. Note that "conceptReferenceId" must be unique within the specified collection. An error will occur if the conceptReferenceId is not unique.
+* Input
+    * **conceptReferenceId** (optional) string - Identifier for the concept reference within the collection. Value must be unique within the collection. This value is automatically set using the concept ID from the source if it is not included.
+    * **conceptReferenceUrl** (required) string - URL of the 
+```JSON
+{
+    "conceptReferenceId": "123",
+    "conceptReferenceUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1"
+}
+```
 
+### Response
+* Status: 201 Created
+* Location: https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/123
+```JSON
+{
+    "conceptReferenceId": "123",
+    "conceptReferenceUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1",
+    "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/123",
+    "collectionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH"
+}
+```
 
 
 ## Remove concept reference from a collection
