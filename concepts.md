@@ -94,7 +94,7 @@ GET /orgs/WHO/sources/ICD-10/concepts/A15.1
     "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
     "id": "A15.1",
 
-    "class": "Diagnosis",
+    "conceptClass": "Diagnosis",
     "datatype": "None",
 
     "displayName": "Tuberculosis of lung, confirmed by culture only",
@@ -181,7 +181,7 @@ GET /orgs/WHO/sources/ICD-10/concepts?q=tuberculosis
 [
      {
         "id": "A15.1",
-        "class": "Diagnosis",
+        "conceptClass": "Diagnosis",
         "datatype": "None",
         "source": "ICD-10",
         "owner": "WHO",
@@ -223,7 +223,7 @@ GET /concepts?q=tuberculosis
 [
     {
         "id": "A15.1",
-        "class": "Diagnosis",
+        "conceptClass": "Diagnosis",
         "datatype": "None",
         "source": "ICD-10",
         "owner": "WHO",
@@ -300,7 +300,7 @@ POST /user/sources/:source/concepts
 ```JSON
 {
     "id": "12845003",
-    "class": "Laboratory Procedure",
+    "conceptClass": "Laboratory Procedure",
     "names": [
         {
             "name": "Malaria smear",
@@ -328,7 +328,7 @@ POST /user/sources/:source/concepts
     "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd02",
     "id": "12845003",
 
-    "class": "Laboratory Procedure",
+    "conceptClass": "Laboratory Procedure",
 
     "names": [
         {
