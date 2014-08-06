@@ -545,6 +545,7 @@ GET /:ownerType/:owner/collections/:collection/:collectionVersion/concepts
 
 ### Response
 * If "reference" is "false" (the default), then the actual concepts are returned:
+Request: `GET /orgs/:org/collections/:collection/concepts`
 Status: 200 OK
 ```JSON
 [
@@ -565,6 +566,7 @@ Status: 200 OK
 ]
 ```
 * If "reference" is "true" (the default), only the concept reference text is returned. NOTE: Concepts reference urls may point to the latest version of a concept, a concept from a specific source version, or a specific concept version
+Request: `GET /orgs/:org/collections/:collection/concepts?reference=true`
 Status: 200 OK
 ```JSON
 [
