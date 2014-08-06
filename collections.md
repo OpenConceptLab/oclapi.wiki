@@ -629,7 +629,7 @@ Status: 200 OK
 ```JSON
 {
     "conceptReferenceId": "123",
-    "conceptReferenceUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/"
+    "conceptReferenceUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/",
     "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/123",
     "collectionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH"
 }
@@ -642,9 +642,12 @@ Status: 200 OK
 ```JSON
 {
     "conceptReferenceId": "123",
-    "conceptReferenceUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/"
+    "conceptReferenceUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/",
     "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/123",
-    "collectionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH"
+    "collectionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH",
+    "collection": "Community-MCH",
+    "collectionOwner": "MCL",
+    "collectionOwnerType": "organization",
 
     "type": "Concept",
     "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
@@ -740,5 +743,12 @@ POST /orgs/:org/collections/:collection/concepts
 
 
 ## Remove concept reference from a collection
+* Remove a concept reference from a collection by "conceptReferenceId"
+```
+DELETE /user/collections/:collection/concepts/:conceptReferenceId
+DELETE /users/:user/collections/:collection/concepts/:conceptReferenceId
+DELETE /orgs/:org/collections/:collection/concepts/:conceptReferenceId
+```
 
-
+### Response
+* Status: 204 No Content
