@@ -1,49 +1,57 @@
-* [Overview](Collection#overview)
-* [Get a single collection](Collection#get-a-single-collection)
-* [List all collections for a specific user or organization](Collection#list-all-collections-for-a-specific-user-or-organization)
-* [List all public collections](Collection#list-all-public-collections)
-* [Create collection](Collection#create-collection)
-* [Edit collection](Collection#edit-collection)
-* [Get the latest version of a collection](Collection#get-the-latest-version-of-a-collection)
-* [Get single version of a collection](Collection#get-single-version-of-a-collection)
-* [List children of a collection version](Collection#list-children-of-a-collection-version)
-* [List all versions of a collection](Collection#list-all-versions-of-a-collection)
-* [Create new version of a collection](Collection#create-new-version-of-a-collection)
-* [Edit a version of a collection](Collection#edit-a-version-of-a-collection)
-* [Deactivate a version of a collection](Collection#deactivate-a-version-of-a collection)
-* [Deactivate a collection](Collection#deactivate-a-collection)
-
+* [Overview](collections#overview)
+* [Get a single collection](collections#get-a-single-collection)
+* [List all collections for a specific user or organization](collections#list-all-collections-for-a-specific-user-or-organization)
+* [List all public collections](collections#list-all-public-collections)
+* [Create collection](collections#create-collection)
+* [Edit collection](collections#edit-collection)
+* [Get the latest version of a collection](collections#get-the-latest-version-of-a-collection)
+* [Get single version of a collection](collections#get-single-version-of-a-collection)
+* [List children of a collection version](collections#list-children-of-a-collection-version)
+* [List all versions of a collection](collections#list-all-versions-of-a-collection)
+* [Create new version of a collection](collections#create-new-version-of-a-collection)
+* [Edit a version of a collection](collections#edit-a-version-of-a-collection)
+* [Deactivate a version of a collection](collections#deactivate-a-version-of-a collection)
+* [Deactivate a collection](collections#deactivate-a-collection)
+* [List concepts in a collection]
+* [Add concept reference to a collection]
+* [Remove concept reference from a collection]
 
 
 ## Overview
-The API exposes a representation of `collections` which are versioned containers of concepts from one or more sources. These are used to organize existing concepts into useful groupings (e.g. Community Maternal-Child Health Concepts). Use `sources` to create/edit concepts.
+The API exposes a representation of `collections` which are versioned containers of references to concepts from one or more sources. These are used to organize existing concepts into useful groupings (e.g. Community Maternal-Child Health Concepts). Use `sources` to create/edit concepts.
+
+### Notes
+* Collections only contain *references* concepts, meaning that the concepts themselves actually exist within a source. Concept can be referenced in one of three ways:
+    * Latest version of a concept: `/orgs/:org/source/:source/concepts/:concept`
+    * Concept from a specific source version: `/orgs/:org/source/:source/:sourceVersion/concepts/:concept`
+    * Specific concept version: `/orgs/:org/source/:source/concepts/:concept/:conceptVersion`
 
 ### Versioning of collections
-* (add in description here)
+* The current state of a collection's metadata and all of its referenced concepts may be saved by creating a new collection version (e.g. POST /orgs/:org/collections/:collection/version). Metadata and concept references from a prior version of a collection may be retrieved by explicitly stating a version number (e.g. GET /orgs/:org/collections/:collection/:version or GET /orgs/:org/collections/:collection/:version/concepts)
+* The most recent state of a collection's metadata and concept references are used when no collection version is stated.
 
 ### Considerations
 * Not sure if versions should be able to be edited other than descriptions - there are probably big implications of changing the version tree
 * I stubbed "released" into the versions, but haven't thought through how that works yet
-* Include sort order, annotation, and other metadata, etc. in phase 1 or wait?
 * "collectionType" ??
-* multi-lingual support for names/descriptions?
+* multi-lingual support for collection names and descriptions?
 * Need to support "released" versions same as for sources
 
 
 
 
 ## Get a single collection
-* Get a public collection owned by an user
-```
-GET /user/collections/:collection
-```
-* Get a public collection owned by an organization
+* Get a public collection owned by a user
 ```
 GET /users/:user/collections/:collection
 ```
-* Get a public or private source owned by the authenticated user
+* Get a public collection owned by an organization
 ```
 GET /orgs/:org/collections/:collection
+```
+* Get a public or private source owned by the authenticated user
+```
+GET /user/collections/:collection
 ```
 
 ### Response
@@ -84,15 +92,15 @@ GET /orgs/:org/collections/:collection
 ## List all collections for a specific user or organization
 * List public collections owned by a user
 ```
-GET /user/collections
+GET /users/:user/collections
 ```
 * List public collections owned by an organization 
 ```
-GET /users/:user/collections
+GET /orgs/:org/collections
 ```
 * List public and private collections owned by the authenticated user
 ```
-GET /orgs/:org/collections
+GET /user/collections
 ```
 * Parameters
     * **q** (optional) string - Search criteria
@@ -476,7 +484,7 @@ POST /orgs/:org/collections/:collection/versions/:version
 
 
 ## Deactivate a version of a collection
-* Deactivate a version of collection owned by the auythenticated user
+* Deactivate a version of collection owned by the authenticated user
 ```
 DELETE /user/collections/:collection/versions/:version
 ```
@@ -512,4 +520,65 @@ DELETE /orgs/:org/collections/:collection
 * Status: 204 No Content
 
 
+## List concepts in a collection
+* List concepts referenced by the latest version of a collection
+```
+GET /orgs/:org/collections/:collection/concepts
+GET /users/:user/collections/:collection/concepts
+GET /user/collections/:collection/concepts
+GET /:ownerType/:owner/collections/:collection/concepts
+```
+* List concepts referenced by a specific version of a collection
+```
+GET /orgs/:org/collections/:collection/:version/concepts
+GET /users/:user/collections/:collection/:version/concepts
+GET /user/collections/:collection/:version/concepts
+GET /:ownerType/:owner/collections/:collection/:collectionVersion/concepts
+```
+* Parameters
+    * **reference** (optional) string - set to "true" to return the concept references instead of the actual concepts; "false" by default
+    * **q** (optional) string - Search criteria
+    * **class** (optional) string -
+    * **datatype** (optional) string
+    * **includeRetired** (optional) integer - 1 or 0, default 0
+    * **(??) mapcode (optional) string - e.g. IHTSDO:SNOMED-CT:123455
 
+### Response
+* If "reference" is "false" (the default), then the actual concepts are returned:
+Status: 200 OK
+```JSON
+[
+     {
+        "id": "A15.1",
+        "conceptClass": "Diagnosis",
+        "datatype": "None",
+        "source": "ICD-10",
+        "owner": "WHO",
+        "ownerType": "organization",
+        "displayName": "Tuberculosis of lung, confirmed by culture only",
+        "displayLocale": "en",
+        "version": "abc345jf9fj",
+        "isCurrentVersion": "true",
+        "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1",
+        "versionUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj"
+    }
+]
+```
+* If "reference" is "true" (the default), only the concept reference text is returned. NOTE: Concepts reference urls may point to the latest version of a concept, a concept from a specific source version, or a specific concept version
+Status: 200 OK
+```JSON
+[
+     {
+        "conceptReferenceUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/"
+     },
+     {
+        "conceptReferenceUrl": "https://api.openconceptlab.org/v1/orgs/CIEL/sources/CIEL/v1.1.12/concepts/143293"
+     },
+     {
+        "conceptReferenceUrl": "https://api.openconceptlab.org/v1/orgs/MCL/sources/Community-MCH/concepts/1242/abc345jf9fj"
+     }
+]
+```
+
+* [Add concept reference to a collection]
+* [Remove concept reference from a collection]
