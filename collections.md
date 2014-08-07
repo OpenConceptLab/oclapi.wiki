@@ -74,10 +74,13 @@ GET /user/collections/:collection
     "shortCode": "Community-MCH",
     "name": "Community-MCH Core Dataset",
     "fullName": "Community Maternal-Child Health Core Dataset",
+    "collectionType": "",
     "publicAccess": "View",
     "supportedLocales": "en,es",
     "website": "",
     "description": "",
+
+    "extras": [ ],
 
     "owner": "MCL",
     "ownerType": "Organization",
@@ -169,6 +172,7 @@ POST /orgs/:org/collections
     * **name** (required) string - Commonly used name for the collection
     * **shortCode** (required) string - short version of the collection name (usually an acronym e.g. Community-MCH) used to identify the collection in the URL
     * **fullName** (optional) string - fully specified name of the collection; automatically set to the value of "name" if blank
+    * **collectionType** (optional) string - Collection type descriptor
     * **publicAccess** (optional) string - "View" (default), "Edit", "None"
     * **supportedLocales** (optional) string - comma-separated list of 2-letter language codes supported by the collection (e.g. "en,es,sw"); default is "en"
     * **website** (optional) string - website for more information on the collection
@@ -178,6 +182,7 @@ POST /orgs/:org/collections
     "shortCode": "Community-MCH",
     "name": "Community-MCH Core Dataset",
     "fullName": "Community Maternal-Child Health Core Dataset",
+    "collectionType": "Core Dataset",
     "publicAccess": "View",
     "supportedLocales": "en,es"
 }
@@ -195,10 +200,13 @@ POST /orgs/:org/collections
     "shortCode": "Community-MCH",
     "name": "Community-MCH Core Dataset",
     "fullName": "Community Maternal-Child Health Core Dataset",
+    "collectionType": "Core Dataset",
     "publicAccess": "View",
     "supportedLocales": "en,es",
     "website": "",
     "description": "",
+
+    "extras": [],
 
     "owner": "MCL",
     "ownerType": "Organization",
@@ -233,6 +241,7 @@ GET /orgs/:org/collections/:collection
     * **name** (optional) string - Commonly used name for the collection
     * **shortCode** (optional) string - short version of the collection name (usually an acronym e.g. Community-MCH) used to identify the collection in the URL
     * **fullName** (optional) string - fully specified name of the collection; automatically set to the value of "name" if blank
+    * **collectionType** (optional) string - Collection type descriptor
     * **publicAccess** (optional) string - "View" (default), "Edit", "None"
     * **supportedLocales** (optional) string - comma-separated list of 2-letter language codes supported by the collection (e.g. "en,es,sw"); default is "en"
     * **website** (optional) string - website for more information on the collection
@@ -253,7 +262,7 @@ GET /orgs/:org/collections/:collection
 
 
 
-## Get the latest version of a collection
+## Get the latest version information for a collection
 * Get the latest **released** version of the authenticated user's collection
 ```
 GET /user/collections/:collection/latest
@@ -288,8 +297,7 @@ GET /orgs/:org/collections/:collection/latest
 ```
 
 
-
-## Get single version of a collection
+## Get specific version information for a collection
 * Get a specific version of the authenticated user's collection
 ```
 GET /user/collections/:collection/versions/:version
@@ -594,7 +602,7 @@ Status: 200 OK
      },
      {
         "conceptReferenceId": "143293",
-        "conceptReferenceUrl": "https://api.openconceptlab.org/v1/orgs/CIEL/sources/CIEL/v1.1.12/concepts/143293"
+        "conceptReferenceUrl": "https://api.openconceptlab.org/v1/orgs/CIEL/sources/CIEL/v1.1.12/concepts/143293",
         "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/143293",
         "collectionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH",
         "collection": "Community-MCH",
@@ -603,7 +611,7 @@ Status: 200 OK
      },
      {
         "conceptReferenceId": "1242",
-        "conceptReferenceUrl": "https://api.openconceptlab.org/v1/orgs/RwandaMOH/sources/MaternalHealth/concepts/1242/abc345jf9fj"
+        "conceptReferenceUrl": "https://api.openconceptlab.org/v1/orgs/RwandaMOH/sources/MaternalHealth/concepts/1242/abc345jf9fj",
         "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/123",
         "collectionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH",
         "collection": "Community-MCH",
