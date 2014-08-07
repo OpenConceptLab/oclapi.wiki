@@ -128,7 +128,7 @@ GET /orgs/WHO/sources/ICD-10/concepts/A15.1
         }
     ],
 
-    "extras": [],
+    "extras": {},
 
     "source": "ICD-10",
     "owner": "WHO",
@@ -317,10 +317,10 @@ POST /user/sources/:source/concepts
         }
     ],
 
-    "extras": [
+    "extras": {
         "UMLS_CUI": "C0200703",
         "ISPRIMITIVE": "1"
-    ]
+    }
 }
 ```
 
@@ -369,10 +369,10 @@ POST /user/sources/:source/concepts
     "createdOn": "2008-01-14T04:33:35Z",
     "updatedOn": "2008-01-14T04:33:35Z",
 
-    "extras": [
+    "extras": {
         "UMLS_CUI": "C0200703",
         "ISPRIMITIVE": "1"
-    ]
+    }
 }
 ```
 
