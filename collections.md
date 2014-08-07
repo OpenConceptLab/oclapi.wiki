@@ -340,7 +340,7 @@ GET /orgs/:org/collections/:collection/versions/:version/children
 ```
 
 ### Example
-```JSON
+```
 GET /orgs/MCL/collections/Community-MCH/1.0/children
 ```
 
@@ -359,7 +359,7 @@ GET /orgs/MCL/collections/Community-MCH/1.0/children
         "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.2"
     }
 ]
-
+```
 
 
 ## List all versions of a collection
@@ -386,7 +386,7 @@ GET /orgs/:org/collections/:collection/versions
         "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/1.1"
     }
 ]
-
+```
 
 
 ## Create new version of a collection
@@ -550,7 +550,7 @@ GET /:ownerType/:owner/collections/:collection/:collectionVersion/concepts
     * **class** (optional) string -
     * **datatype** (optional) string
     * **includeRetired** (optional) integer - 1 or 0, default 0
-    * **(??) mapcode (optional) string - e.g. IHTSDO:SNOMED-CT:123455
+    * (??) **mapcode (optional) string - e.g. IHTSDO:SNOMED-CT:123455
 
 ### Response
 * If "reference" is "false" (the default), then the actual concepts are returned:
@@ -587,7 +587,7 @@ Status: 200 OK
         "conceptReferenceId": "123",
         "conceptReferenceUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1",
         "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/123",
-        "collectionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH"
+        "collectionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH",
         "collection": "Community-MCH",
         "collectionOwner": "MCL",
         "collectionOwnerType": "Organization",
@@ -596,7 +596,7 @@ Status: 200 OK
         "conceptReferenceId": "143293",
         "conceptReferenceUrl": "https://api.openconceptlab.org/v1/orgs/CIEL/sources/CIEL/v1.1.12/concepts/143293"
         "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/143293",
-        "collectionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH"
+        "collectionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH",
         "collection": "Community-MCH",
         "collectionOwner": "MCL",
         "collectionOwnerType": "Organization",
@@ -605,7 +605,7 @@ Status: 200 OK
         "conceptReferenceId": "1242",
         "conceptReferenceUrl": "https://api.openconceptlab.org/v1/orgs/RwandaMOH/sources/MaternalHealth/concepts/1242/abc345jf9fj"
         "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/123",
-        "collectionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH"
+        "collectionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH",
         "collection": "Community-MCH",
         "collectionOwner": "MCL",
         "collectionOwnerType": "Organization",
@@ -649,7 +649,7 @@ Status: 200 OK
     "conceptReferenceId": "123",
     "conceptReferenceUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/",
     "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/123",
-    "collectionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH"
+    "collectionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH",
     "collection": "Community-MCH",
     "collectionOwner": "MCL",
     "collectionOwnerType": "Organization",
@@ -706,7 +706,7 @@ Status: 200 OK
             "toConceptUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/concepts/A73",
             "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
         }
-    ]
+    ],
 
     "source": "ICD-10",
     "owner": "WHO",
@@ -751,14 +751,16 @@ POST /orgs/:org/collections/:collection/concepts
 ```
 
 ### Response
-* Status: 201 Created
-* Location: https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/123
+```
+Status: 201 Created
+Location: https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/123
+```
 ```JSON
 {
     "conceptReferenceId": "123",
     "conceptReferenceUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1",
     "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/123",
-    "collectionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH"
+    "collectionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH",
     "collection": "Community-MCH",
     "collectionOwner": "MCL",
     "collectionOwnerType": "Organization",
