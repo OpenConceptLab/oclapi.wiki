@@ -1,3 +1,8 @@
+## Table of Contents
+* [Overview](OCL-Alpha-Quick-Reference#users)
+* [Organizations](OCL-Alpha-Quick-Reference#organizations)
+
+
 ## Users
 ```
 GET /user            # Get currently authenticated user
@@ -100,12 +105,160 @@ DELETE /orgs/:org/sources/:source/:version
 
 ## Collections
 ```
+# Get a collection
+GET /user/collections/:collection
+GET /users/:user/collections/:collection
+GET /orgs/:org/collections/:collection
+
+# List collections for a specific user or organization
+GET /user/collections
+GET /users/:user/collections
+GET /orgs/:org/collections
+
+# List all public collections
+GET /collections
+
+# Create new collection
+POST /user/collections
+POST /users/:user/collections   # superuser only
+POST /orgs/:org/collections
+
+# Edit collection
+POST /user/collections/:collection
+POST /users/:user/collections/:collection   # superuser only
+POST /orgs/:org/collections/:collection
+
+# Deactivate collection
+DELETE /user/collections/:collection
+DELETE /users/:user/collections/:collection   # superuser only
+DELETE /orgs/:org/collections/:collection
+```
+
+## Collection Versions
+```
+# Get the information of the latest **released** version of a collection
+GET /user/collections/:collection/latest
+GET /users/:user/collections/:collection/latest
+GET /orgs/:org/collections/:collection/latest
+
+# Get specific version information for a collection
+GET /user/collections/:collection/versions/:version
+GET /users/:user/collections/:collection/versions/:version
+GET /orgs/:org/collections/:collection/versions/:version
+
+# List children of a collection version
+GET /user/collections/:collection/versions/:version/children
+GET /users/:user/collections/:collection/versions/:version/children
+GET /orgs/:org/collections/:collection/versions/:version/children
+
+# List all versions of a collection
+GET /user/collections/:collection/versions
+GET /users/:user/collections/:collection/versions
+GET /orgs/:org/collections/:collection/versions
+
+# Create new version of a collection
+POST /user/collections/:collection/versions
+POST /users/:user/collections/:collection/versions
+POST /orgs/:org/collections/:collection/versions
+
+# Edit a version of a collection
+POST /user/collections/:collection/versions/:version
+POST /users/:user/collections/:collection/versions/:version
+POST /orgs/:org/collections/:collection/versions/:version
+
+# Deactivate a version of a collection
+DELETE /user/collections/:collection/versions/:version
+DELETE /users/:user/collections/:collection/versions/:version
+DELETE /orgs/:org/collections/:collection/versions/:version
 ```
 
 ## Concepts
 ```
 ```
 
+## Collection Concept References
+```
+# List concepts in a collection
+GET /orgs/:org/collections/:collection/concepts
+GET /users/:user/collections/:collection/concepts
+GET /user/collections/:collection/concepts
+
+# Get concept reference only
+GET /orgs/:org/collections/:collection/concepts?reference=true
+GET /users/:user/collections/:collection/concepts?reference=true
+GET /user/collections/:collection/concepts?reference=true
+
+# List concepts in a specific version of a collection
+GET /orgs/:org/collections/:collection/:version/concepts
+GET /users/:user/collections/:collection/:version/concepts
+GET /user/collections/:collection/:version/concepts
+
+# Get single concept from a collection
+GET /orgs/:org/collections/:collection/concepts/:conceptReferenceId
+GET /users/:user/collections/:collection/concepts/:conceptReferenceId
+GET /user/collections/:collection/concepts/:conceptReferenceId
+
+# Get single concept reference from a collection
+GET /orgs/:org/collections/:collection/concepts/:conceptReferenceId?reference=true
+GET /users/:user/collections/:collection/concepts/:conceptReferenceId?reference=true
+GET /user/collections/:collection/concepts/:conceptReferenceId?reference=true
+
+# Add concept reference to a collection
+POST /user/collections/:collection/concepts
+POST /users/:user/collections/:collection/concepts
+POST /orgs/:org/collections/:collection/concepts
+
+# Remove concept reference from a collection
+DELETE /user/collections/:collection/concepts/:conceptReferenceId
+DELETE /users/:user/collections/:collection/concepts/:conceptReferenceId
+DELETE /orgs/:org/collections/:collection/concepts/:conceptReferenceId
+```
+
 ## Stars
+```
+
+```
+
+## Mappings
+```
+# Get a mapping
+GET /user/sources/:source/concepts/:concept/mappings/:mapping
+GET /users/:user/:sources/:source/concepts/:concept/mappings/:mapping
+GET /orgs/:org/:sources/:source/concepts/:concept/mappings/:mapping
+
+# List mappings for a concept
+GET /user/:sources/:source/concepts/:concept/mappings
+GET /users/:user/sources/:source/concepts/:concept/mappings
+GET /orgs/:org/sources/:source/concepts/:concept/mappings
+
+# List **inverse mappings** for a concept
+GET /user/:sources/:source/concepts/:concept/mappings?includeInverseMappings=1
+GET /users/:user/sources/:source/concepts/:concept/mappings?includeInverseMappings=1
+GET /orgs/:org/sources/:source/concepts/:concept/mappings?includeInverseMappings=1
+
+# List mappings across concepts and sources
+GET /mappings
+
+# Create a new mapping
+POST /user/sources/:source/concepts/:concept/mappings
+POST /users/:user/sources/:source/concepts/:concept/mappings
+POST /orgs/:org/sources/:source/concepts/:concept/mappings
+
+# Edit a mapping
+POST /user/sources/:source/concepts/:concept/mappings/:mapping
+POST /users/:user/sources/:source/concepts/:concept/mappings/:mapping
+POST /orgs/:org/sources/:source/concepts/:concept/mappings/:mapping
+
+# Delete a mapping
+DELETE /user/sources/:source/concepts/:concept/mappings/:mapping
+DELETE /users/:user/sources/:source/concepts/:concept/mappings/:mapping
+DELETE /orgs/:org/sources/:source/concepts/:concept/mappings/:mapping
+```
+
+## Concept Names
+```
+```
+
+## Concept Descriptions
 ```
 ```
