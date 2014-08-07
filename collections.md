@@ -39,6 +39,18 @@ The API exposes a representation of `collections` which are versioned containers
 * The most recent state of a collection's metadata and concept references are used when no collection version is stated.
 
 ### Considerations
+* Would it be better to store concept references like this?
+```JSON
+{
+    "type": "ConceptReference",
+    "conceptReferenceId": "1929",
+    "conceptReferenceUrl": "http://...",
+    "extras": [],
+    "concept": {
+        # Include full concept details here
+    }
+}
+```
 * Concept IDs in a collection are not guaranteed to be unique because they are being pulled from multiple sources -- therefore, each concept should be given an ID that is specific to the collection, which can default to the ID from its source
 * Not sure if versions should be able to be edited other than descriptions - there are probably big implications of changing the version tree
 * I stubbed "released" into the versions, but haven't thought through how that works yet
@@ -751,6 +763,7 @@ POST /orgs/:org/collections/:collection/concepts
 * Input
     * **conceptReferenceId** (optional) string - Identifier for the concept reference within the collection. Value must be unique within the collection. This value is automatically set using the concept ID from the source if it is not included.
     * **conceptReferenceUrl** (required) string - URL of the 
+    * **extras** (optional) - JSON dictionary of additional name-value pairs for the resource
 ```JSON
 {
     "conceptReferenceId": "123",
