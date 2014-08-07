@@ -624,15 +624,15 @@ Status: 200 OK
 ## Get single concept from a collection
 * Get a single concept from a collection. Note that the version of the concept returned is determined by the concept reference stored in the collection.
 ```
-GET /orgs/:org/collections/:collection/concepts/:concept
-GET /users/:user/collections/:collection/concepts/:concept
-GET /user/collections/:collection/concepts/:concept
+GET /orgs/:org/collections/:collection/concepts/:conceptReferenceId
+GET /users/:user/collections/:collection/concepts/:conceptReferenceId
+GET /user/collections/:collection/concepts/:conceptReferenceId
 ```
 * Get a single concept reference url from a collection.
 ```
-GET /orgs/:org/collections/:collection/concepts/:concept?reference=true
-GET /users/:user/collections/:collection/concepts/:concept?reference=true
-GET /user/collections/:collection/concepts/:concept?reference=true
+GET /orgs/:org/collections/:collection/concepts/:conceptReferenceId?reference=true
+GET /users/:user/collections/:collection/concepts/:conceptReferenceId?reference=true
+GET /user/collections/:collection/concepts/:conceptReferenceId?reference=true
 ```
 * Note that the field "isCurrentVersion" is `true` if returned concept is the latest version of the concept, and `false` otherwise
 
@@ -649,7 +649,7 @@ GET /orgs/MCL/collections/Community-MCH/concepts/1234?reference=true
 ### Response
 * Get a concept reference url for a single concept from a collection
 ```
-Request: GET /orgs/:org/collections/:collection/concepts/:concept?reference=true
+Request: GET /orgs/:org/collections/:collection/concepts/:conceptReferenceId?reference=true
 Status: 200 OK
 ```
 ```JSON
@@ -665,7 +665,7 @@ Status: 200 OK
 ```
 * Get a single concept from a collection
 ```
-Request: GET /orgs/:org/collections/:collection/concepts/:concept
+Request: GET /orgs/:org/collections/:collection/concepts/:conceptReferenceId
 Status: 200 OK
 ```
 ```JSON
