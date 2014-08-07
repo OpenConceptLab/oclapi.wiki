@@ -10,9 +10,9 @@
 * [[sources]]
 * [[collections]]
 * [[concepts]]
-    * [[mappings]]
-    * [[names]]
-    * [[descriptions]]
+* [[mappings]]
+* [[names]]
+* [[descriptions]]
 * [[stars]]
 
 **Old Quick Refs**
