@@ -126,7 +126,9 @@ GET /orgs/WHO/sources/ICD-10/concepts/A15.1
             "toConceptUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/concepts/A73",
             "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
         }
-    ]
+    ],
+
+    "extras": [],
 
     "source": "ICD-10",
     "owner": "WHO",
@@ -314,8 +316,11 @@ POST /user/sources/:source/concepts
             "type": "Full Form of Descriptor"
         }
     ],
-    "UMLS_CUI": "C0200703",
-    "ISPRIMITIVE": "1"
+
+    "extras": [
+        "UMLS_CUI": "C0200703",
+        "ISPRIMITIVE": "1"
+    ]
 }
 ```
 
@@ -362,10 +367,12 @@ POST /user/sources/:source/concepts
     "collections": 0,
 
     "createdOn": "2008-01-14T04:33:35Z",
-    "updatedOn": "2008-01-14T04:33:35Z"
+    "updatedOn": "2008-01-14T04:33:35Z",
 
-    "UMLS_CUI": "C0200703",
-    "ISPRIMITIVE": "1"
+    "extras": [
+        "UMLS_CUI": "C0200703",
+        "ISPRIMITIVE": "1"
+    ]
 }
 ```
 
