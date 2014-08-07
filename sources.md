@@ -45,7 +45,6 @@ Example uses:
 
 
 
-# Sources
 ## Get a single source
 * Get a public source owned by an user
 ```
