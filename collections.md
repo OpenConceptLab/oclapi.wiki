@@ -80,7 +80,7 @@ GET /user/collections/:collection
     "description": "",
 
     "owner": "MCL",
-    "ownerType": "organization",
+    "ownerType": "Organization",
     "ownerUrl": "https://api.openconceptlab.org/v1/orgs/MCL",
 
     "url": "https://www.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH",
@@ -122,7 +122,7 @@ Status: 200 OK
         "id": "Community-MCH",
         "name": "Community-MCH Core Dataset",
         "owner": "MCL",
-        "ownerType": "organization",
+        "ownerType": "Organization",
         "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH"
     }
 ]
@@ -147,7 +147,7 @@ GET /collections
         "id": "Community-MCH",
         "name": "Community-MCH Core Dataset",
         "owner": "MCL",
-        "ownerType": "organization",
+        "ownerType": "Organization",
         "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH"
     }
 ]
@@ -201,7 +201,7 @@ POST /orgs/:org/collections
     "description": "",
 
     "owner": "MCL",
-    "ownerType": "organization",
+    "ownerType": "Organization",
     "ownerUrl": "https://api.openconceptlab.org/v1/orgs/MCL",
 
     "url": "https://www.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH",
@@ -566,7 +566,7 @@ Status: 200 OK
         "datatype": "None",
         "source": "ICD-10",
         "owner": "WHO",
-        "ownerType": "organization",
+        "ownerType": "Organization",
         "displayName": "Tuberculosis of lung, confirmed by culture only",
         "displayLocale": "en",
         "version": "abc345jf9fj",
@@ -584,13 +584,31 @@ Status: 200 OK
 ```JSON
 [
      {
-        "conceptReferenceUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/"
+        "conceptReferenceId": "123",
+        "conceptReferenceUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1",
+        "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/123",
+        "collectionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH"
+        "collection": "Community-MCH",
+        "collectionOwner": "MCL",
+        "collectionOwnerType": "Organization",
      },
      {
+        "conceptReferenceId": "143293",
         "conceptReferenceUrl": "https://api.openconceptlab.org/v1/orgs/CIEL/sources/CIEL/v1.1.12/concepts/143293"
+        "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/143293",
+        "collectionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH"
+        "collection": "Community-MCH",
+        "collectionOwner": "MCL",
+        "collectionOwnerType": "Organization",
      },
      {
-        "conceptReferenceUrl": "https://api.openconceptlab.org/v1/orgs/MCL/sources/Community-MCH/concepts/1242/abc345jf9fj"
+        "conceptReferenceId": "1242",
+        "conceptReferenceUrl": "https://api.openconceptlab.org/v1/orgs/RwandaMOH/sources/MaternalHealth/concepts/1242/abc345jf9fj"
+        "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/123",
+        "collectionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH"
+        "collection": "Community-MCH",
+        "collectionOwner": "MCL",
+        "collectionOwnerType": "Organization",
      }
 ]
 ```
@@ -632,6 +650,9 @@ Status: 200 OK
     "conceptReferenceUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/",
     "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/123",
     "collectionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH"
+    "collection": "Community-MCH",
+    "collectionOwner": "MCL",
+    "collectionOwnerType": "Organization",
 }
 ```
 * Get a single concept from a collection
@@ -647,7 +668,7 @@ Status: 200 OK
     "collectionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH",
     "collection": "Community-MCH",
     "collectionOwner": "MCL",
-    "collectionOwnerType": "organization",
+    "collectionOwnerType": "Organization",
 
     "type": "Concept",
     "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
@@ -689,7 +710,7 @@ Status: 200 OK
 
     "source": "ICD-10",
     "owner": "WHO",
-    "ownerType": "organization",
+    "ownerType": "Organization",
 
     "isCurrentVersion": "true",
     "version": "abc345jf9fj",
@@ -738,6 +759,9 @@ POST /orgs/:org/collections/:collection/concepts
     "conceptReferenceUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1",
     "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/123",
     "collectionUrl": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH"
+    "collection": "Community-MCH",
+    "collectionOwner": "MCL",
+    "collectionOwnerType": "Organization",
 }
 ```
 
