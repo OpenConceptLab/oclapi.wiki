@@ -2,7 +2,7 @@
 * [[Developer's Guide]]
 
 **API Quick References**
-* [[OCL Alpha Quick Reference|OCL Alpha]]
+* [[OCL Alpha|OCL Alpha Quick Reference]]
 
 **Resources**
 * [[users]]
