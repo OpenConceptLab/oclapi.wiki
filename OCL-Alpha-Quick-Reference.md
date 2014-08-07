@@ -7,8 +7,8 @@
 * [Collection Versions](OCL-Alpha-Quick-Reference#collection-versions)
 * [Concepts](OCL-Alpha-Quick-Reference#concepts)
 * [Collection Concept References](OCL-Alpha-Quick-Reference#collection-concept-references)
-* [Mappings](OCL-Alpha-Quick-Reference#mappings)
 * [Stars](OCL-Alpha-Quick-Reference#stars)
+* [Mappings](OCL-Alpha-Quick-Reference#mappings)
 * [Concept Names](OCL-Alpha-Quick-Reference#concept-names)
 * [Concept Descriptions](OCL-Alpha-Quick-Reference#concept-descriptions)
 
