@@ -1,3 +1,4 @@
+* [[Overview|collections#overview]]
 * [Overview](collections#overview)
 * [Get a single collection](collections#get-a-single-collection)
 * [List all collections for a specific user or organization](collections#list-all-collections-for-a-specific-user-or-organization)
