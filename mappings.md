@@ -9,25 +9,26 @@
 
 
 ## Overview
-The API exposes a representation of `mappings` to represent relationships between 2 concepts. The type of relationship is defined by the `mapType` attribute. Relationships are uni-directional from the `fromConcept` to the `toConcept`, even if the inverse mapping is equivalent (e.g. "Same As" relationship). Each `mapping` is a sub-resource of the `toConcept`. 
+The API exposes a representation of `mappings` to represent relationships between 2 concepts. The type of relationship is defined by the `mapType` attribute. Relationships are uni-directional from the `fromConcept` to the `toConcept`, even if the inverse mapping is equivalent (e.g. "Same As" relationship).
 
-The `toConcept` must be a concept within an OCL source, while the `fromConcept` may refer to a concept stored in OCL or to an external code. Regardless, the definition for the source must be defined in OCL. If the `fromConcept` refers to a concept in OCL, it is referenced using the `fromConceptUrl` field. If the `fromConcept` refers to an external concept, it is referenced using the `toSourceUrl`, `toConceptCode`, and `toConceptName` fields.
+The `toConcept` must be a concept within an OCL source, while the `fromConcept` may refer to a concept stored in OCL or to an external code. Regardless, the definition for the source must be defined in OCL. If the `fromConcept` refers to a concept in OCL, it is referenced using the `fromConceptUrl` field. If the `fromConcept` refers to an external concept, it is referenced using the `fromSourceUrl`, `fromConceptCode`, and `fromConceptName` fields.
 
 ### Versioning of mappings
 `mappings` are attributes of the `toConcept`, therefore when a mapping is added, modified, or removed, a new version of the `toConcept` is created.
 
 ### Considerations
-
+* 
 
 
 ## Get a single mapping
-* Get mapping using an authenticated user
+* Get mapping from the authenticated user
 ```
-GET /user/:dictionaryType/:dictionary/concepts/:concept/mappings/:mapping
+GET /user/sources/:source/concepts/:concept/mappings/:mapping
 ```
-* Get a mapping using a public dictionary
+* Get mapping from a user or organization
 ```
-GET /:ownerType/:owner/:dictionaryType/:dictionary/concepts/:concept/mappings/:mapping
+GET /users/:user/sources/:source/concepts/:concept/mappings/:mapping
+GET /orgs/:org/sources/:source/concepts/:concept/mappings/:mapping
 ```
 
 ### Response
@@ -63,8 +64,9 @@ GET /:ownerType/:owner/:dictionaryType/:dictionary/concepts/:concept/mappings/:m
 ## List mappings for a concept
 * List mappings or inverse mappings for a concept
 ```
-GET /user/:dictionaryType/:dictionary/concepts/:concept/mappings
-GET /:ownerType/:owner/:dictionaryType/:dictionary/concepts/:concept/mappings
+GET /user/sources/:source/concepts/:concept/mappings
+GET /users/:user/sources/:source/concepts/:concept/mappings
+GET /orgs/:org/sources/:source/concepts/:concept/mappings
 ```
 * Parameters
     * **includeInverseMappings** (optional) - 0 or 1; default is 0
@@ -134,8 +136,9 @@ GET /mappings
 ## Create a new mapping
 * Create a new mapping originating from the specified concept
 ```
-POST /user/:dictionaryType/:dictionary/concepts/:concept/mappings
-POST /:ownerType/:owner/:dictionaryType/:dictionary/concepts/:concept/mappings
+POST /user/sources/:source/concepts/:concept/mappings
+POST /users/:user/sources/:source/concepts/:concept/mappings
+POST /orgs/:org/sources/:source/concepts/:concept/mappings
 ```
 * Note that creating a mapping creates a new version of the "toConcept"
 * Input
@@ -172,8 +175,9 @@ POST /:ownerType/:owner/:dictionaryType/:dictionary/concepts/:concept/mappings
 ## Edit a mapping
 * Edit a mapping
 ```
-POST /user/:dictionaryType/:dictionary/concepts/:concept/mappings/:mapping
-POST /:ownerType/:owner/:dictionaryType/:dictionary/concepts/:concept/mappings/:mapping
+POST /user/sources/:source/concepts/:concept/mappings/:mapping
+POST /users/:user/sources/:source/concepts/:concept/mappings/:mapping
+POST /orgs/:org/sources/:source/concepts/:concept/mappings/:mapping
 ```
 * Note that editing a mapping creates a new version of the "toConcept"
 * Input
@@ -209,12 +213,11 @@ POST /:ownerType/:owner/:dictionaryType/:dictionary/concepts/:concept/mappings/:
 ## Delete mapping
 * Delete a mapping
 ```
-DELETE /user/:dictionaryType/:dictionary/concepts/:concept/mappings/:mapping
-DELETE /:ownerType/:owner/:dictionaryType/:dictionary/concepts/:concept/mappings/:mapping
+DELETE /user/sources/:source/concepts/:concept/mappings/:mapping
+DELETE /users/:user/sources/:source/concepts/:concept/mappings/:mapping
+DELETE /orgs/:org/sources/:source/concepts/:concept/mappings/:mapping
 ```
 * Note that deleting a mapping creates a new version of the "toConcept"
 
 ### Response
 * Status: 204 No Content
-
-
