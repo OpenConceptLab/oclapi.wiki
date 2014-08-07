@@ -71,7 +71,7 @@ GET /user/sources/:source
     "website": "http://www.who.int/classifications/icd/",
     "description": "The International Classification of Diseases (ICD) is the standard diagnostic tool for epidemiology, health management and clinical purposes. This includes the analysis of the general health situation of population groups.",
 
-    "extras": [],
+    "extras": {},
 
     "owner": "WHO",
     "ownerType": "organization",
@@ -204,7 +204,7 @@ POST /orgs/:org/sources
     "website": "http://www.who.int/classifications/icd/",
     "description": "The International Classification of Diseases (ICD) is the standard diagnostic tool for epidemiology, health management and clinical purposes. This includes the analysis of the general health situation of population groups.",
 
-    "extras": [],
+    "extras": {},
 
     "owner": "WHO",
     "ownerType": "organization",
