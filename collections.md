@@ -230,11 +230,11 @@ POST /orgs/:org/collections
 ## Edit collection
 * Partial update of a collection owned by the authenticated user
 ```
-GET /user/collections/:collection
+POST /user/collections/:collection
 ```
 * Partial update of a collection owned by an organization - Note that authenticated user must have admin access to the organization
 ```
-GET /orgs/:org/collections/:collection
+POST /orgs/:org/collections/:collection
 ```
 * Note that you cannot change the "id" of the source after it has been created, even if the "shortCode" is modified
 * Input
