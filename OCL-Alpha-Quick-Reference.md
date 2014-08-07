@@ -185,6 +185,45 @@ DELETE /orgs/:org/collections/:collection/versions/:version
 
 ## Concepts
 ```
+# Get the latest version of a concept
+GET /orgs/:org/sources/:source/concepts/:concept
+GET /users/:user/sources/:source/concepts/:concept
+GET /user/sources/:source/concepts/:concept
+
+# Get the concept from a specific source version
+GET /orgs/:org/sources/:source/:sourceVersion/concepts/:concept
+GET /users/:user/sources/:source/:sourceVersion/concepts/:concept
+GET /user/sources/:source/:sourceVersion/concepts/:concept
+
+# Get a specific concept version
+GET /orgs/:org/sources/:source/concepts/:concept/:conceptVersion
+GET /users/:user/sources/:source/concepts/:concept/:conceptVersion
+GET /user/sources/:source/concepts/:concept/:conceptVersion
+
+# List concepts for a specific source
+GET /orgs/:org/sources/:source/concepts
+GET /orgs/:org/sources/:source/:sourceVersion/concepts
+
+# List the latest versions of concepts across public sources
+GET /concepts
+
+# List versions of a concept
+GET /orgs/:org/source/:source/concepts/:concept/versions
+
+# Create a new concept
+POST /orgs/:org/sources/:source/concepts
+POST /users/:user/sources/:source/concepts
+POST /user/sources/:source/concepts
+
+# Edit a concept
+POST /orgs/:org/sources/:source/concepts/:concept
+POST /users/:user/sources/:source/concepts/:concept
+POST /user/sources/:source/concepts/:concept
+
+# Retire a concept
+DELETE /orgs/:org/sources/:source/concepts/:concept
+DELETE /users/:user/sources/:source/concepts/:concept
+DELETE /user/sources/:source/concepts/:concept
 ```
 
 ## Collection Concept References
