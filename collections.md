@@ -1,4 +1,3 @@
-* [[Overview|collections#overview]]
 * [Overview](collections#overview)
 * [Get a single collection](collections#get-a-single-collection)
 * [List all collections for a specific user or organization](collections#list-all-collections-for-a-specific-user-or-organization)
@@ -13,10 +12,10 @@
 * [Edit a version of a collection](collections#edit-a-version-of-a-collection)
 * [Deactivate a version of a collection](collections#deactivate-a-version-of-a collection)
 * [Deactivate a collection](collections#deactivate-a-collection)
-* [List concepts in a collection]
-* [Get single concept from a collection]
-* [Add concept reference to a collection]
-* [Remove concept reference from a collection]
+* [List concepts in a collection](collections#list-concepts-in-a-collection)
+* [Get single concept from a collection](collections#get-single-concept-from-a-collection)
+* [Add concept reference to a collection](collections#add-concept-reference-to-a-collection)
+* [Remove concept reference from a collection](collections#remove-concept-reference-from-a-collection)
 
 
 ## Overview
