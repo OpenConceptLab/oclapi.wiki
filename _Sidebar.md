@@ -15,3 +15,4 @@
     * [[mappings]]
     * [[names]]
     * [[descriptions]]
+* [[stars]]
