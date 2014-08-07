@@ -1,17 +1,23 @@
-* [Overview](Source#overview)
-* [Get a single source](Source#get-a-single-source)
-* [List all sources for specific user or organization](Source#list-all-sources-for-specific-user-or-organization)
-* [List all public sources](Source#list-all-public-sources)
-* [Create source](Source#create-source)
-* [Edit source](Source#edit-source)
-* [Get the latest released version of a source](Source#get-the-latest-released-version-of-a-source)
-* [Get single version of a source](Source#get-single-version-of-a-source)
-* [List children of a source version](Source#list-children-of-a-source-version)
-* [List all versions of a source](Source#list-all-versions-of-a-source)
-* [Create new version of a source](Source#create-new-version-of-a-source)
-* [Edit a version of a source](Source#edit-a-version-of-a-source)
-* [Deactivate a version of a source](Source#deactivate-a-version-of-a-source)
-* [Deactivate a source](Source#deactivate-a-source)
+## Table of Contents
+**Overview**
+* [Overview](sources#overview)
+
+**Sources**
+* [Get a single source](sources#get-a-single-source)
+* [List all sources for specific user or organization](sources#list-all-sources-for-specific-user-or-organization)
+* [List all public sources](sources#list-all-public-sources)
+* [Create source](sources#create-source)
+* [Edit source](sources#edit-source)
+* [Deactivate a source](sources#deactivate-a-source)
+
+**Source Versions**
+* [Get the latest released version of a source](sources#get-the-latest-released-version-of-a-source)
+* [Get single version of a source](sources#get-single-version-of-a-source)
+* [List children of a source version](sources#list-children-of-a-source-version)
+* [List all versions of a source](sources#list-all-versions-of-a-source)
+* [Create new version of a source](sources#create-new-version-of-a-source)
+* [Edit a version of a source](sources#edit-a-version-of-a-source)
+* [Deactivate a version of a source](sources#deactivate-a-version-of-a-source)
 
 
 
@@ -39,6 +45,7 @@ Example uses:
 
 
 
+# Sources
 ## Get a single source
 * Get a public source owned by an user
 ```
@@ -262,6 +269,23 @@ POST /orgs/:org/sources/:source
 ### Response
 * Status: 200 OK
 * Returns the updated JSON representation of the source - same as `GET /user/sources/:source`
+
+
+
+## Deactivate a source
+* Deactivate the specified source owned by the authenticated user
+```
+DELETE /user/sources/:source
+```
+* Deactivate the specified source owned by an organization - the authenticated user must have admin privileges for the organization
+```
+DELETE /orgs/:org/sources/:source
+```
+* Note that this only **deactivates** the source using an internal flag. This effectively hides the organization and any data or metadata it owns, but does not delete it from the system.
+* Note that authentication information for a user with administrative access to the source must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/users/johndoe"`
+
+### Response
+* Status: 204 No Content
 
 
 
@@ -521,21 +545,3 @@ DELETE /orgs/:org/sources/:source/:version
 
 ### Response
 * Status: 204 No Content
-
-
-
-## Deactivate a source
-* Deactivate the specified source owned by the authenticated user
-```
-DELETE /user/sources/:source
-```
-* Deactivate the specified source owned by an organization - the authenticated user must have admin privileges for the organization
-```
-DELETE /orgs/:org/sources/:source
-```
-* Note that this only **deactivates** the source using an internal flag. This effectively hides the organization and any data or metadata it owns, but does not delete it from the system.
-* Note that authentication information for a user with administrative access to the source must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/users/johndoe"`
-
-### Response
-* Status: 204 No Content
-
