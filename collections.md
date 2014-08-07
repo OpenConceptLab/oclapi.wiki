@@ -74,13 +74,13 @@ GET /user/collections/:collection
     "shortCode": "Community-MCH",
     "name": "Community-MCH Core Dataset",
     "fullName": "Community Maternal-Child Health Core Dataset",
-    "collectionType": "",
+    "collectionType": "Core Dataset",
     "publicAccess": "View",
     "supportedLocales": "en,es",
     "website": "",
     "description": "",
 
-    "extras": [ ],
+    "extras": {},
 
     "owner": "MCL",
     "ownerType": "Organization",
@@ -206,7 +206,7 @@ POST /orgs/:org/collections
     "website": "",
     "description": "",
 
-    "extras": [],
+    "extras": {},
 
     "owner": "MCL",
     "ownerType": "Organization",
