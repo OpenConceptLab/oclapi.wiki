@@ -1,10 +1,11 @@
-* [Overview](Mapping#overview)
-* [Get a single mapping](Mapping#get-a-single-mapping)
-* [List mappings for a concept](Mapping#list-mappings-for-a-concept)
-* [List mappings across concepts and sources](Mapping#list-mappings-across-concepts-and-sources)
-* [Create a new mapping](Mapping#create-a-new-mapping)
-* [Edit a mapping](Mapping#edit-a-mapping)
-* [Delete mapping](Mapping#delete-mapping)
+## Table of Contents
+* [Overview](mappings#overview)
+* [Get a single mapping](mappings#get-a-single-mapping)
+* [List mappings for a concept](mappings#list-mappings-for-a-concept)
+* [List mappings across concepts and sources](mappings#list-mappings-across-concepts-and-sources)
+* [Create a new mapping](mappings#create-a-new-mapping)
+* [Edit a mapping](mappings#edit-a-mapping)
+* [Delete mapping](mappings#delete-mapping)
 
 
 
