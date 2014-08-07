@@ -1,9 +1,22 @@
+## Table of Contents
+**Overview**
 * [Overview](collections#overview)
+
+**Collections**
 * [Get a single collection](collections#get-a-single-collection)
 * [List all collections for a specific user or organization](collections#list-all-collections-for-a-specific-user-or-organization)
 * [List all public collections](collections#list-all-public-collections)
 * [Create collection](collections#create-collection)
 * [Edit collection](collections#edit-collection)
+* [Deactivate a collection](collections#deactivate-a-collection)
+
+**Concept References**
+* [List concepts in a collection](collections#list-concepts-in-a-collection)
+* [Get single concept from a collection](collections#get-single-concept-from-a-collection)
+* [Add concept reference to a collection](collections#add-concept-reference-to-a-collection)
+* [Remove concept reference from a collection](collections#remove-concept-reference-from-a-collection)
+
+**Collection Versions**
 * [Get the latest version of a collection](collections#get-the-latest-version-of-a-collection)
 * [Get single version of a collection](collections#get-single-version-of-a-collection)
 * [List children of a collection version](collections#list-children-of-a-collection-version)
@@ -11,28 +24,22 @@
 * [Create new version of a collection](collections#create-new-version-of-a-collection)
 * [Edit a version of a collection](collections#edit-a-version-of-a-collection)
 * [Deactivate a version of a collection](collections#deactivate-a-version-of-a collection)
-* [Deactivate a collection](collections#deactivate-a-collection)
-* [List concepts in a collection](collections#list-concepts-in-a-collection)
-* [Get single concept from a collection](collections#get-single-concept-from-a-collection)
-* [Add concept reference to a collection](collections#add-concept-reference-to-a-collection)
-* [Remove concept reference from a collection](collections#remove-concept-reference-from-a-collection)
 
 
 ## Overview
 The API exposes a representation of `collections` which are versioned containers of references to concepts from one or more sources. These are used to organize existing concepts into useful groupings (e.g. Community Maternal-Child Health Concepts). Use `sources` to create/edit concepts.
 
 ### Notes
-* Collections only contain *references* concepts, meaning that the concepts themselves actually exist within a source. Concept can be referenced in one of three ways:
+* Collections only contain *references* to concepts, meaning that the concepts themselves exist within `sources`. Concepts can be referenced in one of three ways:
     * Latest version of a concept: `/orgs/:org/source/:source/concepts/:concept`
     * Concept from a specific source version: `/orgs/:org/source/:source/:sourceVersion/concepts/:concept`
     * Specific concept version: `/orgs/:org/source/:source/concepts/:concept/:conceptVersion`
-* Concepts retrieved from a collection are the same as if the were retrieved directly from the source, with a couple exceptions:
+* Concepts retrieved from a collection are the same as if the were retrieved directly from the source, with the following exceptions:
     * "url" refers to the location of the concept in the collection
     * "conceptReferenceUrl" refers to the original location of the concept
     * "collectionUrl" refers to the location of the parent collection
     * "conceptReferenceId" is the identifier used for the concept within the collection - this value must be unique within the collection
     * "id" refers to the concept identifier within the source and remains unchanged
-
 
 ### Versioning of collections
 * The current state of a collection's metadata and all of its referenced concepts may be saved by creating a new collection version (e.g. POST /orgs/:org/collections/:collection/version). Metadata and concept references from a prior version of a collection may be retrieved by explicitly stating a version number (e.g. GET /orgs/:org/collections/:collection/:version or GET /orgs/:org/collections/:collection/:version/concepts)
@@ -271,6 +278,23 @@ POST /orgs/:org/collections/:collection
 ### Response
 * Status: 200 OK
 * Returns the updated JSON representation of the collection - same as `GET /user/collections/:collection`
+
+
+
+## Deactivate a collection
+* Deactivate the specified collection owned by the authenticated user
+```
+DELETE /user/collections/:collection
+```
+* Deactivate the specified collection owned by an organization - the authenticated user must have admin privileges for the organization
+```
+DELETE /orgs/:org/collections/:collection
+```
+* Note that this only **deactivates** the collection using an internal flag. This effectively hides the organization and any data or metadata it owns, but does not delete it from the system.
+* Note that authentication information for a user with administrative access to the collection must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/users/johndoe"`
+
+### Response
+* Status: 204 No Content
 
 
 
@@ -531,22 +555,6 @@ DELETE /orgs/:org/collections/:collection/versions/:version
 ### Response
 * Status: 204 No Content
 
-
-
-## Deactivate a collection
-* Deactivate the specified collection owned by the authenticated user
-```
-DELETE /user/collections/:collection
-```
-* Deactivate the specified collection owned by an organization - the authenticated user must have admin privileges for the organization
-```
-DELETE /orgs/:org/collections/:collection
-```
-* Note that this only **deactivates** the collection using an internal flag. This effectively hides the organization and any data or metadata it owns, but does not delete it from the system.
-* Note that authentication information for a user with administrative access to the collection must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/users/johndoe"`
-
-### Response
-* Status: 204 No Content
 
 
 ## List concepts in a collection
