@@ -1,13 +1,14 @@
-* [Overview](Concept#overview)
-* [Get a single concept](Concept#get-a-single-concept)
-* [List concepts for a specific source](Concept#list-concepts-for-a-specific-source)
-* [List concepts across sources](Concept#list-concepts-across-sources)
-* [List versions of a concept](Concept#list-versions-of-a-concept)
-* [Create new concept](Concept#create-new-concept)
-* [Edit concept](Concept#edit-concept)
-* [Concept names](Concept#concept names)
-* [Concept descriptions](Concept#concept-descriptions)
-* [Retire concept](Concept#retire-concept)
+## Table of Contents
+* [Overview](concepts#overview)
+* [Get a single concept](concepts#get-a-single-concept)
+* [List concepts for a specific source](concepts#list-concepts-for-a-specific-source)
+* [List concepts across sources](concepts#list-concepts-across-sources)
+* [List versions of a concept](concepts#list-versions-of-a-concept)
+* [Create new concept](concepts#create-new-concept)
+* [Edit concept](concepts#edit-concept)
+* [Concept names](concepts#concept names)
+* [Concept descriptions](concepts#concept-descriptions)
+* [Retire concept](concepts#retire-concept)
 
 
 
@@ -159,11 +160,11 @@ GET /orgs/WHO/sources/ICD-10/concepts/A15.1
 ## List concepts for a specific source
 * List all concepts for an organization's source based on its current state
 ```
-GET /orgs/:org/sources/:source/concepts/:concept
+GET /orgs/:org/sources/:source/concepts
 ```
-* List all concepts for a specific vesion of a source
+* List all concepts for a specific version of a source
 ```
-GET /orgs/:org/sources/:source/:sourceVersion/concepts/:concept
+GET /orgs/:org/sources/:source/:sourceVersion/concepts
 ```
 * Parameters
     * **q** (optional) string - search criteria
@@ -404,14 +405,6 @@ POST /user/sources/:source/concepts/:concept
 ### Response
 * Status: 200 OK
 * Returns the updated JSON representation of the source (same as above)
-
-
-
-## Concept names
-
-
-
-## Concept descriptions
 
 
 
