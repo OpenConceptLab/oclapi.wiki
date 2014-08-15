@@ -79,7 +79,7 @@ GET /orgs/:org/sources/:source/concepts/:concept/:conceptVersion
 GET /users/:user/sources/:source/concepts/:concept/:conceptVersion
 GET /user/sources/:source/concepts/:concept/:conceptVersion
 ```
-* Note that the field "isCurrentVersion" is `true` if returned concept is the latest version of the concept, and `false` otherwise
+* Note that the field "is_latest_concept_version" is `true` if returned concept is the latest version of the concept, and `false` otherwise
 
 ### Example Request
 * Get the current version of a concept from the WHO:ICD-10
@@ -135,10 +135,9 @@ GET /orgs/WHO/sources/ICD-10/concepts/A15.1
     "owner": "WHO",
     "ownerType": "organization",
 
-    "isCurrentVersion": "true",
+    "is_latest_concept_version": "true",
     "version": "abc345jf9fj",
-    "previousVersion": "10393930df3",
-    "rootVersion": "193nf3nkf939r",
+    "previous_version": "10393930df3",
 
     "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1",
     "versionUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj",
@@ -192,7 +191,7 @@ GET /orgs/WHO/sources/ICD-10/concepts?q=tuberculosis
         "displayName": "Tuberculosis of lung, confirmed by culture only",
         "displayLocale": "en",
         "version": "abc345jf9fj",
-        "isCurrentVersion": "true",
+        "is_latest_concept_version": "true",
         "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1",
         "versionUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj"
     }
@@ -234,7 +233,7 @@ GET /concepts?q=tuberculosis
         "displayName": "Tuberculosis of lung, confirmed by culture only",
         "displayLocale": "en",
         "version": "abc345jf9fj",
-        "isCurrentVersion": "true",
+        "is_latest_concept_version": "true",
         "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1",
         "versionUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj"
     }
@@ -248,8 +247,8 @@ GET /concepts?q=tuberculosis
 ```
 GET /orgs/:org/source/:source/concepts/:concept/versions
 ```
-* Note that the field "isCurrentVersion" is set to `true` if the version is the latest version of the concept
-* Note that the field "isRootVersion" is set to `true` if the version is the initial submission (the "root") of the concept
+* Note that the field "is_latest_concept_version" is set to `true` if the version is the latest version of the concept
+* Note that the field "is_root_concept_version" is set to `true` if the version is the initial submission (the "root") of the concept
 
 ### Response
 * Status: 200 OK
@@ -261,11 +260,11 @@ GET /orgs/:org/source/:source/concepts/:concept/versions
         "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/a93-3j8083-d993mf",
         "previousVersionUrl": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj",
         "versionCreatedOn": "2009-01-14T04:33:35Z",
-        "isCurrentVersion": "true"
+        "is_latest_concept_version": "true"
     },
     {
         "version": "abc345jf9fj",
-        "isRootVersion": "true",
+        "is_root_concept_version": "true",
         "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj",
         "versionCreatedOn": "2008-01-14T04:33:35Z",
         "versionReplacedOn": "2009-01-14T04:33:35Z"
@@ -355,20 +354,19 @@ POST /user/sources/:source/concepts
     "ownerType": "organization",
 
     "version": "73jifjibL83",
-    "rootVersion": "73jifjibL83",
-    "isCurrentVersion": "true",
+    "is_latest_concept_version": "true",
 
     "url": "https://api.openconceptlab.org/orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003",
-    "versionUrl": "https://api.openconceptlab.org/orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/73jifjibL83",
-    "sourceUrl": "https://api.openconceptlab.org/orgs/IHTSDO/sources/SNOMED-CT",
-    "ownerUrl": "https://api.openconceptlab.org/orgs/IHTSDO",
+    "version_rrl": "https://api.openconceptlab.org/orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/73jifjibL83",
+    "source_url": "https://api.openconceptlab.org/orgs/IHTSDO/sources/SNOMED-CT",
+    "owner_url": "https://api.openconceptlab.org/orgs/IHTSDO",
 
     "versions": 1,
     "stars": 0,
     "collections": 0,
 
-    "createdOn": "2008-01-14T04:33:35Z",
-    "updatedOn": "2008-01-14T04:33:35Z",
+    "created_on": "2008-01-14T04:33:35Z",
+    "updated_on": "2008-01-14T04:33:35Z",
 
     "extras": {
         "UMLS_CUI": "C0200703",
