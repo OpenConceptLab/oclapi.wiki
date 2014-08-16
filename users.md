@@ -257,3 +257,12 @@ DELETE /users/:user
 
 ### Response
 * Status: 204 No Content
+
+To reactivate a deactivated user, see below.
+
+## Reactivates a deactivated user account
+* This too requires administrative rights.
+* User is reactivated, as are any sources and collections belonging to the user.
+```
+PUT /users/:user/reactivate/
+```
