@@ -266,3 +266,6 @@ To reactivate a deactivated user, see below.
 ```
 PUT /users/:user/reactivate/
 ```
+
+### Response
+* Status: 204 No Content
