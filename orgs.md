@@ -72,7 +72,8 @@ GET /users/:user/orgs
 GET /user/orgs
 ```
 * Parameters
-    * "q" (optional) - search criteria
+    * "q" (optional) - search criteria (across these fields: "name" and "company")
+    * "sortAsc/sortDesc" (optional) - sort the results (ascending or descending) on one of the following attributes: "name", "last_update" (default), "num_stars".
 
 ### Response
 * Status: 200 OK
