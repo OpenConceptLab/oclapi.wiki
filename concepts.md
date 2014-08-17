@@ -166,9 +166,11 @@ GET /orgs/:org/sources/:source/concepts
 GET /orgs/:org/sources/:source/:sourceVersion/concepts
 ```
 * Parameters
-    * **q** (optional) string - search criteria
-    * **class** (optional) string
-    * **datatype** (optional) string
+    * **q** (optional) string - search criteria (searches across mnemonic, and all names and descriptions for the DEFAULT_LOCALE)
+    * **sortAsc/sortDesc** (optional) string - sort results according to one of the following attributes: "name", "last_update" (default), "num_stars"
+    * **concept_class** (optional) string - filter results to those within a particular concept class, e.g. "laboratory procedure"
+    * **datatype** (optional) string - filter results to those of a given datatype, e.g. NEED EXAMPLE
+    * **locale** (optional) string - filter results to those with a name for the given locale, e.g. "en", "fr"
     * **includeRetired** (optional) integer - 1 or 0, default 0
     * (??) **mapcode** (optional) string - e.g. IHTSDO:SNOMED-CT:123455 - not clear on the implementation of this using current architecture
 
