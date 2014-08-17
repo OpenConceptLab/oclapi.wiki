@@ -139,6 +139,7 @@ GET /user/collections
     * **collection_type** (optional) string - Filter results down to a particular collection type, e.g. "dictionary", "reference"
     * **language** (optional) string - Filter results down to the ones that include a particular language in their supported locales, e.g. "en", "fr".
 
+
 ### Response
 Status: 200 OK
 ```JSON
@@ -154,15 +155,19 @@ Status: 200 OK
 ```
 
 
-
 ## List all public collections
 * Use the `/collections` endpoint to list or search public collections across users and organizations
 ```
 GET /collections
 ```
+
 * If authenticated, non-public collections to which the user has access will also be returned
 * Parameters
-    * **q** (optional) string - Search criteria
+    * **q** (optional) string - Search criteria (searches across: "name", "full_name" and "description")
+    * **sortAsc/sortDesc** (optional) string - Sort the results along one of these fields: "name", "last_update" (default), "num_stars"
+    * **collection_type** (optional) string - Filter results down to a particular collection type, e.g. "dictionary", "reference"
+    * **language** (optional) string - Filter results down to the ones that include a particular language in their supported locales, e.g. "en", "fr".
+
 
 ### Response
 * Status: 200 OK
