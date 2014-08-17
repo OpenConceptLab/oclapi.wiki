@@ -112,12 +112,13 @@ POST /user
 ## List all users
 * List all users 
 * Returns the reference JSON representation only
-* Default sort is "createdOn" ascending - meaning the order in which users were created (???)
+* Default sort is "created_at" ascending - meaning the order in which users were created (???)
 ```
 GET /users
 ```
 * Parameters
-    * "q" (optional) - search criteria to filter users
+    * "q" (optional) - search criteria to filter users (searches across username, full_name, company, and location)
+    * "sortAsc/sortDesc" (optional) - sort on one of the following attributes: username, date_joined, num_stars)
 
 ### Response
 * Status: 200 OK
