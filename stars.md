@@ -22,7 +22,7 @@ The API exposes a representation of `stars` that denote user preference for a re
 ### Considerations
 * Ideally, it would be possible to actually include the details of a resource if "verbose" is set to true. For example:
 ```
-GET /orgs/WHO/sources/ICD-10/stars
+GET /orgs/WHO/sources/ICD-10/stars/?verbose=true
 ```
 ```JSON
 {
@@ -77,7 +77,7 @@ GET /user/starred/
 
 
 ## List stars across all resources
-* List stars using across all resources and users using the `/stars` endpoint
+* List stars using across all resources and users using the `/stars/` endpoint
 ```
 GET /stars/
 ```
@@ -90,38 +90,38 @@ GET /stars/
 
 ### Response
 * Status: 200 OK
-* Response is the same format as `GET /user/starred`
+* Response is the same format as `GET /user/starred/`
 
 
 
 ## List stars for a specific resource
-* List stars using across all resources and users using the `/stars` endpoint
+* List stars using across all resources and users using the `/stars/` endpoint
 ```
 # orgs
-GET /orgs/:org/stars
+GET /orgs/:org/stars/
 
 # users
-GET /users/:user/stars
-GET /user/stars
+GET /users/:user/stars/
+GET /user/stars/
 
 # sources
-GET /orgs/:org/sources/:source/stars
-GET /users/:user/sources/:source/stars
+GET /orgs/:org/sources/:source/stars/
+GET /users/:user/sources/:source/stars/
 
 # collections
-GET /orgs/:org/collections/:collection/stars
-GET /users/:user/collections/:collection/stars
+GET /orgs/:org/collections/:collection/stars/
+GET /users/:user/collections/:collection/stars/
 
 # concepts
-GET /orgs/:org/sources/:source/concepts/:concept/stars
-GET /users/:user/sources/:source/concepts/:concept/stars
+GET /orgs/:org/sources/:source/concepts/:concept/stars/
+GET /users/:user/sources/:source/concepts/:concept/stars/
 ```
 * Parameters
     * **username** (optional) string
 
 ### Response
 * Status: 200 OK
-* Response is the same format as `GET /user/starred`
+* Response is the same format as `GET /user/starred/`
 
 
 
@@ -132,7 +132,7 @@ POST /user/starred/
 ```
 * Star a resource for the specified user - Note admin rights are required to use this format
 ```
-POST /users/:user/starred
+POST /users/:user/starred/
 ```
 * Input
     * **starred_resource_url** (optional) string - URL of the resource to star e.g. /orgs/WHO/sources/ICD-10/
@@ -162,7 +162,7 @@ DELETE /user/starred/
 ```
 * Unstar a resource for the specified user - Note admin rights are required to use this format
 ```
-DELETE /users/:user/starred
+DELETE /users/:user/starred/
 ```
 * Input
     * **starred_resource_url** (optional) string - URL of the resource to star e.g. /orgs/WHO/sources/ICD-10/
