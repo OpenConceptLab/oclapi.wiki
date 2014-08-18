@@ -20,6 +20,22 @@ The API exposes a representation of `stars` that denote user preference for a re
 * Stars are not versioned
 
 ### Considerations
+* Ideally, it would be possible to actually include the details of a resource if "verbose" is set to true. For example:
+```
+GET /orgs/WHO/sources/ICD-10/stars
+```
+```JSON
+{
+    "starred_resource_type": "Source",
+    "starred_resource_url": "/orgs/WHO/sources/ICD-10/",
+    "created_on": "2008-01-14T04:33:35Z",
+    "username": "johndoe"
+    "source": {
+        # Full details of the source are included here, the same as GET /orgs/WHO/sources/ICD-10/
+    }
+}
+```
+
 * Applying stars to users may not be the best design, as "following" is more the desired behavior.
 
 
