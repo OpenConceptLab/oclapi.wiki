@@ -1,4 +1,8 @@
+## Table of Contents
+**Overview**
 * [Overview](users#overview)
+
+**Users**
 * [Get a single user](users#get-a-single-user)
 * [Get the authenticated user](users#get-the-authenticated-user)
 * [Partial update of a user](users#partial-update-of-a-user)
@@ -15,7 +19,7 @@ The API exposes a representation of OCL `users`. Many of the actions supported b
 * Version history is not stored for `users` - edits are in-place and only "created_on" and "updated_on" are maintained
 
 ### Considerations
-* Support administrative access to edit users through `POST /users/:user`?
+* Support administrative access to edit users through `POST /users/:user/`?
 * Include OCL's internal UUID in the GET responses? If this isn't used anywhere, let's remove
 * Which fields should be included in the `GET /users` response?
 * Should all returned resources have the standard `display`, `displayLocale`, `properties`, and `audit_info` fields like I was originally planning?
@@ -29,7 +33,7 @@ The API exposes a representation of OCL `users`. Many of the actions supported b
 ## Get a single user
 * Get the public version of a user
 ```
-GET /users/:user
+GET /users/:user/
 ```
 
 ### Response
@@ -46,10 +50,10 @@ GET /users/:user
     "email": "johndoe@me.com",
     "preferred_locale": "en",
 
-    "url": "https://api.openconceptlab.org/v1/users/johndoe",
-    "collections_url": "https://api.openconceptlab.org/v1/users/johndoe/collections",
-    "sources_url": "https://api.openconceptlab.org/v1/users/johndoe/sources",
-    "orgs_url": "https://api.openconceptlab.org/v1/users/johndoe/orgs",
+    "url": "https://api.openconceptlab.org/v1/users/johndoe/",
+    "collections_url": "https://api.openconceptlab.org/v1/users/johndoe/collections/",
+    "sources_url": "https://api.openconceptlab.org/v1/users/johndoe/sources/",
+    "orgs_url": "https://api.openconceptlab.org/v1/users/johndoe/orgs/",
 
     "extras": null,
 
@@ -71,9 +75,9 @@ GET /users/:user
 ## Get the authenticated user
 * Get the non-public version of the authenticated user
 ```
-GET /user
+GET /user/
 ```
-* Note that authentication information must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/user"`
+* Note that authentication information must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/user/"`
 
 ### Response
 * Status: 200 OK
@@ -84,14 +88,14 @@ GET /user
 ## Partial update of a user
 * Update selected fields of the currently authenticated user 
 ```
-POST /user
+POST /user/
 ```
 * [OCL Admin only] Update a user
 ```
-POST /users/:user
+POST /users/:user/
 ```
 * For the partial update, pass only the fields that will be updated
-* Note that authentication information for the user to be updated must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/user"`
+* Note that authentication information for the user to be updated must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/user/"`
 * Input
     * **name** (optional) string - public name
     * **email** (optional) string - public email address
@@ -112,7 +116,7 @@ POST /users/:user
 
 ### Response
 * Status: 200 OK
-* Returns the full, non-public JSON representation of the updated user object, same as `GET /user`.
+* Returns the full, non-public JSON representation of the updated user object, same as `GET /user/`.
 
 
 
@@ -121,7 +125,7 @@ POST /users/:user
 * Returns the reference JSON representation only
 * Default sort is "created_at" ascending - meaning the order in which users were created (???)
 ```
-GET /users
+GET /users/
 ```
 * Parameters
     * "q" (optional) - search criteria to filter users (searches across "username", "full_name", "company", and "location")
@@ -134,7 +138,7 @@ GET /users
     {
         "username": "johndoe",
         "name": "John Doe",
-        "url": "https://api.openconceptlab.org/v1/users/johndoe"
+        "url": "https://api.openconceptlab.org/v1/users/johndoe/"
     }
 ]
 ```
@@ -144,7 +148,7 @@ GET /users
 ## Create new user
 * Create new user - requires administrative rights - standard users will do this through the web application and will use the web app's user account
 ```
-POST /users
+POST /users/
 ```
 * Input
     * **username** (required) string - username; must be unique
@@ -168,7 +172,7 @@ POST /users
 
 ### Response
 * Status: 201 Created
-* Location: https://api.openconceptlab.org/v1/users/johnnydoe
+* Location: https://api.openconceptlab.org/v1/users/johnnydoe/
 ```JSON
 {
     "type": "User",
@@ -183,10 +187,10 @@ POST /users
 
     "extras": { "my-field": "my-value" },
 
-    "url": "https://api.openconceptlab.org/v1/users/johnnydoe",
-    "collections_url": "https://api.openconceptlab.org/v1/users/johnnydoe/collections",
-    "sources_url": "https://api.openconceptlab.org/v1/users/johnnydoe/sources",
-    "orgs_url": "https://api.openconceptlab.org/v1/users/johnnydoe/orgs",
+    "url": "https://api.openconceptlab.org/v1/users/johnnydoe/",
+    "collections_url": "https://api.openconceptlab.org/v1/users/johnnydoe/collections/",
+    "sources_url": "https://api.openconceptlab.org/v1/users/johnnydoe/sources/",
+    "orgs_url": "https://api.openconceptlab.org/v1/users/johnnydoe/orgs/",
 
     "orgs": 0,
     "public_collections": 0,
@@ -206,11 +210,11 @@ POST /users
 ## List organizations that user is a member of
 * List organizations for the currently authenticated user
 ```
-GET /user/orgs
+GET /user/orgs/
 ```
 * List organizations for the specified user
 ```
-GET /users/:user/orgs
+GET /users/:user/orgs/
 ```
 * Parameters
     * "q" (optional) - search criteria
@@ -222,7 +226,7 @@ GET /users/:user/orgs
     {
         "id": "My-Organization",
         "name": "My Organization",
-        "url": "https://api.openconceptlab.org/v1/orgs/My-Organization"
+        "url": "https://api.openconceptlab.org/v1/orgs/My-Organization/"
     }
 ]
 ```
@@ -233,10 +237,10 @@ GET /users/:user/orgs
 * A user account is deactivated through the web application and will use the web app's administrative user account. To reactivate a deactivated user, see below.
 * This requires administrative rights
 ```
-DELETE /users/:user
+DELETE /users/:user/
 ```
 * Note that this only **deactivates** the account using an internal flag. This effectively hides the user account and any data or metadata it owns, but does not delete it from the system.
-* Note that authentication information for a user with administrative access must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/users/johndoe"`
+* Note that authentication information for a user with administrative access must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/users/johndoe/"`
 
 ### Response
 * Status: 204 No Content
