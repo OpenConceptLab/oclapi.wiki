@@ -1,13 +1,19 @@
+## Table of Contents
+**Overview**
 * [Overview](orgs#overview)
+
+**Organizations**
 * [Get a single organization](orgs#get-a-single-organization)
 * [List organizations](orgs#list-organizations)
 * [Create new organization](orgs#create-new-organization)
 * [Update organization](orgs#update-organization)
+* [Deactivate an organization](orgs#deactivate-an-organization)
+
+**Members**
 * [List members of an organization](orgs#list-members-of-an-organization)
 * [Get organization member status](orgs#get-organization-member-status)
 * [Add new member to organization](orgs#add-new-member-to-organization)
 * [Remove member from organization](orgs#remove-member-from-organization)
-* [Deactivate an organization](orgs#deactivate-an-organization)
 
 
 
@@ -25,7 +31,7 @@ The API exposes a representation of OCL `orgs`. `users` are members of `orgs`. `
 ## Get a single organization
 * Get a single organization - private organizations can only be retrieved with appropriate privileges
 ```
-GET /orgs/:org
+GET /orgs/:org/
 ```
 
 ### Response
@@ -43,10 +49,10 @@ GET /orgs/:org
 
     "extras": { "extra-meta-data": "my-value" },
 
-    "url": "https://api.openconceptlab.org/v1/orgs/My-Organization",
-    "members_url": "https://api.openconceptlab.org/v1/orgs/My-Organization/members",
-    "sources_url": "https://api.openconceptlab.org/v1/orgs/My-Organization/sources",
-    "collections_url": "https://api.openconceptlab.org/v1/orgs/My-Organization/collections",
+    "url": "https://api.openconceptlab.org/v1/orgs/My-Organization/",
+    "members_url": "https://api.openconceptlab.org/v1/orgs/My-Organization/members/",
+    "sources_url": "https://api.openconceptlab.org/v1/orgs/My-Organization/sources/",
+    "collections_url": "https://api.openconceptlab.org/v1/orgs/My-Organization/collections/",
 
     "members": 2,
     "public_collections": 1,
@@ -63,20 +69,20 @@ GET /orgs/:org
 ## List organizations
 * List all public organizations
 ```
-GET /orgs
+GET /orgs/
 ```
 * List all organizations for a user
 ```
-GET /users/:user/orgs
+GET /users/:user/orgs/
 ```
 * List all public and private organizations for the authenticated user
 ```
-GET /user/orgs
+GET /user/orgs/
 ```
 * Parameters
-    * "q" (optional) - search criteria (across these fields: "name" and "company")
-    * "verbose" (optional) - returns detailed results (same as getting a single organization)
-    * "sortAsc/sortDesc" (optional) - sort the results (ascending or descending) on one of the following attributes: "name", "last_update" (default), "num_stars".
+    * **q** (optional) - search criteria (across these fields: "name" and "company")
+    * **verbose** (optional) - returns detailed results (same as getting a single organization)
+    * **sortAsc/sortDesc** (optional) - sort the results (ascending or descending) on one of the following attributes: "name", "last_update" (default), "num_stars".
 
 ### Response
 * Status: 200 OK
@@ -85,7 +91,7 @@ GET /user/orgs
     {
         "id": "My-Organization",
         "name": "My Organization",
-        "url": "https://api.openconceptlab.org/v1/orgs/My-Organization"
+        "url": "https://api.openconceptlab.org/v1/orgs/My-Organization/"
     }
 ]
 ```
@@ -96,14 +102,14 @@ GET /user/orgs
 * Creates a new organization with the currently authenticated user as a member
 * "id" is automatically set based on the submitted "name" field
 ```
-POST /orgs
+POST /orgs/
 ```
 * Input
-    * "name" (required) string
-    * "company" (optional) string
-    * "website" (optional) string
-    * "location" (optional) string
-    * "extras" (optional) json name-value-pairs
+    * **name** (required) string
+    * **company** (optional) string
+    * **website** (optional) string
+    * **location** (optional) string
+    * **extras** (optional) json dictionary
 ```JSON
 {
     "name": "My New Org",
@@ -123,15 +129,15 @@ POST /orgs
 ## Update organization
 * Update metadata for an organization. Authenticated user must be a member of the organization.
 ```
-POST /orgs/:org
+POST /orgs/:org/
 ```
 * Note that modifying "name" does not change the value of "id"
 * Input
-    * "name" (optional) string
-    * "company" (optional) string
-    * "website" (optional) string
-    * "location" (optional) string
-    * "extras" (optional) json
+    * **name** (optional) string
+    * **company** (optional) string
+    * **website** (optional) string
+    * **location** (optional) string
+    * **extras** (optional) json dictionary
 ```JSON
 {
     "name": "My New Organization Name",
@@ -144,14 +150,26 @@ POST /orgs/:org
 
 ### Response
 * Status: 200 OK
-* Returns the updated version of the organization - same as `GET /orgs/:org`
+* Returns the updated version of the organization - same as `GET /orgs/:org/`
+
+
+
+## Deactivate an organization
+* Authenticated user must be an administrative member of the organization in order to deactivate an organization
+```
+DELETE /orgs/:org/
+```
+* Note that this only **deactivates** the organization using an internal flag. This effectively hides the organization and any data or metadata it owns, but does not delete it from the system.
+
+### Response
+* Status: 204 No Content
 
 
 
 ## List members of an organization
 * Get the list of members for an organization - Organization must be public or the authenticated user is also a member
 ```
-GET /orgs/:org/members
+GET /orgs/:org/members/
 ```
 
 ### Response
@@ -161,7 +179,7 @@ GET /orgs/:org/members
     {
         "username": "johndoe",
         "name": "John Doe",
-        "url": "https://api.openconceptlab.org/v1/users/johndoe"
+        "url": "https://api.openconceptlab.org/v1/users/johndoe/"
     }
 ]
 ```
@@ -171,7 +189,7 @@ GET /orgs/:org/members
 ## Get organization member status
 * Get whether a specific user is a member of an organization - authenticated user must be a member of the organization to do this
 ```
-GET /orgs/:org/members/:user
+GET /orgs/:org/members/:user/
 ```
 
 ### Response if user is a member
@@ -185,7 +203,7 @@ GET /orgs/:org/members/:user
 ## Add new member to organization
 * Add a new member to an organization - in order to add a new member, the authenticated user must be an administrative member of the organization
 ```
-PUT /orgs/:org/members/:user
+PUT /orgs/:org/members/:user/
 ```
 
 ### Response
@@ -196,23 +214,9 @@ PUT /orgs/:org/members/:user
 ## Remove member from organization
 * Authenticated user must be an administrative member of the organization in order to remove an organization member
 ```
-DELETE /orgs/:org/members/:user
+DELETE /orgs/:org/members/:user/
 ```
 * Note that this does not delete the user account, it only removes them from the organization
 
 ### Response
 Status: 204 No Content
-
-
-
-## Deactivate an organization
-* Authenticated user must be an administrative member of the organization in order to deactivate an organization
-```
-DELETE /orgs/:org
-```
-* Note that this only **deactivates** the organization using an internal flag. This effectively hides the organization and any data or metadata it owns, but does not delete it from the system.
-
-### Response
-* Status: 204 No Content
-
-
