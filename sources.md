@@ -29,13 +29,13 @@ A `source` is read-only if its concepts are maintained externally to Open Concep
 The public's access to a `source` may be set to `Edit`, `View` or `None`. The concepts of a `source` marked as `Edit` or `View` may be searched and added to collections. A private source is one that is marked as `None`- only user's with explicitly shared access may search or perform actions on the concepts in a private source. In the future, more granular access control may be supported.
 
 Example uses:
-* `GET /orgs/WHO/sources/ICD-10 ` - Get an organization's source
-* `GET /users/johndoe/sources/my-source ` - Get a user's source
-* `GET /user/sources/my-source` - Get the authenticated user's source
+* `GET /orgs/WHO/sources/ICD-10/` - Get an organization's source
+* `GET /users/johndoe/sources/my-source/` - Get a user's source
+* `GET /user/sources/my-source/` - Get the authenticated user's source
 
 ### Versioning of sources
 * Versions of a source are most nearly equivalent to "tags" in GitHub, meaning they are a frozen pointer to the state of the source at a specific point in time. The "frozen" data includes the source metadata (name, descriptions, etc.) and the 
-* Version history is maintained for `sources`, meaning that the state of the source's metadata (name, descriptions, etc.) and all of its concepts are saved at a specific poitn in time for each version created
+* Version history is maintained for `sources`, meaning that the state of the source's metadata (name, descriptions, etc.) and all of its concepts are saved at a specific point in time for each version created
 
 ### Considerations
 * Include multi-language support for the names/descriptions of sources?
@@ -67,32 +67,32 @@ GET /user/sources/:source
     "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
     "id": "ICD-10",
 
-    "shortCode": "ICD-10",
+    "short_code": "ICD-10",
     "name": "ICD-10-WHO",
-    "fullName": "International Classification of Diseases v10",
-    "sourceType": "Dictionary",
-    "publicAccess": "View",
-    "defaultLocale": "en",
-    "supportedLocales": "en,fr",
+    "full_name": "International Classification of Diseases v10",
+    "source_nype": "Dictionary",
+    "public_access": "View",
+    "default_locale": "en",
+    "supported_locales": "en,fr",
     "website": "http://www.who.int/classifications/icd/",
     "description": "The International Classification of Diseases (ICD) is the standard diagnostic tool for epidemiology, health management and clinical purposes. This includes the analysis of the general health situation of population groups.",
 
     "extras": {},
 
     "owner": "WHO",
-    "ownerType": "organization",
-    "ownerUrl": "https://api.openconceptlab.org/v1/orgs/WHO",
+    "owner_type": "organization",
+    "owner_url": "https://api.openconceptlab.org/v1/orgs/WHO",
 
     "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10",
-    "versionsUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/versions",
-    "conceptsUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts",
+    "versions_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/versions",
+    "concepts_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts",
 
     "versions": 3,
-    "activeConcepts": 15000,
+    "active_concepts": 15000,
     "stars": 11,
 
-    "createdOn": "2008-01-14T04:33:35Z",
-    "updatedOn": "2008-02-18T09:10:16Z"
+    "created_on": "2008-01-14T04:33:35Z",
+    "updated_on": "2008-02-18T09:10:16Z"
 }
 ```
 
@@ -122,11 +122,12 @@ Status: 200 OK
 ```JSON
 [
     {
-        "id": "ICD-10",
+        "short_code": "ICD-10",
         "name": "ICD-10-WHO",
-        "owner": "WHO",
-        "ownerType": "Organization",
         "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10",
+        "owner": "WHO",
+        "owner_type": "Organization",
+        "owner_url": "https://api.openconceptlab.org/v1/orgs/WHO/"
     }
 ]
 ```
@@ -141,18 +142,19 @@ GET /sources
 * If authenticated, non-public sources to which the user has access will also be returned
 * Parameters
     * **q** (optional) string - Search criteria
-    * **sourceType** (optional) string - e.g. "dictionary", "reference"
+    * **source_type** (optional) string - e.g. "dictionary", "reference"
 
 ### Response
 * Status: 200 OK
 ```JSON
 [
     {
-        "id": "ICD-10",
+        "short_code": "ICD-10",
         "name": "ICD-10-WHO",
+        "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10",
         "owner": "WHO",
-        "ownerType": "Organization",
-        "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10"
+        "owner_type": "Organization",
+        "owner_url": "https://api.openconceptlab.org/v1/orgs/WHO/"
     }
 ]
 ```
@@ -162,34 +164,36 @@ GET /sources
 ## Create source
 * Create new source owned by the authenticated user
 ```
-POST /user/sources
+POST /user/sources/
 ```
 * Create new source owned by the specified organization - Note that authenticated user must have admin access to the organization
 ```
-POST /orgs/:org/sources
+POST /orgs/:org/sources/
 ```
-* "id" is automatically set based on the value of "shortCode" - "id" cannot be modified after the source has been created
+* "id" cannot be modified after the source has been created
 * Input
     * **name** (required) string - Commonly used name for the source
-    * **shortCode** (required) string - short version of the source name (usually an acronym e.g. ICD-10 or LOINC) used to identify the source in the URL
-    * **fullName** (optional) string - fully specified name of the source; automatically set to the value of "name" if blank
-    * **sourceType** (optional) string - "dictionary" (default), "reference", "externalDictionary"
-    * **publicAccess** (optional) string - "View" (default), "Edit", "None"
-    * **defaultLocale** (optional) string - 2-letter code for the default language of the source; default is "en"
-    * **supportedLocales** (required) string - comma-separated list of 2-letter language codes supported by the source (e.g. "en,es,sw"); default is "en"
+    * **short_code** (required) string - short version of the source name (usually an acronym e.g. ICD-10 or LOINC) used to identify the source in the URL
+    * **full_name** (optional) string - fully specified name of the source; automatically set to the value of "name" if blank
+    * **source_type** (optional) string - "dictionary" (default), "reference", "externalDictionary"
+    * **public_access** (optional) string - "View" (default), "Edit", "None"
+    * **default_locale** (optional) string - 2-letter code for the default language of the source; default is "en"
+    * **supported_locales** (required) string - comma-separated list of 2-letter language codes supported by the source (e.g. "en,es,sw"); default is "en"
     * **website** (optional) string - website for more information on the source
     * **description** (optional) string - description of the source
+    * **extras** (optional) json dictionary - additional metadata for the resource
 ```JSON
 {
     "name": "LOINC v2",
-    "shortCode": "loinc2",
-    "fullName": "Logical Observation Identifiers Names and Codes",
-    "sourceType": "Dictionary",
-    "pulicAccess": "View",
-    "defaultLocale": "en",
-    "supportedLocales": "en",
+    "short_code": "loinc2",
+    "full_name": "Logical Observation Identifiers Names and Codes",
+    "source_type": "Dictionary",
+    "pulic_access": "View",
+    "default_locale": "en",
+    "supported_locales": "en",
     "website": "http://loinc.org/",
-    "description": "A universal code system for identifying laboratory and clinical observations."
+    "description": "A universal code system for identifying laboratory and clinical observations.",
+    "extras": { "my_extra_field": "my_extra_value" }
 }
 ```
 
@@ -202,32 +206,32 @@ POST /orgs/:org/sources
     "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
     "id": "ICD-10",
 
-    "shortCode": "ICD-10",
+    "short_code": "ICD-10",
     "name": "ICD-10-WHO",
-    "fullName": "International Classification of Diseases v10",
-    "sourceType": "Dictionary",
-    "publicAccess": "View",
-    "defaultLocale": "en",
-    "supportedLocales": "en,fr",
+    "full_name": "International Classification of Diseases v10",
+    "source_type": "Dictionary",
+    "public_access": "View",
+    "default_locale": "en",
+    "supported_locales": "en,fr",
     "website": "http://www.who.int/classifications/icd/",
     "description": "The International Classification of Diseases (ICD) is the standard diagnostic tool for epidemiology, health management and clinical purposes. This includes the analysis of the general health situation of population groups.",
 
-    "extras": {},
+    "extras": { "my_extra_field": "my_extra_value" },
 
     "owner": "WHO",
-    "ownerType": "organization",
-    "ownerUrl": "https://api.openconceptlab.org/v1/orgs/WHO",
+    "owner_type": "organization",
+    "owner_url": "https://api.openconceptlab.org/v1/orgs/WHO",
 
-    "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10",
-    "versionsUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/versions",
-    "conceptsUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts",
+    "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/",
+    "versions_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/versions/",
+    "concepts_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/",
 
     "versions": 3,
-    "activeConcepts": 15000,
+    "active_concepts": 15000,
     "stars": 11,
 
-    "createdOn": "2008-01-14T04:33:35Z",
-    "updatedOn": "2012-02-18T09:10:16Z"
+    "created_on": "2008-01-14T04:33:35Z",
+    "updated_on": "2012-02-18T09:10:16Z"
 }
 ```
 
@@ -236,11 +240,11 @@ POST /orgs/:org/sources
 ## Edit source
 * Partial update of a source owned by the authenticated user
 ```
-POST /user/sources/:source
+POST /user/sources/:source/
 ```
 * Partial update of a source owned by an organization - Note that authenticated user must have admin access to the organization
 ```
-POST /orgs/:org/sources/:source
+POST /orgs/:org/sources/:source/
 ```
 * Note that you cannot change the "id" of the source after it has been created, even if the "shortCode" is modified
 * Input
@@ -253,6 +257,7 @@ POST /orgs/:org/sources/:source
     * **supportedLocales** (optional) string - comma-separated list of 2-letter language codes supported by the source (e.g. "en,es,sw"); default is "en"
     * **website** (optional) string - website for more information on the source
     * **description** (optional) string - description of the source
+    * **extras** (optional) json dictionary - additional metadata for the resource
 ```JSON
 {
     "name": "LOINC v2",
@@ -263,7 +268,8 @@ POST /orgs/:org/sources/:source
     "defaultLocale": "en",
     "supportedLocales": "en,es",
     "website": "http://loinc.org/",
-    "description": "A universal code system for identifying laboratory and clinical observations."
+    "description": "A universal code system for identifying laboratory and clinical observations.",
+    "extras": { "my_extra_field": "my_extra_value" }
 }
 ```
 
@@ -276,11 +282,11 @@ POST /orgs/:org/sources/:source
 ## Deactivate a source
 * Deactivate the specified source owned by the authenticated user
 ```
-DELETE /user/sources/:source
+DELETE /user/sources/:source/
 ```
 * Deactivate the specified source owned by an organization - the authenticated user must have admin privileges for the organization
 ```
-DELETE /orgs/:org/sources/:source
+DELETE /orgs/:org/sources/:source/
 ```
 * Note that this only **deactivates** the source using an internal flag. This effectively hides the organization and any data or metadata it owns, but does not delete it from the system.
 * Note that authentication information for a user with administrative access to the source must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/users/johndoe"`
