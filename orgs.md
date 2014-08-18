@@ -41,6 +41,8 @@ GET /orgs/:org
     "website": "http://myorganization.com/",
     "location": "Boston, MA, USA",
 
+    "extras": { "extra-meta-data": "my-value" },
+
     "url": "https://api.openconceptlab.org/v1/orgs/My-Organization",
     "members_url": "https://api.openconceptlab.org/v1/orgs/My-Organization/members",
     "sources_url": "https://api.openconceptlab.org/v1/orgs/My-Organization/sources",
@@ -101,12 +103,14 @@ POST /orgs
     * "company" (optional) string
     * "website" (optional) string
     * "location" (optional) string
+    * "extras" (optional) json name-value-pairs
 ```JSON
 {
     "name": "My New Org",
     "company": "My Company Name",
     "website": "http://mycompany.com/",
-    "location": "Paris, France"
+    "location": "Paris, France",
+    "extras": { "extra-meta-data": "my-value" }
 }
 ```
 
@@ -127,12 +131,14 @@ POST /orgs/:org
     * "company" (optional) string
     * "website" (optional) string
     * "location" (optional) string
+    * "extras" (optional) json
 ```JSON
 {
     "name": "My New Organization Name",
     "company": "My Company Name",
     "website": "http://mycompany.com/",
-    "location": "Mumbai, India"
+    "location": "Mumbai, India",
+    "extras": { "extra-meta-data": "my-value" }
 }
 ```
 
