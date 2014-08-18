@@ -66,7 +66,9 @@ GET /users/:user/
     "followers": 2,
 
     "created_on": "2008-01-14T04:33:35Z",
+    "created_by": "johndoe",
     "updated_on": "2008-02-18T09:10:16Z"
+    "updated_by": "johndoe"
 }
 ```
 
@@ -201,7 +203,9 @@ POST /users/
     "followers": 0,
 
     "created_on": "2008-01-14T04:33:35Z",
+    "created_by": "johnnydoe",
     "updated_on": "2008-01-14T04:33:35Z",
+    "updated_by": "johnnydoe"
 }
 ```
 
