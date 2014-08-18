@@ -48,15 +48,15 @@ Example uses:
 ## Get a single source
 * Get a public source owned by an user
 ```
-GET /users/:user/sources/:source
+GET /users/:user/sources/:source/
 ```
 * Get a public source owned by an organization
 ```
-GET /orgs/:org/sources/:source
+GET /orgs/:org/sources/:source/
 ```
 * Get a public or private source owned by the authenticated user
 ```
-GET /user/sources/:source
+GET /user/sources/:source/
 ```
 
 ### Response
@@ -70,14 +70,14 @@ GET /user/sources/:source
     "short_code": "ICD-10",
     "name": "ICD-10-WHO",
     "full_name": "International Classification of Diseases v10",
-    "source_nype": "Dictionary",
+    "source_type": "Dictionary",
     "public_access": "View",
     "default_locale": "en",
     "supported_locales": "en,fr",
     "website": "http://www.who.int/classifications/icd/",
     "description": "The International Classification of Diseases (ICD) is the standard diagnostic tool for epidemiology, health management and clinical purposes. This includes the analysis of the general health situation of population groups.",
 
-    "extras": {},
+    "extras": { "my_extra_field": "my_extra_value" },
 
     "owner": "WHO",
     "owner_type": "organization",
@@ -101,15 +101,15 @@ GET /user/sources/:source
 ## List all sources for specific user or organization
 * List public sources owned by a user
 ```
-GET /users/:user/sources
+GET /users/:user/sources/
 ```
 * List public sources owned by an organization 
 ```
-GET /orgs/:org/sources
+GET /orgs/:org/sources/
 ```
 * List public and private sources owned by the authenticated user
 ```
-GET /user/sources
+GET /user/sources/
 ```
 * Parameters
     * **q** (optional) string - Search criteria (search across: "name", "full_name" and "description")
@@ -137,7 +137,7 @@ Status: 200 OK
 ## List all public sources
 * Use the `/sources` endpoint to list or search public sources across users and organizations
 ```
-GET /sources
+GET /sources/
 ```
 * If authenticated, non-public sources to which the user has access will also be returned
 * Parameters
@@ -172,8 +172,9 @@ POST /orgs/:org/sources/
 ```
 * "id" cannot be modified after the source has been created
 * Input
-    * **name** (required) string - Commonly used name for the source
+    * **id** (required) string - same as short_code
     * **short_code** (required) string - short version of the source name (usually an acronym e.g. ICD-10 or LOINC) used to identify the source in the URL
+    * **name** (required) string - Commonly used name for the source
     * **full_name** (optional) string - fully specified name of the source; automatically set to the value of "name" if blank
     * **source_type** (optional) string - "dictionary" (default), "reference", "externalDictionary"
     * **public_access** (optional) string - "View" (default), "Edit", "None"
@@ -184,11 +185,12 @@ POST /orgs/:org/sources/
     * **extras** (optional) json dictionary - additional metadata for the resource
 ```JSON
 {
-    "name": "LOINC v2",
+    "id": "loinc2",
     "short_code": "loinc2",
+    "name": "LOINC v2",
     "full_name": "Logical Observation Identifiers Names and Codes",
     "source_type": "Dictionary",
-    "pulic_access": "View",
+    "public_access": "View",
     "default_locale": "en",
     "supported_locales": "en",
     "website": "http://loinc.org/",
@@ -249,24 +251,24 @@ POST /orgs/:org/sources/:source/
 * Note that you cannot change the "id" of the source after it has been created, even if the "shortCode" is modified
 * Input
     * **name** (optional) string - Commonly used name for the source
-    * **shortCode** (optional) string - short version of the source name (usually an acronym e.g. ICD-10 or LOINC) used to identify the source in the URL
-    * **fullName** (optional) string - fully specified name of the source; automatically set to the value of "name" if blank
-    * **sourceType** (optional) string - "dictionary" (default), "reference", "externalDictionary"
-    * **publicAccess** (optional) string - "View" (default), "Edit", "None"
-    * **defaultLocale** (optional) string - 2-letter code for the default language of the source; default is "en"
-    * **supportedLocales** (optional) string - comma-separated list of 2-letter language codes supported by the source (e.g. "en,es,sw"); default is "en"
+    * **short_code** (optional) string - short version of the source name (usually an acronym e.g. ICD-10 or LOINC) used to identify the source in the URL
+    * **full_name** (optional) string - fully specified name of the source; automatically set to the value of "name" if blank
+    * **source_type** (optional) string - "dictionary" (default), "reference", "externalDictionary"
+    * **public_access** (optional) string - "View" (default), "Edit", "None"
+    * **default_locale** (optional) string - 2-letter code for the default language of the source; default is "en"
+    * **supported_locales** (optional) string - comma-separated list of 2-letter language codes supported by the source (e.g. "en,es,sw"); default is "en"
     * **website** (optional) string - website for more information on the source
     * **description** (optional) string - description of the source
     * **extras** (optional) json dictionary - additional metadata for the resource
 ```JSON
 {
     "name": "LOINC v2",
-    "shortCode": "loinc2",
-    "fullName": "Logical Observation Identifiers Names and Codes",
-    "sourceType": "Dictionary",
-    "pulicAccess": "View",
-    "defaultLocale": "en",
-    "supportedLocales": "en,es",
+    "short_code": "loinc2",
+    "full_name": "Logical Observation Identifiers Names and Codes",
+    "source_type": "Dictionary",
+    "pulic_access": "View",
+    "default_locale": "en",
+    "supported_locales": "en,es",
     "website": "http://loinc.org/",
     "description": "A universal code system for identifying laboratory and clinical observations.",
     "extras": { "my_extra_field": "my_extra_value" }
@@ -275,7 +277,7 @@ POST /orgs/:org/sources/:source/
 
 ### Response
 * Status: 200 OK
-* Returns the updated JSON representation of the source - same as `GET /user/sources/:source`
+* Returns the updated JSON representation of the source - same as `GET /user/sources/:source/`
 
 
 
@@ -299,15 +301,15 @@ DELETE /orgs/:org/sources/:source/
 ## Get the latest released version of a source
 * Get the latest **released** version of the authenticated user's source
 ```
-GET /user/sources/:source/latest
+GET /user/sources/:source/latest/
 ```
 * Get the latest **released** version of a user's source
 ```
-GET /users/:user/sources/:source/latest
+GET /users/:user/sources/:source/latest/
 ```
 * Get the latest **released** version of an organization's source
 ```
-GET /orgs/:org/sources/:source/latest
+GET /orgs/:org/sources/:source/latest/
 ```
 
 ### Response
@@ -320,13 +322,13 @@ GET /orgs/:org/sources/:source/latest
     "released": "true",
 
     "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.44",
-    "sourceUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2",
-    "parentVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.0",
-    "previousVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.43",
-    "rootVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/1.0",
+    "source_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2",
+    "parent_version_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.0",
+    "previous_version_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.43",
+    "root_version_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/1.0",
 
-    "createdOn": "2008-01-14T04:33:35Z",
-    "updatedOn": "2010-02-14T04:33:35Z"
+    "created_on": "2008-01-14T04:33:35Z",
+    "updated_on": "2010-02-14T04:33:35Z"
 }
 ```
 
@@ -335,15 +337,15 @@ GET /orgs/:org/sources/:source/latest
 ## Get single version of a source
 * Get a specific version of the authenticated user's source
 ```
-GET /user/sources/:source/:version
+GET /user/sources/:source/:version/
 ```
 * Get a specific version of a user's source
 ```
-GET /users/:user/sources/:source/:version
+GET /users/:user/sources/:source/:version/
 ```
 * Get a specific version of an organization's source
 ```
-GET /orgs/:org/sources/:source/:version
+GET /orgs/:org/sources/:source/:version/
 ```
 
 ### Response
@@ -356,13 +358,13 @@ GET /orgs/:org/sources/:source/:version
     "released": "false",
 
     "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.2",
-    "sourceUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2",
-    "parentVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.0",
-    "previousVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.1",
-    "rootVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/1.0",
+    "source_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2",
+    "parent_version_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.0",
+    "previous_version_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.1",
+    "root_version_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/1.0",
 
-    "createdOn": "2008-01-14T04:33:35Z",
-    "updatedOn": "2010-02-14T04:33:35Z"
+    "created_on": "2008-01-14T04:33:35Z",
+    "updated_on": "2010-02-14T04:33:35Z"
 }
 ```
 
@@ -371,20 +373,20 @@ GET /orgs/:org/sources/:source/:version
 ## List children of a source version
 * Get the children of a specific version of the authenticated user's source
 ```
-GET /user/sources/:source/:version/children
+GET /user/sources/:source/:version/children/
 ```
 * Get the children of a specific version of a user's source
 ```
-GET /users/:user/sources/:source/:version/children
+GET /users/:user/sources/:source/:version/children/
 ```
 * Get the children of a specific version of an organization's source
 ```
-GET /orgs/:org/sources/:source/:version/children
+GET /orgs/:org/sources/:source/:version/children/
 ```
 
 ### Example
 ```
-GET /orgs/Regenstrief/sources/loinc2/2.0/children
+GET /orgs/Regenstrief/sources/loinc2/2.0/children/
 ```
 
 ### Response
@@ -394,12 +396,12 @@ GET /orgs/Regenstrief/sources/loinc2/2.0/children
     {
         "id": "2.1",
         "released": "false",
-        "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.1"
+        "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.1/"
     },
     {
         "id": "2.2",
         "released": "false",
-        "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.2"
+        "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.2/"
     }
 ]
 ```
@@ -408,15 +410,15 @@ GET /orgs/Regenstrief/sources/loinc2/2.0/children
 ## List all versions of a source
 * List all versions of a source owned by the authenticated user
 ```
-GET /user/sources/:source/versions
+GET /user/sources/:source/versions/
 ```
 * List all versions of a source owned by a user
 ```
-GET /users/:user/sources/:source/versions
+GET /users/:user/sources/:source/versions/
 ```
 * List all versions of a source owned by an organization
 ```
-GET /orgs/:org/sources/:source/versions
+GET /orgs/:org/sources/:source/versions/
 ```
 
 ### Response
@@ -426,7 +428,7 @@ GET /orgs/:org/sources/:source/versions
     {
         "id": "2.1",
         "released": "false",
-        "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.1"
+        "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.1/"
     }
 ]
 ```
@@ -435,36 +437,36 @@ GET /orgs/:org/sources/:source/versions
 ## Create new version of a source
 * Create new version of a source owned by the authenticated user
 ```
-POST /user/sources/:source/versions
+POST /user/sources/:source/versions/
 ```
 * Create new version of a source owned by a user
 ```
-POST /users/:user/sources/:source/versions
+POST /users/:user/sources/:source/versions/
 ```
 * Create new version of a source owned by an organization
 ```
-POST /orgs/:org/sources/:source/versions
+POST /orgs/:org/sources/:source/versions/
 ```
 * Note that "id" cannot be changed after a version is created
 * Inputs
     * **id** (required) string
     * **released** (optional) string - "true" or "false"
     * **description** (optional) string
-    * **previousVersion** (optional) string
-    * **parentVersion** (optional) string
+    * **previous_version** (optional) string
+    * **parent_version** (optional) string
 ```JSON
 {
     "id": "2.45",
     "released": "false",
     "description": "next version",
-    "previousVersion": "2.44",
-    "parentVersion": "2.0"
+    "previous_version": "2.44",
+    "parent_version": "2.0"
 }
 ```
 
 ### Response
 * Status: 201 Created
-* Location: https://api.openconceptlab.org/v1/Regenstrief/collections/loinc2/2.45
+* Location: https://api.openconceptlab.org/v1/Regenstrief/collections/loinc2/2.45/
 ```JSON
 {
     "type": "Version",
@@ -472,14 +474,14 @@ POST /orgs/:org/sources/:source/versions
     "released": "false",
     "description": "new version",
 
-    "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.45",
-    "collectionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2",
-    "parentVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.0",
-    "previousVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.44",
-    "rootVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/1.0",
+    "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.45/",
+    "collection_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/",
+    "parent_version_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.0/",
+    "previous_version_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.44/",
+    "root_version_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/1.0/",
 
-    "createdOn": "2008-01-14T04:33:35Z",
-    "updatedOn": "2008-01-14T04:33:35Z"
+    "created_on": "2008-01-14T04:33:35Z",
+    "updated_on": "2008-01-14T04:33:35Z"
 }
 ```
 
@@ -487,28 +489,28 @@ POST /orgs/:org/sources/:source/versions
 ## Edit a version of a source
 * Edit version of a source owned by the authenticated user
 ```
-POST /user/sources/:source/:version
+POST /user/sources/:source/:version/
 ```
 * Edit version of a source owned by a user
 ```
-POST /users/:user/sources/:source/:version
+POST /users/:user/sources/:source/:version/
 ```
 * Edit version of a source owned by an organization
 ```
-POST /orgs/:org/sources/:source/:version
+POST /orgs/:org/sources/:source/:version/
 ```
 * Note that "id" cannot be changed after a version is created
 * Inputs
     * **released** (optional) string - "true" or "false"
     * **description** (optional) string
-    * **previousVersion** (optional) string
-    * **parentVersion** (optional) string
+    * **previous_version** (optional) string
+    * **parent_version** (optional) string
 ```JSON
 {
     "released": "true",
     "description": "officially released version",
-    "previousVersion": "2.44",
-    "parentVersion": "2.0"
+    "previous_version": "2.44",
+    "parent_version": "2.0"
 }
 ```
 
@@ -521,34 +523,34 @@ POST /orgs/:org/sources/:source/:version
     "released": "true",
     "description": "officially released version",
 
-    "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.45",
-    "collectionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2",
-    "parentVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.0",
-    "previousVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.44",
-    "rootVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/1.0",
+    "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.45/",
+    "collectionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/",
+    "parentVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.0/",
+    "previousVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.44/",
+    "rootVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/1.0/",
 
-    "createdOn": "2008-01-14T04:33:35Z",
-    "updatedOn": "2008-01-14T04:33:35Z"
+    "created_on": "2008-01-14T04:33:35Z",
+    "updated_on": "2008-01-14T04:33:35Z"
 }
 ```
 
 
 
 ## Deactivate a version of a source
-* Deactivate a version of source owned by the auythenticated user
+* Deactivate a version of source owned by the authenticated user
 ```
-DELETE /user/sources/:source/:version
+DELETE /user/sources/:source/:version/
 ```
 * Deactivate a version of source owned by a user
 ```
-DELETE /users/:user/sources/:source/:version
+DELETE /users/:user/sources/:source/:version/
 ```
 * Deactivate a version of source owned by an organization
 ```
-DELETE /orgs/:org/sources/:source/:version
+DELETE /orgs/:org/sources/:source/:version/
 ```
 * A deactivated version can no longer be accessed
-* Note that authentication information for a user with administrative access to the source must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/users/johndoe"`
+* Note that authentication information for a user with administrative access to the source must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/users/johndoe/"`
 
 ### Response
 * Status: 204 No Content
