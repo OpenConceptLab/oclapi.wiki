@@ -1,10 +1,9 @@
 * [Overview](users#overview)
 * [Get a single user](users#get-a-single-user)
 * [Get the authenticated user](users#get-the-authenticated-user)
-* [Partial update of the authenticated user](users#partial-update-of-the-authenticated-user)
+* [Partial update of a user](users#partial-update-of-a-user)
 * [List all users](users#list-all-users)
 * [Create new user](users#create-new-user)
-* [Update user](users#update-user)
 * [Deactivates a user account](users#deactivates-a-user-account)
 
 
@@ -13,13 +12,13 @@
 The API exposes a representation of OCL `users`. Many of the actions supported by the API, such as modifying a collection, require an authenticated user and the authentication information must be passed with the request.
 
 ### Versioning of users
-* Version history is not stored for `users` - edits are in-place and only "createdOn" and "updatedOn" are maintained
+* Version history is not stored for `users` - edits are in-place and only "created_on" and "updated_on" are maintained
 
 ### Considerations
 * Support administrative access to edit users through `POST /users/:user`?
 * Include OCL's internal UUID in the GET responses? If this isn't used anywhere, let's remove
 * Which fields should be included in the `GET /users` response?
-* Should all returned resources have the standard `display`, `displayLocale`, `properties`, and `auditInfo` fields like I was originally planning?
+* Should all returned resources have the standard `display`, `displayLocale`, `properties`, and `audit_info` fields like I was originally planning?
 * Sharing of collections and sources is not here yet - previously these were modeled using `"roles": { "uuid","display","name","description","privileges"}`
 * How to retire and/or delete users?
 * Possible future functionality:
@@ -45,23 +44,25 @@ GET /users/:user
     "company": "My Company",
     "location": "Kenya",
     "email": "johndoe@me.com",
-    "preferredLocale": "en",
+    "preferred_locale": "en",
 
     "url": "https://api.openconceptlab.org/v1/users/johndoe",
     "collections_url": "https://api.openconceptlab.org/v1/users/johndoe/collections",
     "sources_url": "https://api.openconceptlab.org/v1/users/johndoe/sources",
     "orgs_url": "https://api.openconceptlab.org/v1/users/johndoe/orgs",
 
+    "extras": null,
+
     "orgs": 3,
-    "publicCollections": 3,
-    "publicSources": 1,
-    "starredCollections": 14,
-    "starredConcepts": 9,
-    "starredSources": 2,
+    "public_collections": 3,
+    "public_sources": 1,
+    "starred_collections": 14,
+    "starred_concepts": 9,
+    "starred_sources": 2,
     "followers": 2,
 
-    "createdOn": "2008-01-14T04:33:35Z",
-    "updatedOn": "2008-02-18T09:10:16Z"
+    "created_on": "2008-01-14T04:33:35Z",
+    "updated_on": "2008-02-18T09:10:16Z"
 }
 ```
 
@@ -80,10 +81,14 @@ GET /user
 
 
 
-## Partial update of the authenticated user
-* Use to update selected fields in the currently authenticated user - Note that there is no support for `POST /users/:user` (although possibly support this for administrative users?)
+## Partial update of a user
+* Update selected fields of the currently authenticated user 
 ```
 POST /user
+```
+* [OCL Admin only] Update a user
+```
+POST /users/:user
 ```
 * For the partial update, pass only the fields that will be updated
 * Note that authentication information for the user to be updated must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/user"`
@@ -92,14 +97,16 @@ POST /user
     * **email** (optional) string - public email address
     * **company** (optional) string - public company name
     * **location** (optional) string - public location (e.g. Boston, MA, USA)
-    * **preferredLocale** (optional) string - ordered, comma-separated list of preferred locales (e.g. "en", "es", "en,es")
+    * **preferred_locale** (optional) string - ordered, comma-separated list of preferred locales (e.g. "en", "es", "en,es")
+    * **extras** (optional) json dictionary - additional metadata
 ```JSON
 {
     "name": "Johnny Doe",
     "email": "jdoe@me.com",
     "company": "My New Company",
     "location": "Eldoret, Kenya",
-    "preferredLocale": "en,sw"
+    "preferred_locale": "en,sw",
+    "extras": { "my-field": "my-value" }
 }
 ```
 
@@ -145,7 +152,8 @@ POST /users
     * **email** (required) string - public email address
     * **company** (optional) string - public company name
     * **location** (optional) string - public location (e.g. Boston, MA, USA)
-    * **preferredLocale** (optional) string - ordered, comma-separated list of preferred locales (e.g. "en", "es", "en,es")
+    * **preferred_locale** (optional) string - ordered, comma-separated list of preferred locales (e.g. "en", "es", "en,es")
+    * **extras** (optional) json dictionary - additional metadata
 ```JSON
 {
     "username": "johnnydoe",
@@ -153,7 +161,8 @@ POST /users
     "email": "jdoe@me.com",
     "company": "My New Company",
     "location": "Eldoret, Kenya",
-    "preferredLocale": "en,sw"
+    "preferred_locale": "en,sw",
+    "extras": { "my-field": "my-value" }
 }
 ```
 
@@ -170,7 +179,9 @@ POST /users
     "company": "My New Company",
     "location": "Eldoret, Kenya",
     "email": "jdoe@me.com",
-    "preferredLocale": "en,sw",
+    "preferred_locale": "en,sw",
+
+    "extras": { "my-field": "my-value" },
 
     "url": "https://api.openconceptlab.org/v1/users/johnnydoe",
     "collections_url": "https://api.openconceptlab.org/v1/users/johnnydoe/collections",
@@ -178,46 +189,17 @@ POST /users
     "orgs_url": "https://api.openconceptlab.org/v1/users/johnnydoe/orgs",
 
     "orgs": 0,
-    "publicCollections": 0,
-    "publicSources": 0,
-    "starredCollections": 0,
-    "starredConcepts": 0,
-    "starredSources": 0,
+    "public_collections": 0,
+    "public_sources": 0,
+    "starred_collections": 0,
+    "starred_concepts": 0,
+    "starred_sources": 0,
     "followers": 0,
 
-    "createdOn": "2008-01-14T04:33:35Z",
-    "updatedOn": "2008-01-14T04:33:35Z",
+    "created_on": "2008-01-14T04:33:35Z",
+    "updated_on": "2008-01-14T04:33:35Z",
 }
 ```
-
-
-
-## Update user
-* Update the specified user - this requires administrative rights
-```
-POST /users/:user
-```
-* For the partial update, pass only the fields that will be updated
-* Note that authentication information for a user with administrative access must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/users/johndoe"`
-* Input
-    * **name** (optional) string - public name
-    * **email** (optional) string - public email address
-    * **company** (optional) string - public company name
-    * **location** (optional) string - public location (e.g. Boston, MA, USA)
-    * **preferredLocale** (optional) string - ordered, comma-separated list of preferred locales (e.g. "en", "es", "en,es")
-```JSON
-{
-    "name": "Johnny Doe",
-    "email": "jdoe@me.com",
-    "company": "My New Company",
-    "location": "Eldoret, Kenya",
-    "preferredLocale": "en,sw"
-}
-```
-
-### Response
-* Status: 200 OK
-* Returns the full, non-public JSON representation of the updated user object, same as `GET /user`.
 
 
 
@@ -248,7 +230,7 @@ GET /users/:user/orgs
 
 
 ## Deactivates a user account
-* A user account is deactivated through the web application and will use the web app's administrative user account
+* A user account is deactivated through the web application and will use the web app's administrative user account. To reactivate a deactivated user, see below.
 * This requires administrative rights
 ```
 DELETE /users/:user
@@ -259,7 +241,7 @@ DELETE /users/:user
 ### Response
 * Status: 204 No Content
 
-To reactivate a deactivated user, see below.
+
 
 ## Reactivates a deactivated user account
 * This too requires administrative rights.
