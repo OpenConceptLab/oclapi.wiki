@@ -81,11 +81,11 @@ GET /user/sources/:source/
 
     "owner": "WHO",
     "owner_type": "organization",
-    "owner_url": "https://api.openconceptlab.org/v1/orgs/WHO",
+    "owner_url": "https://api.openconceptlab.org/v1/orgs/WHO/",
 
-    "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10",
-    "versions_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/versions",
-    "concepts_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts",
+    "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/",
+    "versions_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/versions/",
+    "concepts_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/",
 
     "versions": 3,
     "active_concepts": 15000,
@@ -124,7 +124,7 @@ Status: 200 OK
     {
         "short_code": "ICD-10",
         "name": "ICD-10-WHO",
-        "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10",
+        "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/",
         "owner": "WHO",
         "owner_type": "Organization",
         "owner_url": "https://api.openconceptlab.org/v1/orgs/WHO/"
@@ -141,8 +141,10 @@ GET /sources/
 ```
 * If authenticated, non-public sources to which the user has access will also be returned
 * Parameters
-    * **q** (optional) string - Search criteria
-    * **source_type** (optional) string - e.g. "dictionary", "reference"
+    * **q** (optional) string - Search criteria (search across: "name", "full_name" and "description")
+    * **sortAsc/sortDesc** (optional) string - Sort results on one of the following fields: "name", "last_update" (default), "num_stars"
+    * **source_type** (optional) string - Filter results to a given source type, e.g. "dictionary", "reference"
+    * **language** (optional) string - Filter results to those with a given language in their supported_locales, e.g. "en", "fr"
 
 ### Response
 * Status: 200 OK
@@ -151,7 +153,7 @@ GET /sources/
     {
         "short_code": "ICD-10",
         "name": "ICD-10-WHO",
-        "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10",
+        "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/",
         "owner": "WHO",
         "owner_type": "Organization",
         "owner_url": "https://api.openconceptlab.org/v1/orgs/WHO/"
@@ -222,7 +224,7 @@ POST /orgs/:org/sources/
 
     "owner": "WHO",
     "owner_type": "organization",
-    "owner_url": "https://api.openconceptlab.org/v1/orgs/WHO",
+    "owner_url": "https://api.openconceptlab.org/v1/orgs/WHO/",
 
     "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/",
     "versions_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/versions/",
@@ -291,7 +293,7 @@ DELETE /user/sources/:source/
 DELETE /orgs/:org/sources/:source/
 ```
 * Note that this only **deactivates** the source using an internal flag. This effectively hides the organization and any data or metadata it owns, but does not delete it from the system.
-* Note that authentication information for a user with administrative access to the source must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/users/johndoe"`
+* Note that authentication information for a user with administrative access to the source must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/users/johndoe/"`
 
 ### Response
 * Status: 204 No Content
@@ -321,11 +323,11 @@ GET /orgs/:org/sources/:source/latest/
     "description": "50 new codes, etc.",
     "released": "true",
 
-    "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.44",
-    "source_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2",
-    "parent_version_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.0",
-    "previous_version_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.43",
-    "root_version_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/1.0",
+    "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.44/",
+    "source_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/",
+    "parent_version_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.0/",
+    "previous_version_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.43/",
+    "root_version_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/1.0/",
 
     "created_on": "2008-01-14T04:33:35Z",
     "updated_on": "2010-02-14T04:33:35Z"
@@ -357,11 +359,11 @@ GET /orgs/:org/sources/:source/:version/
     "description": "50 new codes, etc.",
     "released": "false",
 
-    "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.2",
-    "source_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2",
-    "parent_version_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.0",
-    "previous_version_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.1",
-    "root_version_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/1.0",
+    "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.2/",
+    "source_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/",
+    "parent_version_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.0/",
+    "previous_version_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/2.1/",
+    "root_version_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/1.0/",
 
     "created_on": "2008-01-14T04:33:35Z",
     "updated_on": "2010-02-14T04:33:35Z"
