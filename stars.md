@@ -1,65 +1,160 @@
-* [Overview](collections#overview)
+## Table of Contents
+**Overview**
+* [Overview](stars#overview)
+
+**Stars**
+* [List stars by user](stars#list-stars-by-user)
+* [List stars for a specific resource](stars#list-stars-for-a-specific-resource)
+* [List stars across all resources](stars#list-stars-across-all-resources)
+* [Star a resource](stars#star-a-resource)
+* [Unstar a resource](stars#unstar-a-resource)
+
+
 
 ## Overview
-The API exposes a representation of `stars` that denote user preference for a resource, which can be used to aid in organization and prioritizing of content especially for display. Users may "star" or "unstar" concepts, similar to stars in Gmail. Stars may be used to improve search results through smart sorting if a user is logged in.
+The API exposes a representation of `stars` that denote user preference for a resource, which can be used to aid in organization and prioritizing of content, especially for display. Users may "star" or "unstar" concepts, similar to how stars function in Gmail. Stars may be used to improve search results through smart sorting if a user is logged in.
 
-### Example uses
+### Notes
+
+### Versioning of stars
+* Stars are not versioned
+
+### Considerations
+* Applying stars to users may not be the best design, as "following" is more the desired behavior.
+
+
+
+## List stars by user
+* Get list of resources starred by user
 ```
-GET /rest/v1/stars?username=jdoe       # get all stars for the user
-GET /rest/v1/stars?concept=1234        # get all stars for the concept
-GET /rest/v1/stars?collection=1234
-GET /rest/v1/stars?resource=1234
-GET /rest/v1/stars?username=jdoe&concept=1234   # get star for specific user and concept
-
-or
-
-# source
-POST /stars?username=jdoe&type=Source&owner=WHO&ownerType=Organization&source=ICD-10
-POST /stars?username=jdoe&type=Source&org=WHO&source=ICD-10
-POST /stars?username=jdoe&type=Source&user=jpayne&source=MySource
-
-# collection
-POST /stars?username=jdoe&type=Collection&owner=MCL&ownerType=Organization&collection=Community-MCH
-POST /stars?username=jdoe&type=Collection&org=MCL&collection=Community-MCH
-POST /stars?username=jdoe&type=Collection&user=jpayne&collection=MyCollection
-
-# concept
-POST /stars?username=jdoe&type=Concept&owner=WHO&ownerType=Organization&source=ICD-10&concept=A15.1
-POST /stars?username=jdoe&type=Concept&org=WHO&source=ICD-10&concept=A15.1
-POST /stars?username=jdoe&type=Concept&user=jpayne&source=MySource&concept=5913
-
-# org
-POST /stars?username=jdoe&type=Organization
+GET /users/:user/starred/
 ```
-
-To set the status of a star to "on" for a particular user: <br>
-`POST /rest/v1/star?username=jdoe&concept=12345`  <br>
-
-To remove a star for a user: <br>
-`DELETE /rest/v1/star?username=jdoe&concept=12345`
-
-## Get the star status of a resource for a user
+* Get list of resources starred by the authenticated user
 ```
-GET /rest/v1/star?username=jdoe&resource=...
+GET /user/starred/
 ```
+* Parameters
+    * **resourceType** (optional) string - One of the OCL resource types e.g. "Organization", "Source", "Concept", etc.
+    * **resourceUrl** (optional) string - URL of a specific resource e.g. /orgs/WHO/sources/ICD-10/
+* Notes
+    * "resourceType" and "resourceUrl" parameters may not be used in the same request
 
-## List the stars for a user
-```
-GET /rest/v1/star?username=jdoe
-```
-
-## List the stars for a resource
-```
-GET /rest/v1/star?resource=...
+### Response
+* Status: 200 OK
+```JSON
+[
+    {
+        "starred_resource_type": "Concept",
+        "starred_resource_url": "/orgs/WHO/sources/ICD-10/concepts/A15.1/",
+        "created_on": "2008-01-14T04:33:35Z",
+        "username": "johndoe"
+    },
+    {
+        "starred_resource_type": "Source",
+        "starred_resource_url": "/orgs/WHO/sources/ICD-10/",
+        "created_on": "2008-01-14T04:33:35Z",
+        "username": "johndoe"
+    }
+]
 ```
 
-## Add a star to a resource for a user
+
+
+## List stars across all resources
+* List stars using across all resources and users using the `/stars` endpoint
 ```
-POST /rest/v1/star?username=jdoe&resource=...
+GET /stars/
+```
+* Parameters
+    * **resourceType** (optional) string - One of the OCL resource types e.g. "Organization", "Source", "Concept", etc.
+    * **resourceUrl** (optional) string - URL of a specific resource e.g. /orgs/WHO/sources/ICD-10/
+    * **username** (optional) string
+* Notes
+    * "resourceType" and "resourceUrl" parameters may not be used in the same request
+
+### Response
+* Status: 200 OK
+* Response is the same format as `GET /user/starred`
+
+
+
+## List stars for a specific resource
+* List stars using across all resources and users using the `/stars` endpoint
+```
+# orgs
+GET /orgs/:org/stars
+
+# users
+GET /users/:user/stars
+GET /user/stars
+
+# sources
+GET /orgs/:org/sources/:source/stars
+GET /users/:user/sources/:source/stars
+
+# collections
+GET /orgs/:org/collections/:collection/stars
+GET /users/:user/collections/:collection/stars
+
+# concepts
+GET /orgs/:org/sources/:source/concepts/:concept/stars
+GET /users/:user/sources/:source/concepts/:concept/stars
+```
+* Parameters
+    * **username** (optional) string
+
+### Response
+* Status: 200 OK
+* Response is the same format as `GET /user/starred`
+
+
+
+## Star a resource
+* Star a resource for the authenticated user
+```
+POST /user/starred/
+```
+* Star a resource for the specified user - Note admin rights are required to use this format
+```
+POST /users/:user/starred
+```
+* Input
+    * **starred_resource_url** (optional) string - URL of the resource to star e.g. /orgs/WHO/sources/ICD-10/
+```JSON
+{
+    "starred_resource_url": "/orgs/WHO/sources/ICD-10/concepts/A15.1/"
+}
 ```
 
-## Remove a star from a resource for a user
-```
-DELETE /rest/v1/star?username=jdoe&resource=...
+### Response
+* Status: 201 Created
+```JSON
+{
+    "starred_resource_type": "Concept",
+    "starred_resource_url": "/orgs/WHO/sources/ICD-10/concepts/A15.1/",
+    "created_on": "2008-01-14T04:33:35Z",
+    "username": "johndoe"
+}
 ```
 
+
+
+## Unstar a resource
+* Unstar a resource for the authenticated user
+```
+DELETE /user/starred/
+```
+* Unstar a resource for the specified user - Note admin rights are required to use this format
+```
+DELETE /users/:user/starred
+```
+* Input
+    * **starred_resource_url** (optional) string - URL of the resource to star e.g. /orgs/WHO/sources/ICD-10/
+```JSON
+{
+    "starred_resource_url": "/orgs/WHO/sources/ICD-10/concepts/A15.1/"
+}
+```
+
+### Response
+* Status: 204 No Content
