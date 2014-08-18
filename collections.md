@@ -696,7 +696,7 @@ GET /orgs/:org/collections/:collection/concepts/:concept_reference_id/?reference
 GET /users/:user/collections/:collection/concepts/:concept_reference_id/?reference=true
 GET /user/collections/:collection/concepts/:concept_reference_id/?reference=true
 ```
-* Note that the field "is_current_version" is `true` if returned concept is the latest version of the concept, and `false` otherwise
+* Note that the field "is_latest_concept_version" is `true` if returned concept is the latest version of the concept, and `false` otherwise
 
 ### Example Request
 * Get a single concept from a collection
@@ -787,7 +787,7 @@ Status: 200 OK
     "owner": "WHO",
     "owner_type": "Organization",
 
-    "is_current_version": "true",
+    "is_latest_concept_version": "true",
     "version": "abc345jf9fj",
     "previous_version": "10393930df3",
     "root_version": "193nf3nkf939r",
