@@ -15,10 +15,10 @@
 The API exposes a representation of OCL `orgs`. `users` are members of `orgs`. `orgs` may "own" `collections` and `sources` in the same way that `users` may. However, `orgs` do not actually perform any edits since they cannot authenticate; instead, `users` which are members of an organization may create new `sources` and `collections` on behalf of an organization.
 
 ### Versioning of organizations
-* Version history is not stored for `orgs` - edits are in-place and only "createdOn" and "updatedOn" are maintained
+* Version history is not stored for `orgs` - edits are in-place and only "created_on" and "updated_on" are maintained
 
 ### Considerations
-* 
+* Should we use "POST" instead of "PUT" to add a new member to an organization? "PUT" has been removed from most of the OCL API implementation, so this may be better for consistency.
 
 
 
@@ -47,12 +47,12 @@ GET /orgs/:org
     "collections_url": "https://api.openconceptlab.org/v1/orgs/My-Organization/collections",
 
     "members": 2,
-    "publicCollections": 1,
-    "publicSources": 1,
+    "public_collections": 1,
+    "public_sources": 1,
     "stars": 3,
 
-    "createdOn": "2008-01-14T04:33:35Z",
-    "updatedOn": "2008-02-18T09:10:16Z"
+    "created_on": "2008-01-14T04:33:35Z",
+    "updated_on": "2008-02-18T09:10:16Z"
 }
 ```
 
@@ -73,6 +73,7 @@ GET /user/orgs
 ```
 * Parameters
     * "q" (optional) - search criteria (across these fields: "name" and "company")
+    * "verbose" (optional) - returns detailed results (same as getting a single organization)
     * "sortAsc/sortDesc" (optional) - sort the results (ascending or descending) on one of the following attributes: "name", "last_update" (default), "num_stars".
 
 ### Response
