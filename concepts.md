@@ -192,9 +192,11 @@ GET /orgs/WHO/sources/ICD-10/concepts/?q=tuberculosis
         "id": "A15.1",
         "concept_class": "Diagnosis",
         "datatype": "None",
+        "retired": false,
         "source": "ICD-10",
         "owner": "WHO",
-        "owner_type": "organization",
+        "owner_type": "Organization",
+        "owner_url": "https://api.openconceptlab.org/orgs/WHO/",
         "display_name": "Tuberculosis of lung, confirmed by culture only",
         "display_locale": "en",
         "version": "abc345jf9fj",
@@ -234,9 +236,11 @@ GET /concepts/?q=tuberculosis
         "id": "A15.1",
         "concept_class": "Diagnosis",
         "datatype": "None",
+        "retired": false,
         "source": "ICD-10",
         "owner": "WHO",
-        "owner_type": "organization",
+        "owner_type": "Organization",
+        "owner_url": "https://api.openconceptlab.org/orgs/WHO/",
         "display_name": "Tuberculosis of lung, confirmed by culture only",
         "display_locale": "en",
         "version": "abc345jf9fj",
@@ -421,6 +425,7 @@ DELETE /orgs/:org/sources/:source/concepts/:concept/
 ```
 
 ### Response
+* Status: 204 No Content
 
 
 
