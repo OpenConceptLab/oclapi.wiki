@@ -102,6 +102,7 @@ GET /orgs/WHO/sources/ICD-10/concepts/A15.1/
 
     "concept_class": "Diagnosis",
     "datatype": "None",
+    "retired": false,
 
     "display_name": "Tuberculosis of lung, confirmed by culture only",
     "display_locale": "en",
@@ -297,16 +298,17 @@ POST /user/sources/:source/concepts/
     * **id** (required) string - unique identifier for concept, e.g. 145939019, A15.1, etc.
     * **concept_class** (required) string - classification of the concept (e.g. Diagnosis, Procedure, etc.)
     * **datatype** (optional) string - datatype for the concept (e.g. Numeric, String, Coded)
-    * **names** (required) - at least one name is required
+    * **names** (required) list - at least one name is required
         * **name** (required) string - 
         * **locale** (required) string - 2-character language code, e.g. "en", "es"
         * **locale_preferred** (optional) - "true" or "false", default is "false",
         * **type** (optional) - additional name descriptor, such as those used in SNOMED CT
-    * **descriptions** (optional)
+    * **descriptions** (optional) list
         * **description** (required)
         * **locale** (required)
         * **locale_preferred** (optional) - default is "false"
         * **type** (optional) - additional name descriptor, such as those used in SNOMED CT
+    * **extras** (optional) json dictionary - additional metadata for the resource
 
 ### Example
 * `POST /orgs/IHTSDO/sources/SNOMED-CT/concepts/`
@@ -346,6 +348,7 @@ POST /user/sources/:source/concepts/
     "id": "12845003",
 
     "concept_class": "Laboratory Procedure",
+    "retired": false,
 
     "names": [
         {
