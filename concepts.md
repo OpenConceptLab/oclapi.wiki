@@ -6,10 +6,12 @@
 * [Get a single concept](concepts#get-a-single-concept)
 * [List concepts for a specific source](concepts#list-concepts-for-a-specific-source)
 * [List concepts across sources](concepts#list-concepts-across-sources)
-* [List versions of a concept](concepts#list-versions-of-a-concept)
 * [Create new concept](concepts#create-new-concept)
 * [Edit concept](concepts#edit-concept)
 * [Retire concept](concepts#retire-concept)
+
+**Concept Versions**
+* [List versions of a concept](concepts#list-versions-of-a-concept)
 
 **Concept Sub-resources**
 * [Concept names](concepts#concept names)
@@ -254,38 +256,6 @@ GET /concepts/?q=tuberculosis
 
 
 
-## List versions of a concept
-* List all versions of a specific concept
-```
-GET /orgs/:org/source/:source/concepts/:concept/versions/
-```
-* Note that the field "is_latest_concept_version" is set to `true` if the version is the latest version of the concept
-* Note that the field "is_root_concept_version" is set to `true` if the version is the initial submission (the "root") of the concept
-
-### Response
-* Status: 200 OK
-```JSON
-[
-    {
-        "version": "a93-3j8083-d993mf",
-        "previousVersion": "abc345jf9fj",
-        "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/a93-3j8083-d993mf/",
-        "previous_version_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/",
-        "version_created_on": "2009-01-14T04:33:35Z",
-        "is_latest_concept_version": "true"
-    },
-    {
-        "version": "abc345jf9fj",
-        "is_root_concept_version": "true",
-        "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/",
-        "version_created_on": "2008-01-14T04:33:35Z",
-        "version_replaced_on": "2009-01-14T04:33:35Z"
-    }
-]
-```
-
-
-
 ## Create new concept
 * Create a new concept in a source
 ```
@@ -431,6 +401,78 @@ DELETE /orgs/:org/sources/:source/concepts/:concept/
 * Status: 204 No Content
 
 
+
+## List versions of a concept
+* List all versions of a specific concept
+```
+GET /orgs/:org/source/:source/concepts/:concept/versions/
+```
+* Note that the field "is_latest_concept_version" is set to `true` if the version is the latest version of the concept
+* Note that the field "is_root_concept_version" is set to `true` if the version is the initial submission (the "root") of the concept
+* Parameters
+    * **verbose** (optional) string - set to true to include the full concept details along with the version metadata
+
+### Response
+* If verbose is "false" (the default), then only the version metadata is returned:
+```
+Request: GET /orgs/WHO/sources/ICD-10/concepts/A15.1/versions/
+Status: 200 OK
+```
+```JSON
+[
+    {
+        "version": "a93-3j8083-d993mf",
+        "previousVersion": "abc345jf9fj",
+        "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/a93-3j8083-d993mf/",
+        "previous_version_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/",
+        "version_created_on": "2009-01-14T04:33:35Z",
+        "version_created_by": "johndoe",
+        "is_latest_concept_version": "true"
+    },
+    {
+        "version": "abc345jf9fj",
+        "is_root_concept_version": "true",
+        "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/",
+        "version_created_on": "2008-01-14T04:33:35Z",
+        "version_replaced_on": "2009-01-14T04:33:35Z",
+        "version_created_by": "johndoe"
+    }
+]
+```
+* If verbose is "true", then the full concept details are returned with version metadata:
+```
+Request: GET /orgs/WHO/sources/ICD-10/concepts/A15.1/versions/?verbose=true
+Status: 200 OK
+```
+```JSON
+[
+    {
+        "version": "a93-3j8083-d993mf",
+        "previousVersion": "abc345jf9fj",
+        "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/a93-3j8083-d993mf/",
+        "previous_version_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/",
+        "version_created_on": "2009-01-14T04:33:35Z",
+        "version_created_by": "johndoe",
+        "is_latest_concept_version": "true",
+        "concept": {
+            # Full concept details are included here, the same as if requesting:
+            # GET /orgs/WHO/sources/ICD-10/concepts/A15.1/a93-3j8083-d993mf/
+        }
+    },
+    {
+        "version": "abc345jf9fj",
+        "is_root_concept_version": "true",
+        "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/",
+        "version_created_on": "2008-01-14T04:33:35Z",
+        "version_replaced_on": "2009-01-14T04:33:35Z",
+        "version_created_by": "johndoe",
+        "concept": {
+            # Full concept details are included here, the same as if requesting:
+            # GET /orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/
+        }
+    }
+]
+```
 
 ## Some Additional Resources
 * [RxNorm API](http://rxnav.nlm.nih.gov/RxNormAPI.html)
