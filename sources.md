@@ -92,7 +92,9 @@ GET /user/sources/:source/
     "stars": 11,
 
     "created_on": "2008-01-14T04:33:35Z",
-    "updated_on": "2008-02-18T09:10:16Z"
+    "created_by": "johndoe",
+    "updated_on": "2008-02-18T09:10:16Z",
+    "updated_by": "johndoe"
 }
 ```
 
@@ -235,7 +237,9 @@ POST /orgs/:org/sources/
     "stars": 11,
 
     "created_on": "2008-01-14T04:33:35Z",
-    "updated_on": "2012-02-18T09:10:16Z"
+    "created_by": "johndoe",
+    "updated_on": "2012-02-18T09:10:16Z",
+    "updated_by": "johndoe"
 }
 ```
 
@@ -366,7 +370,9 @@ GET /orgs/:org/sources/:source/:version/
     "root_version_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/1.0/",
 
     "created_on": "2008-01-14T04:33:35Z",
-    "updated_on": "2010-02-14T04:33:35Z"
+    "created_by": "johndoe",
+    "updated_on": "2010-02-14T04:33:35Z",
+    "updated_by": "johndoe"
 }
 ```
 
@@ -483,7 +489,9 @@ POST /orgs/:org/sources/:source/versions/
     "root_version_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/1.0/",
 
     "created_on": "2008-01-14T04:33:35Z",
-    "updated_on": "2008-01-14T04:33:35Z"
+    "created_by": "johndoe",
+    "updated_on": "2008-01-14T04:33:35Z",
+    "updated_by": "johndoe"
 }
 ```
 
@@ -532,7 +540,9 @@ POST /orgs/:org/sources/:source/:version/
     "rootVersionUrl": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/1.0/",
 
     "created_on": "2008-01-14T04:33:35Z",
-    "updated_on": "2008-01-14T04:33:35Z"
+    "created_by": "johndoe",
+    "updated_on": "2008-01-14T04:33:35Z",
+    "updated_by": "johndoe"
 }
 ```
 
