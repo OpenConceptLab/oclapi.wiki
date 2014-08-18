@@ -1,14 +1,19 @@
 ## Table of Contents
+**Overview**
 * [Overview](concepts#overview)
+
+**Concepts**
 * [Get a single concept](concepts#get-a-single-concept)
 * [List concepts for a specific source](concepts#list-concepts-for-a-specific-source)
 * [List concepts across sources](concepts#list-concepts-across-sources)
 * [List versions of a concept](concepts#list-versions-of-a-concept)
 * [Create new concept](concepts#create-new-concept)
 * [Edit concept](concepts#edit-concept)
+* [Retire concept](concepts#retire-concept)
+
+**Concept Sub-resources**
 * [Concept names](concepts#concept names)
 * [Concept descriptions](concepts#concept-descriptions)
-* [Retire concept](concepts#retire-concept)
 
 
 
@@ -40,13 +45,13 @@ https://api.openconceptlab.org/v1/orgs/MySDO/sources/RainMED/concepts/2962/1d35
 ```
 
 ### Versioning of concepts
-All changes to concepts are tracked internally. The latest version of a concept is retrieved if no other version identifiers (for the source or concept) are specified. If a source version identifier is specified, then version of the concept at the time the source version was created is used. Alternatively, specific versions of concepts may also be retreived.
+All changes to concepts are tracked internally. The latest version of a concept is retrieved if no other version identifiers (for the source or concept) are specified. If a source version identifier is specified, then version of the concept at the time the source version was created is used. Alternatively, specific versions of concepts may also be retrieved.
 
 ### Considerations
 * What is the appropriate modeling for the concept sub-resources? (names, descriptions, mappings)?
 * Should the standard concept shorthand refer the latest version of the concept or the concept of the latest source released source version? For example, which url should this shorthand refer to:
-    * https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A10.9
-    * https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/latest/concepts/A10.9
+    * https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A10.9/
+    * https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/latest/concepts/A10.9/
 * Which fields should be returned for the "reference" version of a concept?
 * Searching concepts by mapcode was an important feature in MCL, this needs to be retained, but not clear how with this architecture
 * Return mappings with a concept? e.g. superconcepts, sub-concepts, inverse concept associations, etc.
@@ -63,28 +68,28 @@ All changes to concepts are tracked internally. The latest version of a concept 
 ## Get a single concept
 * Get the latest version of a single concept of a source owned by an organization or user
 ```
-GET /orgs/:org/sources/:source/concepts/:concept
-GET /users/:user/sources/:source/concepts/:concept
-GET /user/sources/:source/concepts/:concept
+GET /orgs/:org/sources/:source/concepts/:concept/
+GET /users/:user/sources/:source/concepts/:concept/
+GET /user/sources/:source/concepts/:concept/
 ```
 * Get the concept from the specified version of the source
 ```
-GET /orgs/:org/sources/:source/:sourceVersion/concepts/:concept
-GET /users/:user/sources/:source/:sourceVersion/concepts/:concept
-GET /user/sources/:source/:sourceVersion/concepts/:concept
+GET /orgs/:org/sources/:source/:sourceVersion/concepts/:concept/
+GET /users/:user/sources/:source/:sourceVersion/concepts/:concept/
+GET /user/sources/:source/:sourceVersion/concepts/:concept/
 ```
 * Get a specific version of a concept
 ```
-GET /orgs/:org/sources/:source/concepts/:concept/:conceptVersion
-GET /users/:user/sources/:source/concepts/:concept/:conceptVersion
-GET /user/sources/:source/concepts/:concept/:conceptVersion
+GET /orgs/:org/sources/:source/concepts/:concept/:conceptVersion/
+GET /users/:user/sources/:source/concepts/:concept/:conceptVersion/
+GET /user/sources/:source/concepts/:concept/:conceptVersion/
 ```
 * Note that the field "is_latest_concept_version" is `true` if returned concept is the latest version of the concept, and `false` otherwise
 
 ### Example Request
 * Get the current version of a concept from the WHO:ICD-10
 ```
-GET /orgs/WHO/sources/ICD-10/concepts/A15.1
+GET /orgs/WHO/sources/ICD-10/concepts/A15.1/
 ```
 
 ### Response
@@ -95,36 +100,36 @@ GET /orgs/WHO/sources/ICD-10/concepts/A15.1
     "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
     "id": "A15.1",
 
-    "conceptClass": "Diagnosis",
+    "concept_class": "Diagnosis",
     "datatype": "None",
 
-    "displayName": "Tuberculosis of lung, confirmed by culture only",
-    "displayLocale": "en",
+    "display_name": "Tuberculosis of lung, confirmed by culture only",
+    "display_locale": "en",
 
     "names": [
         {
             "name": "Tuberculosis of lung, confirmed by culture only",
             "locale": "en",
-            "localePreferred": "true"
+            "locale_preferred": "true"
         },
         {
             "name": "Tuberculose pulmonaire, confirmée par culture seulement",
             "locale": "fr",
-            "localePreferred": "true"
+            "locale_preferred": "true"
         }
     ],
     "descriptions": [
         {
             "description": "Tuberculous bronchiectasis, fibrosis of lung, pneumonia, pneumothorax, confirmed by sputum microscopy with culture only",
             "locale": "en",
-            "localePreferred": "true"
+            "locale_preferred": "true"
         }
     ],
     "mappings": [
         {
-            "mapType": "Same As",
-            "fromConceptUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1",
-            "toConceptUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/concepts/A73",
+            "map_type": "Same As",
+            "from_concept_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1",
+            "to_concept_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/concepts/A73",
             "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
         }
     ],
@@ -133,24 +138,24 @@ GET /orgs/WHO/sources/ICD-10/concepts/A15.1
 
     "source": "ICD-10",
     "owner": "WHO",
-    "ownerType": "organization",
+    "owner_type": "organization",
 
     "is_latest_concept_version": "true",
     "version": "abc345jf9fj",
     "previous_version": "10393930df3",
 
-    "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1",
-    "versionUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj",
-    "sourceUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10",
-    "ownerUrl": "https://api.openconceptlab.org/v1/orgs/WHO",
-    "mappingsUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/mappings",
+    "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/",
+    "version_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/",
+    "source_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/",
+    "owner_url": "https://api.openconceptlab.org/v1/orgs/WHO/",
+    "mappings_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/mappings/",
 
     "versions": 9,
     "stars": 6,
     "collections": 2,
 
-    "createdOn": "2008-01-14T04:33:35Z",
-    "updatedOn": "2008-02-18T09:10:16Z"
+    "created_on": "2008-01-14T04:33:35Z",
+    "updated_on": "2008-02-18T09:10:16Z"
 }
 ```
 
@@ -159,11 +164,11 @@ GET /orgs/WHO/sources/ICD-10/concepts/A15.1
 ## List concepts for a specific source
 * List all concepts for an organization's source based on its current state
 ```
-GET /orgs/:org/sources/:source/concepts
+GET /orgs/:org/sources/:source/concepts/
 ```
 * List all concepts for a specific version of a source
 ```
-GET /orgs/:org/sources/:source/:sourceVersion/concepts
+GET /orgs/:org/sources/:source/:sourceVersion/concepts/
 ```
 * Parameters
     * **q** (optional) string - search criteria (searches across mnemonic, and all names and descriptions for the DEFAULT_LOCALE)
@@ -176,7 +181,7 @@ GET /orgs/:org/sources/:source/:sourceVersion/concepts
 
 ### Example
 ```
-GET /orgs/WHO/sources/ICD-10/concepts?q=tuberculosis
+GET /orgs/WHO/sources/ICD-10/concepts/?q=tuberculosis
 ```
 
 ### Response
@@ -185,17 +190,17 @@ GET /orgs/WHO/sources/ICD-10/concepts?q=tuberculosis
 [
      {
         "id": "A15.1",
-        "conceptClass": "Diagnosis",
+        "concept_class": "Diagnosis",
         "datatype": "None",
         "source": "ICD-10",
         "owner": "WHO",
-        "ownerType": "organization",
-        "displayName": "Tuberculosis of lung, confirmed by culture only",
-        "displayLocale": "en",
+        "owner_type": "organization",
+        "display_name": "Tuberculosis of lung, confirmed by culture only",
+        "display_locale": "en",
         "version": "abc345jf9fj",
         "is_latest_concept_version": "true",
-        "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1",
-        "versionUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj"
+        "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/",
+        "version_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/"
     }
 ]
 ```
@@ -205,7 +210,7 @@ GET /orgs/WHO/sources/ICD-10/concepts?q=tuberculosis
 ## List concepts across sources
 * List concepts across sources from all users and organizations
 ```
-GET /concepts
+GET /concepts/
 ```
 * Parameters
     * **q** (optional) string - search criteria
@@ -218,7 +223,7 @@ GET /concepts
 
 ### Example
 ```
-GET /concepts?q=tuberculosis
+GET /concepts/?q=tuberculosis
 ```
 
 ### Response
@@ -227,17 +232,17 @@ GET /concepts?q=tuberculosis
 [
     {
         "id": "A15.1",
-        "conceptClass": "Diagnosis",
+        "concept_class": "Diagnosis",
         "datatype": "None",
         "source": "ICD-10",
         "owner": "WHO",
-        "ownerType": "organization",
-        "displayName": "Tuberculosis of lung, confirmed by culture only",
-        "displayLocale": "en",
+        "owner_type": "organization",
+        "display_name": "Tuberculosis of lung, confirmed by culture only",
+        "display_locale": "en",
         "version": "abc345jf9fj",
         "is_latest_concept_version": "true",
-        "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1",
-        "versionUrl": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj"
+        "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/",
+        "version_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/"
     }
 ]
 ```
@@ -247,7 +252,7 @@ GET /concepts?q=tuberculosis
 ## List versions of a concept
 * List all versions of a specific concept
 ```
-GET /orgs/:org/source/:source/concepts/:concept/versions
+GET /orgs/:org/source/:source/concepts/:concept/versions/
 ```
 * Note that the field "is_latest_concept_version" is set to `true` if the version is the latest version of the concept
 * Note that the field "is_root_concept_version" is set to `true` if the version is the initial submission (the "root") of the concept
@@ -259,17 +264,17 @@ GET /orgs/:org/source/:source/concepts/:concept/versions
     {
         "version": "a93-3j8083-d993mf",
         "previousVersion": "abc345jf9fj",
-        "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/a93-3j8083-d993mf",
-        "previousVersionUrl": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj",
-        "versionCreatedOn": "2009-01-14T04:33:35Z",
+        "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/a93-3j8083-d993mf/",
+        "previous_version_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/",
+        "version_created_on": "2009-01-14T04:33:35Z",
         "is_latest_concept_version": "true"
     },
     {
         "version": "abc345jf9fj",
         "is_root_concept_version": "true",
-        "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj",
-        "versionCreatedOn": "2008-01-14T04:33:35Z",
-        "versionReplacedOn": "2009-01-14T04:33:35Z"
+        "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/",
+        "version_created_on": "2008-01-14T04:33:35Z",
+        "version_replaced_on": "2009-01-14T04:33:35Z"
     }
 ]
 ```
@@ -279,37 +284,38 @@ GET /orgs/:org/source/:source/concepts/:concept/versions
 ## Create new concept
 * Create a new concept in a source
 ```
-POST /orgs/:org/sources/:source/concepts
-POST /users/:user/sources/:source/concepts
-POST /user/sources/:source/concepts
+POST /orgs/:org/sources/:source/concepts/
+POST /users/:user/sources/:source/concepts/
+POST /user/sources/:source/concepts/
 ```
 * Note that additional properties may be stored in the concept
 * Input
     * **id** (required) string - unique identifier for concept, e.g. 145939019, A15.1, etc.
-    * **class** (required) string - classification of the concept (e.g. Diagnosis, Procedure, etc.)
+    * **concept_class** (required) string - classification of the concept (e.g. Diagnosis, Procedure, etc.)
     * **datatype** (optional) string - datatype for the concept (e.g. Numeric, String, Coded)
     * **names** (required) - at least one name is required
         * **name** (required) string - 
         * **locale** (required) string - 2-character language code, e.g. "en", "es"
-        * **localePreferred** (optional) - "true" or "false", default is "false",
+        * **locale_preferred** (optional) - "true" or "false", default is "false",
         * **type** (optional) - additional name descriptor, such as those used in SNOMED CT
     * **descriptions** (optional)
         * **description** (required)
         * **locale** (required)
-        * **localePreferred** (optional) - default is "false"
+        * **locale_preferred** (optional) - default is "false"
         * **type** (optional) - additional name descriptor, such as those used in SNOMED CT
 
 ### Example
-* `POST /orgs/IHTSDO/sources/SNOMED-CT/concepts`
+* `POST /orgs/IHTSDO/sources/SNOMED-CT/concepts/`
 ```JSON
 {
     "id": "12845003",
-    "conceptClass": "Laboratory Procedure",
+    "concept_class": "Laboratory Procedure",
+    "datatype": "N/A",
     "names": [
         {
             "name": "Malaria smear",
             "locale": "en",
-            "localePreferred": "true",
+            "locale_preferred": "true",
             "type": "Designated Preferred Name"
         },
         {
@@ -328,20 +334,20 @@ POST /user/sources/:source/concepts
 
 ### Response
 * Status: 201 Created
-* Location: https://api.openconceptlab.org/v1/orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003
+* Location: https://api.openconceptlab.org/v1/orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/
 ```JSON
 {
     "type": "Concept",
     "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd02",
     "id": "12845003",
 
-    "conceptClass": "Laboratory Procedure",
+    "concept_class": "Laboratory Procedure",
 
     "names": [
         {
             "name": "Malaria smear",
             "locale": "en",
-            "localePreferred": "true",
+            "locale_preferred": "true",
             "type": "Designated Preferred Name"
         },
         {
@@ -353,15 +359,15 @@ POST /user/sources/:source/concepts
 
     "source": "SNOMED-CT",
     "owner": "IHTSDO",
-    "ownerType": "organization",
+    "owner_type": "organization",
 
     "version": "73jifjibL83",
     "is_latest_concept_version": "true",
 
-    "url": "https://api.openconceptlab.org/orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003",
-    "version_rrl": "https://api.openconceptlab.org/orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/73jifjibL83",
-    "source_url": "https://api.openconceptlab.org/orgs/IHTSDO/sources/SNOMED-CT",
-    "owner_url": "https://api.openconceptlab.org/orgs/IHTSDO",
+    "url": "https://api.openconceptlab.org/orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/",
+    "version_url": "https://api.openconceptlab.org/orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/73jifjibL83/",
+    "source_url": "https://api.openconceptlab.org/orgs/IHTSDO/sources/SNOMED-CT/",
+    "owner_url": "https://api.openconceptlab.org/orgs/IHTSDO/",
 
     "versions": 1,
     "stars": 0,
@@ -382,23 +388,23 @@ POST /user/sources/:source/concepts
 ## Edit concept
 * Edit a concept - this creates a new version of the concept
 ```
-POST /orgs/:org/sources/:source/concepts/:concept
-POST /users/:user/sources/:source/concepts/:concept
-POST /user/sources/:source/concepts/:concept
+POST /orgs/:org/sources/:source/concepts/:concept/
+POST /users/:user/sources/:source/concepts/:concept/
+POST /user/sources/:source/concepts/:concept/
 ```
 * Note that additional properties may be stored in the concept
 * Input
-    * **class** (optional) string - classification of the concept (e.g. Diagnosis, Procedure, etc.)
+    * **concept_class** (optional) string - classification of the concept (e.g. Diagnosis, Procedure, etc.)
     * **datatype** (optional) string - datatype for the concept (e.g. Numeric, String, Coded)
     * **names** (optional)
         * **name** (optional) string - 
         * **locale** (optional) string - 2-character language code, e.g. "en", "es"
-        * **localePreferred** (optional) - "true" or "false", default is "false",
+        * **locale_preferred** (optional) - "true" or "false", default is "false",
         * **type** (optional) - additional name descriptor, such as those used in SNOMED CT
     * **descriptions** (optional)
         * **description** (optional)
         * **locale** (optional)
-        * **localePreferred** (optional) - default is "false"
+        * **locale_preferred** (optional) - default is "false"
         * **type** (optional) - additional name descriptor, such as those used in SNOMED CT
 * For names and descriptions, it looks like these need to be handled as sub-resources
 
@@ -411,7 +417,7 @@ POST /user/sources/:source/concepts/:concept
 ## Retire concept
 * Retire a concept - note that this does not actually delete the concept; a retired concept is a new version of the concept with "retired" set to true, so that by default it is not returned in searches unless specifically requested. This also indicates to users that the concept should not be used.
 ```
-DELETE /orgs/:org/sources/:source/concepts/:concept
+DELETE /orgs/:org/sources/:source/concepts/:concept/
 ```
 
 ### Response
