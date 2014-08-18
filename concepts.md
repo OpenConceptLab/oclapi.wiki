@@ -158,7 +158,9 @@ GET /orgs/WHO/sources/ICD-10/concepts/A15.1/
     "collections": 2,
 
     "created_on": "2008-01-14T04:33:35Z",
-    "updated_on": "2008-02-18T09:10:16Z"
+    "created_by": "johndoe",
+    "updated_on": "2008-02-18T09:10:16Z",
+    "updated_by": "johndoe"
 }
 ```
 
@@ -174,6 +176,7 @@ GET /orgs/:org/sources/:source/concepts/
 GET /orgs/:org/sources/:source/:sourceVersion/concepts/
 ```
 * Parameters
+    * **verbose** (optional) string - default is false; set to true to return full concept results instead of the concept summary
     * **q** (optional) string - search criteria (searches across mnemonic, and all names and descriptions for the DEFAULT_LOCALE)
     * **sortAsc/sortDesc** (optional) string - sort results according to one of the following attributes: "name", "last_update" (default), "num_stars"
     * **concept_class** (optional) string - filter results to those within a particular concept class, e.g. "laboratory procedure"
@@ -218,6 +221,7 @@ GET /orgs/WHO/sources/ICD-10/concepts/?q=tuberculosis
 GET /concepts/
 ```
 * Parameters
+    * **verbose** (optional) string - default is false; set to true to return full concept results instead of the concept summary
     * **q** (optional) string - search criteria
     * **class** (optional) string
     * **datatype** (optional) string
@@ -351,7 +355,9 @@ POST /user/sources/:source/concepts/
     "collections": 0,
 
     "created_on": "2008-01-14T04:33:35Z",
+    "created_by": "johndoe",
     "updated_on": "2008-01-14T04:33:35Z",
+    "updated_by": "johndoe",
 
     "extras": {
         "UMLS_CUI": "C0200703",
@@ -474,7 +480,7 @@ Status: 200 OK
 ]
 ```
 
-## Some Additional Resources
+## Additional Resources
 * [RxNorm API](http://rxnav.nlm.nih.gov/RxNormAPI.html)
 * [UMLS API](https://uts.nlm.nih.gov/home.html)
 * [LexEVS API](https://gforge.nci.nih.gov/projects/lexevs)
