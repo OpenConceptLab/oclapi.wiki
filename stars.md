@@ -29,7 +29,7 @@ GET /orgs/WHO/sources/ICD-10/stars/?verbose=true
     "starred_resource_type": "Source",
     "starred_resource_url": "/orgs/WHO/sources/ICD-10/",
     "created_on": "2008-01-14T04:33:35Z",
-    "username": "johndoe"
+    "username": "johndoe",
     "source": {
         # Full details of the source are included here, the same as GET /orgs/WHO/sources/ICD-10/
     }
