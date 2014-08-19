@@ -8,7 +8,8 @@
 * [Partial update of a user](users#partial-update-of-a-user)
 * [List all users](users#list-all-users)
 * [Create new user](users#create-new-user)
-* [Deactivates a user account](users#deactivates-a-user-account)
+* [Deactivate a user account](users#deactivate-a-user-account)
+* [Reactivate a deactivated user account](users#reactivate-a-deactivated-user-account)
 
 
 
@@ -230,7 +231,7 @@ GET /users/:user/orgs/
 
 
 
-## Deactivates a user account
+## Deactivate a user account
 * A user account is deactivated through the web application and will use the web app's administrative user account. To reactivate a deactivated user, see below.
 * This requires administrative rights
 ```
@@ -244,7 +245,7 @@ DELETE /users/:user/
 
 
 
-## Reactivates a deactivated user account
+## Reactivate a deactivated user account
 * This too requires administrative rights.
 * User is reactivated, as are any sources and collections belonging to the user.
 ```
