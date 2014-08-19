@@ -67,7 +67,7 @@ GET /users/:user/
 
     "created_on": "2008-01-14T04:33:35Z",
     "created_by": "johndoe",
-    "updated_on": "2008-02-18T09:10:16Z"
+    "updated_on": "2008-02-18T09:10:16Z",
     "updated_by": "johndoe"
 }
 ```
