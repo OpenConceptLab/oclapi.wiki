@@ -16,17 +16,10 @@
 The API exposes a representation of OCL `users`. Many of the actions supported by the API, such as modifying a collection, require an authenticated user and the authentication information must be passed with the request.
 
 ### Versioning of users
-* Version history is not stored for `users` - edits are in-place and only "created_on" and "updated_on" are maintained
+* Version history is not stored for `users` - edits are in-place and only the standard audit fields are maintained ("created_on", "created_by", "updated_on" and "updated_by")
 
 ### Considerations
-* Support administrative access to edit users through `POST /users/:user/`?
-* Include OCL's internal UUID in the GET responses? If this isn't used anywhere, let's remove
-* Which fields should be included in the `GET /users` response?
-* Should all returned resources have the standard `display`, `displayLocale`, `properties`, and `audit_info` fields like I was originally planning?
-* Sharing of collections and sources is not here yet - previously these were modeled using `"roles": { "uuid","display","name","description","privileges"}`
-* How to retire and/or delete users?
-* Possible future functionality:
-    * Optional gravatar image for the user
+* Want to support optional gravatar images for users in the future
 
 
 
