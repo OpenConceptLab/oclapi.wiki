@@ -221,4 +221,9 @@ DELETE /orgs/:org/members/:user/
 * Note that this does not delete the user account, it only removes them from the organization
 
 ### Response
-Status: 204 No Content
+* Status: 204 No Content - Member successfully removed
+* Status: 404 Not found OR 409 Conflict - User is not a member of the organization
+* Status: 404 Not Found - User does not exist
+* Status: 401 Unauthorized - No authentication credentials provided 
+* Status: 403 Forbidden - Authentication credentials provided, but user does not have permission to remove a member
+
