@@ -114,7 +114,7 @@ All resources have the following attributes:
 * `403 Forbidden` - Indicates that the client does not have the necessary permission to perform the specified operation against the requested resource.
 * `404 Not Found` - Indicates that a resource was not found or is not available.
 * `405 Not Allowed` - Indicates that the requested operation is not allowed on the current resource (for example: DELETE on a collection)
-* `409 Conflict` - Indicates that the facility registry has detected a conflict in the operation and has refused to perform the operation.
+* `409 Conflict` - Indicates that a conflict in the operation was detected and the operation was not performed.
 * `410 Gone` - Indicates that a resource did exist but has been permanently removed.
 * `500 Internal Server Error` - Indicates that the server encountered an error while attempting to execute the desired action.
 
