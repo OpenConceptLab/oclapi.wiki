@@ -34,36 +34,26 @@ org:source[sourceVersion]:concept
 # Get a specific version of a concept 
 org:source:concept[conceptVersion]
 ```
-For example, each pair of concept references point to the same concepts:
-```
-WHO:ICD-10:A10.9
-https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A10.9
-
-Regenstrief:LOINC[2.43]:32700-7
-https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/2.43/concepts/32700-7
-
-MySDO:RainMED:2962[1d35]
-https://api.openconceptlab.org/v1/orgs/MySDO/sources/RainMED/concepts/2962/1d35
-```
+For example, each set points to the same concepts:
+* Fully specified: 
+    * `https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A10.9`
+    * `https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/2.43/concepts/32700-7`
+    * `https://api.openconceptlab.org/v1/orgs/MySDO/sources/RainMED/concepts/2962/1d35`
+* Short-hand: 
+    * `WHO:ICD-10:A10.9`
+    * `Regenstrief:LOINC[2.43]:32700-7`
+    * `MySDO:RainMED:2962[1d35]`
 
 ### Versioning of concepts
-All changes to concepts are tracked internally. The latest version of a concept is retrieved if no other version identifiers (for the source or concept) are specified. If a source version identifier is specified, then version of the concept at the time the source version was created is used. Alternatively, specific versions of concepts may also be retrieved.
+All changes to concepts are tracked internally. The latest version of a concept is retrieved if no version identifiers (for the source or concept) are specified. If a source version identifier is specified, then the version of the concept at the time the source version was created is used. Alternatively, specific versions of concepts may also be retrieved.
 
 ### Considerations
-* What is the appropriate modeling for the concept sub-resources? (names, descriptions, mappings)?
 * Should the standard concept shorthand refer the latest version of the concept or the concept of the latest source released source version? For example, which url should this shorthand refer to:
     * https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A10.9/
     * https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/latest/concepts/A10.9/
-* Which fields should be returned for the "reference" version of a concept?
 * Searching concepts by mapcode was an important feature in MCL, this needs to be retained, but not clear how with this architecture
-* Return mappings with a concept? e.g. superconcepts, sub-concepts, inverse concept associations, etc.
-* How to retire concepts?
-* Need to double/triple check versioning of concepts...
-* IDs and type for names and descriptions?
-* Note that "answers" and "questions" are moved to "mappings" with special maptypes
-* What about numeric ranges? "hiNormal", "hiAbsolute", "hiCritical", "lowNormal", "lowAbsolute", "lowCritical", "units", "precise"
-* Should "deleting a concept" return the updated version set as retired?
-* Would be great to allow additional annotation when concepts are retired to indicate to the user which concepts they should use instead. E.g. "retireReason", "alternativeConcepts" fields?
+* Should "deleting a concept" return the "retired" concept?
+* Would be great to allow additional annotation when concepts are retired to indicate to the user which concepts they should use instead. E.g. "retire_reason", "alternative_concepts" fields?
 
 
 
@@ -86,7 +76,7 @@ GET /orgs/:org/sources/:source/concepts/:concept/:conceptVersion/
 GET /users/:user/sources/:source/concepts/:concept/:conceptVersion/
 GET /user/sources/:source/concepts/:concept/:conceptVersion/
 ```
-* Note that the field "is_latest_concept_version" is `true` if returned concept is the latest version of the concept, and `false` otherwise
+* Note that the field "is_latest_concept_version" is `true` if returned concept is the latest version of the concept; the field is omitted otherwise.
 
 ### Example Request
 * Get the current version of a concept from the WHO:ICD-10
@@ -126,14 +116,6 @@ GET /orgs/WHO/sources/ICD-10/concepts/A15.1/
             "description": "Tuberculous bronchiectasis, fibrosis of lung, pneumonia, pneumothorax, confirmed by sputum microscopy with culture only",
             "locale": "en",
             "locale_preferred": "true"
-        }
-    ],
-    "mappings": [
-        {
-            "map_type": "Same As",
-            "from_concept_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1",
-            "to_concept_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/concepts/A73",
-            "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
         }
     ],
 
@@ -484,5 +466,3 @@ Status: 200 OK
 * [RxNorm API](http://rxnav.nlm.nih.gov/RxNormAPI.html)
 * [UMLS API](https://uts.nlm.nih.gov/home.html)
 * [LexEVS API](https://gforge.nci.nih.gov/projects/lexevs)
-
-
