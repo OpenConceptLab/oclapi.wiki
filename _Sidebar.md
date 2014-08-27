@@ -11,8 +11,8 @@
 * [[collections]]
 * [[concepts]]
 * [[mappings]]
-* [[names]]
-* [[descriptions]]
+
+**Delayed**
 * [[stars]]
 
 **Old Quick Refs**
