@@ -693,7 +693,7 @@ GET /user/source/:source/concepts/:concept/descriptions/:description_id/
 ```JSON
 {
     "type": "ConceptDescription",
-    "uuid": "aY873Hbmkdi09jeh"
+    "uuid": "aY873Hbmkdi09jeh",
     "description": "Tuberculous bronchiectasis, fibrosis of lung, pneumonia, pneumothorax, confirmed by sputum microscopy with culture only",
     "locale": "en",
     "locale_preferred": "true",
@@ -724,7 +724,7 @@ GET /user/source/:source/concepts/:concept/descriptions/
 [
     {
         "type": "ConceptDescription",
-        "uuid": "aY873Hbmkdi09jeh"
+        "uuid": "aY873Hbmkdi09jeh",
         "description": "Tuberculous bronchiectasis, fibrosis of lung, pneumonia, pneumothorax, confirmed by sputum microscopy with culture only",
         "locale": "en",
         "locale_preferred": "true",
@@ -732,7 +732,7 @@ GET /user/source/:source/concepts/:concept/descriptions/
     },
     {
         "type": "ConceptDescription",
-        "uuid": "99fhfhufeh-9ehAAB"
+        "uuid": "99fhfhufeh-9ehAAB",
         "description": "Another less relevant and more lengthy description here",
         "locale": "en",
         "locale_preferred": "false",
@@ -773,7 +773,7 @@ POST /user/source/:source/concepts/:concept/descriptions/
 ```JSON
 {
     "type": "ConceptDescription",
-    "uuid": "aY873Hbmkdi09jeh"
+    "uuid": "aY873Hbmkdi09jeh",
     "description": "Tuberculous bronchiectasis, fibrosis of lung, pneumonia, pneumothorax, confirmed by sputum microscopy with culture only",
     "locale": "en",
     "locale_preferred": "true",
@@ -811,7 +811,7 @@ POST /user/source/:source/concepts/:concept/descriptions/:description_id/
 ```JSON
 {
     "type": "ConceptDescription",
-    "uuid": "aY873Hbmkdi09jeh"
+    "uuid": "aY873Hbmkdi09jeh",
     "description": "Culture-only confirmation of tuberculous bronchiectasis, fibrosis of lung, pneumonia, or pneumothorax",
     "locale": "en",
     "locale_preferred": "true",
