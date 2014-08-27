@@ -13,14 +13,32 @@
 **Concept Versions**
 * [List versions of a concept](concepts#list-versions-of-a-concept)
 
-**Concept Sub-resources**
-* [Concept names](concepts#concept names)
-* [Concept descriptions](concepts#concept-descriptions)
+**Concept Names**
+* [Get a single concept name](concepts#concept names)
+* [List concept names]
+* [Create new concept name]
+* [Edit concept name]
+* [Delete concept name]
+
+**Concept Descriptions**
+* [Get a single concept description](concepts#concept names)
+* [List concept descriptions]
+* [Create new concept description]
+* [Edit concept description]
+* [Delete concept description]
+
+**Extra Concept Metadata**
+* [Get a single extra]
+* [List all extras]
+* [Create or Update an extra]
+* [Delete an extra]
 
 
 
 ## Overview
 The API exposes a representation of `concepts`. Concepts are stored in [[Sources]], such as CIEL, ICD-10, or WHO-IMR. [[Collections]] provide versioned containers of references to concepts across sources.
+
+Concepts have 3 fields that act as sub-resources: `names`, `descriptions`, and `extras`. This allows names, descriptions, and extra metadata to be referenced, viewed, edited, or deleted individually rather than as a whole. These fields are returned with the concept when requesting the full concept details (e.g. GET /.../concepts/A10.9/)
 
 ### Concept Shorthand
 Concepts are sometimes referred to in shorthand, rather than their fully specified URL:
@@ -36,9 +54,9 @@ org:source:concept[conceptVersion]
 ```
 For example, each set points to the same concepts:
 * Fully specified: 
-    * `https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A10.9`
-    * `https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/2.43/concepts/32700-7`
-    * `https://api.openconceptlab.org/v1/orgs/MySDO/sources/RainMED/concepts/2962/1d35`
+    * `https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A10.9/`
+    * `https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/2.43/concepts/32700-7/`
+    * `https://api.openconceptlab.org/v1/orgs/MySDO/sources/RainMED/concepts/2962/1d35/`
 * Short-hand: 
     * `WHO:ICD-10:A10.9`
     * `Regenstrief:LOINC[2.43]:32700-7`
@@ -76,7 +94,10 @@ GET /orgs/:org/sources/:source/concepts/:concept/:conceptVersion/
 GET /users/:user/sources/:source/concepts/:concept/:conceptVersion/
 GET /user/sources/:source/concepts/:concept/:conceptVersion/
 ```
-* Note that the field "is_latest_concept_version" is `true` if returned concept is the latest version of the concept; the field is omitted otherwise.
+* Notes:
+    * The field "is_latest_concept_version" is `true` if returned concept is the latest version of the concept; the field is omitted otherwise.
+    * "previous_version" field is set to the UUID of the prior version of the concept, if it exists.
+    * "names", "descriptions", and "extras" are returned in full along with the concept details.
 
 ### Example Request
 * Get the current version of a concept from the WHO:ICD-10
@@ -101,29 +122,40 @@ GET /orgs/WHO/sources/ICD-10/concepts/A15.1/
 
     "names": [
         {
+            "type": "ConceptName",
+            "uuid": "akdiejf93jf939f9",
             "name": "Tuberculosis of lung, confirmed by culture only",
             "locale": "en",
-            "locale_preferred": "true"
+            "locale_preferred": "true",
+            "name_type": None
         },
         {
+            "type": "ConceptName",
+            "uuid": "90jmcna4-lkdhf78",
             "name": "Tuberculose pulmonaire, confirmée par culture seulement",
             "locale": "fr",
-            "locale_preferred": "true"
+            "locale_preferred": "true",
+            "name_type": None
         }
     ],
     "descriptions": [
         {
+            "type": "ConceptDescription",
+            "uuid": "aY873Hbmkdi09jeh"
             "description": "Tuberculous bronchiectasis, fibrosis of lung, pneumonia, pneumothorax, confirmed by sputum microscopy with culture only",
             "locale": "en",
-            "locale_preferred": "true"
+            "locale_preferred": "true",
+            "description_type": None
         }
     ],
 
-    "extras": {},
+    "extras": {
+        "parent": "A15"
+    },
 
     "source": "ICD-10",
     "owner": "WHO",
-    "owner_type": "organization",
+    "owner_type": "Organization",
 
     "is_latest_concept_version": "true",
     "version": "abc345jf9fj",
@@ -249,7 +281,6 @@ POST /orgs/:org/sources/:source/concepts/
 POST /users/:user/sources/:source/concepts/
 POST /user/sources/:source/concepts/
 ```
-* Note that additional properties may be stored in the concept
 * Input
     * **id** (required) string - unique identifier for concept, e.g. 145939019, A15.1, etc.
     * **concept_class** (required) string - classification of the concept (e.g. Diagnosis, Procedure, etc.)
@@ -258,13 +289,16 @@ POST /user/sources/:source/concepts/
         * **name** (required) string - 
         * **locale** (required) string - 2-character language code, e.g. "en", "es"
         * **locale_preferred** (optional) - "true" or "false", default is "false",
-        * **type** (optional) - additional name descriptor, such as those used in SNOMED CT
+        * **name_type** (optional) - additional name descriptor, such as those used in SNOMED CT
     * **descriptions** (optional) list
         * **description** (required)
         * **locale** (required)
         * **locale_preferred** (optional) - default is "false"
-        * **type** (optional) - additional name descriptor, such as those used in SNOMED CT
-    * **extras** (optional) json dictionary - additional metadata for the resource
+        * **description_type** (optional) - additional name descriptor, such as those used in SNOMED CT
+    * **extras** (optional) JSON dictionary - additional metadata for the resource
+* Notes
+    * At least one name must be submitted when the concept is created in order to set the "display_name" and "display_locale" fields
+    * "descriptions", "extras", and additional "names" may be submitted with the concept details, in addition to being created after the fact by posting to the sub-resource (e.g. POST /.../concepts/12845003/names/)
 
 ### Example
 * `POST /orgs/IHTSDO/sources/SNOMED-CT/concepts/`
@@ -275,15 +309,19 @@ POST /user/sources/:source/concepts/
     "datatype": "N/A",
     "names": [
         {
+            "type": "ConceptName",
+            "uuid": "akdiejf93jf939f9",
             "name": "Malaria smear",
             "locale": "en",
             "locale_preferred": "true",
-            "type": "Designated Preferred Name"
+            "name_type": "Designated Preferred Name"
         },
         {
+            "type": "ConceptName",
+            "uuid": "akdiejf93jf939f9",
             "name": "Malaria smear (procedure)",
             "locale": "en",
-            "type": "Full Form of Descriptor"
+            "name_type": "Full Form of Descriptor"
         }
     ],
 
@@ -308,21 +346,25 @@ POST /user/sources/:source/concepts/
 
     "names": [
         {
+            "type": "ConceptName",
+            "uuid": "akdiejf93jf939f9",
             "name": "Malaria smear",
             "locale": "en",
             "locale_preferred": "true",
-            "type": "Designated Preferred Name"
+            "name_type": "Designated Preferred Name"
         },
         {
+            "type": "ConceptName",
+            "uuid": "akdiejf93jf939f9",
             "name": "Malaria smear (procedure)",
             "locale": "en",
-            "type": "Full Form of Descriptor"
+            "name_type": "Full Form of Descriptor"
         }
     ],
 
     "source": "SNOMED-CT",
     "owner": "IHTSDO",
-    "owner_type": "organization",
+    "owner_type": "Organization",
 
     "version": "73jifjibL83",
     "is_latest_concept_version": "true",
@@ -331,6 +373,7 @@ POST /user/sources/:source/concepts/
     "version_url": "https://api.openconceptlab.org/orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/73jifjibL83/",
     "source_url": "https://api.openconceptlab.org/orgs/IHTSDO/sources/SNOMED-CT/",
     "owner_url": "https://api.openconceptlab.org/orgs/IHTSDO/",
+    "mappings_url": "https://api.openconceptlab.org/v1/orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/mappings/",
 
     "versions": 1,
     "stars": 0,
@@ -357,7 +400,6 @@ POST /orgs/:org/sources/:source/concepts/:concept/
 POST /users/:user/sources/:source/concepts/:concept/
 POST /user/sources/:source/concepts/:concept/
 ```
-* Note that additional properties may be stored in the concept
 * Input
     * **concept_class** (optional) string - classification of the concept (e.g. Diagnosis, Procedure, etc.)
     * **datatype** (optional) string - datatype for the concept (e.g. Numeric, String, Coded)
@@ -371,16 +413,17 @@ POST /user/sources/:source/concepts/:concept/
         * **locale** (optional)
         * **locale_preferred** (optional) - default is "false"
         * **type** (optional) - additional name descriptor, such as those used in SNOMED CT
-* For names and descriptions, it looks like these need to be handled as sub-resources
+* Notes
+    * "names", "descriptions", and "extras" may be submitted with the concept details to update, but note that this approach will replace all of the names, descriptions, or extras with the newly submitted values. Use the sub-resources to create, edit, or delete individual values (e.g. POST /.../concepts/12845003/names/19jfjf9j3j/)
 
 ### Response
 * Status: 200 OK
-* Returns the updated JSON representation of the source (same as above)
+* Returns the full JSON representation of the updated concept (same as above)
 
 
 
 ## Retire concept
-* Retire a concept - note that this does not actually delete the concept; a retired concept is a new version of the concept with "retired" set to true, so that by default it is not returned in searches unless specifically requested. This also indicates to users that the concept should not be used.
+* Retire a concept - note that this does not actually delete the concept; a retired concept is a new version of the concept with "retired" set to true, so that by default it is not returned in searches unless specifically requested. The "retired" status also indicates to users that the concept should not be used.
 ```
 DELETE /orgs/:org/sources/:source/concepts/:concept/
 ```
@@ -395,8 +438,10 @@ DELETE /orgs/:org/sources/:source/concepts/:concept/
 ```
 GET /orgs/:org/source/:source/concepts/:concept/versions/
 ```
-* Note that the field "is_latest_concept_version" is set to `true` if the version is the latest version of the concept
-* Note that the field "is_root_concept_version" is set to `true` if the version is the initial submission (the "root") of the concept
+* Notes 
+    * "is_latest_concept_version" is set to `true` if the version is the latest version of the concept
+    * "is_root_concept_version" is set to `true` if the version is the initial submission (the "root") of the concept
+    * "update_comment" is user-generated text describing the reason for the new version, similar to a GitHub commit comment
 * Parameters
     * **verbose** (optional) string - set to true to include the full concept details along with the version metadata
 
@@ -410,12 +455,13 @@ Status: 200 OK
 [
     {
         "version": "a93-3j8083-d993mf",
-        "previousVersion": "abc345jf9fj",
+        "previous_version": "abc345jf9fj",
         "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/a93-3j8083-d993mf/",
         "previous_version_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/",
         "version_created_on": "2009-01-14T04:33:35Z",
         "version_created_by": "johndoe",
-        "is_latest_concept_version": "true"
+        "is_latest_concept_version": "true",
+        "update_comment": "Updated the descriptions"
     },
     {
         "version": "abc345jf9fj",
@@ -423,7 +469,8 @@ Status: 200 OK
         "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/",
         "version_created_on": "2008-01-14T04:33:35Z",
         "version_replaced_on": "2009-01-14T04:33:35Z",
-        "version_created_by": "johndoe"
+        "version_created_by": "johndoe",
+        "update_comment": "Initial submission"
     }
 ]
 ```
@@ -435,25 +482,29 @@ Status: 200 OK
 ```JSON
 [
     {
+        "type": "ConceptVersion",
         "version": "a93-3j8083-d993mf",
-        "previousVersion": "abc345jf9fj",
+        "previous_version": "abc345jf9fj",
         "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/a93-3j8083-d993mf/",
         "previous_version_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/",
         "version_created_on": "2009-01-14T04:33:35Z",
         "version_created_by": "johndoe",
         "is_latest_concept_version": "true",
+        "update_comment": "Updated the descriptions",
         "concept": {
             # Full concept details are included here, the same as if requesting:
             # GET /orgs/WHO/sources/ICD-10/concepts/A15.1/a93-3j8083-d993mf/
         }
     },
     {
+        "type": "ConceptVersion",
         "version": "abc345jf9fj",
         "is_root_concept_version": "true",
         "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/",
         "version_created_on": "2008-01-14T04:33:35Z",
         "version_replaced_on": "2009-01-14T04:33:35Z",
         "version_created_by": "johndoe",
+        "update_comment": "Initial submission",
         "concept": {
             # Full concept details are included here, the same as if requesting:
             # GET /orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/
@@ -461,6 +512,184 @@ Status: 200 OK
     }
 ]
 ```
+
+
+
+## Get a single concept name
+* Get a single concept name
+```
+GET /orgs/:org/source/:source/concepts/:concept/names/:name_id/
+GET /users/:user/source/:source/concepts/:concept/names/:name_id/
+GET /user/source/:source/concepts/:concept/names/:name_id/
+```
+
+### Example
+* `GET /orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/names/akdiejf93jf939f9/`
+
+### Response
+* Status: 200 OK
+```JSON
+{
+    "type": "ConceptName",
+    "uuid": "akdiejf93jf939f9",
+    "name": "Malaria smear",
+    "locale": "en",
+    "locale_preferred": "true",
+    "name_type": "Designated Preferred Name"
+}
+```
+
+
+
+## List concept names
+* List concept names
+```
+GET /orgs/:org/source/:source/concepts/:concept/names/
+GET /users/:user/source/:source/concepts/:concept/names/
+GET /user/source/:source/concepts/:concept/names/
+```
+* Parameters
+    * **q** (optional) string - search criteria (based on the name field)
+    * **locale** (optional) string - filter by locale
+    * **name_type** (optional) - filter by name_type
+
+### Example
+* `GET /orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/names/`
+
+### Response
+* Status: 200 OK
+```JSON
+[
+    {
+        "type": "ConceptName",
+        "uuid": "akdiejf93jf939f9",
+        "name": "Malaria smear",
+        "locale": "en",
+        "locale_preferred": "true",
+        "name_type": "Designated Preferred Name"
+    },
+    {
+        "type": "ConceptName",
+        "uuid": "a93-3j8083-d993mf",
+        "name": "Malaria smear (procedure)",
+        "locale": "en",
+        "name_type": "Full Form of Descriptor"
+    }
+]
+```
+
+
+## Create new concept name
+* Create a new concept name
+```
+POST /orgs/:org/source/:source/concepts/:concept/names/
+POST /users/:user/source/:source/concepts/:concept/names/
+POST /user/source/:source/concepts/:concept/names/
+```
+* Input
+    * **name** (required) string - 
+    * **locale** (required) string - 2-character language code, e.g. "en", "es"
+    * **locale_preferred** (optional) - "true" or "false", default is "false",
+    * **name_type** (optional) - additional name descriptor, such as those used in SNOMED CT
+* Notes
+    * Concept names are part of a concept, therefore creating a concept name will generate a new version of the underlying concept
+
+### Example
+* `POST /orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/names/`
+```JSON
+{
+    "name": "Malaria smear",
+    "locale": "en",
+    "locale_preferred": "true",
+    "name_type": "Designated Preferred Name"
+}
+```
+
+### Response
+* Status: 201 Created
+* Location: https://api.openconceptlab.org/v1/orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/names/akdiejf93jf939f9/
+```JSON
+{
+    "type": "ConceptName",
+    "uuid": "akdiejf93jf939f9",
+    "name": "Malaria smear",
+    "locale": "en",
+    "locale_preferred": "true",
+    "name_type": "Designated Preferred Name"
+}
+```
+
+
+
+## Edit concept name
+* Edit concept name
+```
+POST /orgs/:org/source/:source/concepts/:concept/names/:name_id/
+POST /users/:user/source/:source/concepts/:concept/names/:name_id/
+POST /user/source/:source/concepts/:concept/names/:name_id/
+```
+* Input
+    * **name** (required) string - 
+    * **locale** (required) string - 2-character language code, e.g. "en", "es"
+    * **locale_preferred** (optional) - "true" or "false", default is "false",
+    * **name_type** (optional) - additional name descriptor, such as those used in SNOMED CT
+* Notes
+    * Concept names are part of a concept, therefore updating a concept name will generate a new version of the underlying concept
+
+### Example
+* `POST /orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/names/akdiejf93jf939f9/`
+```JSON
+{
+    "name": "Malaria smear and banana sundae"
+}
+```
+
+### Response
+* Status: 200 OK
+```JSON
+{
+    "type": "ConceptName",
+    "uuid": "akdiejf93jf939f9",
+    "name": "Malaria smear and banana sundae",
+    "locale": "en",
+    "locale_preferred": "true",
+    "name_type": "Designated Preferred Name"
+}
+```
+
+
+
+## Delete concept name
+* Delete concept name
+```
+DELETE /orgs/:org/source/:source/concepts/:concept/names/:name_id/
+DELETE /users/:user/source/:source/concepts/:concept/names/:name_id/
+DELETE /user/source/:source/concepts/:concept/names/:name_id/
+```
+* Notes
+    * Concept names are part of a concept, therefore deleting a concept name will generate a new version of the underlying concept
+
+### Example
+* `DELETE /orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/names/akdiejf93jf939f9/`
+
+### Response
+* Status: 204 No Content
+
+
+
+## Get a single concept description
+## List concept descriptions
+## Create new concept description
+## Edit concept description
+## Delete concept description
+
+
+## Get a single extra
+## List all extras
+## Create or Update an extra
+## Delete an extra
+
+
 
 ## Additional Resources
 * [RxNorm API](http://rxnav.nlm.nih.gov/RxNormAPI.html)
