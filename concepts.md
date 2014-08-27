@@ -14,24 +14,24 @@
 * [List versions of a concept](concepts#list-versions-of-a-concept)
 
 **Concept Names**
-* [Get a single concept name](concepts#concept names)
-* [List concept names]
-* [Create new concept name]
-* [Edit concept name]
-* [Delete concept name]
+* [Get a single concept name](concepts#get-a-single-concept-name)
+* [List concept names](concepts#list-concept-names)
+* [Create new concept name](concepts#create-new-concept-name)
+* [Edit concept name](concepts#edit-concept-name)
+* [Delete concept name](concepts#delete-concept-name)
 
 **Concept Descriptions**
-* [Get a single concept description](concepts#concept names)
-* [List concept descriptions]
-* [Create new concept description]
-* [Edit concept description]
-* [Delete concept description]
+* [Get a single concept description](concepts#get-a-single-concept-description)
+* [List concept descriptions](concepts#list-concept-descriptions)
+* [Create new concept description](concepts#create-new-concept-description)
+* [Edit concept description](concepts#edit-concept-description)
+* [Delete concept description](concepts#delete-concept-description)
 
 **Extra Concept Metadata**
-* [Get a single extra]
-* [List all extras]
-* [Create or Update an extra]
-* [Delete an extra]
+* [Get a single extra](concepts#get-a-single-extra)
+* [List all extras](concepts#list-all-extras)
+* [Create or Update an extra](concepts#create-or-update-an-extra)
+* [Delete an extra](concepts#delete-an-extra)
 
 
 
@@ -294,7 +294,7 @@ POST /user/sources/:source/concepts/
         * **description** (required)
         * **locale** (required)
         * **locale_preferred** (optional) - default is "false"
-        * **description_type** (optional) - additional name descriptor, such as those used in SNOMED CT
+        * **description_type** (optional) - additional descriptor, such as those used in SNOMED CT
     * **extras** (optional) JSON dictionary - additional metadata for the resource
 * Notes
     * At least one name must be submitted when the concept is created in order to set the "display_name" and "display_locale" fields
@@ -407,12 +407,12 @@ POST /user/sources/:source/concepts/:concept/
         * **name** (optional) string - 
         * **locale** (optional) string - 2-character language code, e.g. "en", "es"
         * **locale_preferred** (optional) - "true" or "false", default is "false",
-        * **type** (optional) - additional name descriptor, such as those used in SNOMED CT
+        * **name_type** (optional) - additional name descriptor, such as those used in SNOMED CT
     * **descriptions** (optional)
         * **description** (optional)
         * **locale** (optional)
         * **locale_preferred** (optional) - default is "false"
-        * **type** (optional) - additional name descriptor, such as those used in SNOMED CT
+        * **description_type** (optional) - additional description descriptor, such as those used in SNOMED CT
 * Notes
     * "names", "descriptions", and "extras" may be submitted with the concept details to update, but note that this approach will replace all of the names, descriptions, or extras with the newly submitted values. Use the sub-resources to create, edit, or delete individual values (e.g. POST /.../concepts/12845003/names/19jfjf9j3j/)
 
@@ -678,16 +678,261 @@ DELETE /user/source/:source/concepts/:concept/names/:name_id/
 
 
 ## Get a single concept description
+* Get a single concept description
+```
+GET /orgs/:org/source/:source/concepts/:concept/descriptions/:description_id/
+GET /users/:user/source/:source/concepts/:concept/descriptions/:description_id/
+GET /user/source/:source/concepts/:concept/descriptions/:description_id/
+```
+
+### Example
+* `GET /orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/descriptions/aY873Hbmkdi09jeh/`
+
+### Response
+* Status: 200 OK
+```JSON
+{
+    "type": "ConceptDescription",
+    "uuid": "aY873Hbmkdi09jeh"
+    "description": "Tuberculous bronchiectasis, fibrosis of lung, pneumonia, pneumothorax, confirmed by sputum microscopy with culture only",
+    "locale": "en",
+    "locale_preferred": "true",
+    "description_type": None
+}
+```
+
+
+
 ## List concept descriptions
+* List concept descriptions
+```
+GET /orgs/:org/source/:source/concepts/:concept/descriptions/
+GET /users/:user/source/:source/concepts/:concept/descriptions/
+GET /user/source/:source/concepts/:concept/descriptions/
+```
+* Parameters
+    * **q** (optional) string - search criteria (based on the description field)
+    * **locale** (optional) string - filter by locale
+    * **description_type** (optional) - filter by description_type
+
+### Example
+* `GET /orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/descriptions/`
+
+### Response
+* Status: 200 OK
+```JSON
+[
+    {
+        "type": "ConceptDescription",
+        "uuid": "aY873Hbmkdi09jeh"
+        "description": "Tuberculous bronchiectasis, fibrosis of lung, pneumonia, pneumothorax, confirmed by sputum microscopy with culture only",
+        "locale": "en",
+        "locale_preferred": "true",
+        "description_type": None
+    },
+    {
+        "type": "ConceptDescription",
+        "uuid": "99fhfhufeh-9ehAAB"
+        "description": "Another less relevant and more lengthy description here",
+        "locale": "en",
+        "locale_preferred": "false",
+        "description_type": None
+    }
+]
+```
+
+
 ## Create new concept description
+* Create a new concept description
+```
+POST /orgs/:org/source/:source/concepts/:concept/descriptions/
+POST /users/:user/source/:source/concepts/:concept/descriptions/
+POST /user/source/:source/concepts/:concept/descriptions/
+```
+* Input
+    * **description** (required) string - 
+    * **locale** (required) string - 2-character language code, e.g. "en", "es"
+    * **locale_preferred** (optional) - "true" or "false", default is "false",
+    * **description_type** (optional) - additional description descriptor, such as those used in SNOMED CT
+* Notes
+    * Concept descriptions are part of a concept, therefore creating a concept description will generate a new version of the underlying concept
+
+### Example
+* `POST /orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/descriptions/`
+```JSON
+{
+    "description": "Tuberculous bronchiectasis, fibrosis of lung, pneumonia, pneumothorax, confirmed by sputum microscopy with culture only",
+    "locale": "en",
+    "locale_preferred": "true"
+}
+```
+
+### Response
+* Status: 201 Created
+* Location: https://api.openconceptlab.org/v1/orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/descriptions/aY873Hbmkdi09jeh/
+```JSON
+{
+    "type": "ConceptDescription",
+    "uuid": "aY873Hbmkdi09jeh"
+    "description": "Tuberculous bronchiectasis, fibrosis of lung, pneumonia, pneumothorax, confirmed by sputum microscopy with culture only",
+    "locale": "en",
+    "locale_preferred": "true",
+    "description_type": None
+}
+```
+
+
+
 ## Edit concept description
+* Edit concept description
+```
+POST /orgs/:org/source/:source/concepts/:concept/descriptions/:description_id/
+POST /users/:user/source/:source/concepts/:concept/descriptions/:description_id/
+POST /user/source/:source/concepts/:concept/descriptions/:description_id/
+```
+* Input
+    * **description** (required) string - 
+    * **locale** (required) string - 2-character language code, e.g. "en", "es"
+    * **locale_preferred** (optional) - "true" or "false", default is "false",
+    * **description_type** (optional) - additional description descriptor, such as those used in SNOMED CT
+* Notes
+    * Concept descriptions are part of a concept, therefore updating a concept description will generate a new version of the underlying concept
+
+### Example
+* `POST /orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/descriptions/aY873Hbmkdi09jeh/`
+```JSON
+{
+    "description": "Culture-only confirmation of tuberculous bronchiectasis, fibrosis of lung, pneumonia, or pneumothorax"
+}
+```
+
+### Response
+* Status: 200 OK
+```JSON
+{
+    "type": "ConceptDescription",
+    "uuid": "aY873Hbmkdi09jeh"
+    "description": "Culture-only confirmation of tuberculous bronchiectasis, fibrosis of lung, pneumonia, or pneumothorax",
+    "locale": "en",
+    "locale_preferred": "true",
+    "description_type": None
+}
+```
+
+
+
 ## Delete concept description
+* Delete concept description
+```
+DELETE /orgs/:org/source/:source/concepts/:concept/descriptions/:description_id/
+DELETE /users/:user/source/:source/concepts/:concept/descriptions/:description_id/
+DELETE /user/source/:source/concepts/:concept/descriptions/:description_id/
+```
+* Notes
+    * Concept descriptions are part of a concept, therefore deleting a concept description will generate a new version of the underlying concept
+
+### Example
+* `DELETE /orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/descriptions/aY873Hbmkdi09jeh/`
+
+### Response
+* Status: 204 No Content
+
+
+
+
+
+
+
+
+
 
 
 ## Get a single extra
+* Get a single extra
+```
+GET /orgs/:org/source/:source/concepts/:concept/extras/:field_name/
+GET /users/:user/source/:source/concepts/:concept/extras/:field_name/
+GET /user/source/:source/concepts/:concept/extras/:field_name/
+```
+
+### Example
+* `GET /orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/extras/isprimitive/`
+
+
+### Response
+* Status: 200 OK
+```JSON
+{
+    "isprimitive": "true"
+}
+```
+
+
+
 ## List all extras
+* List all extras
+```
+GET /orgs/:org/source/:source/concepts/:concept/extras/
+GET /users/:user/source/:source/concepts/:concept/extras/
+GET /user/source/:source/concepts/:concept/extras/
+```
+
+### Response
+* Status: 200 OK
+```JSON
+{
+    "isprimitive": "true",
+    "UMLS_CUI": "C0200703",
+    "list-data": [ "1", "ab" ],
+    "dictionary-data": { "more": "data" }
+}
+```
+
+
+
 ## Create or Update an extra
+* Create or update an extra
+```
+POST /orgs/:org/source/:source/concepts/:concept/extras/:field_name/
+POST /users/:user/source/:source/concepts/:concept/extras/:field_name/
+POST /user/source/:source/concepts/:concept/extras/:field_name/
+```
+* Notes
+    * Extras are part of a concept, therefore creating or updating an extra will generate a new version of the underlying concept
+
+### Example
+* `POST /orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/extras/isprimitive/`
+```JSON
+{
+    "isprimitive": "false"
+}
+```
+
+### Response
+* Status: 200 OK
+```JSON
+{
+    "isprimitive": "false"
+}
+```
+
+
+
 ## Delete an extra
+* Delete an extra
+```
+DELETE /orgs/:org/source/:source/concepts/:concept/extras/:field_name/
+DELETE /users/:user/source/:source/concepts/:concept/extras/:field_name/
+DELETE /user/source/:source/concepts/:concept/extras/:field_name/
+```
+* Notes
+    * Extras are part of a concept, therefore deleting an extra will generate a new version of the underlying concept
+
+### Example
+* `DELETE /orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/extras/isprimitive/`
+
+### Response
+* Status: 204 No Content
 
 
 
