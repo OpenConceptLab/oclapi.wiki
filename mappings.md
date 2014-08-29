@@ -10,7 +10,7 @@
 
 
 ## Overview
-The API exposes a representation of `mappings` to represent relationships between 2 concepts. The type of relationship is defined by the `map_type` attribute. Relationships are unidirectional, originating from the `from_concept` to the `to_concept`, even if the inverse mapping is equivalent (e.g. "Same As" relationship).
+The API exposes a representation of `mappings` to represent relationships between 2 concepts. The type of relationship is defined by the `map_type` attribute. Relationships are unidirectional, originating from the `from_concept` to the `to_concept`, even if the inverse mapping is equivalent (e.g. "Same As" relationship). `mappings` are also used to store hierarchical relationships, such as "parent" or "child".
 
 The `from_concept` must be a concept within an OCL source, while the `to_concept` may refer to a concept stored in OCL or to an external code. Regardless, the definition for the source must be defined in OCL. If the `to_concept` refers to a concept in OCL, it is referenced using the `to_concept_url` field. If the `to_concept` refers to an external concept, it is referenced using the `to_source_url`, `to_concept_code`, and `to_concept_name` fields.
 
@@ -23,14 +23,11 @@ The `from_concept` must be a concept within an OCL source, while the `to_concept
 
 
 ## Get a single mapping
-* Get mapping from the authenticated user
+* Get a single mapping
 ```
-GET /user/sources/:source/concepts/:concept/mappings/:mapping/
-```
-* Get mapping from a user or organization
-```
-GET /users/:user/sources/:source/concepts/:concept/mappings/:mapping/
 GET /orgs/:org/sources/:source/concepts/:concept/mappings/:mapping/
+GET /users/:user/sources/:source/concepts/:concept/mappings/:mapping/
+GET /user/sources/:source/concepts/:concept/mappings/:mapping/
 ```
 
 ### Response
@@ -60,7 +57,7 @@ GET /orgs/:org/sources/:source/concepts/:concept/mappings/:mapping/
     "created_by": "johndoe",
     "updated_on": "2008-02-18T09:10:16Z",
     "updated_by": "johndoe"
-} 
+}
 ```
 
 
@@ -73,7 +70,7 @@ GET /users/:user/sources/:source/concepts/:concept/mappings/
 GET /orgs/:org/sources/:source/concepts/:concept/mappings/
 ```
 * Parameters
-    * **includeInverseMappings** (optional) - 0 or 1; default is 0
+    * **includeInverseMappings** (optional) - "true" or "false"; default is "false"
 
 ### Response
 * Status: 200 OK
@@ -88,9 +85,9 @@ GET /orgs/:org/sources/:source/concepts/:concept/mappings/
     {
         "map_type": "Narrower Than",
         "from_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/concepts/32700-7/",
-        "to_source_code": "A73",
-        "to_source_name": "Malaria",
-        "to_source_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/",
+        "to_concept_code": "A73",
+        "to_concept_name": "Malaria",
+        "to_source_code": "ICPC-2",
         "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/concepts/32700-7/def3fe-c2cc-11de-8d13-asdf9393930/",
     },
     {
@@ -111,16 +108,16 @@ GET /mappings/
 ```
 * Parameters
     * **q** (optional) string - ??
-    * **maptype** (optional) string - map_type descriptor
-    * **includeInverseMappings** (optional) - 0 or 1; default is 0
+    * **maptype** (optional) string - map_type descriptor, such as "Same As", "Parent", "Child", etc.
+    * **includeInverseMappings** (optional) - "true" or "false"; default is "false"
     * Sources
-        * **source** (optional) string - comma-separated list of shorthand sources (e.g. IHTSDO:SNOMED-CT) for the "from" or "to" source
-        * **from_source** (optional) string - comma-separated list of sources in shorthand for the "from" source
-        * **to_source** (optional) string - comma-separated list of sources in shorthand for the "to" source
+        * **source** (optional) string - comma-separated list of sources for the "from" or "to" source; can be the "code" for the source (e.g. "SNOMED-CT" or "ICPC-2") or the fully specified URL
+        * **from_source** (optional) string - comma-separated list of sources for the "from" source; can be the "code" for the source (e.g. "SNOMED-CT" or "ICPC-2") or the fully specified URL
+        * **to_source** (optional) string - comma-separated list of sources for the "to" source; can be the "code" for the source (e.g. "SNOMED-CT" or "ICPC-2") or the fully specified URL
     * Concepts
-        * **concept** (optional) string - comma-separated list of concepts in shorthand for the "from" or "to" concept
-        * **from_concept** (optional) string - comma-separated list of con   cepts in shorthand for the "from" concept
-        * **to_concept** (optional) string - comma-separated list of concepts in shorthand for the "to" concept
+        * **concept** (optional) string - comma-separated list of concepts for the "from" or "to" concept; can be the "code" for the concept (e.g. A57) or the fully-specified URL
+        * **from_concept** (optional) string - comma-separated list of concepts for the "from" concept; can be the "code" for the concept (e.g. A57) or the fully-specified URL
+        * **to_concept** (optional) string - comma-separated list of concepts for the "to" concept; can be the "code" for the concept (e.g. A57) or the fully-specified URL
 
 ### Response
 * Status: 200 OK
@@ -144,28 +141,32 @@ POST /user/sources/:source/concepts/:concept/mappings/
 POST /users/:user/sources/:source/concepts/:concept/mappings/
 POST /orgs/:org/sources/:source/concepts/:concept/mappings/
 ```
-* Note that creating a mapping creates a new version of the "from_concept"
+* Note that creating a mapping creates a new version of the `from_concept`
 * Input
-    * `to_concept` is stored in OCL
+    * Internal Mapping: `to_concept` is stored in OCL
         * **map_type** (required) string
-        * **to_concept** (required) string - fully specified url for the concept
+        * **to_concept_url** (required) string - fully specified url for the concept
+    * External Mapping: `to_concept` is not stored in OCL
+        * **map_type** (required) string
+        * **to_source_code** (required) string - short-code for the external source
+        * **to_concept_code** (required) string - code for the to_concept
+        * **to_concept_name** (optional) string - name of the to_concept
+
+### Examples
+* Internal mapping: `to_concept` is stored in OCL:
 ```JSON
 {
     "map_type": "Same As",
-    "to_concept": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/concepts/32700-7/"
+    "to_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/concepts/32700-7/"
 }
 ```
-    * `to_concept` is not stored in OCL
-        * **map_type** (required) string
-        * **to_source_url** (required) string - fully specified url for the source - note that the source must be defined in OCL
-        * **to_concept_code** (required) string - code for the to_concept
-        * **to_concept_name** (optional) string - name of the to_concept
+* External mapping: `to_concept` is not stored in OCL:
 ```JSON
 {
     "map_type": "Narrower Than",
     "to_source_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/",
-    "to_source_code": "A73",
-    "to_source_name": "Malaria",
+    "to_concpet_code": "A73",
+    "to_concept_name": "Malaria",
 }
 ```
 
@@ -183,28 +184,32 @@ POST /user/sources/:source/concepts/:concept/mappings/:mapping/
 POST /users/:user/sources/:source/concepts/:concept/mappings/:mapping/
 POST /orgs/:org/sources/:source/concepts/:concept/mappings/:mapping/
 ```
-* Note that editing a mapping creates a new version of the "from_concept"
+* Note that editing a mapping creates a new version of the `from_concept`
 * Input
-    * `to_concept` is stored in OCL
+    * Internal Mapping: `to_concept` is stored in OCL
         * **map_type** (optional) string
-        * **to_concept** (optional) string - fully specified url for the concept
-```JSON
-{
-    "map_type": "Same As",
-    "to_concept": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/concepts/32700-7/"
-}
-```
-    * `to_concept` is not stored in OCL
+        * **to_concept_url** (optional) string - fully specified url for the concept
+    * External Mapping: `to_concept` is not stored in OCL
         * **map_type** (optional) string
         * **to_source_url** (optional) string - fully specified url for the source - note that the source must be defined in OCL
         * **to_concept_code** (optional) string - code for the to_concept
         * **to_concept_name** (optional) string - name of the to_concept
+
+### Examples
+* Internal Mapping: `to_concept` is stored in OCL
+```JSON
+{
+    "map_type": "Same As",
+    "to_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/concepts/32700-7/"
+}
+```
+* External Mapping: `to_concept` is not stored in OCL
 ```JSON
 {
     "map_type": "Narrower Than",
-    "to_source_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/",
-    "to_source_code": "A73",
-    "to_source_name": "Malaria",
+    "to_source_code": "ICPC-2",
+    "to_concept_code": "A73",
+    "to_concept_name": "Malaria",
 }
 ```
 
@@ -221,7 +226,7 @@ DELETE /user/sources/:source/concepts/:concept/mappings/:mapping/
 DELETE /users/:user/sources/:source/concepts/:concept/mappings/:mapping/
 DELETE /orgs/:org/sources/:source/concepts/:concept/mappings/:mapping/
 ```
-* Note that deleting a mapping creates a new version of the "from_concept"
+* Note that deleting a mapping creates a new version of the `from_concept`
 
 ### Response
 * Status: 204 No Content
