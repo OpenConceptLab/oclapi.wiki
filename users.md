@@ -270,6 +270,6 @@ POST /users/login/
 
 ### Response
 * Status: 200 OK
-```
+```JSON
 { "token": "akEg4ybtattVqANXbQLlm2e67PmW1" }
 ```
