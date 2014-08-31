@@ -254,3 +254,19 @@ PUT /users/:user/reactivate/
 
 ### Response
 * Status: 204 No Content
+
+## Use a hashed password to retrieve an authentication token
+* This is intended to be called by the application user.
+* We assume that the end user has authenticated with the application with a username & password.
+* We also assume that there is a corresponding API user with the same username (mnemonic), and that the application user supplied a hashed password when it created this API user.
+```
+POST /users/login/
+```
+* Input
+    * **username** (required) string - username that exists both in the application and in the API
+    * **password** (required) string - hashed version of the end user's application password
+### Response
+* Status: 200 OK
+```
+{ "token": "akEg4ybtattVqANXbQLlm2e67PmW1" }
+```
