@@ -413,6 +413,7 @@ POST /user/sources/:source/concepts/:concept/
         * **locale** (optional)
         * **locale_preferred** (optional) - default is "false"
         * **description_type** (optional) - additional description descriptor, such as those used in SNOMED CT
+    * **update_comment** (optional) string - text describing the reason for the update
 * Notes
     * "names", "descriptions", and "extras" may be submitted with the concept details to update, but note that this approach will replace all of the names, descriptions, or extras with the newly submitted values. Use the sub-resources to create, edit, or delete individual values (e.g. POST /.../concepts/12845003/names/19jfjf9j3j/)
 
@@ -423,10 +424,14 @@ POST /user/sources/:source/concepts/:concept/
 
 
 ## Retire concept
-* Retire a concept - note that this does not actually delete the concept; a retired concept is a new version of the concept with "retired" set to true, so that by default it is not returned in searches unless specifically requested. The "retired" status also indicates to users that the concept should not be used.
+* Retire a concept
 ```
 DELETE /orgs/:org/sources/:source/concepts/:concept/
 ```
+* Notes
+    * DELETE does not actually delete the concept; a retired concept is a new version of the concept with "retired" set to true, so that by default it is not returned in searches unless specifically requested. The "retired" status also indicates to users that the concept should not be used.
+* Parameters
+    * **update_comment** (optional) string - text describing the reason for retiring the concept; this field is saved to the concept version
 
 ### Response
 * Status: 204 No Content
