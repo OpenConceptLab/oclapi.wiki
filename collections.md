@@ -7,7 +7,7 @@
 * [List all collections for a specific user or organization](collections#list-all-collections-for-a-specific-user-or-organization)
 * [List all public collections](collections#list-all-public-collections)
 * [Create collection](collections#create-collection)
-* [Edit collection](collections#edit-collection)
+* [Edit a collection](collections#edit-a-collection)
 * [Deactivate a collection](collections#deactivate-a-collection)
 
 **Concept References**
@@ -26,26 +26,25 @@
 * [Deactivate a version of a collection](collections#deactivate-a-version-of-a collection)
 
 
+
 ## Overview
 The API exposes a representation of `collections` which are versioned containers of references to concepts from one or more sources. These are used to organize existing concepts into useful groupings (e.g. Community Maternal-Child Health Concepts). Use `sources` to create/edit concepts.
 
-### Notes
-* Collections only contain *references* to concepts, meaning that the concepts themselves exist within `sources`. Concepts can be referenced in one of three ways:
-    * Latest version of a concept: `/orgs/:org/source/:source/concepts/:concept`
-    * Concept from a specific source version: `/orgs/:org/source/:source/:sourceVersion/concepts/:concept`
-    * Specific concept version: `/orgs/:org/source/:source/concepts/:concept/:conceptVersion`
-* Concepts retrieved from a collection are the same as if the were retrieved directly from the source, with the following exceptions:
-    * "url" refers to the location of the concept in the collection
-    * "concept_reference_url" refers to the original location of the concept
-    * "collection_url" refers to the location of the parent collection
-    * "concept_reference_id" is the identifier used for the concept within the collection - this value must be unique within the collection
-    * "id" refers to the concept identifier within the source and remains unchanged
+### Concept References
+* Collections contain *references* to individual concepts, meaning that the concepts themselves exist within `sources`. Concepts can be referenced in one of three ways:
+    * Latest version of a concept: `/orgs/:org/source/:source/concepts/:concept/`
+    * Concept from a specific source version: `/orgs/:org/source/:source/:sourceVersion/concepts/:concept/`
+    * Specific concept version: `/orgs/:org/source/:source/concepts/:concept/:conceptVersion/`
+* Concept IDs in a collection are not guaranteed to be unique because they are being pulled from multiple sources -- therefore, each concept should be given an ID that is specific to the collection, which can default to the ID from its source
 
 ### Versioning of collections
-* The current state of a collection's metadata and all of its referenced concepts may be saved by creating a new collection version (e.g. POST /orgs/:org/collections/:collection/version/). Metadata and concept references from a prior version of a collection may be retrieved by explicitly stating a version number (e.g. GET /orgs/:org/collections/:collection/:version/ or GET /orgs/:org/collections/:collection/:version/concepts/)
+* The current state of a collection's metadata and all of its referenced concepts may be saved by creating a new collection version (e.g. POST /orgs/:org/collections/:collection/versions/). Metadata and concept references from a prior version of a collection may be retrieved by explicitly stating a version number (e.g. GET /orgs/:org/collections/:collection/:version/ or GET /orgs/:org/collections/:collection/:version/concepts/)
 * The most recent state of a collection's metadata and concept references are used when no collection version is stated.
 
 ### Considerations
+* Collections will be extended in the next phase to support references to sources and collections as well, including the ability to filter the results with a parameter (e.g. `concept_class=Diagnosis` or `q=malaria`):
+    * All concepts in a source: e.g. /orgs/WHO/sources/ICD-10[/:source_version]/concepts/
+    * All concepts in a collection: e.g. /orgs/CIEL/collections/StarterSet[/:collection_version]/concepts/
 * Would it be better to store concept references like this?
 ```JSON
 {
@@ -58,12 +57,7 @@ The API exposes a representation of `collections` which are versioned containers
     }
 }
 ```
-* Concept IDs in a collection are not guaranteed to be unique because they are being pulled from multiple sources -- therefore, each concept should be given an ID that is specific to the collection, which can default to the ID from its source
-* Not sure if versions should be able to be edited other than descriptions - there are probably big implications of changing the version tree
-* I stubbed "released" into the versions, but haven't thought through how that works yet
-* "collectionType" ??
-* multi-lingual support for collection names and descriptions?
-* Need to support "released" versions same as for sources
+* Should support multi-lingual collection names and descriptions
 
 
 
@@ -139,7 +133,8 @@ GET /user/collections/
     * **q** (optional) string - Search criteria (searches across: "name", "full_name" and "description")
     * **sortAsc/sortDesc** (optional) string - Sort the results along one of these fields: "name", "last_update" (default), "num_stars"
     * **collection_type** (optional) string - Filter results down to a particular collection type, e.g. "dictionary", "reference"
-    * **language** (optional) string - Filter results down to the ones that include a particular language in their supported locales, e.g. "en", "fr".
+    * **locale** (optional) string - Filter results down to the ones that include a particular locale in their supported locales, e.g. "en", "fr".
+    * **updatedSince** (optional) string
 
 
 ### Response
@@ -158,6 +153,7 @@ Status: 200 OK
 ```
 
 
+
 ## List all public collections
 * Use the `/collections/` endpoint to list or search public collections across users and organizations
 ```
@@ -169,7 +165,8 @@ GET /collections/
     * **q** (optional) string - Search criteria (searches across: "name", "full_name" and "description")
     * **sortAsc/sortDesc** (optional) string - Sort the results along one of these fields: "name", "last_update" (default), "num_stars"
     * **collection_type** (optional) string - Filter results down to a particular collection type, e.g. "dictionary", "reference"
-    * **language** (optional) string - Filter results down to the ones that include a particular language in their supported locales, e.g. "en", "fr".
+    * **locale** (optional) string - Filter results down to the ones that include a particular locale in their supported locales, e.g. "en", "fr".
+    * **updatedSince** (optional) string
 
 
 ### Response
@@ -194,14 +191,16 @@ GET /collections/
 ```
 POST /user/collections/
 ```
-* Create new collection owned by the specified organization - Note that authenticated user must have admin access to the organization
+* Create new collection owned by the specified organization - Note that the authenticated user must have appropriate access to the organization
 ```
 POST /orgs/:org/collections/
 ```
-* "id" is automatically set based on the value of "shortCode" - "id" cannot be modified after the collection has been created
+* Notes
+    * "id" is automatically set based on the value of "short_code" - "id" cannot be modified after the collection has been created
+    * The collection "id" must be unique only within a specific owner's collections - meaning a collection "id" may be used by a user and by an organization
 * Input
+    * **short_code** (required) string - mnemonic used to identify the collection in the URL (usually an acronym e.g. Community-MCH)
     * **name** (required) string - Commonly used name for the collection
-    * **short_code** (required) string - short version of the collection name (usually an acronym e.g. Community-MCH) used to identify the collection in the URL
     * **full_name** (optional) string - fully specified name of the collection; automatically set to the value of "name" if blank
     * **collection_type** (optional) string - Collection type descriptor
     * **public_access** (optional) string - "View" (default), "Edit", "None"
@@ -261,7 +260,7 @@ POST /orgs/:org/collections/
 
 
 
-## Edit collection
+## Edit a collection
 * Partial update of a collection owned by the authenticated user
 ```
 POST /user/collections/:collection/
@@ -270,7 +269,8 @@ POST /user/collections/:collection/
 ```
 POST /orgs/:org/collections/:collection/
 ```
-* Note that you cannot change the "id" of the source after it has been created, even if the "shortCode" is modified
+* Notes
+    * The "id" of the source cannot be updated after it has been created, even if "short_code" is modified
 * Input
     * **name** (optional) string - Commonly used name for the collection
     * **short_code** (optional) string - short version of the collection name (usually an acronym e.g. Community-MCH) used to identify the collection in the URL
@@ -293,7 +293,7 @@ POST /orgs/:org/collections/:collection/
 
 ### Response
 * Status: 200 OK
-* Returns the updated JSON representation of the collection - same as `GET /user/collections/:collection/`
+* Returns the detailed JSON representation of the updated collection - same as `GET /user/collections/:collection/`
 
 
 
@@ -306,8 +306,303 @@ DELETE /user/collections/:collection/
 ```
 DELETE /orgs/:org/collections/:collection/
 ```
-* Note that this only **deactivates** the collection using an internal flag. This effectively hides the organization and any data or metadata it owns, but does not delete it from the system.
-* Note that authentication information for a user with administrative access to the collection must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/users/johndoe/"`
+* Notes
+    * This only **deactivates** the collection using an internal flag. This effectively hides the organization and any data or metadata it owns, but does not delete it from the system.
+    * Authentication information for a user with administrative access to the collection must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/users/johndoe/"`
+
+### Response
+* Status: 204 No Content
+
+
+
+## List concepts in a collection
+* List concepts referenced by the latest version of a collection
+```
+GET /orgs/:org/collections/:collection/concepts/
+GET /users/:user/collections/:collection/concepts/
+GET /user/collections/:collection/concepts/
+```
+* List concepts referenced by a specific version of a collection
+```
+GET /orgs/:org/collections/:collection/:version/concepts/
+GET /users/:user/collections/:collection/:version/concepts/
+GET /user/collections/:collection/:version/concepts/
+```
+* Parameters
+    * **reference** (optional) string - set to "true" to return the concept references instead of the actual concepts; "false" by default
+    * **q** (optional) string - Search criteria
+    * **class** (optional) string -
+    * **datatype** (optional) string
+    * **includeRetired** (optional) integer - 1 or 0, default 0
+    * (??) **mapcode (optional) string - e.g. IHTSDO:SNOMED-CT:123455
+
+### Examples
+* List concepts in the latest version of a collection
+```
+GET /orgs/CIEL/collections/StarterSet/concepts/
+```
+* List concepts in a specific version of a collection
+```
+GET /orgs/CIEL/collections/StarterSet/v1.0/concepts/
+```
+
+### Response
+* If "reference" is "false" (the default), then the actual concepts are returned:
+```
+Request: GET /orgs/:org/collections/:collection/concepts/
+Status: 200 OK
+```
+```JSON
+[
+    {
+        "id": "A15.1",
+        "concept_class": "Diagnosis",
+        "datatype": "None",
+        "retired": false,
+        "source": "ICD-10",
+        "owner": "WHO",
+        "owner_type": "Organization",
+        "owner_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/",
+        "display_name": "Tuberculosis of lung, confirmed by culture only",
+        "display_locale": "en",
+        "version": "abc345jf9fj",
+        "is_latest_concept_version": "true",
+        "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/",
+        "version_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/"
+    }
+]
+```
+* If "reference" is set to "true", only the concept reference text is returned. NOTE: Concepts reference urls may point to the latest version of a concept, a concept from a specific source version, or a specific concept version
+```
+Request: GET /orgs/:org/collections/:collection/concepts/?reference=true
+Status: 200 OK
+```
+```JSON
+[
+     {
+        "concept_reference_id": "123",
+        "concept_reference_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/",
+        "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/123/",
+        "collection_url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/",
+        "collection": "Community-MCH",
+        "collection_owner": "MCL",
+        "collection_owner_type": "Organization",
+
+        "created_on": "2008-01-14T04:33:35Z",
+        "created_by": "johndoe",
+        "updated_on": "2008-01-14T04:33:35Z",
+        "updated_by": "johndoe"
+     },
+     {
+        "concept_reference_id": "143293",
+        "concept_reference_url": "https://api.openconceptlab.org/v1/orgs/CIEL/sources/CIEL/v1.1.12/concepts/143293/",
+        "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/143293/",
+        "collection_url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/",
+        "collection": "Community-MCH",
+        "collection_owner": "MCL",
+        "collection_owner_type": "Organization",
+
+        "created_on": "2008-01-14T04:33:35Z",
+        "created_by": "johndoe",
+        "updated_on": "2008-01-14T04:33:35Z",
+        "updated_by": "johndoe"
+     },
+     {
+        "concept_reference_id": "1242",
+        "concept_reference_url": "https://api.openconceptlab.org/v1/orgs/RwandaMOH/sources/MaternalHealth/concepts/1242/abc345jf9fj/",
+        "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/123/",
+        "collection_url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/",
+        "collection": "Community-MCH",
+        "collection_owner": "MCL",
+        "collection_owner_type": "Organization",
+
+        "created_on": "2008-01-14T04:33:35Z",
+        "created_by": "johndoe",
+        "updated_on": "2008-01-14T04:33:35Z",
+        "updated_by": "johndoe"
+     }
+]
+```
+
+
+
+## Get single concept from a collection
+* Get a single concept from a collection. Note that the version of the concept returned is determined by the concept reference stored in the collection.
+```
+GET /orgs/:org/collections/:collection/concepts/:concept_reference_id/
+GET /users/:user/collections/:collection/concepts/:concept_reference_id/
+GET /user/collections/:collection/concepts/:concept_reference_id/
+```
+* Get a single concept reference url from a collection.
+```
+GET /orgs/:org/collections/:collection/concepts/:concept_reference_id/?reference=true
+GET /users/:user/collections/:collection/concepts/:concept_reference_id/?reference=true
+GET /user/collections/:collection/concepts/:concept_reference_id/?reference=true
+```
+* Note that the field "is_latest_concept_version" is `true` if returned concept is the latest version of the concept, and `false` otherwise
+
+### Example Request
+* Get a single concept from a collection
+```
+GET /orgs/MCL/collections/Community-MCH/concepts/1234/
+```
+* Get the concept reference url for a single concept from a collection
+```
+GET /orgs/MCL/collections/Community-MCH/concepts/1234/?reference=true
+```
+
+### Response
+* Get a single concept reference from a collection
+```
+Request: GET /orgs/:org/collections/:collection/concepts/:concept_reference_id/?reference=true
+Status: 200 OK
+```
+```JSON
+{
+    "concept_reference_id": "123",
+    "concept_reference_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/",
+    "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/123/",
+    "collection_url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/",
+    "collection": "Community-MCH",
+    "collection_owner": "MCL",
+    "collection_owner_type": "Organization",
+
+    "created_on": "2008-01-14T04:33:35Z",
+    "created_by": "johndoe",
+    "updated_on": "2008-02-18T09:10:16Z",
+    "updated_by": "johndoe"
+}
+```
+* Get a single concept from a collection
+```
+Request: GET /orgs/:org/collections/:collection/concepts/:concept_reference_id/
+Status: 200 OK
+```
+```JSON
+{
+    "concept_reference_id": "123",
+    "concept_reference_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/",
+    "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/123/",
+    "collection_url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/",
+    "collection": "Community-MCH",
+    "collection_owner": "MCL",
+    "collection_owner_type": "Organization",
+
+    "type": "Concept",
+    "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+    "id": "A15.1",
+
+    "concept_class": "Diagnosis",
+    "datatype": "None",
+
+    "display_name": "Tuberculosis of lung, confirmed by culture only",
+    "display_locale": "en",
+
+    "names": [
+        {
+            "name": "Tuberculosis of lung, confirmed by culture only",
+            "locale": "en",
+            "locale_preferred": "true"
+        },
+        {
+            "name": "Tuberculose pulmonaire, confirmée par culture seulement",
+            "locale": "fr",
+            "locale_preferred": "true"
+        }
+    ],
+    "descriptions": [
+        {
+            "description": "Tuberculous bronchiectasis, fibrosis of lung, pneumonia, pneumothorax, confirmed by sputum microscopy with culture only",
+            "locale": "en",
+            "locale_preferred": "true"
+        }
+    ],
+    "mappings": [
+        {
+            "map_type": "Same As",
+            "from_concept_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/",
+            "to_concept_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/concepts/A73/",
+            "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+        }
+    ],
+
+    "source": "ICD-10",
+    "owner": "WHO",
+    "owner_type": "Organization",
+
+    "is_latest_concept_version": "true",
+    "version": "abc345jf9fj",
+    "previous_version": "10393930df3",
+    "root_version": "193nf3nkf939r",
+
+    "version_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/",
+    "source_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/",
+    "owner_url": "https://api.openconceptlab.org/v1/orgs/WHO/",
+    "mappings_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/mappings/",
+
+    "versions": 9,
+    "stars": 6,
+    "collections": 2,
+
+    "created_on": "2008-01-14T04:33:35Z",
+    "created_by": "johndoe",
+    "updated_on": "2008-02-18T09:10:16Z",
+    "updated_by": "johndoe"
+}
+```
+
+
+
+## Add concept reference to a collection
+* Add a new concept reference to a collection
+```
+POST /user/collections/:collection/concepts/
+POST /users/:user/collections/:collection/concepts/
+POST /orgs/:org/collections/:collection/concepts/
+```
+* If "concept_reference_id" is not included, it is automatically set using the ID of the concept from its source. Note that "concept_reference_id" must be unique within the specified collection. An error will occur if the concept_reference_id is not unique.
+* Input
+    * **concept_reference_id** (optional) string - Identifier for the concept reference within the collection. Value must be unique within the collection. This value is automatically set using the concept ID from the source if it is not included.
+    * **concept_reference_url** (required) string - URL of the 
+    * **extras** (optional) - JSON dictionary of additional name-value pairs for the resource
+```JSON
+{
+    "concept_reference_id": "123",
+    "concept_reference_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/"
+}
+```
+
+### Response
+```
+Status: 201 Created
+Location: https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/123.
+```
+```JSON
+{
+    "concept_reference_id": "123",
+    "concept_reference_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1",
+    "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/123/",
+    "collection_url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/",
+    "collection": "Community-MCH",
+    "collection_owner": "MCL",
+    "collection_owner_type": "Organization",
+
+    "created_on": "2008-01-14T04:33:35Z",
+    "created_by": "johndoe",
+    "updated_on": "2008-02-18T09:10:16Z",
+    "updated_by": "johndoe"
+}
+```
+
+
+
+## Remove concept reference from a collection
+* Remove a concept reference from a collection by "concept_reference_id"
+```
+DELETE /user/collections/:collection/concepts/:concept_reference_id/
+DELETE /users/:user/collections/:collection/concepts/:concept_reference_id/
+DELETE /orgs/:org/collections/:collection/concepts/:concept_reference_id/
+```
 
 ### Response
 * Status: 204 No Content
@@ -427,6 +722,7 @@ GET /orgs/MCL/collections/Community-MCH/1.0/children/
 ```
 
 
+
 ## List all versions of a collection
 * List all versions of a collection owned by the authenticated user
 ```
@@ -452,6 +748,7 @@ GET /orgs/:org/collections/:collection/versions/
     }
 ]
 ```
+
 
 
 ## Create new version of a collection
@@ -581,283 +878,3 @@ DELETE /orgs/:org/collections/:collection/versions/:version/
 * Status: 204 No Content
 
 
-
-## List concepts in a collection
-* List concepts referenced by the latest version of a collection
-```
-GET /orgs/:org/collections/:collection/concepts/
-GET /users/:user/collections/:collection/concepts/
-GET /user/collections/:collection/concepts/
-GET /:owner_type/:owner/collections/:collection/concepts/
-```
-* List concepts referenced by a specific version of a collection
-```
-GET /orgs/:org/collections/:collection/:version/concepts/
-GET /users/:user/collections/:collection/:version/concepts/
-GET /user/collections/:collection/:version/concepts/
-GET /:owner_type/:owner/collections/:collection/:collectionVersion/concepts/
-```
-* Parameters
-    * **reference** (optional) string - set to "true" to return the concept references instead of the actual concepts; "false" by default
-    * **q** (optional) string - Search criteria
-    * **class** (optional) string -
-    * **datatype** (optional) string
-    * **includeRetired** (optional) integer - 1 or 0, default 0
-    * (??) **mapcode (optional) string - e.g. IHTSDO:SNOMED-CT:123455
-
-### Response
-* If "reference" is "false" (the default), then the actual concepts are returned:
-```
-Request: GET /orgs/:org/collections/:collection/concepts/
-Status: 200 OK
-```
-```JSON
-[
-    {
-        "id": "A15.1",
-        "concept_class": "Diagnosis",
-        "datatype": "None",
-        "retired": false,
-        "source": "ICD-10",
-        "owner": "WHO",
-        "owner_type": "Organization",
-        "owner_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/",
-        "display_name": "Tuberculosis of lung, confirmed by culture only",
-        "display_locale": "en",
-        "version": "abc345jf9fj",
-        "is_latest_concept_version": "true",
-        "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/",
-        "version_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/"
-    }
-]
-```
-* If "reference" is set to "true", only the concept reference text is returned. NOTE: Concepts reference urls may point to the latest version of a concept, a concept from a specific source version, or a specific concept version
-```
-Request: GET /orgs/:org/collections/:collection/concepts/?reference=true
-Status: 200 OK
-```
-```JSON
-[
-     {
-        "concept_reference_id": "123",
-        "concept_reference_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/",
-        "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/123/",
-        "collection_url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/",
-        "collection": "Community-MCH",
-        "collection_owner": "MCL",
-        "collection_owner_type": "Organization",
-
-        "created_on": "2008-01-14T04:33:35Z",
-        "created_by": "johndoe",
-        "updated_on": "2008-01-14T04:33:35Z",
-        "updated_by": "johndoe"
-     },
-     {
-        "concept_reference_id": "143293",
-        "concept_reference_url": "https://api.openconceptlab.org/v1/orgs/CIEL/sources/CIEL/v1.1.12/concepts/143293/",
-        "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/143293/",
-        "collection_url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/",
-        "collection": "Community-MCH",
-        "collection_owner": "MCL",
-        "collection_owner_type": "Organization",
-
-        "created_on": "2008-01-14T04:33:35Z",
-        "created_by": "johndoe",
-        "updated_on": "2008-01-14T04:33:35Z",
-        "updated_by": "johndoe"
-     },
-     {
-        "concept_reference_id": "1242",
-        "concept_reference_url": "https://api.openconceptlab.org/v1/orgs/RwandaMOH/sources/MaternalHealth/concepts/1242/abc345jf9fj/",
-        "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/123/",
-        "collection_url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/",
-        "collection": "Community-MCH",
-        "collection_owner": "MCL",
-        "collection_owner_type": "Organization",
-
-        "created_on": "2008-01-14T04:33:35Z",
-        "created_by": "johndoe",
-        "updated_on": "2008-01-14T04:33:35Z",
-        "updated_by": "johndoe"
-     }
-]
-```
-
-## Get single concept from a collection
-* Get a single concept from a collection. Note that the version of the concept returned is determined by the concept reference stored in the collection.
-```
-GET /orgs/:org/collections/:collection/concepts/:concept_reference_id/
-GET /users/:user/collections/:collection/concepts/:concept_reference_id/
-GET /user/collections/:collection/concepts/:concept_reference_id/
-```
-* Get a single concept reference url from a collection.
-```
-GET /orgs/:org/collections/:collection/concepts/:concept_reference_id/?reference=true
-GET /users/:user/collections/:collection/concepts/:concept_reference_id/?reference=true
-GET /user/collections/:collection/concepts/:concept_reference_id/?reference=true
-```
-* Note that the field "is_latest_concept_version" is `true` if returned concept is the latest version of the concept, and `false` otherwise
-
-### Example Request
-* Get a single concept from a collection
-```
-GET /orgs/MCL/collections/Community-MCH/concepts/1234/
-```
-* Get the concept reference url for a single concept from a collection
-```
-GET /orgs/MCL/collections/Community-MCH/concepts/1234/?reference=true
-```
-
-### Response
-* Get a concept reference url for a single concept from a collection
-```
-Request: GET /orgs/:org/collections/:collection/concepts/:concept_reference_id/?reference=true
-Status: 200 OK
-```
-```JSON
-{
-    "concept_reference_id": "123",
-    "concept_reference_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/",
-    "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/123/",
-    "collection_url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/",
-    "collection": "Community-MCH",
-    "collection_owner": "MCL",
-    "collection_owner_type": "Organization",
-
-    "created_on": "2008-01-14T04:33:35Z",
-    "created_by": "johndoe",
-    "updated_on": "2008-02-18T09:10:16Z",
-    "updated_by": "johndoe"
-}
-```
-* Get a single concept from a collection
-```
-Request: GET /orgs/:org/collections/:collection/concepts/:concept_reference_id/
-Status: 200 OK
-```
-```JSON
-{
-    "concept_reference_id": "123",
-    "concept_reference_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/",
-    "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/123/",
-    "collection_url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/",
-    "collection": "Community-MCH",
-    "collection_owner": "MCL",
-    "collection_owner_type": "Organization",
-
-    "type": "Concept",
-    "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
-    "id": "A15.1",
-
-    "concept_class": "Diagnosis",
-    "datatype": "None",
-
-    "display_name": "Tuberculosis of lung, confirmed by culture only",
-    "display_locale": "en",
-
-    "names": [
-        {
-            "name": "Tuberculosis of lung, confirmed by culture only",
-            "locale": "en",
-            "locale_preferred": "true"
-        },
-        {
-            "name": "Tuberculose pulmonaire, confirmée par culture seulement",
-            "locale": "fr",
-            "locale_preferred": "true"
-        }
-    ],
-    "descriptions": [
-        {
-            "description": "Tuberculous bronchiectasis, fibrosis of lung, pneumonia, pneumothorax, confirmed by sputum microscopy with culture only",
-            "locale": "en",
-            "locale_preferred": "true"
-        }
-    ],
-    "mappings": [
-        {
-            "map_type": "Same As",
-            "from_concept_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/",
-            "to_concept_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/concepts/A73/",
-            "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
-        }
-    ],
-
-    "source": "ICD-10",
-    "owner": "WHO",
-    "owner_type": "Organization",
-
-    "is_latest_concept_version": "true",
-    "version": "abc345jf9fj",
-    "previous_version": "10393930df3",
-    "root_version": "193nf3nkf939r",
-
-    "version_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/",
-    "source_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/",
-    "owner_url": "https://api.openconceptlab.org/v1/orgs/WHO/",
-    "mappings_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/mappings/",
-
-    "versions": 9,
-    "stars": 6,
-    "collections": 2,
-
-    "created_on": "2008-01-14T04:33:35Z",
-    "created_by": "johndoe",
-    "updated_on": "2008-02-18T09:10:16Z",
-    "updated_by": "johndoe"
-}
-```
-
-
-## Add concept reference to a collection
-* Add a new concept reference to a collection
-```
-POST /user/collections/:collection/concepts/
-POST /users/:user/collections/:collection/concepts/
-POST /orgs/:org/collections/:collection/concepts/
-```
-* If "concept_reference_id" is not included, it is automatically set using the ID of the concept from its source. Note that "concept_reference_id" must be unique within the specified collection. An error will occur if the concept_reference_id is not unique.
-* Input
-    * **concept_reference_id** (optional) string - Identifier for the concept reference within the collection. Value must be unique within the collection. This value is automatically set using the concept ID from the source if it is not included.
-    * **concept_reference_url** (required) string - URL of the 
-    * **extras** (optional) - JSON dictionary of additional name-value pairs for the resource
-```JSON
-{
-    "concept_reference_id": "123",
-    "concept_reference_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/"
-}
-```
-
-### Response
-```
-Status: 201 Created
-Location: https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/123.
-```
-```JSON
-{
-    "concept_reference_id": "123",
-    "concept_reference_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1",
-    "url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/concepts/123/",
-    "collection_url": "https://api.openconceptlab.org/v1/orgs/MCL/collections/Community-MCH/",
-    "collection": "Community-MCH",
-    "collection_owner": "MCL",
-    "collection_owner_type": "Organization",
-
-    "created_on": "2008-01-14T04:33:35Z",
-    "created_by": "johndoe",
-    "updated_on": "2008-02-18T09:10:16Z",
-    "updated_by": "johndoe"
-}
-```
-
-
-## Remove concept reference from a collection
-* Remove a concept reference from a collection by "concept_reference_id"
-```
-DELETE /user/collections/:collection/concepts/:concept_reference_id/
-DELETE /users/:user/collections/:collection/concepts/:concept_reference_id/
-DELETE /orgs/:org/collections/:collection/concepts/:concept_reference_id/
-```
-
-### Response
-* Status: 204 No Content
