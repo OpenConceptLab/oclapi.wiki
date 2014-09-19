@@ -203,7 +203,7 @@ POST /users/
     "updated_by": "johnnydoe"
 }
 ```
-
+* Status: 400 Bad Request - if the user already exists, or other errors. (Cannot distinguish between already exists active, or deactivated users?)
 
 
 ## List organizations that user is a member of
@@ -242,7 +242,8 @@ DELETE /users/:user/
 * Note that authentication information for a user with administrative access must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/users/johndoe/"`
 
 ### Response
-* Status: 204 No Content
+* Status: 204 No Content - if the user is deactivated successfully.
+* Status: 404 Not Found - if the user specified does not exist, or is already deactivated.
 
 
 
