@@ -1,11 +1,11 @@
 ## Table of Contents
 **Overview**
-* [Overview](atom-feed#overview)
+* [Overview](atom-feeds#overview)
 
 **Feeds**
-* [Concept Feed](atom-feed#concept-feed)
-* [Source Feed](atom-feed#source-feed)
-* [Collection Feed](atom-feed#collection-feed)
+* [Concept Feed](atom-feeds#concept-feed)
+* [Source Feed](atom-feeds#source-feed)
+* [Collection Feed](atom-feeds#collection-feed)
 
 ## Overview
 The OCL API exposes atom feeds at the level of concepts, sources, and collections. Atom feeds include only changes to the concepts, not changes to the metadata of the source or collection. For example, an update to the `source_type` of a source would not be reflected in the atom feed.
