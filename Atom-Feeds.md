@@ -19,6 +19,7 @@ GET /orgs/OmniSDO/collections/StarterSet/concepts/atom/
 
 ## Concept Feed
 * Get the atom feed of changes to a specific concept
+
 `
 /orgs/[:org]/sources/[:source]/concepts/[:concept]/atom/
 /users/[:user]/sources/[:source]/concepts/[:concept]/atom/
@@ -27,6 +28,7 @@ GET /orgs/OmniSDO/collections/StarterSet/concepts/atom/
 
 ## Source Feed
 * Get the atom feed of changes to concepts within a source
+
 `
 /orgs/[:org]/sources/[:source]/atom/
 /users/[:user]/sources/[:source]/atom/
@@ -35,6 +37,7 @@ GET /orgs/OmniSDO/collections/StarterSet/concepts/atom/
 
 ## Collection Feed
 * Get the atom feed of changes to concepts within a source
+
 `
 /orgs/[:org]/collections/[:collection]/concepts/atom/
 /users/[:user]/collections/[:collection]/concepts/atom/
