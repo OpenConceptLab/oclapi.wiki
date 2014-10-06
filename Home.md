@@ -13,9 +13,9 @@ The API exposes the following resources:
 * `users` - OCL user
 * `orgs` - Group of one or more users that can own sources and collections
 SNOMED, indicator repository e.g. WHO Indicator and Measurement Registry)
-* `sources` - Any source of concepts/terms/indicators (OpenMRS dictionary, reference dictionary e.g. ICD-10 or * `users` - Concept classes (e.g. symptom, finding, procedure, drug, diagnosis, etc.)
-* `collections` - Concept subsets
-* `concepts` - Access to all concepts/terms/indicators in all sources
+* `sources` - Any source of concepts/terms/indicators (OpenMRS dictionary, reference dictionary e.g. ICD-10
+* `collections` - References to concepts contained in one or more sources
+* `concepts` - A term, definition, indicator, quality measure, etc.
 * `mappings` - A mapping between 2 concepts of the same or different sources
 
 ## Pagination and Limiting the Number of Returned Results
@@ -25,11 +25,11 @@ Which results are returned can be controlled using the `limit` and `offset` para
 
 Examples:
 ```
-# Fetch the first 20 results
-GET /concepts?q=malaria&limit=20
+# Fetch the first 15 results
+GET /concepts?q=malaria&limit=15
 
-# Fetch the next 20 results
-GET /concepts?q=malaria&limit=20&offset=20
+# Fetch the next 15 results
+GET /concepts?q=malaria&limit=15&offset=15
 ```
 
 
