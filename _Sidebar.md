@@ -5,6 +5,7 @@
 **API Quick References**
 * [[OCL Alpha|OCL Alpha Quick Reference]]
 * [[Atom Feeds]]
+* [[Concept Import]]
 
 **Resources**
 * [[users]]
