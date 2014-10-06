@@ -1,3 +1,6 @@
+**NOTE: The Quick Reference is out of date - refer to each resource for up-to-date detailed documentation**
+
+
 ## Table of Contents
 * [Users](OCL-Alpha-Quick-Reference#users)
 * [Organizations](OCL-Alpha-Quick-Reference#organizations)
