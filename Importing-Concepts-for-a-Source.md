@@ -18,6 +18,58 @@ The input file should be a valid [JSON Lines](http://jsonlines.org/) file.  Each
 
 The spec is copied here for convenience:
 
+* Input
+    * **id** (required) string - unique identifier for concept, e.g. 145939019, A15.1, etc.
+    * **concept_class** (required) string - classification of the concept (e.g. Diagnosis, Procedure, etc.)
+    * **datatype** (optional) string - datatype for the concept (e.g. Numeric, String, Coded)
+    * **names** (required) list - at least one name is required
+        * **name** (required) string - 
+        * **locale** (required) string - 2-character language code, e.g. "en", "es"
+        * **locale_preferred** (optional) - "true" or "false", default is "false",
+        * **name_type** (optional) - additional name descriptor, such as those used in SNOMED CT
+    * **descriptions** (optional) list
+        * **description** (required)
+        * **locale** (required)
+        * **locale_preferred** (optional) - default is "false"
+        * **description_type** (optional) - additional descriptor, such as those used in SNOMED CT
+    * **extras** (optional) JSON dictionary - additional metadata for the resource
+* Notes
+    * At least one name must be submitted when the concept is created in order to set the "display_name" and "display_locale" fields
+    * "descriptions", "extras", and additional "names" may be submitted with the concept details, in addition to being created after the fact by posting to the sub-resource (e.g. POST /.../concepts/12845003/names/)
+
+### Example
+* `POST /orgs/IHTSDO/sources/SNOMED-CT/concepts/`
+```JSON
+{
+    "id": "12845003",
+    "concept_class": "Laboratory Procedure",
+    "datatype": "N/A",
+    "names": [
+        {
+            "type": "ConceptName",
+            "uuid": "akdiejf93jf939f9",
+            "name": "Malaria smear",
+            "locale": "en",
+            "locale_preferred": "true",
+            "name_type": "Designated Preferred Name"
+        },
+        {
+            "type": "ConceptName",
+            "uuid": "akdiejf93jf939f9",
+            "name": "Malaria smear (procedure)",
+            "locale": "en",
+            "name_type": "Full Form of Descriptor"
+        }
+    ],
+
+    "extras": {
+        "UMLS_CUI": "C0200703",
+        "ISPRIMITIVE": "1"
+    }
+}
+```
+
+
 ##### Conditions that trigger a new concept version
 * A concept is imported that did not exist in the previous source version.
 * A previously existing concept is deactivated in the new source version.
