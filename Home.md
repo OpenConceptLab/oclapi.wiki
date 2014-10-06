@@ -1,7 +1,5 @@
 The Open Concept Lab API is an open definition for searching concepts and sharing and updating data dictionaries. A cloud-based instance will be available at <http://www.openconceptlab.org>. This is the Technical Documentation for the API. 
 
-> NOTE: This page is out of date. The latest version of the API specification is currently under development in the [[Quick Reference]] page.
-
 ## Implementation Notes
 * All dates should follow ISO 8601 and be in UTC. Ex: `2011-11-16T14:26:15Z`
 * All field/properties should follow the `underscore_spacing` convention
