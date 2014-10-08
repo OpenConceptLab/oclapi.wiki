@@ -16,5 +16,5 @@
 * [[concepts]]
 * [[mappings]]
 
-**Delayed**
-* [[stars]]
+**Other**
+* [[Solr]]
