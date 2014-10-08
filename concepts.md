@@ -898,15 +898,16 @@ GET /user/source/:source/concepts/:concept/extras/
 ## Create or Update an extra
 * Create or update an extra
 ```
-POST /orgs/:org/source/:source/concepts/:concept/extras/:field_name/
-POST /users/:user/source/:source/concepts/:concept/extras/:field_name/
-POST /user/source/:source/concepts/:concept/extras/:field_name/
+PUT /orgs/:org/source/:source/concepts/:concept/extras/:field_name/
+PUT /users/:user/source/:source/concepts/:concept/extras/:field_name/
+PUT /user/source/:source/concepts/:concept/extras/:field_name/
+(was POST)
 ```
 * Notes
     * Extras are part of a concept, therefore creating or updating an extra will generate a new version of the underlying concept
 
 ### Example
-* `POST /orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/extras/isprimitive/`
+* `PUT /orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/extras/isprimitive/`
 ```JSON
 {
     "isprimitive": "false"
