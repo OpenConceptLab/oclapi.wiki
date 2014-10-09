@@ -10,12 +10,40 @@
 ## Overview
 The OCL API exposes atom feeds at the level of concepts, sources, and collections. Atom feeds include only changes to the concepts, not changes to the metadata of the source or collection. For example, an update to the `source_type` of a source would not be reflected in the atom feed.
 
-Examples:
+### Details
+* Feeds are limited to 30 entries by default.
+* All date formats are ISO 8601 (e.g. `2011-11-16T14:26:15Z`)
+* Entries always sorted by `updated` descending.
+
+### Parameters
+* **limit** (Optional) - the maximum number of entries to return; set `limit=0` for unlimited; default is 30
+* **updated_since** (Optional) - only include entires updated after the specified date; ISO 8601 date format
+
+### Examples
 ```
 GET /orgs/WHO/sources/ICD-10/concepts/A15.1/atom/
 GET /orgs/WHO/sources/ICD-10/atom/
 GET /orgs/OmniSDO/collections/StarterSet/concepts/atom/
+
+# Get 30 most recent updates sorted by updated descending
+GET /orgs/TESTORG1/sources/S1/atom/
+
+# Get 50 most recent updates sorted by updated descending
+GET /orgs/TESTORG1/sources/S1/atom/?limit=50
+
+# Get all updates sorted by updated descending
+GET /orgs/TESTORG1/sources/S1/atom/?limit=0
+
+# Get 30 most recent entries sorted by updated descending that have been updated since 2014-09-14
+GET /orgs/TESTORG1/sources/S1/atom/?updated_since=2014-09-14T00:00:01Z
+
+# Get 50 most recent entries sorted by updated descending that have been updated since 2014-09-14
+GET /orgs/TESTORG1/sources/S1/atom/?limit=50&updated_since=2014-09-14T00:00:01Z
+
+# Get all entries sorted by updated descending that have been updated since 2014-09-14
+GET /orgs/TESTORG1/sources/S1/atom/?limit=0&updated_since=2014-09-14T00:00:01Z
 ```
+
 
 ## Concept Feed
 * Get the atom feed of changes to a specific concept
