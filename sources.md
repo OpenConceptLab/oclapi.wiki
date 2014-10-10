@@ -118,6 +118,7 @@ GET /user/sources/
     * **sortAsc/sortDesc** (optional) string - Sort results on one of the following fields: "name", "last_update" (default), "num_stars"
     * **source_type** (optional) string - Filter results to a given source type, e.g. "dictionary", "reference"
     * **language** (optional) string - Filter results to those with a given language in their supported_locales, e.g. "en", "fr"
+    * NOTE: Should **language** be **locale** instead?
 
 ### Response
 Status: 200 OK
