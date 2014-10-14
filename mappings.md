@@ -165,8 +165,8 @@ POST /orgs/:org/sources/:source/concepts/:concept/mappings/
 {
     "map_type": "Narrower Than",
     "to_source_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/",
-    "to_concpet_code": "A73",
-    "to_concept_name": "Malaria",
+    "to_concept_code": "A73",
+    "to_concept_name": "Malaria"
 }
 ```
 
