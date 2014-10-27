@@ -3,7 +3,7 @@
 The OCL operating environemnt is as follow:
 
 - all outside request is handled by nginx
-  - nginx users named virtualhost to distinguish types of request, currently beta.openconceptlab.org and api.openconceptlab.org
+  - nginx uses named virtualhost to distinguish types of request, currently beta.openconceptlab.org and api.openconceptlab.org
 - both API and WEB django applications run internally on specific ports responding only to localhost request
 - both applications use gunicorn and wsgi
 - supervisor is used to control the django applications
@@ -68,7 +68,7 @@ See:
 - /etc/nginx/conf.d/*.conf
 - /etc/supervisor/conf.d/*.conf
 
-## Environment Variable/COnfigurations
+## Environment Variable/Configurations
 
-Settings for the django applications are set in the appropriate supervisor conf files.
+Settings for the django applications are set in the appropriate supervisor conf files: Location of directory and environment variables.
 
