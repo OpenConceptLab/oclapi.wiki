@@ -14,6 +14,24 @@ The API exposes a representation of `mappings` to represent relationships betwee
 
 The `from_concept` must be a concept within an OCL source, while the `to_concept` may refer to a concept stored in OCL or to an external code. Regardless, the definition for the source must be defined in OCL. If the `to_concept` refers to a concept in OCL, it is referenced using the `to_concept_url` field. If the `to_concept` refers to an external concept, it is referenced using the `to_source_url`, `to_concept_code`, and `to_concept_name` fields.
 
+
+### New model
+The **from_concept** must always be stored in OCL. There are three types of **to_concepts**:
+
+1. Internal - The **to** concept is stored in OCL
+2. External - The **from** source is defined in OCL, but it is just a placeholder
+3. External - Neither the **from** source or concept are stored in OCL
+
+Following are the fields that are required to be set for each type above:
+
+| field | type |
+| -------------- | ----- |
+| to_concept_url | 1 |
+| to_concept_code | 2, 3 |
+| to_concept_name | |
+| to_source_url | 2 |
+| to_source_code | 3 |
+
 ### Versioning of mappings
 `mappings` are attributes of the `from_concept`, therefore when a mapping is added, modified, or removed, a new version of the `from_concept` is created.
 
