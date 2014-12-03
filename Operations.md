@@ -84,6 +84,6 @@ fab dev release_web_app
 fab dev release_api_app
 
 # the fab file in oclapi repo still works as well just for the api app
-
+cd oclapi/src/django-nonrel/ocl
 fab dev deploy
 ```
