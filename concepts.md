@@ -181,11 +181,11 @@ GET /orgs/WHO/sources/ICD-10/concepts/A15.1/
 
 
 ## List concepts for a specific source
-* List all concepts for an organization's source based on its current state
+* List all concepts for an organization's source based on its current state - NOTE: Retired concepts are excluded by default
 ```
 GET /orgs/:org/sources/:source/concepts/
 ```
-* List all concepts for a specific version of a source
+* List all concepts for a specific version of a source - NOTE: Retired concepts are excluded by default
 ```
 GET /orgs/:org/sources/:source/:sourceVersion/concepts/
 ```
@@ -230,7 +230,7 @@ GET /orgs/WHO/sources/ICD-10/concepts/?q=tuberculosis
 
 
 ## List concepts across sources
-* List concepts across sources from all users and organizations
+* List concepts across sources from all users and organizations - NOTE: Retired concepts are excluded by default
 ```
 GET /concepts/
 ```
