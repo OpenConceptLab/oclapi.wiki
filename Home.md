@@ -1,4 +1,4 @@
-The Open Concept Lab API is an open definition for searching concepts and sharing and updating data dictionaries. A cloud-based instance will be available at <http://www.openconceptlab.org>. This is the Technical Documentation for the API. 
+The Open Concept Lab API is an open definition for collaborative management of health terminology and indicators, which are collectively referred to as "concepts". The API supports searching and concepts, building "sources" (a.k.a. data dictionaries), and subsetting concepts into "collections". Social features such as sharing, following, etc. are planned for subsequent phases. This is the Technical Documentation for the API. The OCL Web Client is available at <https://github.com/OpenConceptLab/ocl_web/>. A cloud-based instance of OCL is available at <http://www.openconceptlab.org>.
 
 ## Implementation Notes
 * All dates should follow ISO 8601 and be in UTC. Ex: `2011-11-16T14:26:15Z`
@@ -54,19 +54,19 @@ GET /concepts/?datatype=Numeric
 GET /sources/?source_type=Dictionary
 ```
 
-* Results may also be filtered by certain common metadata, including:
+* Results may also be filtered by certain common metadata, such as `updated_since`. Refer to each resource for additional metadata filters.
    * **updated_since** - ISO 8601 timestamp (e.g. 2011-11-16T14:26:15Z)
 
 
 ## Resource Representation
-The `detail` representation of a resource is returned when fetching a single object. Web service calls that result in a list of objects use the `reference` representation. 
+The `detail` representation of a resource is returned when fetching a single object. Web service calls that result in a list of objects use the `summary` representation. Refer to each resource for examples of summary and detail representations.
 
 
 ## Common Attributes
 * **Audit Info** - all resources have the following audit fields:
-    * **`created_by`** - user that created the object
+    * **`created_by`** - username of the user that created the object
     * **`created_on`** - timestamp at which object was created
-    * **`updated_on`** - user that most recently updated the object
+    * **`updated_on`** - username of the user that most recently updated the object
     * **`updated_by`** - timestamp at which object was most recently updated
 * Additional common attributes (not necessarily shared by all resources)
     * `uuid` - Universally unique identifier for the resource
@@ -78,7 +78,7 @@ The `detail` representation of a resource is returned when fetching a single obj
 
 
 ## Response Codes
-###HTTP Status Codes
+### HTTP Status Codes
 * `200 OK` - All Indicates that the specified action was successfully completed. A 200 response indicates that the registry did successfully perform the operation and the response contains the final result of the action.
 * `201 Created` - Indicates that a request was successful and as a result, a resource has been created
 * `401 Unauthorized` - Raised when the client attempts to perform an operation against a resource which requires authorization. This error code indicates a challenge for client credentials.
@@ -91,15 +91,13 @@ The `detail` representation of a resource is returned when fetching a single obj
 
 ### Success
 Success differ from errors in that their body may not be a simple response object with a code and a message. The headers however are consistent across all calls:
-* `GET`, `PUT`, `DELETE` returns `200 OK` on success
+* `GET`, `PUT`, `DELETE` return `200 OK` on success
 * `POST` returns `201 Created` on success
 
 
 ### Error
-
 Error responses are simply returning standard [HTTP error codes](http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html) along with some additional information:
-
-* The error code is sent back as a status header,
+* The error code is sent back as a status header
 * The body includes an object describing both the code and message (for debugging and/or display purposes),
 For example, for a call with when the resource is not found:
 
