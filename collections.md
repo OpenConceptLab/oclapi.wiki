@@ -28,7 +28,7 @@
 
 
 ## Overview
-The API exposes a representation of `collections` which are versioned containers of references to concepts from one or more sources. These are used to organize existing concepts into useful groupings (e.g. Community Maternal-Child Health Concepts). Use `sources` to create/edit concepts.
+The API exposes a representation of `collections` which are versioned containers of references to concepts defined in one or more sources. `collections` are used to organize existing concepts into useful groupings (e.g. Community Maternal-Child Health Concepts), whereas `sources` are used to create/edit concepts.
 
 ### Concept References
 * Collections contain *references* to individual concepts, meaning that the concepts themselves exist within `sources`. Concepts can be referenced in one of three ways:
