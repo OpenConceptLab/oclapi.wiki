@@ -1,3 +1,5 @@
+**NOTE: Atom Feeds are not fully implemented and the documentation is out of date**
+
 ## Table of Contents
 **Overview**
 * [Overview](atom-feeds#overview)
