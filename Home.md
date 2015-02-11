@@ -3,10 +3,11 @@ The Open Concept Lab API is an open definition for collaborative management of h
 ## Implementation Notes
 * All dates should follow ISO 8601 and be in UTC. Ex: `2011-11-16T14:26:15Z`
 * All field/properties should follow the `underscore_spacing` convention
+* All URL parameters follow are in `camelCase`
 * Use UTF-8 encoding
 
 ## API Endpoint
-1. `api.openconceptlab.org/v1/`
+* `http://api.openconceptlab.org/v1/`
 
 ## OCL REST Resources
 The API exposes the following resources:
@@ -21,32 +22,32 @@ SNOMED, indicator repository e.g. WHO Indicator and Measurement Registry)
 ## Pagination and Limiting the Number of Returned Results
 Which results are returned can be controlled using the `limit` and `offset` parameters as follows:
 * `limit` - set the number of results returned in a request; default=20
-* `offset` - set the index of the first result returned; default=0
+* `page`  -set the page number of the results returned; default=1
 
 Examples:
 ```
-# Fetch the first 15 results
+# Fetch the first 10 results
 GET /concepts?q=malaria&limit=15
 
-# Fetch the next 15 results
-GET /concepts?q=malaria&limit=15&offset=15
+# Fetch the next 10 results
+GET /concepts?q=malaria&limit=10&page=2
 ```
 
 
 ## Sorting
-Results may be sorted based on a single field using the `sort_asc` and `sort_desc` parameters. Note that not all fields support sorting. The documentation for each resource indicates which fields are supported.
-* `sort_asc` - sort ascending
-* `sort_desc` - sort descending
+Results may be sorted based on a single field using the `sortAsc` and `sortDesc` parameters. Note that not all fields support sorting. The documentation for each resource indicates which fields are supported.
+* `sortAsc` - sort ascending
+* `sortDesc` - sort descending
 
 Examples:
 ```
-GET /sources/?sort_asc={property1}
-GET /sources/?sort_desc={property1}
+GET /sources/?sortAsc={property1}
+GET /sources/?sortDesc={property1}
 ```
 
 
 ## Filters
-* Results may be filtered by many fields using the {field_name}={filter_value} parameter. Read the documentation for each resource for information about which field-level filters are supported.
+* Results may be filtered by many fields using the {field_name}={filter_value} parameter. Filters may be combined. More than one option may be specified with boolean operators (e.g. `datatype="Date OR Datetime OR Time"). Read the documentation for each resource for information about which field-level filters are supported.
 
 Examples:
 ```
@@ -54,8 +55,13 @@ GET /concepts/?datatype=Numeric
 GET /sources/?source_type=Dictionary
 ```
 
-* Results may also be filtered by certain common metadata, such as `updated_since`. Refer to each resource for additional metadata filters.
-   * **updated_since** - ISO 8601 timestamp (e.g. 2011-11-16T14:26:15Z)
+* Results may also be filtered by certain common metadata, such as `updatedSince`. Refer to each resource for additional metadata filters.
+   * **updatedSince** - ISO 8601 timestamp (e.g. 2011-11-16T14:26:15Z)
+
+Example:
+```
+GET /orgs/Columbia/sources/CIEL/concepts/?updatedSince=2014-11-16T14:26:15Z
+```
 
 
 ## Resource Representation
