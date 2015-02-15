@@ -112,6 +112,7 @@ GET /orgs/WHO/sources/ICD-10/concepts/A15.1/
     "type": "Concept",
     "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
     "id": "A15.1",
+    "external_uuid": "19jf93jf9j39fii399du9393",
 
     "concept_class": "Diagnosis",
     "datatype": "None",
@@ -283,6 +284,7 @@ POST /user/sources/:source/concepts/
 ```
 * Input
     * **id** (required) string - unique identifier for concept, e.g. 145939019, A15.1, etc.
+    * **external_uuid** (optional) string - optional UUID from an external source
     * **concept_class** (required) string - classification of the concept (e.g. Diagnosis, Procedure, etc.)
     * **datatype** (optional) string - datatype for the concept (e.g. Numeric, String, Coded)
     * **names** (required) list - at least one name is required
@@ -305,6 +307,7 @@ POST /user/sources/:source/concepts/
 ```JSON
 {
     "id": "12845003",
+    "external_uuid": "19jf93jf9j39fii399du9393",
     "concept_class": "Laboratory Procedure",
     "datatype": "N/A",
     "names": [
@@ -340,6 +343,7 @@ POST /user/sources/:source/concepts/
     "type": "Concept",
     "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd02",
     "id": "12845003",
+    "external_uuid": "19jf93jf9j39fii399du9393",
 
     "concept_class": "Laboratory Procedure",
     "retired": false,
@@ -401,6 +405,7 @@ POST /users/:user/sources/:source/concepts/:concept/
 POST /user/sources/:source/concepts/:concept/
 ```
 * Input
+    * **external_uuid** (optional) string - optional UUID from an external source
     * **concept_class** (optional) string - classification of the concept (e.g. Diagnosis, Procedure, etc.)
     * **datatype** (optional) string - datatype for the concept (e.g. Numeric, String, Coded)
     * **names** (optional)
