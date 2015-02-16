@@ -12,6 +12,9 @@ This is in contrast to the default behavior, which is to create new concept vers
 The value expected here is a Mongo object ID; not a mnemonic.  In the future, we may wish to accept the mnemonic instead of - or alternately with - the object ID.
 
 ##### Input File
+
+We have a tool to create the input file from the MySQL database from OMRS. See the [ocl_omrs project documentation](https://github.com/OpenConceptLab/ocl_omrs).
+
 The input file should be a valid [JSON Lines](http://jsonlines.org/) file.  Each line should be a valid JSON representation of the input expected by:
 
 `POST [owner type]/[owner ID]/sources/[source ID]/concepts`
