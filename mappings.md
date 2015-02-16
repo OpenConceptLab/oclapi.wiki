@@ -63,12 +63,14 @@ GET /orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd
     "map_type": "Same As",
 
     "from_source_owner": "Regenstrief",
+    "from_source_owner_type": "Organization",
     "from_source_name": "loinc2",
     "from_concept_code": "32700-7",
     "from_source_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/",
     "from_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/concepts/32700-7/",
 
     "to_source_owner": "WHO",
+    "to_source_owner_type": "Organization",
     "to_source_name": "ICPC-2",
     "to_concept_code": "A73",
     "to_concept_name": "Malaria",
