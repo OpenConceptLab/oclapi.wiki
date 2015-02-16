@@ -56,10 +56,6 @@ GET /users/:user/
     "orgs": 3,
     "public_collections": 3,
     "public_sources": 1,
-    "starred_collections": 14,        # NOT CURRENTLY IMPLEMENTED
-    "starred_concepts": 9,            # NOT CURRENTLY IMPLEMENTED
-    "starred_sources": 2,             # NOT CURRENTLY IMPLEMENTED
-    "followers": 2,                   # NOT CURRENTLY IMPLEMENTED
 
     "created_on": "2008-01-14T04:33:35Z",
     "created_by": "johndoe",
@@ -198,10 +194,6 @@ POST /users/
     "orgs": 0,
     "public_collections": 0,
     "public_sources": 0,
-    "starred_collections": 0,         # NOT CURRENTLY IMPLEMENTED
-    "starred_concepts": 0,            # NOT CURRENTLY IMPLEMENTED
-    "starred_sources": 0,             # NOT CURRENTLY IMPLEMENTED
-    "followers": 0,                   # NOT CURRENTLY IMPLEMENTED
 
     "created_on": "2008-01-14T04:33:35Z",
     "created_by": "johnnydoe",
