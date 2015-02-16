@@ -120,7 +120,8 @@ message: 'Resource not found'
 
 
 ## Response Formats
-Currently, only JSON is supported and an error occurs if an unsupported format is requested. In addition, some of the list queries (e.g. GET /concepts/) support the "compress=true" header to request a zipped file of the JSON results.
+* JSON is the only supported format and an error occurs if an unsupported format is requested. 
+* The "compress=true" header may be applied to any request to receive a zipped file of the JSON results. This is especially useful for exporting the results of a list query (e.g. GET /concepts/).
 
 
 ## Versioning
