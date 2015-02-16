@@ -3,12 +3,12 @@
 * [[Quick Reference|OCL Alpha Quick Reference]]
 
 **Resources**
-* [[users]]
-* [[orgs]]
-* [[sources]]
-* [[collections]]
 * [[concepts]]
 * [[mappings]]
+* [[sources]]
+* [[collections]]
+* [[orgs]]
+* [[users]]
 
 **Other**
 * [[API Developer Guide|Developer's Guide]]
