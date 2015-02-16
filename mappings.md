@@ -56,6 +56,7 @@ GET /orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd
     "type": "Mapping",
     "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
     "external_uuid": "a9d93ffjjen9dnfekd9",
+    "retired": "false",
 
     "map_type": "Same As",
 
@@ -90,7 +91,8 @@ GET /users/:user/sources/:source/concepts/:concept/mappings/
 GET /orgs/:org/sources/:source/concepts/:concept/mappings/
 ```
 * Parameters
-    * **includeInverseMappings** (optional) - default is "false"; set to "true" to return inverse mappings
+    * **includeRetired** (optional) string - default - "false"; set to "true" to return retired mappings
+    * **includeInverseMappings** (optional) string - default is "false"; set to "true" to return inverse mappings
 
 ### Response
 * Status: 200 OK
@@ -98,12 +100,14 @@ GET /orgs/:org/sources/:source/concepts/:concept/mappings/
 [
     {
         "map_type": "Same As",
+        "retired": "false",
         "from_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/concepts/32700-7/",
         "to_concept_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/concepts/A73/",
         "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/",
     },
     {
         "map_type": "Narrower Than",
+        "retired": "false",
         "from_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/concepts/32700-7/",
         "to_concept_code": "A73",
         "to_concept_name": "Malaria",
@@ -112,6 +116,7 @@ GET /orgs/:org/sources/:source/concepts/:concept/mappings/
     },
     {
         "map_type": "Same As",
+        "retired": "false",
         "to_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/concepts/32700-7/",
         "from_concept_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/concepts/A73/",
         "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffdea/",
@@ -121,15 +126,64 @@ GET /orgs/:org/sources/:source/concepts/:concept/mappings/
 
 
 
-## List mappings across concepts and sources
+## List mappings for a specific source
+* List all mappings for an organization or user's source based on its current state - NOTE: Retired mappings are excluded by default
+```
+GET /orgs/:org/sources/:source/mappings/
+GET /users/:user/sources/:source/mappings/
+GET /user/sources/:source/mappings/
+```
+* List all mappings for a specific version of a source - NOTE: Retired mappings are excluded by default
+```
+GET /orgs/:org/sources/:source/:sourceVersion/mappings/
+GET /users/:user/sources/:source/:sourceVersion/mappings/
+GET /user/sources/:source/:sourceVersion/mappings/
+```
+* Parameters
+    * **q** (optional) string - ID of the "from" or "to" concept
+    * **includeRetired** (optional) string - default is "false"; set to "true" to return retired mappings
+    * **maptype** (optional) string - maptype descriptor, such as "Same As", "Parent", "Child", etc.
+    * **includeInverseMappings** (optional) string - "true" or "false"; default is "false"
+    * Sources
+        * **source** (optional) string - comma-separated list of sources for the "from" or "to" source; can be the "code" for the source (e.g. "SNOMED-CT" or "ICPC-2") or the fully specified URL
+        * **from_source** (optional) string - comma-separated list of sources for the "from" source; can be the "code" for the source (e.g. "SNOMED-CT" or "ICPC-2") or the fully specified URL
+        * **to_source** (optional) string - comma-separated list of sources for the "to" source; can be the "code" for the source (e.g. "SNOMED-CT" or "ICPC-2") or the fully specified URL
+    * Concepts
+        * **concept** (optional) string - comma-separated list of concepts for the "from" or "to" concept; can be the "code" for the concept (e.g. A57) or the fully-specified URL
+        * **from_concept** (optional) string - comma-separated list of concepts for the "from" concept; can be the "code" for the concept (e.g. A57) or the fully-specified URL
+        * **to_concept** (optional) string - comma-separated list of concepts for the "to" concept; can be the "code" for the concept (e.g. A57) or the fully-specified URL
+
+### Example
+```
+GET /orgs/Regenstrief/sources/loinc2/mappings/
+```
+
+### Response
+* Status: 200 OK
+```JSON
+[
+    {
+        "map_type": "Same As",
+        "retired": "false",
+        "from_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/concepts/32700-7/",
+        "to_concept_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/concepts/A73/",
+        "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/",
+    }
+]
+```
+
+
+
+## List mappings across sources
 * List mappings across all concepts and sources
 ```
 GET /mappings/
 ```
 * Parameters
     * **q** (optional) string - ID of the "from" or "to" concept
-    * **maptype** (optional) string - maptype descriptor, such as "Same As", "Parent", "Child", etc.
-    * **includeInverseMappings** (optional) - "true" or "false"; default is "false"
+    * **includeRetired** (optional) string - default is "false"; set to "true" to return retired mappings
+    * **maptype** (optional) string - map type descriptor, such as "Same As", "Parent", "Child", etc.
+    * **includeInverseMappings** (optional) string - "true" or "false"; default is "false"
     * Sources
         * **source** (optional) string - comma-separated list of sources for the "from" or "to" source; can be the "code" for the source (e.g. "SNOMED-CT" or "ICPC-2") or the fully specified URL
         * **from_source** (optional) string - comma-separated list of sources for the "from" source; can be the "code" for the source (e.g. "SNOMED-CT" or "ICPC-2") or the fully specified URL
@@ -145,6 +199,7 @@ GET /mappings/
 [
     {
         "map_type": "Same As",
+        "retired": "false",
         "from_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/concepts/32700-7/",
         "to_concept_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/concepts/A73/",
         "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/",
@@ -178,7 +233,7 @@ POST /orgs/:org/sources/:source/mappings/
 ```JSON
 {
     "map_type": "Same As",
-    "from_concept_url": "https://api.openconceptlab.org/v1/orgs/Columbia/sources/CIEL/concepts/161426/"
+    "from_concept_url": "https://api.openconceptlab.org/v1/orgs/Columbia/sources/CIEL/concepts/161426/",
     "to_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/concepts/32700-7/"
 }
 ```
@@ -186,7 +241,7 @@ POST /orgs/:org/sources/:source/mappings/
 ```JSON
 {
     "map_type": "Narrower Than",
-    "from_concept_url": "https://api.openconceptlab.org/v1/orgs/Columbia/sources/CIEL/concepts/116125/"
+    "from_concept_url": "https://api.openconceptlab.org/v1/orgs/Columbia/sources/CIEL/concepts/116125/",
     "to_source_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/",
     "to_concept_code": "A73",
     "to_concept_name": "Malaria"
@@ -243,8 +298,8 @@ POST /orgs/:org/sources/:source/mappings/:mapping/
 
 
 
-## Delete mapping
-* Delete a mapping
+## Retire mapping
+* Retire mapping - NOTE that this does not delete the mapping; rather, it sets its "retired" attribute to "true" so that it does not show up by default in results, and it indicates to users that the mappings should no longer be used.
 ```
 DELETE /user/sources/:source/mappings/:mapping/
 DELETE /users/:user/sources/:source/mappings/:mapping/
@@ -258,3 +313,4 @@ DELETE /orgs/:org/sources/:source/mappings/:mapping/
 ## Issues
 * Confirm URL parameters supported for searching mappings
 * Not clear if the "from" and "to" concepts should be allowed to be edited in a mapping, since that would change the meaning of the mapping
+* Should add "retire_reason" to indicate why mapping was retired and possibly which mapping to use in its place
