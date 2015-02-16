@@ -10,13 +10,15 @@
 
 
 ## Overview
-The API exposes a representation of `mappings` to represent relationships between 2 concepts. The type of relationship is defined by the `map_type` attribute. Relationships are unidirectional, originating from the `from_concept` to the `to_concept`, even if the inverse mapping is equivalent (e.g. "Same As" relationship). `mappings` are also used to store hierarchical relationships, such as "parent" or "child".
+The API exposes a representation of `mappings` to represent relationships between 2 concepts. The type of relationship is defined by the `map_type` attribute. Relationships are unidirectional, originating from the `from_concept` to the `to_concept`, even if the inverse mapping is equivalent (e.g. "Same As" relationship). Note that the inverse mappings can be retrieved from the "to_concept" by setting the "includeInverseMappings" to `true`. `mappings` are also used to store hierarchical relationships (such as parent/child), and OpenMRS-specific relationships such as Question/Answer and Concept Sets.
 
 The `from_concept` must be a concept within an OCL source, while the `to_concept` may refer to a concept stored in OCL or to an external code. Regardless, the definition for the source must be defined in OCL. If the `to_concept` refers to a concept in OCL, it is referenced using the `to_concept_url` field. If the `to_concept` refers to an external concept, it is referenced using the `to_source_url`, `to_concept_code`, and `to_concept_name` fields.
 
 
 ### New model
-The **from_concept** must always be stored in OCL. There are two types of **to_concepts**:
+Similar to `concepts`, `mappings` are owned by `sources`, rather than by their `from_concept`. Modifications to mappings do not directly effect the concepts to which it is linked. Like `concepts`, `mappings` will be saved as part of source versions. Mappings may point to concepts from any source, meaning that neither the "from" or "to" concept needs to be in the source that owns the mapping.
+
+However, the **from_concept** must always be stored in OCL. There are two types of **to_concepts**:
 
 1. Internal - The **to** concept is stored in OCL
 2. External - The **from** source is defined in OCL, but it is just a placeholder
@@ -27,23 +29,24 @@ Following are the fields that are required to be set for each type above:
 | -------------- | ----- |
 | to_concept_url | 1 |
 | to_concept_code | 2 |
-| to_concept_name | |
 | to_source_url | 2 |
 
 ### Versioning of mappings
-`mappings` are attributes of the `from_concept`, therefore when a mapping is added, modified, or removed, a new version of the `from_concept` is created.
-
-### Considerations
-* Mappings curated by the user or organization that owns a concept are considered attributes of the concept itself. Meaning, these are mappings that are intended to be distributed along with the concept dictionary. This is differentiated from mappings created by the larger community, which are associated with a concept, but are independent from the source. Currently, this functionality can be simulated by checking if the user that created a mapping owns the source or is a member of the organization that owns the source, but this is not a viable long-term solution.
-
+* Based on the new model in which mappings are saved with source versions, it may be necessary to treat versions of mappings exactly the same as versions of concepts, however until that is decided---
+* Version history is not stored for `mappings` - edits are in-place and only standard audit information is maintained ("created_on", "created_by", "updated_on", "updated_by")
 
 
 ## Get a single mapping
 * Get a single mapping
 ```
-GET /orgs/:org/sources/:source/concepts/:concept/mappings/:mapping/
-GET /users/:user/sources/:source/concepts/:concept/mappings/:mapping/
-GET /user/sources/:source/concepts/:concept/mappings/:mapping/
+GET /orgs/:org/sources/:source/mappings/:mapping/
+GET /users/:user/sources/:source/mappings/:mapping/
+GET /user/sources/:source/mappings/:mapping/
+```
+
+### Example
+```
+GET /orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/
 ```
 
 ### Response
@@ -52,14 +55,15 @@ GET /user/sources/:source/concepts/:concept/mappings/:mapping/
 {
     "type": "Mapping",
     "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+    "external_uuid": "a9d93ffjjen9dnfekd9",
 
     "map_type": "Same As",
 
     "from_source_owner": "Regenstrief",
-    "from_source_name": "LOINC",
+    "from_source_name": "loinc2",
     "from_concept_code": "32700-7",
-    "from_source_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/",
-    "from_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/concepts/32700-7/",
+    "from_source_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/",
+    "from_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/concepts/32700-7/",
 
     "to_source_owner": "WHO",
     "to_source_name": "ICPC-2",
@@ -67,7 +71,7 @@ GET /user/sources/:source/concepts/:concept/mappings/:mapping/
     "to_concept_name": "Malaria",
     "to_source_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/",
 
-    "url": "https://api.openconceptlab.org//v1/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/",
+    "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/",
 
     "created_on": "2008-01-14T04:33:35Z",
     "created_by": "johndoe",
@@ -86,7 +90,7 @@ GET /users/:user/sources/:source/concepts/:concept/mappings/
 GET /orgs/:org/sources/:source/concepts/:concept/mappings/
 ```
 * Parameters
-    * **includeInverseMappings** (optional) - "true" or "false"; default is "false"
+    * **includeInverseMappings** (optional) - default is "false"; set to "true" to return inverse mappings
 
 ### Response
 * Status: 200 OK
@@ -94,23 +98,23 @@ GET /orgs/:org/sources/:source/concepts/:concept/mappings/
 [
     {
         "map_type": "Same As",
-        "from_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/concepts/32700-7/",
+        "from_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/concepts/32700-7/",
         "to_concept_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/concepts/A73/",
-        "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/concepts/32700-7/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/",
+        "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/",
     },
     {
         "map_type": "Narrower Than",
-        "from_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/concepts/32700-7/",
+        "from_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/concepts/32700-7/",
         "to_concept_code": "A73",
         "to_concept_name": "Malaria",
         "to_source_code": "ICPC-2",
-        "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/concepts/32700-7/def3fe-c2cc-11de-8d13-asdf9393930/",
+        "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/def3fe-c2cc-11de-8d13-asdf9393930/",
     },
     {
         "map_type": "Same As",
-        "to_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/concepts/32700-7/",
+        "to_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/concepts/32700-7/",
         "from_concept_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/concepts/A73/",
-        "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/concepts/32700-7/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffdea/",
+        "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffdea/",
     }
 ]
 ```
@@ -123,8 +127,8 @@ GET /orgs/:org/sources/:source/concepts/:concept/mappings/
 GET /mappings/
 ```
 * Parameters
-    * **q** (optional) string - ??
-    * **maptype** (optional) string - map_type descriptor, such as "Same As", "Parent", "Child", etc.
+    * **q** (optional) string - ID of the "from" or "to" concept
+    * **maptype** (optional) string - maptype descriptor, such as "Same As", "Parent", "Child", etc.
     * **includeInverseMappings** (optional) - "true" or "false"; default is "false"
     * Sources
         * **source** (optional) string - comma-separated list of sources for the "from" or "to" source; can be the "code" for the source (e.g. "SNOMED-CT" or "ICPC-2") or the fully specified URL
@@ -141,9 +145,9 @@ GET /mappings/
 [
     {
         "map_type": "Same As",
-        "from_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/concepts/32700-7/",
+        "from_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/concepts/32700-7/",
         "to_concept_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/concepts/A73/",
-        "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/concepts/32700-7/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/",
+        "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/",
     }
 ]
 ```
@@ -153,17 +157,18 @@ GET /mappings/
 ## Create a new mapping
 * Create a new mapping originating from the specified concept
 ```
-POST /user/sources/:source/concepts/:concept/mappings/
-POST /users/:user/sources/:source/concepts/:concept/mappings/
-POST /orgs/:org/sources/:source/concepts/:concept/mappings/
+POST /user/sources/:source/mappings/
+POST /users/:user/sources/:source/mappings/
+POST /orgs/:org/sources/:source/mappings/
 ```
-* Note that creating a mapping creates a new version of the `from_concept`
 * Input
     * Internal Mapping: `to_concept` is stored in OCL
-        * **map_type** (required) string
+        * **map_type** (required) string - map type
+        * **from_concept_url** (required) string - URL of the "from" concept
         * **to_concept_url** (required) string - fully specified url for the concept
     * External Mapping: `to_concept` is not stored in OCL
-        * **map_type** (required) string
+        * **map_type** (required) string - map type
+        * **from_concept_url** (required) string - URL of the "from" concept
         * **to_source_code** (required) string - short-code for the external source
         * **to_concept_code** (required) string - code for the to_concept
         * **to_concept_name** (optional) string - name of the to_concept
@@ -173,13 +178,15 @@ POST /orgs/:org/sources/:source/concepts/:concept/mappings/
 ```JSON
 {
     "map_type": "Same As",
-    "to_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/concepts/32700-7/"
+    "from_concept_url": "https://api.openconceptlab.org/v1/orgs/Columbia/sources/CIEL/concepts/161426/"
+    "to_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/concepts/32700-7/"
 }
 ```
 * External mapping: `to_concept` is not stored in OCL:
 ```JSON
 {
     "map_type": "Narrower Than",
+    "from_concept_url": "https://api.openconceptlab.org/v1/orgs/Columbia/sources/CIEL/concepts/116125/"
     "to_source_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/",
     "to_concept_code": "A73",
     "to_concept_name": "Malaria"
@@ -188,7 +195,7 @@ POST /orgs/:org/sources/:source/concepts/:concept/mappings/
 
 ### Response
 * Status: 201 Created
-* Location: https://api.openconceptlab.org/v1/orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/
+* Location: https://api.openconceptlab.org/v1/orgs/Columbia/sources/CIEL/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/
 * Returns the JSON representation of the new mapping in the same format as [Get a single mapping](Mapping#get-a-single-mapping)
 
 
@@ -196,17 +203,18 @@ POST /orgs/:org/sources/:source/concepts/:concept/mappings/
 ## Edit a mapping
 * Edit a mapping
 ```
-POST /user/sources/:source/concepts/:concept/mappings/:mapping/
-POST /users/:user/sources/:source/concepts/:concept/mappings/:mapping/
-POST /orgs/:org/sources/:source/concepts/:concept/mappings/:mapping/
+POST /user/sources/:source/mappings/:mapping/
+POST /users/:user/sources/:source/mappings/:mapping/
+POST /orgs/:org/sources/:source/mappings/:mapping/
 ```
-* Note that editing a mapping creates a new version of the `from_concept`
 * Input
     * Internal Mapping: `to_concept` is stored in OCL
-        * **map_type** (optional) string
+        * **map_type** (optional) string - map type
+        * **from_concept_url** (optional) string - URL of the "from" concept
         * **to_concept_url** (optional) string - fully specified url for the concept
     * External Mapping: `to_concept` is not stored in OCL
-        * **map_type** (optional) string
+        * **map_type** (optional) string - map type
+        * **from_concept_url** (optional) string - URL of the "from" concept
         * **to_source_url** (optional) string - fully specified url for the source - note that the source must be defined in OCL
         * **to_concept_code** (optional) string - code for the to_concept
         * **to_concept_name** (optional) string - name of the to_concept
@@ -216,7 +224,7 @@ POST /orgs/:org/sources/:source/concepts/:concept/mappings/:mapping/
 ```JSON
 {
     "map_type": "Same As",
-    "to_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/concepts/32700-7/"
+    "to_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/concepts/32700-7/"
 }
 ```
 * External Mapping: `to_concept` is not stored in OCL
@@ -238,11 +246,15 @@ POST /orgs/:org/sources/:source/concepts/:concept/mappings/:mapping/
 ## Delete mapping
 * Delete a mapping
 ```
-DELETE /user/sources/:source/concepts/:concept/mappings/:mapping/
-DELETE /users/:user/sources/:source/concepts/:concept/mappings/:mapping/
-DELETE /orgs/:org/sources/:source/concepts/:concept/mappings/:mapping/
+DELETE /user/sources/:source/mappings/:mapping/
+DELETE /users/:user/sources/:source/mappings/:mapping/
+DELETE /orgs/:org/sources/:source/mappings/:mapping/
 ```
-* Note that deleting a mapping creates a new version of the `from_concept`
 
 ### Response
 * Status: 204 No Content
+
+
+## Issues
+* Confirm URL parameters supported for searching mappings
+* Not clear if the "from" and "to" concepts should be allowed to be edited in a mapping, since that would change the meaning of the mapping
