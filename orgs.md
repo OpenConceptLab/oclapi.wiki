@@ -21,9 +21,9 @@
 The API exposes a representation of OCL `orgs`. `users` are members of `orgs`. `orgs` may "own" `collections` and `sources` in the same way that `users` may. However, `orgs` do not actually perform any edits since they cannot authenticate; instead, `users` which are members of an organization may create new `sources` and `collections` on behalf of an organization.
 
 ### Versioning of organizations
-* Version history is not stored for `orgs` - edits are in-place and only "created_on" and "updated_on" are maintained
+* Version history is not stored for `orgs` - edits are in-place and only standard audit information is maintained ("created_on", "created_by", "updated_on", "updated_by")
 
-### Considerations
+### Future Considerations
 * Should we use "POST" instead of "PUT" to add a new member to an organization? "PUT" has been removed from most of the OCL API implementation, so this may be better for consistency.
 
 
@@ -57,7 +57,6 @@ GET /orgs/:org/
     "members": 2,
     "public_collections": 1,
     "public_sources": 1,
-    "stars": 3,
 
     "created_on": "2008-01-14T04:33:35Z",
     "created_by": "johndoe",
@@ -84,7 +83,7 @@ GET /user/orgs/
 * Parameters
     * **q** (optional) - search criteria (across these fields: "name" and "company")
     * **verbose** (optional) - returns detailed results (same as getting a single organization)
-    * **sortAsc/sortDesc** (optional) - sort the results (ascending or descending) on one of the following attributes: "name", "last_update" (default), "num_stars".
+    * **sortAsc/sortDesc** (optional) - sort the results (ascending or descending) on one of the following attributes: "last_update" (default), "name"
 
 ### Response
 * Status: 200 OK
@@ -227,3 +226,6 @@ DELETE /orgs/:org/members/:user/
 * Status: 401 Unauthorized - No authentication credentials provided 
 * Status: 403 Forbidden - Authentication credentials provided, but user does not have permission to remove a member
 
+
+## Issues
+* Confirm implementation of "sortAsc" and "sortDesc"
