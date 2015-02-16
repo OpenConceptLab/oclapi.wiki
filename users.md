@@ -129,7 +129,7 @@ GET /users/
 ```
 * Parameters
     * **q** (optional) - search criteria to filter users (searches across "username", "full_name", "company", and "location")
-    * **sortAsc/sortDesc** (optional) - sort on one of the following attributes: "username", "date_joined" (default), "num_stars"
+    * **sortAsc/sortDesc** (optional) - sort on one of the following attributes: "date_joined" (default), "username"
 
 ### Response
 * Status: 200 OK
