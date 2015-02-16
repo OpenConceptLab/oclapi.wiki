@@ -15,12 +15,12 @@
 
 
 ## Overview
-The API exposes a representation of OCL `users`. Many of the actions supported by the API, such as modifying a collection, require an authenticated user and the authentication information must be passed with the request.
+The API exposes a representation of OCL `users`. Access to most resources via the API requires an authenticated user and the authentication information must be passed with the request.
 
 ### Versioning of users
 * Version history is not stored for `users` - edits are in-place and only the standard audit fields are maintained ("created_on", "created_by", "updated_on" and "updated_by")
 
-### Considerations
+### Future Considerations
 * Want to support optional gravatar images for users in the future
 
 
@@ -44,6 +44,7 @@ GET /users/:user/
     "location": "Kenya",
     "email": "johndoe@me.com",
     "preferred_locale": "en",
+    "website": "http://mydomain.me/",          # NOT CURRENTLY IMPLEMENTED
 
     "url": "https://api.openconceptlab.org/v1/users/johndoe/",
     "collections_url": "https://api.openconceptlab.org/v1/users/johndoe/collections/",
@@ -55,10 +56,10 @@ GET /users/:user/
     "orgs": 3,
     "public_collections": 3,
     "public_sources": 1,
-    "starred_collections": 14,
-    "starred_concepts": 9,
-    "starred_sources": 2,
-    "followers": 2,
+    "starred_collections": 14,        # NOT CURRENTLY IMPLEMENTED
+    "starred_concepts": 9,            # NOT CURRENTLY IMPLEMENTED
+    "starred_sources": 2,             # NOT CURRENTLY IMPLEMENTED
+    "followers": 2,                   # NOT CURRENTLY IMPLEMENTED
 
     "created_on": "2008-01-14T04:33:35Z",
     "created_by": "johndoe",
@@ -99,6 +100,7 @@ POST /users/:user/
     * **company** (optional) string - public company name
     * **location** (optional) string - public location (e.g. Boston, MA, USA)
     * **preferred_locale** (optional) string - ordered, comma-separated list of preferred locales (e.g. "en", "es", "en,es")
+    * **website** (optional) string - fully-specified URL
     * **extras** (optional) json dictionary - additional metadata
 ```JSON
 {
@@ -107,6 +109,7 @@ POST /users/:user/
     "company": "My New Company",
     "location": "Eldoret, Kenya",
     "preferred_locale": "en,sw",
+    "website": "http://mydomain.me/",
     "extras": { "my-field": "my-value" }
 }
 ```
@@ -154,6 +157,7 @@ POST /users/
     * **company** (optional) string - public company name
     * **location** (optional) string - public location (e.g. Boston, MA, USA)
     * **preferred_locale** (optional) string - ordered, comma-separated list of preferred locales (e.g. "en", "es", "en,es")
+    * **website** (optional) string - fully-specified URL
     * **extras** (optional) json dictionary - additional metadata
 ```JSON
 {
@@ -163,6 +167,7 @@ POST /users/
     "company": "My New Company",
     "location": "Eldoret, Kenya",
     "preferred_locale": "en,sw",
+    "website": "http://mydomain.me/",
     "extras": { "my-field": "my-value" }
 }
 ```
@@ -181,6 +186,7 @@ POST /users/
     "location": "Eldoret, Kenya",
     "email": "jdoe@me.com",
     "preferred_locale": "en,sw",
+    "website": "http://mydomain.me/",         # NOT CURRENTLY IMPLEMENTED
 
     "extras": { "my-field": "my-value" },
 
@@ -192,10 +198,10 @@ POST /users/
     "orgs": 0,
     "public_collections": 0,
     "public_sources": 0,
-    "starred_collections": 0,
-    "starred_concepts": 0,
-    "starred_sources": 0,
-    "followers": 0,
+    "starred_collections": 0,         # NOT CURRENTLY IMPLEMENTED
+    "starred_concepts": 0,            # NOT CURRENTLY IMPLEMENTED
+    "starred_sources": 0,             # NOT CURRENTLY IMPLEMENTED
+    "followers": 0,                   # NOT CURRENTLY IMPLEMENTED
 
     "created_on": "2008-01-14T04:33:35Z",
     "created_by": "johnnydoe",
@@ -257,6 +263,7 @@ PUT /users/:user/reactivate/
 ### Response
 * Status: 204 No Content
 
+
 ## Retrieve auth token
 * This is intended to be called by the application user.
 * We assume that the end user has authenticated with the application with a username & password.
@@ -274,3 +281,8 @@ POST /users/login/
 ```JSON
 { "token": "akEg4ybtattVqANXbQLlm2e67PmW1" }
 ```
+
+
+
+## Issues
+* These attributes are not yet implemented in the user details: website, starred_collections, starred_concepts, starred_sources, followers
