@@ -188,19 +188,23 @@ GET /orgs/WHO/sources/ICD-10-2010/concepts/A15.1/
 
 
 ## List concepts for a specific source
-* List all concepts for an organization's source based on its current state - NOTE: Retired concepts are excluded by default
+* List all concepts for an organization or user's source based on its current state - NOTE: Retired concepts are excluded by default
 ```
 GET /orgs/:org/sources/:source/concepts/
+GET /users/:user/sources/:source/concepts/
+GET /user/sources/:source/concepts/
 ```
 * List all concepts for a specific version of a source - NOTE: Retired concepts are excluded by default
 ```
 GET /orgs/:org/sources/:source/:sourceVersion/concepts/
+GET /users/:user/sources/:source/:sourceVersion/concepts/
+GET /user/sources/:source/:sourceVersion/concepts/
 ```
 * Parameters
     * **verbose** (optional) string - default is false; set to true to return full concept results instead of the concept summary
     * **q** (optional) string - search criteria
     * **sortAsc/sortDesc** (optional) string - sort results according to one of the following attributes: "lastUpdate" (default), "name"
-    * **concept_class** (optional) string - filter results to those within a particular concept class, e.g. "laboratory procedure"
+    * **conceptClass** (optional) string - filter results to those within a particular concept class, e.g. "laboratory procedure"
     * **datatype** (optional) string - filter results to those of a given datatype, e.g. "numeric"
     * **locale** (optional) string - filter results to those with a name for the given locale, e.g. "en", "fr"
     * **includeRetired** (optional) integer - 1 or 0, default 0
@@ -247,7 +251,7 @@ GET /concepts/
     * **verbose** (optional) string - default is "false"; set to "true" to return full concept results instead of the concept summary
     * **q** (optional) string - search criteria
     * **sortAsc/sortDesc** (optional) string - sort results according to one of the following attributes: "lastUpdate" (default), "name"
-    * **concept_class** (optional) string - filter results to those within a particular concept class, e.g. "laboratory procedure"
+    * **conceptClass** (optional) string - filter results to those within a particular concept class, e.g. "laboratory procedure"
     * **datatype** (optional) string - filter results to those of a given datatype, e.g. "numeric"
     * **locale** (optional) string - filter results to those with a name for the given locale, e.g. "en", "fr"
     * **includeRetired** (optional) integer - 1 or 0, default 0
@@ -984,6 +988,7 @@ DELETE /user/source/:source/concepts/:concept/extras/:field_name/
 * Currently "display" and "display_locale" are hard coded rather than dynamic attributes set according to the current user's preferences and the concept values.
 * Concept details spec has attributes of the count of "stars" and "collections" -- these are not currently implemented.
 * Need to confirm implementation of "sortAsc" and "sortDesc"
+* Confirm URL parameters
 * Need to add method to actually delete a concept, e.g. `DELETE /.../?purge=true`
 
 
