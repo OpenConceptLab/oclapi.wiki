@@ -22,24 +22,24 @@
 
 
 ## Overview
-The API exposes a representation of `sources` which are versioned repositories of concepts (e.g. terms, measures, or indicators). Sources are used to create and edit concepts. Examples of sources include an OpenMRS concept dictionary (e.g. CIEL, AMPATH, PIH), reference terminology or codeset (e.g. SNOMED CT, ICD-10), or indicator registry (e.g. WHO Indicator Registry). Custom, user-generated dictionaries are also be supported. OCL aggregates several concept sources e.g from several OpenMRS (OMRS) implementations and several reference terminologies. Each of these are the source of concepts within OCL. For reference terminologies, they are owned by specific persons/organisations that are not necessarily users and can be referred to as an authority. OCL may track the metadata of the various sources with internal versioning.
+The API exposes a representation of `sources` which are versioned repositories of concepts (e.g. terms, measures, or indicators). Sources are used to create and edit concepts. Examples of sources include an OpenMRS concept dictionary (e.g. CIEL, AMPATH, PIH), reference terminology or codeset (e.g. SNOMED CT, ICD-10), or indicator registry (e.g. WHO Indicator Registry). Custom, user-generated dictionaries are also supported. Each source is owned by either a user or an organization.
 
 A `source` is read-only if its concepts are maintained externally to Open Concept Lab, such as ICD-10. For a read-only source, only its metadata (e.g. description, owner, etc.) may be edited on OCL by a user with sufficient privileges. A writeable source is one that is being managed on OCL. Its metadata as well as concepts, classes, datatypes, mappings, maptypes, etc. may all be edited by a user with sufficient privileges.
 
-The public's access to a `source` may be set to `Edit`, `View` or `None`. The concepts of a `source` marked as `Edit` or `View` may be searched and added to collections. A private source is one that is marked as `None`- only user's with explicitly shared access may search or perform actions on the concepts in a private source. In the future, more granular access control may be supported.
+The public's access to a `source` may be set to `Edit`, `View` or `None`. The concepts of a `source` marked as `Edit` or `View` may be searched and added to collections. A private source is one that is marked as `None`- only user's with explicitly shared access may search or perform actions on the concepts in a private source. In the future, more granular access control may be supported. Note that private sources are a premium feature and require a paid account.
 
 Example uses:
-* `GET /orgs/WHO/sources/ICD-10/` - Get an organization's source
+* `GET /orgs/WHO/sources/ICD-10-2010/` - Get an organization's source
 * `GET /users/johndoe/sources/my-source/` - Get a user's source
 * `GET /user/sources/my-source/` - Get the authenticated user's source
 
 ### Versioning of sources
-* Versions of a source are most nearly equivalent to "tags" in GitHub, meaning they are a frozen pointer to the state of the source at a specific point in time. The "frozen" data includes the source metadata (name, descriptions, etc.) and the 
-* Version history is maintained for `sources`, meaning that the state of the source's metadata (name, descriptions, etc.) and all of its concepts are saved at a specific point in time for each version created
+* Versions of a source are a frozen pointer to the state of the source at a specific point in time. The "frozen" data includes the source metadata (name, descriptions, etc.). Source versions in OCL are nearly equivalent to "tags" in GitHub.
+* Version history is maintained for `sources`, meaning that the state of the source's metadata (name, descriptions, etc.) and all of its concepts are saved at a specific point in time for each version created.
 
-### Considerations
+### Future Considerations
 * Include multi-language support for the names/descriptions of sources?
-* Need the ability to "release" versions, so that the version returned by latest is controlled by the authors rather than always pointing to the most recently created version - this would allow the authors to be working on a newer version while keeping a different version live
+* While the "released" attribute has been implemented for source versions, there is no real "released" functionality aside from setting and reading the value
 * Allow editing of the "shortCode" field after creation? If "id" read-only, then it might make sense to force "shortCode" to be read-only as well
 * What about a "metrics" sub-resource (e.g. `GET /user/sources/:source/metrics`) that returned additional statistics about a source, such as the breakdown of versions, concepts, class types, data types, etc. (see the GitHub Issue on this topic for more details)
 
@@ -65,11 +65,11 @@ GET /user/sources/:source/
 {
     "type": "Source",
     "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
-    "id": "ICD-10",
+    "id": "ICD-10-2010",
 
-    "short_code": "ICD-10",
-    "name": "ICD-10-WHO",
-    "full_name": "International Classification of Diseases v10",
+    "short_code": "ICD-10-2010",
+    "name": "ICD-10-WHO 2010",
+    "full_name": "International Classification of Diseases v10 2010",
     "source_type": "Dictionary",
     "public_access": "View",
     "default_locale": "en",
@@ -89,7 +89,6 @@ GET /user/sources/:source/
 
     "versions": 3,
     "active_concepts": 15000,
-    "stars": 11,
 
     "created_on": "2008-01-14T04:33:35Z",
     "created_by": "johndoe",
@@ -115,19 +114,18 @@ GET /user/sources/
 ```
 * Parameters
     * **q** (optional) string - Search criteria (search across: "name", "full_name" and "description")
-    * **sortAsc/sortDesc** (optional) string - Sort results on one of the following fields: "name", "last_update" (default), "num_stars"
-    * **source_type** (optional) string - Filter results to a given source type, e.g. "dictionary", "reference"
-    * **language** (optional) string - Filter results to those with a given language in their supported_locales, e.g. "en", "fr"
-    * NOTE: Should **language** be **locale** instead?
+    * **sortAsc/sortDesc** (optional) string - Sort results on one of the following fields: "last_update" (default), "name"
+    * **sourceType** (optional) string - Filter results to a given source type, e.g. "dictionary", "reference"
+    * **locale** (optional) string - Filter results to those with a given locale in their supported_locales, e.g. "en", "fr"
 
 ### Response
 Status: 200 OK
 ```JSON
 [
     {
-        "short_code": "ICD-10",
-        "name": "ICD-10-WHO",
-        "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/",
+        "short_code": "ICD-10-2010",
+        "name": "ICD-10-WHO 2010",
+        "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10-2010/",
         "owner": "WHO",
         "owner_type": "Organization",
         "owner_url": "https://api.openconceptlab.org/v1/orgs/WHO/"
@@ -138,25 +136,25 @@ Status: 200 OK
 
 
 ## List all public sources
-* Use the `/sources` endpoint to list or search public sources across users and organizations
+* Use the `/sources/` endpoint to list or search public sources across users and organizations
 ```
 GET /sources/
 ```
 * If authenticated, non-public sources to which the user has access will also be returned
 * Parameters
     * **q** (optional) string - Search criteria (search across: "name", "full_name" and "description")
-    * **sortAsc/sortDesc** (optional) string - Sort results on one of the following fields: "name", "last_update" (default), "num_stars"
-    * **source_type** (optional) string - Filter results to a given source type, e.g. "dictionary", "reference"
-    * **language** (optional) string - Filter results to those with a given language in their supported_locales, e.g. "en", "fr"
+    * **sortAsc/sortDesc** (optional) string - Sort results on one of the following fields: "last_update" (default), "name"
+    * **sourceType** (optional) string - Filter results to a given source type, e.g. "dictionary", "reference"
+    * **locale** (optional) string - Filter results to those with a given locale in their supported_locales, e.g. "en", "fr"
 
 ### Response
 * Status: 200 OK
 ```JSON
 [
     {
-        "short_code": "ICD-10",
-        "name": "ICD-10-WHO",
-        "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/",
+        "short_code": "ICD-10-2010",
+        "name": "ICD-10-WHO 2010",
+        "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10-2010/",
         "owner": "WHO",
         "owner_type": "Organization",
         "owner_url": "https://api.openconceptlab.org/v1/orgs/WHO/"
@@ -211,31 +209,30 @@ POST /orgs/:org/sources/
 {
     "type": "Source",
     "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
-    "id": "ICD-10",
+    "id": "loinc2",
 
-    "short_code": "ICD-10",
-    "name": "ICD-10-WHO",
-    "full_name": "International Classification of Diseases v10",
+    "short_code": "loinc2",
+    "name": "LOINC v2",
+    "full_name": "Logical Observation Identifiers Names and Codes",
     "source_type": "Dictionary",
     "public_access": "View",
     "default_locale": "en",
     "supported_locales": "en,fr",
-    "website": "http://www.who.int/classifications/icd/",
-    "description": "The International Classification of Diseases (ICD) is the standard diagnostic tool for epidemiology, health management and clinical purposes. This includes the analysis of the general health situation of population groups.",
+    "website": "http://loinc.org/",
+    "description": "A universal code system for identifying laboratory and clinical observations.",
 
     "extras": { "my_extra_field": "my_extra_value" },
 
-    "owner": "WHO",
-    "owner_type": "organization",
-    "owner_url": "https://api.openconceptlab.org/v1/orgs/WHO/",
+    "owner": "Regenstrief",
+    "owner_type": "Organization",
+    "owner_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/",
 
-    "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/",
-    "versions_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/versions/",
-    "concepts_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/",
+    "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/",
+    "versions_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/versions/",
+    "concepts_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/concepts/",
 
     "versions": 3,
     "active_concepts": 15000,
-    "stars": 11,
 
     "created_on": "2008-01-14T04:33:35Z",
     "created_by": "johndoe",
@@ -567,3 +564,8 @@ DELETE /orgs/:org/sources/:source/:version/
 
 ### Response
 * Status: 204 No Content
+
+
+## Issues
+* Confirm implementation of "sortAsc" and "sortDesc"
+* Confirm camelCasing of URL parameters
