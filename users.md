@@ -128,8 +128,8 @@ POST /users/:user/
 GET /users/
 ```
 * Parameters
-    * "q" (optional) - search criteria to filter users (searches across "username", "full_name", "company", and "location")
-    * "sortAsc/sortDesc" (optional) - sort on one of the following attributes: "username", "date_joined" (default), "num_stars"
+    * **q** (optional) - search criteria to filter users (searches across "username", "full_name", "company", and "location")
+    * **sortAsc/sortDesc** (optional) - sort on one of the following attributes: "username", "date_joined" (default), "num_stars"
 
 ### Response
 * Status: 200 OK
@@ -286,3 +286,4 @@ POST /users/login/
 
 ## Issues
 * These attributes are not yet implemented in the user details: website, starred_collections, starred_concepts, starred_sources, followers
+* Confirm the implementation of "sortAsc" and "sortDesc"
