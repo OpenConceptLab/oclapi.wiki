@@ -2,6 +2,8 @@
 **Overview**
 * [Overview](exporting-and-subscriptions#overview)
 * [Export](exporting-and-subscriptions#export)
+* [Example Export Request](exporting-and-subscriptions#example-export-request)
+* [Example Response](exporting-and-subscriptions#example-response)
 
 
 ## Overview
