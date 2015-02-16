@@ -2,10 +2,11 @@
 * [Overview](mappings#overview)
 * [Get a single mapping](mappings#get-a-single-mapping)
 * [List mappings for a concept](mappings#list-mappings-for-a-concept)
-* [List mappings across concepts and sources](mappings#list-mappings-across-concepts-and-sources)
+* [List mappings for a specific source](mappings#list-mappings-for-a-specific-source)
+* [List mappings across sources](mappings#list-mappings-across-sources)
 * [Create a new mapping](mappings#create-a-new-mapping)
 * [Edit a mapping](mappings#edit-a-mapping)
-* [Delete mapping](mappings#delete-mapping)
+* [Retire mapping](mappings#retire-mapping)
 
 
 
@@ -175,7 +176,7 @@ GET /orgs/Regenstrief/sources/loinc2/mappings/
 
 
 ## List mappings across sources
-* List mappings across all concepts and sources
+* List mappings across all sources
 ```
 GET /mappings/
 ```
