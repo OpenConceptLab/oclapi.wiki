@@ -21,8 +21,8 @@ SNOMED, indicator repository e.g. WHO Indicator and Measurement Registry)
 
 ## Pagination and Limiting the Number of Returned Results
 Which results are returned can be controlled using the `limit` and `offset` parameters as follows:
-* `limit` - set the number of results returned in a request; default=20
-* `page`  -set the page number of the results returned; default=1
+* `limit` - default=20; set the number of results returned in a request. Set limit=0 to return all results.
+* `page` - default=1; set the page number of the results returned
 
 Examples:
 ```
