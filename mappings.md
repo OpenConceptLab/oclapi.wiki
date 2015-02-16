@@ -15,6 +15,7 @@ The API exposes a representation of `mappings` to represent relationships betwee
 
 The `from_concept` must be a concept within an OCL source, while the `to_concept` may refer to a concept stored in OCL or to an external code. Regardless, the definition for the source must be defined in OCL. If the `to_concept` refers to a concept in OCL, it is referenced using the `to_concept_url` field. If the `to_concept` refers to an external concept, it is referenced using the `to_source_url`, `to_concept_code`, and `to_concept_name` fields.
 
+Editing of mappings is supported, but edits that substantively change the meaning of a mapping is discouraged. For example, instead of changing the "from" or "to" concept of an existing mapping, retire the mapping and create a new one.
 
 ### New model
 Similar to `concepts`, `mappings` are owned by `sources`, rather than by their `from_concept`. Modifications to mappings do not directly effect the concepts to which it is linked. Like `concepts`, `mappings` will be saved as part of source versions. Mappings may point to concepts from any source, meaning that neither the "from" or "to" concept needs to be in the source that owns the mapping.
@@ -56,7 +57,7 @@ GET /orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd
 {
     "type": "Mapping",
     "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
-    "external_uuid": "a9d93ffjjen9dnfekd9",
+    "external_id": "a9d93ffjjen9dnfekd9",
     "retired": "false",
 
     "map_type": "Same As",
@@ -74,6 +75,8 @@ GET /orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd
     "to_source_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/",
 
     "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/",
+
+    "extras": [],
 
     "created_on": "2008-01-14T04:33:35Z",
     "created_by": "johndoe",
@@ -313,5 +316,4 @@ DELETE /orgs/:org/sources/:source/mappings/:mapping/
 
 ## Issues
 * Confirm URL parameters supported for searching mappings
-* Not clear if the "from" and "to" concepts should be allowed to be edited in a mapping, since that would change the meaning of the mapping
 * Should add "retire_reason" to indicate why mapping was retired and possibly which mapping to use in its place
