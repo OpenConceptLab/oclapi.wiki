@@ -38,7 +38,7 @@
 ## Overview
 The API exposes a representation of `concepts`. Concepts are stored in [[Sources]], such as CIEL, ICD-10, or WHO-IMR. [[Collections]] provide versioned containers of references to concepts across sources.
 
-Concepts have 3 fields that act as sub-resources: `names`, `descriptions`, and `extras`. This allows names, descriptions, and extra metadata to be referenced, viewed, edited, or deleted individually rather than as a whole. These fields are returned with the concept when requesting the full concept details (e.g. GET /.../concepts/A10.9/)
+Concepts have 3 fields that act as sub-resources: `names`, `descriptions`, and `extras`. This allows names, descriptions, and extra metadata to be referenced, viewed, edited, or deleted individually rather than as a whole. These fields are returned with the concept when requesting the full concept details (e.g. `GET /orgs/WHO/sources/ICD-10-2010/concepts/A10.9/`)
 
 ### Concept Shorthand
 Concepts are sometimes referred to in shorthand, rather than their fully specified URL:
@@ -52,24 +52,23 @@ org:source[sourceVersion]:concept
 # Get a specific version of a concept 
 org:source:concept[conceptVersion]
 ```
-For example, each set points to the same concepts:
-* Fully specified: 
-    * `https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A10.9/`
+For example, each set points to the same three concepts:
+* Fully specified:
+    * `https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10-2010/concepts/A10.9/`
     * `https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/2.43/concepts/32700-7/`
     * `https://api.openconceptlab.org/v1/orgs/MySDO/sources/RainMED/concepts/2962/1d35/`
 * Short-hand: 
-    * `WHO:ICD-10:A10.9`
+    * `WHO:ICD-10-2010:A10.9`
     * `Regenstrief:LOINC[2.43]:32700-7`
     * `MySDO:RainMED:2962[1d35]`
 
 ### Versioning of concepts
-All changes to concepts are tracked internally. The latest version of a concept is retrieved if no version identifiers (for the source or concept) are specified. If a source version identifier is specified, then the version of the concept at the time the source version was created is used. Alternatively, specific versions of concepts may also be retrieved.
+All changes to concepts are tracked internally. The latest version of a concept is retrieved if no version identifier (for the source or concept) is specified. If a source version identifier is specified, then the version of the concept at the time the source version was created is used. Alternatively, specific versions of concepts may also be retrieved.
 
-### Considerations
-* Should the standard concept shorthand refer the latest version of the concept or the concept of the latest source released source version? For example, which url should this shorthand refer to:
+### Future Considerations
+* Should the standard concept shorthand be changed to refer to the concept of the latest "released" source version instead of the latest version of a concept (regardless of source version)? For example, which url should this shorthand refer to:
     * https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A10.9/
     * https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/latest/concepts/A10.9/
-* Searching concepts by mapcode was an important feature in MCL, this needs to be retained, but not clear how with this architecture
 * Should "deleting a concept" return the "retired" concept?
 * Would be great to allow additional annotation when concepts are retired to indicate to the user which concepts they should use instead. E.g. "retire_reason", "alternative_concepts" fields?
 
@@ -94,15 +93,18 @@ GET /orgs/:org/sources/:source/concepts/:concept/:conceptVersion/
 GET /users/:user/sources/:source/concepts/:concept/:conceptVersion/
 GET /user/sources/:source/concepts/:concept/:conceptVersion/
 ```
+* Parameters
+    * **includeMappings** (optional) string - default is "true"; set to "false" to not return mappings
+    * **includeInverseMappings** (optional) string - default is "false"; set to "true" to return inverse mappings
 * Notes:
     * The field "is_latest_concept_version" is `true` if returned concept is the latest version of the concept; the field is omitted otherwise.
     * "previous_version" field is set to the UUID of the prior version of the concept, if it exists.
     * "names", "descriptions", and "extras" are returned in full along with the concept details.
 
 ### Example Request
-* Get the current version of a concept from the WHO:ICD-10
+* Get the current version of a concept from the WHO:ICD-10-2010
 ```
-GET /orgs/WHO/sources/ICD-10/concepts/A15.1/
+GET /orgs/WHO/sources/ICD-10-2010/concepts/A15.1/
 ```
 
 ### Response
@@ -125,6 +127,7 @@ GET /orgs/WHO/sources/ICD-10/concepts/A15.1/
         {
             "type": "ConceptName",
             "uuid": "akdiejf93jf939f9",
+            "external_uuid": "1fddfenkcineh9",
             "name": "Tuberculosis of lung, confirmed by culture only",
             "locale": "en",
             "locale_preferred": "true",
@@ -133,6 +136,7 @@ GET /orgs/WHO/sources/ICD-10/concepts/A15.1/
         {
             "type": "ConceptName",
             "uuid": "90jmcna4-lkdhf78",
+            "external_uuid": "12345677",
             "name": "Tuberculose pulmonaire, confirmée par culture seulement",
             "locale": "fr",
             "locale_preferred": "true",
@@ -142,7 +146,8 @@ GET /orgs/WHO/sources/ICD-10/concepts/A15.1/
     "descriptions": [
         {
             "type": "ConceptDescription",
-            "uuid": "aY873Hbmkdi09jeh"
+            "uuid": "aY873Hbmkdi09jeh",
+            "external_uuid": "abcdefghijklmnopqrstuvwxyz",
             "description": "Tuberculous bronchiectasis, fibrosis of lung, pneumonia, pneumothorax, confirmed by sputum microscopy with culture only",
             "locale": "en",
             "locale_preferred": "true",
@@ -154,7 +159,7 @@ GET /orgs/WHO/sources/ICD-10/concepts/A15.1/
         "parent": "A15"
     },
 
-    "source": "ICD-10",
+    "source": "ICD-10-2010",
     "owner": "WHO",
     "owner_type": "Organization",
 
@@ -162,15 +167,16 @@ GET /orgs/WHO/sources/ICD-10/concepts/A15.1/
     "version": "abc345jf9fj",
     "previous_version": "10393930df3",
 
-    "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/",
-    "version_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/",
-    "source_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/",
+    "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/",
+    "version_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/abc345jf9fj/",
+    "source_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10-2010/",
     "owner_url": "https://api.openconceptlab.org/v1/orgs/WHO/",
-    "mappings_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/mappings/",
+    "mappings_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/mappings/",
+    "extras_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/extras/",
 
     "versions": 9,
-    "stars": 6,
-    "collections": 2,
+    "stars": 6,           # NOT CURRENTLY IMPLEMENTED
+    "collections": 2,     # NOT CURRENTLY IMPLEMENTED
 
     "created_on": "2008-01-14T04:33:35Z",
     "created_by": "johndoe",
@@ -192,17 +198,19 @@ GET /orgs/:org/sources/:source/:sourceVersion/concepts/
 ```
 * Parameters
     * **verbose** (optional) string - default is false; set to true to return full concept results instead of the concept summary
-    * **q** (optional) string - search criteria (searches across mnemonic, and all names and descriptions for the DEFAULT_LOCALE)
-    * **sortAsc/sortDesc** (optional) string - sort results according to one of the following attributes: "name", "last_update" (default), "num_stars"
+    * **q** (optional) string - search criteria
+    * **sortAsc/sortDesc** (optional) string - sort results according to one of the following attributes: "lastUpdate" (default), "name"
     * **concept_class** (optional) string - filter results to those within a particular concept class, e.g. "laboratory procedure"
-    * **datatype** (optional) string - filter results to those of a given datatype, e.g. NEED EXAMPLE
+    * **datatype** (optional) string - filter results to those of a given datatype, e.g. "numeric"
     * **locale** (optional) string - filter results to those with a name for the given locale, e.g. "en", "fr"
     * **includeRetired** (optional) integer - 1 or 0, default 0
-    * (??) **mapcode** (optional) string - e.g. IHTSDO:SNOMED-CT:123455 - not clear on the implementation of this using current architecture
+    * **mapcode** (optional) string - e.g. IHTSDO:SNOMED-CT:123455
+    * **includeMappings** (optional) string - default is "true" if "verbose" is set to "true", "false" otherwise; set to "false" to not return mappings even if "verbose" is set to "true"
+    * **includeInverseMappings** (optional) string - default is "false"; set to "true" to return inverse mappings
 
 ### Example
 ```
-GET /orgs/WHO/sources/ICD-10/concepts/?q=tuberculosis
+GET /orgs/WHO/sources/ICD-10-2010/concepts/?q=tuberculosis
 ```
 
 ### Response
@@ -214,7 +222,7 @@ GET /orgs/WHO/sources/ICD-10/concepts/?q=tuberculosis
         "concept_class": "Diagnosis",
         "datatype": "None",
         "retired": false,
-        "source": "ICD-10",
+        "source": "ICD-10-2010",
         "owner": "WHO",
         "owner_type": "Organization",
         "owner_url": "https://api.openconceptlab.org/orgs/WHO/",
@@ -222,8 +230,8 @@ GET /orgs/WHO/sources/ICD-10/concepts/?q=tuberculosis
         "display_locale": "en",
         "version": "abc345jf9fj",
         "is_latest_concept_version": "true",
-        "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/",
-        "version_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/"
+        "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/",
+        "version_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/abc345jf9fj/"
     }
 ]
 ```
@@ -236,14 +244,18 @@ GET /orgs/WHO/sources/ICD-10/concepts/?q=tuberculosis
 GET /concepts/
 ```
 * Parameters
-    * **verbose** (optional) string - default is false; set to true to return full concept results instead of the concept summary
+    * **verbose** (optional) string - default is "false"; set to "true" to return full concept results instead of the concept summary
     * **q** (optional) string - search criteria
-    * **class** (optional) string
-    * **datatype** (optional) string
+    * **sortAsc/sortDesc** (optional) string - sort results according to one of the following attributes: "lastUpdate" (default), "name"
+    * **concept_class** (optional) string - filter results to those within a particular concept class, e.g. "laboratory procedure"
+    * **datatype** (optional) string - filter results to those of a given datatype, e.g. "numeric"
+    * **locale** (optional) string - filter results to those with a name for the given locale, e.g. "en", "fr"
     * **includeRetired** (optional) integer - 1 or 0, default 0
-    * **user** (optional) string - username; cannot be used with org
-    * **org** (optional) string - organization name; cannot be used with user
-    * (??) **mapcode** (optional) string - e.g. IHTSDO:SNOMED-CT:123455 - not clear on the implementation of this using current architecture
+    * **mapcode** (optional) string - e.g. IHTSDO:SNOMED-CT:123455
+    * **user** (optional) string - filter by the username of the owner of the concept's source; cannot be used with org
+    * **org** (optional) string - filter by the organization name of the owner of the concept's source; cannot be used with user
+    * **includeMappings** (optional) string - default is "true" if "verbose" is set to "true", "false" otherwise; set to "false" to not return mappings even if "verbose" is set to "true"
+    * **includeInverseMappings** (optional) string - default is "false"; set to "true" to return inverse mappings
 
 ### Example
 ```
@@ -259,7 +271,7 @@ GET /concepts/?q=tuberculosis
         "concept_class": "Diagnosis",
         "datatype": "None",
         "retired": false,
-        "source": "ICD-10",
+        "source": "ICD-10-2010",
         "owner": "WHO",
         "owner_type": "Organization",
         "owner_url": "https://api.openconceptlab.org/orgs/WHO/",
@@ -267,8 +279,8 @@ GET /concepts/?q=tuberculosis
         "display_locale": "en",
         "version": "abc345jf9fj",
         "is_latest_concept_version": "true",
-        "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/",
-        "version_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/"
+        "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/",
+        "version_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/abc345jf9fj/"
     }
 ]
 ```
@@ -285,15 +297,17 @@ POST /user/sources/:source/concepts/
 * Input
     * **id** (required) string - unique identifier for concept, e.g. 145939019, A15.1, etc.
     * **external_uuid** (optional) string - optional UUID from an external source
-    * **concept_class** (required) string - classification of the concept (e.g. Diagnosis, Procedure, etc.)
-    * **datatype** (optional) string - datatype for the concept (e.g. Numeric, String, Coded)
+    * **concept_class** (required) string - classification of the concept (e.g. "Diagnosis", "Procedure", etc.)
+    * **datatype** (optional) string - datatype for the concept (e.g. "Numeric", "String", "Coded")
     * **names** (required) list - at least one name is required
-        * **name** (required) string - 
+        * **name** (required) string - concept name
+        * **external_uuid** (optional) string - optional UUID from an external source
         * **locale** (required) string - 2-character language code, e.g. "en", "es"
         * **locale_preferred** (optional) - "true" or "false", default is "false",
         * **name_type** (optional) - additional name descriptor, such as those used in SNOMED CT
     * **descriptions** (optional) list
         * **description** (required)
+        * **external_uuid** (optional) string - optional UUID from an external source
         * **locale** (required)
         * **locale_preferred** (optional) - default is "false"
         * **description_type** (optional) - additional descriptor, such as those used in SNOMED CT
@@ -307,13 +321,14 @@ POST /user/sources/:source/concepts/
 ```JSON
 {
     "id": "12845003",
-    "external_uuid": "19jf93jf9j39fii399du9393",
+    "external_uuid": "12845003",
     "concept_class": "Laboratory Procedure",
     "datatype": "N/A",
     "names": [
         {
             "type": "ConceptName",
             "uuid": "akdiejf93jf939f9",
+            "external_uuid": "14",
             "name": "Malaria smear",
             "locale": "en",
             "locale_preferred": "true",
@@ -322,6 +337,7 @@ POST /user/sources/:source/concepts/
         {
             "type": "ConceptName",
             "uuid": "akdiejf93jf939f9",
+            "external_uuid": "176",
             "name": "Malaria smear (procedure)",
             "locale": "en",
             "name_type": "Full Form of Descriptor"
@@ -343,7 +359,7 @@ POST /user/sources/:source/concepts/
     "type": "Concept",
     "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd02",
     "id": "12845003",
-    "external_uuid": "19jf93jf9j39fii399du9393",
+    "external_uuid": "12845003",
 
     "concept_class": "Laboratory Procedure",
     "retired": false,
@@ -352,6 +368,7 @@ POST /user/sources/:source/concepts/
         {
             "type": "ConceptName",
             "uuid": "akdiejf93jf939f9",
+            "external_uuid": "14",
             "name": "Malaria smear",
             "locale": "en",
             "locale_preferred": "true",
@@ -360,6 +377,7 @@ POST /user/sources/:source/concepts/
         {
             "type": "ConceptName",
             "uuid": "akdiejf93jf939f9",
+            "external_uuid": "176",
             "name": "Malaria smear (procedure)",
             "locale": "en",
             "name_type": "Full Form of Descriptor"
@@ -380,8 +398,8 @@ POST /user/sources/:source/concepts/
     "mappings_url": "https://api.openconceptlab.org/v1/orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/mappings/",
 
     "versions": 1,
-    "stars": 0,
-    "collections": 0,
+    "stars": 0,                  # NOT CURRENTLY IMPLEMENTED
+    "collections": 0,            # NOT CURRENTLY IMPLEMENTED
 
     "created_on": "2008-01-14T04:33:35Z",
     "created_by": "johndoe",
@@ -398,7 +416,7 @@ POST /user/sources/:source/concepts/
 
 
 ## Edit concept
-* Edit a concept - this creates a new version of the concept
+* Edit a concept - note that this creates a new version of the concept
 ```
 POST /orgs/:org/sources/:source/concepts/:concept/
 POST /users/:user/sources/:source/concepts/:concept/
@@ -410,15 +428,17 @@ POST /user/sources/:source/concepts/:concept/
     * **datatype** (optional) string - datatype for the concept (e.g. Numeric, String, Coded)
     * **names** (optional)
         * **name** (optional) string - 
+        * **external_uuid** (optional) string - optional UUID from an external source
         * **locale** (optional) string - 2-character language code, e.g. "en", "es"
         * **locale_preferred** (optional) - "true" or "false", default is "false",
         * **name_type** (optional) - additional name descriptor, such as those used in SNOMED CT
     * **descriptions** (optional)
         * **description** (optional)
+        * **external_uuid** (optional) string - optional UUID from an external source
         * **locale** (optional)
         * **locale_preferred** (optional) - default is "false"
         * **description_type** (optional) - additional description descriptor, such as those used in SNOMED CT
-    * **update_comment** (optional) string - text describing the reason for the update
+    * **update_comment** (optional) string - text describing the reason for the update; this is stored in the "concept_version" resource
 * Notes
     * "names", "descriptions", and "extras" may be submitted with the concept details to update, but note that this approach will replace all of the names, descriptions, or extras with the newly submitted values. Use the sub-resources to create, edit, or delete individual values (e.g. POST /.../concepts/12845003/names/19jfjf9j3j/)
 
@@ -542,6 +562,7 @@ GET /user/source/:source/concepts/:concept/names/:name_id/
 {
     "type": "ConceptName",
     "uuid": "akdiejf93jf939f9",
+    "external_uuid": "14",
     "name": "Malaria smear",
     "locale": "en",
     "locale_preferred": "true",
@@ -573,6 +594,7 @@ GET /user/source/:source/concepts/:concept/names/
     {
         "type": "ConceptName",
         "uuid": "akdiejf93jf939f9",
+        "external_uuid": "14",
         "name": "Malaria smear",
         "locale": "en",
         "locale_preferred": "true",
@@ -581,6 +603,7 @@ GET /user/source/:source/concepts/:concept/names/
     {
         "type": "ConceptName",
         "uuid": "a93-3j8083-d993mf",
+        "external_uuid": "179",
         "name": "Malaria smear (procedure)",
         "locale": "en",
         "name_type": "Full Form of Descriptor"
@@ -597,7 +620,8 @@ POST /users/:user/source/:source/concepts/:concept/names/
 POST /user/source/:source/concepts/:concept/names/
 ```
 * Input
-    * **name** (required) string - 
+    * **name** (required) string - name
+    * **external_uuid** (optional) string - optional UUID from an external source
     * **locale** (required) string - 2-character language code, e.g. "en", "es"
     * **locale_preferred** (optional) - "true" or "false", default is "false",
     * **name_type** (optional) - additional name descriptor, such as those used in SNOMED CT
@@ -609,6 +633,7 @@ POST /user/source/:source/concepts/:concept/names/
 ```JSON
 {
     "name": "Malaria smear",
+    "external_uuid": "14",
     "locale": "en",
     "locale_preferred": "true",
     "name_type": "Designated Preferred Name"
@@ -622,6 +647,7 @@ POST /user/source/:source/concepts/:concept/names/
 {
     "type": "ConceptName",
     "uuid": "akdiejf93jf939f9",
+    "external_uuid": "14",
     "name": "Malaria smear",
     "locale": "en",
     "locale_preferred": "true",
@@ -639,7 +665,8 @@ POST /users/:user/source/:source/concepts/:concept/names/:name_id/
 POST /user/source/:source/concepts/:concept/names/:name_id/
 ```
 * Input
-    * **name** (required) string - 
+    * **name** (required) string - name
+    * **external_uuid** (optional) string - optional UUID from an external source
     * **locale** (required) string - 2-character language code, e.g. "en", "es"
     * **locale_preferred** (optional) - "true" or "false", default is "false",
     * **name_type** (optional) - additional name descriptor, such as those used in SNOMED CT
@@ -660,6 +687,7 @@ POST /user/source/:source/concepts/:concept/names/:name_id/
 {
     "type": "ConceptName",
     "uuid": "akdiejf93jf939f9",
+    "external_uuid": "14",
     "name": "Malaria smear and banana sundae",
     "locale": "en",
     "locale_preferred": "true",
@@ -704,6 +732,7 @@ GET /user/source/:source/concepts/:concept/descriptions/:description_id/
 {
     "type": "ConceptDescription",
     "uuid": "aY873Hbmkdi09jeh",
+    "external_uuid": "9390",
     "description": "Tuberculous bronchiectasis, fibrosis of lung, pneumonia, pneumothorax, confirmed by sputum microscopy with culture only",
     "locale": "en",
     "locale_preferred": "true",
@@ -735,6 +764,7 @@ GET /user/source/:source/concepts/:concept/descriptions/
     {
         "type": "ConceptDescription",
         "uuid": "aY873Hbmkdi09jeh",
+        "external_uuid": "9390",
         "description": "Tuberculous bronchiectasis, fibrosis of lung, pneumonia, pneumothorax, confirmed by sputum microscopy with culture only",
         "locale": "en",
         "locale_preferred": "true",
@@ -743,6 +773,7 @@ GET /user/source/:source/concepts/:concept/descriptions/
     {
         "type": "ConceptDescription",
         "uuid": "99fhfhufeh-9ehAAB",
+        "external_uuid": "393930",
         "description": "Another less relevant and more lengthy description here",
         "locale": "en",
         "locale_preferred": "false",
@@ -760,7 +791,8 @@ POST /users/:user/source/:source/concepts/:concept/descriptions/
 POST /user/source/:source/concepts/:concept/descriptions/
 ```
 * Input
-    * **description** (required) string - 
+    * **description** (required) string - description
+    * **external_uuid** (optional) string - optional UUID from an external source
     * **locale** (required) string - 2-character language code, e.g. "en", "es"
     * **locale_preferred** (optional) - "true" or "false", default is "false",
     * **description_type** (optional) - additional description descriptor, such as those used in SNOMED CT
@@ -784,6 +816,7 @@ POST /user/source/:source/concepts/:concept/descriptions/
 {
     "type": "ConceptDescription",
     "uuid": "aY873Hbmkdi09jeh",
+    "external_uuid": "9390",
     "description": "Tuberculous bronchiectasis, fibrosis of lung, pneumonia, pneumothorax, confirmed by sputum microscopy with culture only",
     "locale": "en",
     "locale_preferred": "true",
@@ -802,6 +835,7 @@ POST /user/source/:source/concepts/:concept/descriptions/:description_id/
 ```
 * Input
     * **description** (required) string - 
+    * **external_uuid** (optional) string - optional UUID from an external source
     * **locale** (required) string - 2-character language code, e.g. "en", "es"
     * **locale_preferred** (optional) - "true" or "false", default is "false",
     * **description_type** (optional) - additional description descriptor, such as those used in SNOMED CT
@@ -822,6 +856,7 @@ POST /user/source/:source/concepts/:concept/descriptions/:description_id/
 {
     "type": "ConceptDescription",
     "uuid": "aY873Hbmkdi09jeh",
+    "external_uuid": "9390",
     "description": "Culture-only confirmation of tuberculous bronchiectasis, fibrosis of lung, pneumonia, or pneumothorax",
     "locale": "en",
     "locale_preferred": "true",
@@ -846,11 +881,6 @@ DELETE /user/source/:source/concepts/:concept/descriptions/:description_id/
 
 ### Response
 * Status: 204 No Content
-
-
-
-
-
 
 
 
@@ -944,6 +974,17 @@ DELETE /user/source/:source/concepts/:concept/extras/:field_name/
 
 ### Response
 * Status: 204 No Content
+
+
+
+### Issues
+* Currently "mappings" is always returned with concept details but is always empty. Fix this bug by populating the "mappings" attribute and add a new URL parameter "includeInverseMappings" which defaults to "false". Also consider adding a new URL parameter "includeMappings" which defaults to "true".
+* Ability to filter concept search by "mapcode" is not yet implemented.
+* "is_latest_concept_version" attribute is not yet implemented in concept details.
+* Currently "display" and "display_locale" are hard coded rather than dynamic attributes set according to the current user's preferences and the concept values.
+* Concept details spec has attributes of the count of "stars" and "collections" -- these are not currently implemented.
+* Need to confirm implementation of "sortAsc" and "sortDesc"
+* Need to add method to actually delete a concept, e.g. `DELETE /.../?purge=true`
 
 
 
