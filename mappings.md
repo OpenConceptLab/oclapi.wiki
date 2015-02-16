@@ -66,6 +66,7 @@ GET /orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd
     "from_source_owner_type": "Organization",
     "from_source_name": "loinc2",
     "from_concept_code": "32700-7",
+    "from_concept_name": "Malarial Smear",
     "from_source_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/",
     "from_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/concepts/32700-7/",
 
@@ -337,4 +338,3 @@ DELETE /orgs/:org/sources/:source/mappings/:mapping/
 
 ## Issues
 * Confirm URL parameters supported for searching mappings
-* Should add "retire_reason" to indicate why mapping was retired and possibly which mapping to use in its place
