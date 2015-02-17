@@ -66,6 +66,7 @@ GET /user/sources/:source/
     "type": "Source",
     "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
     "id": "ICD-10-2010",
+    "external_id": "",
 
     "short_code": "ICD-10-2010",
     "name": "ICD-10-WHO 2010",
@@ -176,6 +177,7 @@ POST /orgs/:org/sources/
 * "id" cannot be modified after the source has been created
 * Input
     * **id** (required) string - same as short_code
+    * **external_id** (optional) string - external ID used for import/export
     * **short_code** (required) string - short version of the source name (usually an acronym e.g. ICD-10 or LOINC) used to identify the source in the URL
     * **name** (required) string - Commonly used name for the source
     * **full_name** (optional) string - fully specified name of the source; automatically set to the value of "name" if blank
@@ -210,6 +212,7 @@ POST /orgs/:org/sources/
     "type": "Source",
     "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
     "id": "loinc2",
+    "external_id": "",
 
     "short_code": "loinc2",
     "name": "LOINC v2",
@@ -254,6 +257,7 @@ POST /orgs/:org/sources/:source/
 ```
 * Note that you cannot change the "id" of the source after it has been created, even if the "shortCode" is modified
 * Input
+    * **external_id** (optional) string - external ID used for import/export
     * **name** (optional) string - Commonly used name for the source
     * **short_code** (optional) string - short version of the source name (usually an acronym e.g. ICD-10 or LOINC) used to identify the source in the URL
     * **full_name** (optional) string - fully specified name of the source; automatically set to the value of "name" if blank
