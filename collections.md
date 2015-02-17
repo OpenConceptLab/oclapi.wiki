@@ -200,6 +200,7 @@ POST /orgs/:org/collections/
     * The collection "id" must be unique only within a specific owner's collections - meaning a collection "id" may be used by a user and by an organization
 * Input
     * **short_code** (required) string - mnemonic used to identify the collection in the URL (usually an acronym e.g. Community-MCH)
+    * **external_id** (optional) string - external ID used for import/export
     * **name** (required) string - Commonly used name for the collection
     * **full_name** (optional) string - fully specified name of the collection; automatically set to the value of "name" if blank
     * **collection_type** (optional) string - Collection type descriptor
@@ -273,6 +274,7 @@ POST /orgs/:org/collections/:collection/
 * Notes
     * The "id" of the source cannot be updated after it has been created, even if "short_code" is modified
 * Input
+    * **external_id** (optional) string - external ID used for import/export
     * **name** (optional) string - Commonly used name for the collection
     * **short_code** (optional) string - short version of the collection name (usually an acronym e.g. Community-MCH) used to identify the collection in the URL
     * **full_name** (optional) string - fully specified name of the collection; automatically set to the value of "name" if blank
