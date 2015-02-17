@@ -41,7 +41,7 @@ The API exposes a representation of `collections` which are versioned containers
 * The current state of a collection's metadata and all of its referenced concepts may be saved by creating a new collection version (e.g. POST /orgs/:org/collections/:collection/versions/). Metadata and concept references from a prior version of a collection may be retrieved by explicitly stating a version number (e.g. GET /orgs/:org/collections/:collection/:version/ or GET /orgs/:org/collections/:collection/:version/concepts/)
 * The most recent state of a collection's metadata and concept references are used when no collection version is stated.
 
-### Considerations
+### Future Considerations
 * Collections will be extended in the next phase to support references to sources and collections as well, including the ability to filter the results with a parameter (e.g. `concept_class=Diagnosis` or `q=malaria`):
     * All concepts in a source: e.g. /orgs/WHO/sources/ICD-10[/:source_version]/concepts/
     * All concepts in a collection: e.g. /orgs/CIEL/collections/StarterSet[/:collection_version]/concepts/
@@ -58,7 +58,6 @@ The API exposes a representation of `collections` which are versioned containers
 }
 ```
 * Should support multi-lingual collection names and descriptions
-
 
 
 
@@ -83,6 +82,7 @@ GET /user/collections/:collection/
     "type": "Collection",
     "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
     "id": "Community-MCH",
+    "external_id": "",
 
     "short_code": "Community-MCH",
     "name": "Community-MCH Core Dataset",
@@ -227,6 +227,7 @@ POST /orgs/:org/collections/
     "type": "Collection",
     "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
     "id": "Community-MCH",
+    "external_id": "",
 
     "short_code": "Community-MCH",
     "name": "Community-MCH Core Dataset",
