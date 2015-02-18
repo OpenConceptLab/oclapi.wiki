@@ -162,16 +162,15 @@ GET /user/sources/:source/:sourceVersion/mappings/
 * Parameters
     * **q** (optional) string - ID of the "from" or "to" concept
     * **includeRetired** (optional) string - default is "false"; set to "true" to return retired mappings
-    * **maptype** (optional) string - maptype descriptor, such as "Same As", "Parent", "Child", etc.
-    * **includeInverseMappings** (optional) string - "true" or "false"; default is "false"
+    * **mapType** (optional) string - mapType descriptor, such as "Same As", "Parent", "Child", etc.
     * Sources
         * **source** (optional) string - comma-separated list of sources for the "from" or "to" source; can be the "code" for the source (e.g. "SNOMED-CT" or "ICPC-2") or the fully specified URL
-        * **from_source** (optional) string - comma-separated list of sources for the "from" source; can be the "code" for the source (e.g. "SNOMED-CT" or "ICPC-2") or the fully specified URL
-        * **to_source** (optional) string - comma-separated list of sources for the "to" source; can be the "code" for the source (e.g. "SNOMED-CT" or "ICPC-2") or the fully specified URL
+        * **fromSource** (optional) string - comma-separated list of sources for the "from" source; can be the "code" for the source (e.g. "SNOMED-CT" or "ICPC-2") or the fully specified URL
+        * **toSource** (optional) string - comma-separated list of sources for the "to" source; can be the "code" for the source (e.g. "SNOMED-CT" or "ICPC-2") or the fully specified URL
     * Concepts
         * **concept** (optional) string - comma-separated list of concepts for the "from" or "to" concept; can be the "code" for the concept (e.g. A57) or the fully-specified URL
-        * **from_concept** (optional) string - comma-separated list of concepts for the "from" concept; can be the "code" for the concept (e.g. A57) or the fully-specified URL
-        * **to_concept** (optional) string - comma-separated list of concepts for the "to" concept; can be the "code" for the concept (e.g. A57) or the fully-specified URL
+        * **fromConcept** (optional) string - comma-separated list of concepts for the "from" concept; can be the "code" for the concept (e.g. A57) or the fully-specified URL
+        * **toConcept** (optional) string - comma-separated list of concepts for the "to" concept; can be the "code" for the concept (e.g. A57) or the fully-specified URL
 
 ### Example
 ```
@@ -205,16 +204,16 @@ GET /mappings/
 * Parameters
     * **q** (optional) string - ID of the "from" or "to" concept
     * **includeRetired** (optional) string - default is "false"; set to "true" to return retired mappings
-    * **maptype** (optional) string - map type descriptor, such as "Same As", "Parent", "Child", etc.
+    * **mapType** (optional) string - map type descriptor, such as "Same As", "Parent", "Child", etc.
     * **includeInverseMappings** (optional) string - "true" or "false"; default is "false"
     * Sources
         * **source** (optional) string - comma-separated list of sources for the "from" or "to" source; can be the "code" for the source (e.g. "SNOMED-CT" or "ICPC-2") or the fully specified URL
-        * **from_source** (optional) string - comma-separated list of sources for the "from" source; can be the "code" for the source (e.g. "SNOMED-CT" or "ICPC-2") or the fully specified URL
-        * **to_source** (optional) string - comma-separated list of sources for the "to" source; can be the "code" for the source (e.g. "SNOMED-CT" or "ICPC-2") or the fully specified URL
+        * **fromSource** (optional) string - comma-separated list of sources for the "from" source; can be the "code" for the source (e.g. "SNOMED-CT" or "ICPC-2") or the fully specified URL
+        * **toSource** (optional) string - comma-separated list of sources for the "to" source; can be the "code" for the source (e.g. "SNOMED-CT" or "ICPC-2") or the fully specified URL
     * Concepts
         * **concept** (optional) string - comma-separated list of concepts for the "from" or "to" concept; can be the "code" for the concept (e.g. A57) or the fully-specified URL
-        * **from_concept** (optional) string - comma-separated list of concepts for the "from" concept; can be the "code" for the concept (e.g. A57) or the fully-specified URL
-        * **to_concept** (optional) string - comma-separated list of concepts for the "to" concept; can be the "code" for the concept (e.g. A57) or the fully-specified URL
+        * **fromConcept** (optional) string - comma-separated list of concepts for the "from" concept; can be the "code" for the concept (e.g. A57) or the fully-specified URL
+        * **toConcept** (optional) string - comma-separated list of concepts for the "to" concept; can be the "code" for the concept (e.g. A57) or the fully-specified URL
 
 ### Response
 * Status: 200 OK
