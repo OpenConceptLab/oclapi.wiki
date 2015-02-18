@@ -1,9 +1,9 @@
 ## Table of Contents
 * [Overview](mappings#overview)
 * [Get a single mapping](mappings#get-a-single-mapping)
-* [List mappings for a concept](mappings#list-mappings-for-a-concept)
-* [List mappings for a specific source](mappings#list-mappings-for-a-specific-source)
-* [List mappings across sources](mappings#list-mappings-across-sources)
+* [List mappings for a concept within its source](mappings#list-mappings-for-a-concept-within-its-source)
+* [List all mappings within a specific source](mappings#list-all-mappings-within-a-specific-source)
+* [List mappings across public sources](mappings#list-mappings-across-public-sources)
 * [Create a new mapping](mappings#create-a-new-mapping)
 * [Edit a mapping](mappings#edit-a-mapping)
 * [Retire mapping](mappings#retire-mapping)
@@ -83,7 +83,7 @@ GET /orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd
 
     "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/",
 
-    "extras": [],
+    "extras": {},
 
     "created_on": "2008-01-14T04:33:35Z",
     "created_by": "johndoe",
@@ -94,8 +94,8 @@ GET /orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd
 
 
 
-## List mappings for a concept
-* List mappings or inverse mappings for a concept
+## List mappings for a concept within a single source
+* List mappings or inverse mappings for a concept that are contained in the same source as the concept - NOTE: Use the `/mappings/` endpoint to view mappings across public sources, or use `/orgs/[org]/sources/[source]/mappings/` for private sources.
 ```
 GET /user/sources/:source/concepts/:concept/mappings/
 GET /users/:user/sources/:source/concepts/:concept/mappings/
@@ -146,8 +146,8 @@ GET /orgs/:org/sources/:source/concepts/:concept/mappings/
 
 
 
-## List mappings for a specific source
-* List all mappings for an organization or user's source based on its current state - NOTE: Retired mappings are excluded by default
+## List all mappings within a specific source
+* List all mappings within an organization or user's source based on its current state - NOTE: Retired mappings are excluded by default
 ```
 GET /orgs/:org/sources/:source/mappings/
 GET /users/:user/sources/:source/mappings/
@@ -197,8 +197,8 @@ GET /orgs/Regenstrief/sources/loinc2/mappings/
 
 
 
-## List mappings across sources
-* List mappings across all sources
+## List mappings across public sources
+* List mappings across all public sources
 ```
 GET /mappings/
 ```
