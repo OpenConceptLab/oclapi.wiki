@@ -335,5 +335,16 @@ DELETE /orgs/:org/sources/:source/mappings/:mapping/
 * Status: 204 No Content
 
 
+
+## Proposed Facets
+* retired - mapping.retired
+* mapType - mapping.map_type
+* source - mapping.source
+* owner - mapping.owner
+* conceptSource - mapping.from_concept.source OR mapping.to_concept.source
+* conceptOwner - mapping.from_concept.owner OR mapping.to_concept.owner
+
+
+
 ## Issues
 * Confirm URL parameters supported for searching mappings
