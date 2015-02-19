@@ -83,7 +83,7 @@ GET /user/orgs/
 * Parameters
     * **q** (optional) - search criteria (across these fields: "name" and "company")
     * **verbose** (optional) - returns detailed results (same as getting a single organization)
-    * **sortAsc/sortDesc** (optional) - sort the results (ascending or descending) on one of the following attributes: "last_update" (default), "name"
+    * **sortAsc/sortDesc** (optional) - sort the results (ascending or descending) on one of the following attributes: "bestMatch" (default), "lastUpdated", "name"
 
 ### Response
 * Status: 200 OK
@@ -227,5 +227,23 @@ DELETE /orgs/:org/members/:user/
 * Status: 403 Forbidden - Authentication credentials provided, but user does not have permission to remove a member
 
 
+
+## Proposed Search and Filter Behavior
+* Text Search (e.g. `q=criteria`) - NOTE: Plus-sign (+) indicates relative relevancy weight of the term
+    * org.name (++++), org.company (+)
+* Facets
+    * ??
+* Filters
+    * **company** - user.company
+    * **location** - user.location
+* Sort
+    * **bestMatch** (default) - see search fields above
+    * **name** (Asc/Desc) - org.name
+    * **lastUpdated** (Asc/Desc) - org.last_updated
+
+
+
 ## Issues
+* Compare search behavior to GitHub
+* Note difference in the text search fields
 * Confirm implementation of "sortAsc" and "sortDesc"

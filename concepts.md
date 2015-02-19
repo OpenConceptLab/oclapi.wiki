@@ -97,7 +97,7 @@ GET /user/sources/:source/concepts/:concept/:conceptVersion/
     * **includeMappings** (optional) string - default is "true", which returns `mappings` that are contained in the same source as the concept; set to "false" to not return `mappings`
     * **includeInverseMappings** (optional) string - default is "false"; set to "true" to return inverse mappings that are contained in the same source as the concept
 * Notes:
-    * "names", "descriptions", "extras" and "mappings" are returned in full along with the concept details.
+    * "names", "descriptions", "extras" and "mappings" (within the same source as the concept) are returned in full along with the concept details.
     * Use the `/mappings/` endpoint to retrieve `mappings` for a concept that are defined in other `sources`
 
 ### Example Request
@@ -258,9 +258,9 @@ GET /users/:user/sources/:source/:sourceVersion/concepts/
 GET /user/sources/:source/:sourceVersion/concepts/
 ```
 * Parameters
-    * **verbose** (optional) string - default is false; set to true to return full concept results instead of the concept summary
-    * **q** (optional) string - search criteria
-    * **sortAsc/sortDesc** (optional) string - sort results according to one of the following attributes: "lastUpdate" (default), "name"
+    * **verbose** (optional) string - default is false; set to true to return full concept details instead of the summary
+    * **q** (optional) string - search criteria (searches across "names" and "descriptions")
+    * **sortAsc/sortDesc** (optional) string - sort results according to one of the following attributes: "bestMatch" (deafult), "lastUpdate", "name"
     * **conceptClass** (optional) string - filter results to those within a particular concept class, e.g. "laboratory procedure"
     * **datatype** (optional) string - filter results to those of a given datatype, e.g. "numeric"
     * **locale** (optional) string - filter results to those with a name for the given locale, e.g. "en", "fr"
@@ -1033,17 +1033,29 @@ DELETE /user/source/:source/concepts/:concept/extras/:field_name/
 
 
 
-## Proposed Facets
-* **conceptClass** (optional) string - filter results to those within a particular concept class, e.g. "laboratory procedure"
-* **datatype** (optional) string - filter results to those of a given datatype, e.g. "numeric"
-* **locale** (optional) string - filter results to those with a name for the given locale, e.g. "en", "fr"
-* **includeRetired** (optional) integer - 1 or 0, default 0
- 
+## Proposed Search and Filter Behavior
+* Text Search (e.g. `q=criteria`) - NOTE: Plus-sign (+) indicates relative relevancy weight of the term
+    * concept.names.name (++++), concept.descriptions.description (+)
+* Facets
+    * **conceptClass** - concept.concept_class
+    * **datatype** - concept.datatype
+    * **locale** - concept.names[*].locale
+    * **retired** - concept.retired (default=false)
+    * **source** - concept.source
+    * **owner** - concept.owner
+    * **ownerType** - concept.owner_type
+* Filters
+    * **mapCode** - mapping.to_concept_code, mapping.from_concept_code
+* Sort
+    * **bestMatch** (default) - see text search fields above
+    * **name** (Asc/Desc) - concept.display_name
+    * **lastUpdate** (Asc/Desc) - concept.updated_on
+
 
 
 ## Issues
-* Need to update mappings in the concept details to the latest mappings spec
 * Ability to filter concept search by "mapcode" is not yet implemented.
+* Need to update mappings in the concept details to the latest mappings spec
 * Currently "display" and "display_locale" are hard coded rather than dynamic attributes set according to the current user's preferences and the concept values.
 * Concept details spec has attributes of the count of "stars" and "collections" -- these are not currently implemented.
 * Need to confirm implementation of "sortAsc" and "sortDesc"

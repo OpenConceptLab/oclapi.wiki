@@ -125,7 +125,7 @@ GET /users/
 ```
 * Parameters
     * **q** (optional) - search criteria to filter users (searches across "username", "full_name", "company", and "location")
-    * **sortAsc/sortDesc** (optional) - sort on one of the following attributes: "date_joined" (default), "username"
+    * **sortAsc/sortDesc** (optional) - sort on one of the following attributes: "bestMatch" (default), "dateJoined", "username"
 
 ### Response
 * Status: 200 OK
@@ -276,6 +276,21 @@ POST /users/login/
 
 
 
+## Proposed Search and Filter Behavior
+* Text Search (e.g. `q=criteria`) - NOTE: Plus-sign (+) indicates relative relevancy weight of the term
+    * user.username (++++), user.name (++), user.company (+), user.location (+)
+* Facets
+    * ??
+* Filters
+    * **company** - user.company
+    * **location** - user.location
+* Sort
+    * **bestMatch** (default) - see search fields above
+    * **dateJoined** (Asc/Desc) - user.created_on
+    * **username** (Asc/Desc) - user.username
+
+
+
 ## Issues
+* Compare search behavior to GitHub
 * These attributes are not yet implemented in the user details: website, starred_collections, starred_concepts, starred_sources, followers
-* Confirm the implementation of "sortAsc" and "sortDesc"

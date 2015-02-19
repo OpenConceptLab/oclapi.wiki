@@ -115,7 +115,7 @@ GET /user/sources/
 ```
 * Parameters
     * **q** (optional) string - Search criteria (search across: "name", "full_name" and "description")
-    * **sortAsc/sortDesc** (optional) string - Sort results on one of the following fields: "last_update" (default), "name"
+    * **sortAsc/sortDesc** (optional) string - Sort results on one of the following fields: "best_match" (default), "last_update", "name"
     * **sourceType** (optional) string - Filter results to a given source type, e.g. "dictionary", "reference"
     * **locale** (optional) string - Filter results to those with a given locale in their supported_locales, e.g. "en", "fr"
 
@@ -568,6 +568,24 @@ DELETE /orgs/:org/sources/:source/:version/
 
 ### Response
 * Status: 204 No Content
+
+
+
+## Proposed Search and Filter Behavior
+* Text Search (e.g. `q=criteria`) - NOTE: Plus-sign (+) indicates relative relevancy weight of the term
+    * source.name (++++), source.full_name (+++), source.description (+)
+* Facets
+    * **locale** - source.supported_locales
+    * **sourceType** - source.source_type
+    * **owner** - source.owner
+    * **ownerType** - concept.owner_type
+* Filters
+    * ??
+* Sort
+    * **bestMatch** (default) - see search fields above
+    * **name** (Asc/Desc) - source.name
+    * **lastUpdate** (Asc/Desc) - source.updated_on
+
 
 
 ## Issues

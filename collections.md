@@ -105,7 +105,6 @@ GET /user/collections/:collection/
 
     "versions": 4,
     "active_concepts": 92,
-    "stars": 17,
 
     "created_on": "2008-01-14T04:33:35Z",
     "created_by": "johndoe",
@@ -131,8 +130,8 @@ GET /user/collections/
 ```
 * Parameters
     * **q** (optional) string - Search criteria (searches across: "name", "full_name" and "description")
-    * **sortAsc/sortDesc** (optional) string - Sort the results along one of these fields: "name", "last_update" (default), "num_stars"
-    * **collection_type** (optional) string - Filter results down to a particular collection type, e.g. "dictionary", "reference"
+    * **sortAsc/sortDesc** (optional) string - Sort the results along one of these fields: "bestMatch" (default), "name", "last_update"
+    * **collectionType** (optional) string - Filter results down to a particular collection type, e.g. "dictionary", "reference"
     * **locale** (optional) string - Filter results down to the ones that include a particular locale in their supported locales, e.g. "en", "fr".
     * **updatedSince** (optional) string
 
@@ -881,3 +880,23 @@ DELETE /orgs/:org/collections/:collection/versions/:version/
 * Status: 204 No Content
 
 
+
+## Proposed Search and Filter Behavior
+* Text Search (e.g. `q=criteria`) - NOTE: Plus-sign (+) indicates relative relevancy weight of the term
+    * collection.name (++++), collection.full_name (+++), collection.description (+)
+* Facets
+    * **locale** - collection.supported_locales
+    * **sourceType** - collection.source_type
+    * **owner** - collection.owner
+    * **ownerType** - collection.owner_type
+* Filters
+    * ??
+* Sort
+    * **bestMatch** (default) - see search fields above
+    * **name** (Asc/Desc) - collection.name
+    * **lastUpdate** (Asc/Desc) - collection.updated_on
+
+
+
+## Issues
+* ?

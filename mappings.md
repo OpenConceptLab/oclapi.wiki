@@ -160,6 +160,7 @@ GET /users/:user/sources/:source/:sourceVersion/mappings/
 GET /user/sources/:source/:sourceVersion/mappings/
 ```
 * Parameters
+    * **verbose** (optional) string - default is false; set to true to return full mapping details instead of the summary
     * **q** (optional) string - ID of the "from" or "to" concept
     * **includeRetired** (optional) string - default is "false"; set to "true" to return retired mappings
     * **mapType** (optional) string - mapType descriptor, such as "Same As", "Parent", "Child", etc.
@@ -336,13 +337,32 @@ DELETE /orgs/:org/sources/:source/mappings/:mapping/
 
 
 
-## Proposed Facets
-* retired - mapping.retired
-* mapType - mapping.map_type
-* source - mapping.source
-* owner - mapping.owner
-* conceptSource - mapping.from_concept.source OR mapping.to_concept.source
-* conceptOwner - mapping.from_concept.owner OR mapping.to_concept.owner
+## Proposed Search and Filter Behavior
+* Text Search (e.g. `q=criteria`) - NOTE: Plus-sign (+) indicates relative relevancy weight of the term
+    * mapping.from_concept_code (++++), mapping.to_concept_code (++++), mapping.from_concept_name (++), mapping.to_concept_name (++)
+* Facets
+    * **retired** - mapping.retired
+    * **mapType** - mapping.map_type
+    * **source** - mapping.source
+    * **owner** - mapping.owner
+    * **ownerType** - mapping.owner_type
+    * **conceptSource** - mapping.from_concept.source OR mapping.to_concept.source
+    * **fromConceptSource** - mapping.from_concept.source
+    * **toConceptSource** - mapping.to_concept.source
+    * **conceptOwner** - mapping.from_concept.owner OR mapping.to_concept.owner
+    * **fromConceptOwner** - mapping.to_concept.owner
+    * **toConceptOwner** - mapping.to_concept.owner
+    * **conceptOnwerType** - mapping.from_concept_owner_type OR mapping.to_concept_owner_type
+    * **fromConceptOnwerType** - mapping.from_concept_owner_type
+    * **toConceptOnwerType** - mapping.to_concept_owner_type
+* Filters
+    * **concept** - mapping.from_concept_url OR mapping.to_concept_url OR mapping.from_concept_code OR mapping.to_concept_code OR mapping.from_concept_name OR mapping.to_concept_name
+    * **fromConcept** - mapping.from_concept_url OR mapping.from_concept_code OR mapping.from_concept_name
+    * **toConcept** - mapping.to_concept_url OR mapping.to_concept_code OR mapping.to_concept_name
+* Sort
+    * **bestMatch** (**default**) - see text search fields above
+    * **name** (Asc/Desc) - mapping.name
+    * **lastUpdated** (Asc/Desc) - mapping.updated_on
 
 
 
