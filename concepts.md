@@ -5,7 +5,7 @@
 **Concepts**
 * [Get a single concept](concepts#get-a-single-concept)
 * [List concepts for a specific source](concepts#list-concepts-for-a-specific-source)
-* [List concepts across sources](concepts#list-concepts-across-sources)
+* [List concepts across public sources](concepts#list-concepts-across-public-sources)
 * [Create new concept](concepts#create-new-concept)
 * [Edit concept](concepts#edit-concept)
 * [Retire concept](concepts#retire-concept)
@@ -94,10 +94,11 @@ GET /users/:user/sources/:source/concepts/:concept/:conceptVersion/
 GET /user/sources/:source/concepts/:concept/:conceptVersion/
 ```
 * Parameters
-    * **includeMappings** (optional) string - default is "true"; set to "false" to not return mappings
-    * **includeInverseMappings** (optional) string - default is "false"; set to "true" to return inverse mappings
+    * **includeMappings** (optional) string - default is "true", which returns `mappings` that are contained in the same source as the concept; set to "false" to not return `mappings`
+    * **includeInverseMappings** (optional) string - default is "false"; set to "true" to return inverse mappings that are contained in the same source as the concept
 * Notes:
     * "names", "descriptions", "extras" and "mappings" are returned in full along with the concept details.
+    * Use the `/mappings/` endpoint to retrieve `mappings` for a concept that are defined in other `sources`
 
 ### Example Request
 * Get the current version of a concept from the WHO:ICD-10-2010
@@ -297,8 +298,8 @@ GET /orgs/WHO/sources/ICD-10-2010/concepts/?q=tuberculosis
 
 
 
-## List concepts across sources
-* List concepts across sources from all users and organizations - NOTE: Retired concepts are excluded by default
+## List concepts across public sources
+* List concepts across public sources from all users and organizations - NOTE: Retired concepts are excluded by default; To list concepts from private sources, use the `/orgs/[org]/sources/[source]/concepts/` endpoint for the specific source.
 ```
 GET /concepts/
 ```
@@ -1032,7 +1033,16 @@ DELETE /user/source/:source/concepts/:concept/extras/:field_name/
 
 
 
-### Issues
+## Proposed Facets
+* **conceptClass** (optional) string - filter results to those within a particular concept class, e.g. "laboratory procedure"
+* **datatype** (optional) string - filter results to those of a given datatype, e.g. "numeric"
+* **locale** (optional) string - filter results to those with a name for the given locale, e.g. "en", "fr"
+* **includeRetired** (optional) integer - 1 or 0, default 0
+ 
+
+
+## Issues
+* Need to update mappings in the concept details to the latest mappings spec
 * Ability to filter concept search by "mapcode" is not yet implemented.
 * Currently "display" and "display_locale" are hard coded rather than dynamic attributes set according to the current user's preferences and the concept values.
 * Concept details spec has attributes of the count of "stars" and "collections" -- these are not currently implemented.
