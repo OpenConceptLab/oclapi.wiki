@@ -1,3 +1,36 @@
+Quick daily operation commands here, or read further down for details:
+
+## Normal Code Release Process
+
+For normal day to day software release, use the fabfile in the ocl_web repo to do the release:
+( You can replace _dev_ with _production_ or _staging_ )
+```
+workon ocl_web
+
+fab dev release_web_app
+
+# or
+
+fab dev release_api_app
+
+# the fab file in oclapi repo still works as well just for the api app
+cd oclapi/src/django-nonrel/ocl
+fab dev deploy
+```
+
+## Normal Restart using fabric
+
+```
+fab dev/staging/production restart_api
+fab dev/staging/production restart_web
+```
+
+## Normal rebuild index using fabric
+
+```
+fab dev/staging/production rebuild_index
+```
+
 ## Operating Environment
 
 The OCL operating environemnt is as follow:
@@ -26,6 +59,8 @@ supervisorctl restart
 Note that supervisorctl also has an interactive mode. Just enter `supervisorctl` to try.
 
 Normally, you can just use the __fabric__ commands to start/stop the servers remotely.
+
+
 
 ### supervisor
 
@@ -71,19 +106,3 @@ See:
 ## Environment Variable/Configurations
 
 Settings for the django applications are set in the appropriate supervisor conf files: Location of directory and environment variables.
-
-## Normal Code Release Process
-
-For normal day to day software release, use the fabfile in the ocl_web repo to do the release:
-( You can replace _dev_ with _production_ or _staging_ )
-```
-fab dev release_web_app
-
-# or
-
-fab dev release_api_app
-
-# the fab file in oclapi repo still works as well just for the api app
-cd oclapi/src/django-nonrel/ocl
-fab dev deploy
-```
