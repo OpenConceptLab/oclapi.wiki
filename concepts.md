@@ -54,9 +54,9 @@ org:source:concept[conceptVersion]
 ```
 For example, each set points to the same three concepts:
 * Fully specified:
-    * `https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10-2010/concepts/A10.9/`
-    * `https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/LOINC/2.43/concepts/32700-7/`
-    * `https://api.openconceptlab.org/v1/orgs/MySDO/sources/RainMED/concepts/2962/1d35/`
+    * `https://api.openconceptlab.org/orgs/WHO/sources/ICD-10-2010/concepts/A10.9/`
+    * `https://api.openconceptlab.org/orgs/Regenstrief/sources/LOINC/2.43/concepts/32700-7/`
+    * `https://api.openconceptlab.org/orgs/MySDO/sources/RainMED/concepts/2962/1d35/`
 * Short-hand: 
     * `WHO:ICD-10-2010:A10.9`
     * `Regenstrief:LOINC[2.43]:32700-7`
@@ -67,8 +67,8 @@ All changes to concepts are tracked internally. The latest version of a concept 
 
 ### Future Considerations
 * Should the standard concept shorthand be changed to refer to the concept of the latest "released" source version instead of the latest version of a concept (regardless of source version)? For example, which url should this shorthand refer to:
-    * https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A10.9/
-    * https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/latest/concepts/A10.9/
+    * https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A10.9/
+    * https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/latest/concepts/A10.9/
 * Should "deleting a concept" return the "retired" concept?
 * Would be great to allow additional annotation when concepts are retired to indicate to the user which concepts they should use instead. E.g. "retire_reason", "alternative_concepts" fields?
 
@@ -165,18 +165,25 @@ GET /orgs/WHO/sources/ICD-10-2010/concepts/A15.1/?includeInverseMappings=true
             "map_type": "Same As",
 
             "from_source_owner": "WHO",
+            "from_source_owner_type": "Organization",
             "from_source_name": "ICD-10-2010",
             "from_concept_code": "A15.1",
-            "from_source_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10-2010/",
-            "from_concept_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/",
+            "from_concept_code": "Tuberculosis of lung, confirmed by culture only",
+            "from_source_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10-2010/",
+            "from_concept_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/",
 
             "to_source_owner": "IHTSDO",
+            "to_source_owner_type": "Organization",
             "to_source_name": "SNOMED",
             "to_concept_code": "154283005",
             "to_concept_name": "Pulmonary Tuberculosis",
-            "to_source_url": "https://api.openconceptlab.org/v1/orgs/IHTSDO/sources/SNOMED/",
+            "to_source_url": "https://api.openconceptlab.org/orgs/IHTSDO/sources/SNOMED/",
 
-            "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10-2010/mappings/8jf8j-39fnnkdked/",
+            "source": "ICD-10-2010",
+            "owner": "WHO",
+            "owner_type": "Organization",
+
+            "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10-2010/mappings/8jf8j-39fnnkdked/",
 
             "created_on": "2008-01-14T04:33:35Z",
             "created_by": "johndoe",
@@ -195,19 +202,26 @@ GET /orgs/WHO/sources/ICD-10-2010/concepts/A15.1/?includeInverseMappings=true
             "map_type": "Narrower Than",
 
             "from_source_owner": "COLUMBIA",
+            "from_source_owner_type": "Organization",
             "from_source_name": "CIEL",
             "from_concept_code": "113488",
             "from_concept_name": "Pulmonary Tuberculosis",
-            "from_concept_url": "https://api.openconceptlab.org/v1/orgs/IHTSDO/sources/CIEL/concepts/113488/", 
-            "from_source_url": "https://api.openconceptlab.org/v1/orgs/IHTSDO/sources/CIEL/", 
+            "from_concept_url": "https://api.openconceptlab.org/orgs/IHTSDO/sources/CIEL/concepts/113488/", 
+            "from_source_url": "https://api.openconceptlab.org/orgs/IHTSDO/sources/CIEL/", 
 
             "to_source_owner": "WHO",
+            "to_source_owner": "Organization",
             "to_source_name": "ICD-10-2010",
             "to_concept_code": "A15.1",
-            "to_source_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10-2010/",
-            "to_concept_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/",
+            "to_concept_name": "Tuberculosis of lung, confirmed by culture only",
+            "to_source_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10-2010/",
+            "to_concept_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/",
 
-            "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10-2010/mappings/8jf8j-993JFKDKDFKJFIE/",
+            "source": "CIEL",
+            "owner": "COLUMBIA",
+            "owner_type": "Organization",
+
+            "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10-2010/mappings/8jf8j-993JFKDKDFKJFIE/",
 
             "created_on": "2008-01-14T04:33:35Z",
             "created_by": "johndoe",
@@ -226,12 +240,12 @@ GET /orgs/WHO/sources/ICD-10-2010/concepts/A15.1/?includeInverseMappings=true
 
     "version": "abc345jf9fj",
 
-    "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/",
-    "version_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/abc345jf9fj/",
-    "source_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10-2010/",
-    "owner_url": "https://api.openconceptlab.org/v1/orgs/WHO/",
-    "mappings_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/mappings/",
-    "extras_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/extras/",
+    "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/",
+    "version_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/abc345jf9fj/",
+    "source_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10-2010/",
+    "owner_url": "https://api.openconceptlab.org/orgs/WHO/",
+    "mappings_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/mappings/",
+    "extras_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/extras/",
 
     "versions": 9,
 
@@ -291,7 +305,7 @@ GET /orgs/WHO/sources/ICD-10-2010/concepts/?q=tuberculosis
         "display_locale": "en",
         "version": "abc345jf9fj",
         "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/",
-        "version_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/abc345jf9fj/"
+        "version_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/abc345jf9fj/"
     }
 ]
 ```
@@ -339,7 +353,7 @@ GET /concepts/?q=tuberculosis
         "display_locale": "en",
         "version": "abc345jf9fj",
         "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/",
-        "version_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/abc345jf9fj/"
+        "version_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/abc345jf9fj/"
     }
 ]
 ```
@@ -412,7 +426,7 @@ POST /user/sources/:source/concepts/
 
 ### Response
 * Status: 201 Created
-* Location: https://api.openconceptlab.org/v1/orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/
+* Location: https://api.openconceptlab.org/orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/
 ```JSON
 {
     "type": "Concept",
@@ -453,7 +467,7 @@ POST /user/sources/:source/concepts/
     "version_url": "https://api.openconceptlab.org/orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/73jifjibL83/",
     "source_url": "https://api.openconceptlab.org/orgs/IHTSDO/sources/SNOMED-CT/",
     "owner_url": "https://api.openconceptlab.org/orgs/IHTSDO/",
-    "mappings_url": "https://api.openconceptlab.org/v1/orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/mappings/",
+    "mappings_url": "https://api.openconceptlab.org/orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/mappings/",
 
     "versions": 1,
 
@@ -552,7 +566,7 @@ Status: 200 OK
     {
         "version": "abc345jf9fj",
         "is_root_concept_version": "true",
-        "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/",
+        "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/",
         "version_created_on": "2008-01-14T04:33:35Z",
         "version_replaced_on": "2009-01-14T04:33:35Z",
         "version_created_by": "johndoe",
@@ -586,7 +600,7 @@ Status: 200 OK
         "type": "ConceptVersion",
         "version": "abc345jf9fj",
         "is_root_concept_version": "true",
-        "url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/",
+        "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/",
         "version_created_on": "2008-01-14T04:33:35Z",
         "version_replaced_on": "2009-01-14T04:33:35Z",
         "version_created_by": "johndoe",
@@ -698,7 +712,7 @@ POST /user/source/:source/concepts/:concept/names/
 
 ### Response
 * Status: 201 Created
-* Location: https://api.openconceptlab.org/v1/orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/names/akdiejf93jf939f9/
+* Location: https://api.openconceptlab.org/orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/names/akdiejf93jf939f9/
 ```JSON
 {
     "type": "ConceptName",
@@ -867,7 +881,7 @@ POST /user/source/:source/concepts/:concept/descriptions/
 
 ### Response
 * Status: 201 Created
-* Location: https://api.openconceptlab.org/v1/orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/descriptions/aY873Hbmkdi09jeh/
+* Location: https://api.openconceptlab.org/orgs/IHTSDO/sources/SNOMED-CT/concepts/12845003/descriptions/aY873Hbmkdi09jeh/
 ```JSON
 {
     "type": "ConceptDescription",
