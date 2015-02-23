@@ -11,7 +11,7 @@ BioOntology exposes the collective UMLS resource of ontologies, which means that
 
 ```
 "success": {
-        "url": "rest/v1/source/{id}",  #is it better to represent the url using id or the name.Our default url suggestion for source is using the name eg /rest/v1/source/ciel  versus /rest/v1/source/1234 . I prefer the is since OCL can track globalID for all the terminology sources
+        "url": "rest/source/{id}",  #is it better to represent the url using id or the name.Our default url suggestion for source is using the name eg /rest/source/ciel  versus /rest/source/1234 . I prefer the is since OCL can track globalID for all the terminology sources
         "accessDate": "2013-04-12 23:42:34.677 PDT", 
         "data": [
             {
@@ -48,7 +48,7 @@ BioOntology exposes the collective UMLS resource of ontologies, which means that
 **issues?** 
 
 * Can users subscribe to a source?and if yes do they become members and what privileges come with such authority. we have use cases when the users adopt a dictionary for their use eg CIEL implementation, should they do so would their implementation be a new source or seen as users that subscribe to a specific source with certain privileges
-* Due to the changes that occur in the various terminology and dictionary sources, i think version can be a subresource of source. the JSON data will be the same when a user calls /rest/v1/source/version/{gid}/ except updated for the different versions. Other ideas is to show all the versions for a source when this api is called, but common practice is that old versions should be retired(?valid assumption) 
+* Due to the changes that occur in the various terminology and dictionary sources, i think version can be a subresource of source. the JSON data will be the same when a user calls /rest/source/version/{gid}/ except updated for the different versions. Other ideas is to show all the versions for a source when this api is called, but common practice is that old versions should be retired(?valid assumption) 
 * We have Metrics of various terminologies. These may not be default representations but may be full representation. They are not clearly defined for the dictionaries and OCL would have to compute these, but are they important?. Would these be under properties of the source? Example of SNOMED metrics is shown 
 
 ```
@@ -170,11 +170,11 @@ Primary concept source for OCL is the CIEL dictionary. On calling  the  unique U
       "conceptNameType":"FULLY_SPECIFIED",
       "links":[
          {
-            "uri":"/rest/v1/concept/5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/name/3101BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
-            "rel":"self" #format is rest/v1/concept/{conceptuuid}/conceptName/{conceptNameuuid}
+            "uri":"/rest/concept/5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/name/3101BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+            "rel":"self" #format is rest/concept/{conceptuuid}/conceptName/{conceptNameuuid}
          },
          {
-            "uri":"/rest/v1/concept/5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/name/3101BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"?v=full",
+            "uri":"/rest/concept/5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/name/3101BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"?v=full",
             "rel":"full"
          }
       ],
@@ -185,7 +185,7 @@ Primary concept source for OCL is the CIEL dictionary. On calling  the  unique U
       "display":"Coded",
       "links":[
          {
-            "uri":"/rest/v1/datatype/8d4a48b6-c2cc-11de-8d13-0010c6dffd0f",
+            "uri":"/rest/datatype/8d4a48b6-c2cc-11de-8d13-0010c6dffd0f",
             "rel":"self"
          }
       ]
@@ -195,7 +195,7 @@ Primary concept source for OCL is the CIEL dictionary. On calling  the  unique U
       "display":"Question",
       "links":[
          {
-            "uri":"/rest/v1/conceptclass/8d491e50-c2cc-11de-8d13-0010c6dffd0f",
+            "uri":"/rest/conceptclass/8d491e50-c2cc-11de-8d13-0010c6dffd0f",
             "rel":"self"
          }
       ]
@@ -209,7 +209,7 @@ Primary concept source for OCL is the CIEL dictionary. On calling  the  unique U
          "display":"COUGH DURATION",
          "links":[
             {
-               "uri":"/rest/v1/concept/5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/name/3101BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+               "uri":"/rest/concept/5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/name/3101BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
                "rel":"self"
             }
          ]
@@ -221,7 +221,7 @@ Primary concept source for OCL is the CIEL dictionary. On calling  the  unique U
          "display":"Question on encounter form, describes cough duration on review of systems.",
          "links":[
             {
-               "uri":"/rest/v1/concept/5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/description/2588FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+               "uri":"/rest/concept/5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/description/2588FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
                "rel":"self"
             }
          ]
@@ -233,7 +233,7 @@ Primary concept source for OCL is the CIEL dictionary. On calling  the  unique U
          "display":"SNOMED NP: 162442009",
          "links":[
             {
-               "uri":"/rest/v1/maptype?conceptuuid=5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", # ? is it better to pass in the uuid of the maptype or to pass in the concept id as a parameter as shown? Follow up with Jon on thoughts of this,..Default format in OMRS is /ws/rest/v1/concept/{conceptuuid}/mapping/{mappinguuid}
+               "uri":"/rest/maptype?conceptuuid=5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", # ? is it better to pass in the uuid of the maptype or to pass in the concept id as a parameter as shown? Follow up with Jon on thoughts of this,..Default format in OMRS is /ws/rest/concept/{conceptuuid}/mapping/{mappinguuid}
                "rel":"self"
             }
          ]
@@ -243,7 +243,7 @@ Primary concept source for OCL is the CIEL dictionary. On calling  the  unique U
          "display":"SNOMED MVP: 59591000105007",
          "links":[
             {
-               "uri":"/rest/v1/maptype?conceptuuid=5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+               "uri":"/rest/maptype?conceptuuid=5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
                "rel":"self"
             }
          ]
@@ -253,7 +253,7 @@ Primary concept source for OCL is the CIEL dictionary. On calling  the  unique U
          "display":"AMPATH: 5959",
          "links":[
             {
-               "uri":"/rest/v1/maptype?conceptuuid=5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+               "uri":"/rest/maptype?conceptuuid=5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
                "rel":"self"
             }
          ]
@@ -265,7 +265,7 @@ Primary concept source for OCL is the CIEL dictionary. On calling  the  unique U
          "display":"DAYS",
          "links":[
             {
-               "uri":"/rest/v1/concept/1072AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",  #in this case its a coded answer.. so the answer is basically the URI of the concept returned a s default. When full then the concept details of the  answer will be displayed
+               "uri":"/rest/concept/1072AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",  #in this case its a coded answer.. so the answer is basically the URI of the concept returned a s default. When full then the concept details of the  answer will be displayed
                "rel":"self"
             }
          ]
@@ -275,7 +275,7 @@ Primary concept source for OCL is the CIEL dictionary. On calling  the  unique U
          "display":"WEEKS",
          "links":[
             {
-               "uri":"/rest/v1/concept/1073AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+               "uri":"/rest/concept/1073AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
                "rel":"self"
             }
          ]
@@ -285,7 +285,7 @@ Primary concept source for OCL is the CIEL dictionary. On calling  the  unique U
          "display":"MONTHS",
          "links":[
             {
-               "uri":"/rest/v1/concept/1074AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+               "uri":"/rest/concept/1074AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
                "rel":"self"
             }
          ]
@@ -296,11 +296,11 @@ Primary concept source for OCL is the CIEL dictionary. On calling  the  unique U
    ],
    "links":[
       {
-         "uri":"/rest/v1/concept/5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+         "uri":"/rest/concept/5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
          "rel":"self"
       },
       {
-         "uri":"/rest/v1/concept/5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA?v=full",
+         "uri":"/rest/concept/5959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA?v=full",
          "rel":"full"
       }
    ],
@@ -325,11 +325,11 @@ Depending on the concept datatype, variations may be observed in the fields retu
         "conceptNameType": "FULLY_SPECIFIED",
         "links": [
             {
-                "uri": "/rest/v1/concept/159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/name/106514BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+                "uri": "/rest/concept/159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/name/106514BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
                 "rel": "self"
             },
             {
-                "uri": "/rest/v1/concept/159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/name/106514BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB?v=full",
+                "uri": "/rest/concept/159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/name/106514BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB?v=full",
                 "rel": "full"
             }
         ],
@@ -344,11 +344,11 @@ Depending on the concept datatype, variations may be observed in the fields retu
         "retired": false,
         "links": [
             {
-                "uri": "/rest/v1/datatype/8d4a4488-c2cc-11de-8d13-0010c6dffd0f",
+                "uri": "/rest/datatype/8d4a4488-c2cc-11de-8d13-0010c6dffd0f",
                 "rel": "self"
             },
             {
-                "uri": "/rest/v1/datatype/8d4a4488-c2cc-11de-8d13-0010c6dffd0f?v=full",
+                "uri": "/rest/datatype/8d4a4488-c2cc-11de-8d13-0010c6dffd0f?v=full",
                 "rel": "full"
             }
         ],
@@ -362,11 +362,11 @@ Depending on the concept datatype, variations may be observed in the fields retu
         "retired": false,
         "links": [
             {
-                "uri": "/rest/v1/class/8d491a9a-c2cc-11de-8d13-0010c6dffd0f",
+                "uri": "/rest/class/8d491a9a-c2cc-11de-8d13-0010c6dffd0f",
                 "rel": "self"
             },
             {
-                "uri": "/rest/v1/class/8d491a9a-c2cc-11de-8d13-0010c6dffd0f?v=full",
+                "uri": "/rest/class/8d491a9a-c2cc-11de-8d13-0010c6dffd0f?v=full",
                 "rel": "full"
             }
         ],
@@ -385,11 +385,11 @@ Depending on the concept datatype, variations may be observed in the fields retu
             "conceptNameType": "FULLY_SPECIFIED",
             "links": [
                 {
-                    "uri": "/rest/v1/concept/159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/name/106514BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+                    "uri": "/rest/concept/159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/name/106514BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
                     "rel": "self"
                 },
                 {
-                    "uri": "/rest/v1/concept/159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/name/106514BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB?v=full",
+                    "uri": "/rest/concept/159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/name/106514BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB?v=full",
                     "rel": "full"
                 }
             ],
@@ -404,11 +404,11 @@ Depending on the concept datatype, variations may be observed in the fields retu
             "locale": "en",
             "links": [
                 {
-                    "uri": "/rest/v1/concept/159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/description/16060FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+                    "uri": "/rest/concept/159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/description/16060FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
                     "rel": "self"
                 },
                 {
-                    "uri": "/rest/v1/concept/159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/description/16060FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF?v=full",
+                    "uri": "/rest/concept/159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/description/16060FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF?v=full",
                     "rel": "full"
                 }
             ],
@@ -424,7 +424,7 @@ Depending on the concept datatype, variations may be observed in the fields retu
                 "display": "SNOMED CT: 248353000",
                 "links": [
                     {
-                        "uri": "/rest/v1/mapping/70a5bab9-1a39-35d5-b54e-fe2fe9ace872", #in OMRS 1.9 this is referred to as conceptReferenceTerm
+                        "uri": "/rest/mapping/70a5bab9-1a39-35d5-b54e-fe2fe9ace872", #in OMRS 1.9 this is referred to as conceptReferenceTerm
                         "rel": "self"
                     }
                 ]
@@ -434,18 +434,18 @@ Depending on the concept datatype, variations may be observed in the fields retu
                 "display": "SAME-AS",
                 "links": [
                     {
-                        "uri": "/rest/v1/maptype/35543629-7d8c-11e1-909d-c80aa9edcf4e",
+                        "uri": "/rest/maptype/35543629-7d8c-11e1-909d-c80aa9edcf4e",
                         "rel": "self"
                     }
                 ]
             },
             "links": [  #that show the mappings of a concept are ...TO DO ...refine these links for the specific concept
                 {
-                    "uri": "/rest/v1/mapping?conceptUuid=159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", #OMRS represents this as concept/{uuid}/mapping/{mappinguuid}
+                    "uri": "/rest/mapping?conceptUuid=159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", #OMRS represents this as concept/{uuid}/mapping/{mappinguuid}
                     "rel": "self"
                 },
                 {
-                    "uri": "/rest/v1/mapping?conceptUuid=159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA&v=full",
+                    "uri": "/rest/mapping?conceptUuid=159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA&v=full",
                     "rel": "full"
                 }
             ],
@@ -459,7 +459,7 @@ Depending on the concept datatype, variations may be observed in the fields retu
                 "display": "PIH: 2217",
                 "links": [
                     {
-                        "uri": "/rest/v1/mapping/bd3f91f4-67f8-3770-b3fd-b189d7eddc63",
+                        "uri": "/rest/mapping/bd3f91f4-67f8-3770-b3fd-b189d7eddc63",
                         "rel": "self"
                     }
                 ]
@@ -469,18 +469,18 @@ Depending on the concept datatype, variations may be observed in the fields retu
                 "display": "SAME-AS",
                 "links": [
                     {
-                        "uri": "/rest/v1/maptype/35543629-7d8c-11e1-909d-c80aa9edcf4e",
+                        "uri": "/rest/maptype/35543629-7d8c-11e1-909d-c80aa9edcf4e",
                         "rel": "self"
                     }
                 ]
             },
             "links": [
                 {
-                    "uri": "/rest/v1/mapping?conceptUuid=159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "uri": "/rest/mapping?conceptUuid=159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
                     "rel": "self"
                 },
                 {
-                    "uri": "/rest/v1/mapping?conceptUuid=159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA?v=full",
+                    "uri": "/rest/mapping?conceptUuid=159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA?v=full",
                     "rel": "full"
                 }
             ],
@@ -495,7 +495,7 @@ Depending on the concept datatype, variations may be observed in the fields retu
             "display": "admin",
             "links": [
                 {
-                    "uri": "rest/v1/user/3c023ab8-82ff-11e2-96ef-f0def12f7061",
+                    "uri": "rest/user/3c023ab8-82ff-11e2-96ef-f0def12f7061",
                     "rel": "self"
                 }
             ]
@@ -506,7 +506,7 @@ Depending on the concept datatype, variations may be observed in the fields retu
             "display": "admin",
             "links": [
                 {
-                    "uri": "/rest/v1/user/3c023ab8-82ff-11e2-96ef-f0def12f7061",
+                    "uri": "/rest/user/3c023ab8-82ff-11e2-96ef-f0def12f7061",
                     "rel": "self"
                 }
             ]
@@ -523,7 +523,7 @@ Depending on the concept datatype, variations may be observed in the fields retu
     "precise": false,
     "links": [
         {
-            "uri": "/rest/v1/concept/159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "uri": "/rest/concept/159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "rel": "self"
         }
     ],
@@ -711,7 +711,7 @@ JSON representation of a class is as shown
             "display": "admin",
             "links": [
                 {
-                    "uri": "/rest/v1/user/3c023ab8-82ff-11e2-96ef-f0def12f7061",
+                    "uri": "/rest/user/3c023ab8-82ff-11e2-96ef-f0def12f7061",
                     "rel": "self"
                 }
             ]
@@ -722,7 +722,7 @@ JSON representation of a class is as shown
     },
     "links": [
         {
-            "uri": "NEED-TO-CONFIGURE/ws/rest/v1/conceptclass/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+            "uri": "NEED-TO-CONFIGURE/ws/rest/conceptclass/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
             "rel": "self"
         }
     ],
@@ -759,7 +759,7 @@ A sample mapping of a concept can be as shown below (Full rep). This has been de
             "display": "SNOMED CT",          
             "links": [
                 {
-                    "uri": "/rest/v1/source/1ADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+                    "uri": "/rest/source/1ADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
                     "rel": "self"
                 }
             ]
@@ -785,11 +785,11 @@ A sample mapping of a concept can be as shown below (Full rep). This has been de
         "inverse roles" : null,
         "links": [
             {
-                "uri": "/rest/v1/conceptreferenceterm/70a5bab9-1a39-35d5-b54e-fe2fe9ace872", #? do we need to create a new top level resource that holds the reference terminologies within a dictionary. Rem this is a new feature for 1.9 OMRS.Thus the model would be this reference terminology, and an additional link to apelon DTS hosted by OCL (unless OCL services will search DTS on the fly and create dynamic links)
+                "uri": "/rest/conceptreferenceterm/70a5bab9-1a39-35d5-b54e-fe2fe9ace872", #? do we need to create a new top level resource that holds the reference terminologies within a dictionary. Rem this is a new feature for 1.9 OMRS.Thus the model would be this reference terminology, and an additional link to apelon DTS hosted by OCL (unless OCL services will search DTS on the fly and create dynamic links)
                 "rel": "self"
             },
             {
-                "uri": "/rest/v1/conceptreferenceterm/70a5bab9-1a39-35d5-b54e-fe2fe9ace872?v=full",
+                "uri": "/rest/conceptreferenceterm/70a5bab9-1a39-35d5-b54e-fe2fe9ace872?v=full",
                 "rel": "full"
             }
         ],
@@ -805,11 +805,11 @@ A sample mapping of a concept can be as shown below (Full rep). This has been de
         "inverseMappings" : null,  #are these similar to inverse associations eg CHILD OF...
         "links": [
             {
-                "uri": "/rest/v1/maptype/35543629-7d8c-11e1-909d-c80aa9edcf4e",
+                "uri": "/rest/maptype/35543629-7d8c-11e1-909d-c80aa9edcf4e",
                 "rel": "self"
             },
             {
-                "uri": "/ws/rest/v1/maptype/35543629-7d8c-11e1-909d-c80aa9edcf4e?v=full",
+                "uri": "/ws/rest/maptype/35543629-7d8c-11e1-909d-c80aa9edcf4e?v=full",
                 "rel": "full"
             }
         ],
@@ -821,7 +821,7 @@ A sample mapping of a concept can be as shown below (Full rep). This has been de
             "display": "admin",
             "links": [
                 {
-                    "uri": "/ws/rest/v1/user/3c023ab8-82ff-11e2-96ef-f0def12f7061",
+                    "uri": "/ws/rest/user/3c023ab8-82ff-11e2-96ef-f0def12f7061",
                     "rel": "self"
                 }
             ]
@@ -830,7 +830,7 @@ A sample mapping of a concept can be as shown below (Full rep). This has been de
     },
     "links": [
         {
-            "uri": "/rest/v1/mapping?conceptuuid=159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "uri": "/rest/mapping?conceptuuid=159428AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "rel": "self"
         }
     ],
@@ -862,10 +862,10 @@ JSON representation of comments is illustrated below:
      {
          "uuid" : "bwhefw82-ur2usdmf-ndefwee",
          "conceptuuid": "1wqeqwe-asdd-asdad", #can be collection uuid or source uuid
-         "uri" : "/rest/v1/comment/bwhefw82-ur2usdmf-ndefwee",
+         "uri" : "/rest/comment/bwhefw82-ur2usdmf-ndefwee",
          "user": {
                "username": "judy",
-               "uri" : "/rest/v1/user/useruuid"
+               "uri" : "/rest/user/useruuid"
          }
          "comment": "...comment body...",
          "created_at": "2011-04-14T16:00:49Z",

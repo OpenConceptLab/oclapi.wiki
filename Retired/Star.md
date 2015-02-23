@@ -4,20 +4,20 @@ The API exposes a representation of a `star` resource that denotes user preferen
 
 Example uses:
 ```
-GET /rest/v1/star?username=jdoe   # get all stars for the user
-GET /rest/v1/star?concept=1234    # get all stars for the concept
-GET /rest/v1/star?collection=1234
-GET /rest/v1/star?resource=1234
-GET /rest/v1/star?username=jdoe&concept=1234   # get star for specific user and concept
+GET /rest/star?username=jdoe   # get all stars for the user
+GET /rest/star?concept=1234    # get all stars for the concept
+GET /rest/star?collection=1234
+GET /rest/star?resource=1234
+GET /rest/star?username=jdoe&concept=1234   # get star for specific user and concept
 ```
 
 To set the status of a star to "on" for a particular user: <br>
-`POST /rest/v1/star?username=jdoe&concept=12345`  <br>
+`POST /rest/star?username=jdoe&concept=12345`  <br>
 
 To remove a star for a user: <br>
-`DELETE /rest/v1/star?username=jdoe&concept=12345`
+`DELETE /rest/star?username=jdoe&concept=12345`
 
-**URI:** `/rest/v1/star`
+**URI:** `/rest/star`
 
 ### Core properties
 
@@ -49,17 +49,17 @@ uuid <br> url | uuid <br> url <br> username  <br> dateStarred <br> resource <br>
 
 URL | Description | Response Code
 --- | --- | ---
-`GET /rest/v1/star?username=jdoe&concept=123` | Returns the user's star status for concept 123 (answer is on true or false) | OK / Success <br> Not Found
-`GET /rest/v1/star?username=jdoe&collection=123` | Returns the user's star status for collection 123 | OK / Success <br> Not Found
-`GET /rest/v1/star?concept=123` | Returns a list of stars for the concept in full representation | OK / Success <br> Not Found
-`GET /rest/v1/star?collection=123` | Returns a list of stars for the collection in full representation | OK / Success <br> Not Found
-`GET /rest/v1/star/starCount?concept=123` | Get a total count of the stars selected for concept 123<br>Is it advisable to return this number in the header of a `GET /rest/v1/star?concept=123` ??? | OK / Success <br> Not Found
-`GET /rest/v1/star/starCount?collection=123` | Get a total count of the stars selected for collection identified 123<br>Is it advisable to return this number in the header of a `GET /rest/v1/star?collection=123` ??? | OK / Success <br> Not Found
-`GET /rest/v1/star?username={username}` | get all concepts & collections that the user has starred | OK / Success <br> Not Found
-`POST /rest/v1/star?username=jdoe&concept=12345` | Sets the star state to "on" for the concept/user. Message body is ignored. | OK / Success <br> Not Found  <br> Duplicate/No change??
-`POST /rest/v1/star?username=jdoe&collection=1234` |Sets the star state to "on" for the collection/user. Message body is ignored.| OK / Success <br> Not Found <br> Duplicate/No change??
-`DELETE /rest/v1/star?username=jdoe&concept=12345` |Sets the star state to "off" for the concept/user.| OK / Success <br> Not Found 
-`DELETE /rest/v1/star/jdoe?collection=12345` |Sets the star state to "off" for the collection/user.| OK / Success <br> Not Found 
+`GET /rest/star?username=jdoe&concept=123` | Returns the user's star status for concept 123 (answer is on true or false) | OK / Success <br> Not Found
+`GET /rest/star?username=jdoe&collection=123` | Returns the user's star status for collection 123 | OK / Success <br> Not Found
+`GET /rest/star?concept=123` | Returns a list of stars for the concept in full representation | OK / Success <br> Not Found
+`GET /rest/star?collection=123` | Returns a list of stars for the collection in full representation | OK / Success <br> Not Found
+`GET /rest/star/starCount?concept=123` | Get a total count of the stars selected for concept 123<br>Is it advisable to return this number in the header of a `GET /rest/star?concept=123` ??? | OK / Success <br> Not Found
+`GET /rest/star/starCount?collection=123` | Get a total count of the stars selected for collection identified 123<br>Is it advisable to return this number in the header of a `GET /rest/star?collection=123` ??? | OK / Success <br> Not Found
+`GET /rest/star?username={username}` | get all concepts & collections that the user has starred | OK / Success <br> Not Found
+`POST /rest/star?username=jdoe&concept=12345` | Sets the star state to "on" for the concept/user. Message body is ignored. | OK / Success <br> Not Found  <br> Duplicate/No change??
+`POST /rest/star?username=jdoe&collection=1234` |Sets the star state to "on" for the collection/user. Message body is ignored.| OK / Success <br> Not Found <br> Duplicate/No change??
+`DELETE /rest/star?username=jdoe&concept=12345` |Sets the star state to "off" for the concept/user.| OK / Success <br> Not Found 
+`DELETE /rest/star/jdoe?collection=12345` |Sets the star state to "off" for the collection/user.| OK / Success <br> Not Found 
 
 ### Output Samples
 
@@ -70,7 +70,7 @@ A sample GET request
     "__type__": "OclStar",
 
     "uuid" : "bwhefw82-ur2usdmf-ndefwee",
-    "url" : "/rest/v1/star/bwhefw82-ur2usdmf-ndefwee",
+    "url" : "/rest/star/bwhefw82-ur2usdmf-ndefwee",
     "display": "Star: Collection: Rapid SMS Default",
     "displayLocale": "en",
     "retired": false,
@@ -81,14 +81,14 @@ A sample GET request
     "resource": { 
         "resourceType": "collection",
         "display": "Rapid SMS Default",
-        "url": "/rest/v1/collection/8d492ee0-c2cc-11de-8d13-0010c6dffd0f"
+        "url": "/rest/collection/8d492ee0-c2cc-11de-8d13-0010c6dffd0f"
     },
     "username": "judy",
     "dateStarred": "2011-04-14T16:00:49Z"
 }
 ```
 
-Sample ` POST /rest/v1/star/jdoe?concept=12345 ` <br>
+Sample ` POST /rest/star/jdoe?concept=12345 ` <br>
 
 ```
 {
@@ -97,7 +97,7 @@ Sample ` POST /rest/v1/star/jdoe?concept=12345 ` <br>
 }
 ```
 
-Sample `DELETE /rest/v1/star/jdoe?concept=12345` 
+Sample `DELETE /rest/star/jdoe?concept=12345` 
 
 ```
 {

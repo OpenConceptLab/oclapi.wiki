@@ -2,7 +2,7 @@
 
 The API exposes a representation of a  `datatype` resource that describes concepts in various sources. Examples are numeric, date, coded datatypes that are important in communication of medical data (eg using HL7) and in validating data entry fields to promote data quality eg a date field with the datatype of date can only accept dates during data entry
 
-**URI :** `/rest/v1/datatype`
+**URI :** `/rest/datatype`
 
 ### Core Properties
 
@@ -29,17 +29,17 @@ uuid  <br> url <br> display | uuid <br> url <br> display <br> displayLocale <br>
 ### URIs
 URL | Description | Response Code
 --- | --- | ---
-`GET /rest/v1/datatype` | Get/search active datatypes within the CIEL dictionary  | OK / Success <br> Not Found
-`GET /rest/v1/datatype?source={sourceUuid}` | Get/search active datatypes in the specified source | OK / Success <br> Not Found
-`GET /rest/v1/datatype/{uuid}` | Fetch the datatype specified by uuid in the default dictionary | OK / Success <br> Not Found
-`POST /rest/v1/datatype/` | Creates a new datatype within the CIEL dictioanry <br> The message must have a name as a minimum | OK / Success <br> Not Found <br> Duplicate
-`POST /rest/v1/datatype/?source={sourceUuid}` | Creates a new datatype within the specified source <br> The message must have a name as a minimum | OK / Success <br> Not Found <br> Duplicate
-`PUT /rest/v1/datatype/{uuid}` | Updates the specified datatype within the default CIEL dictionary | OK / Success <br> Not Found
-`PUT /rest/v1/datatype/{uuid}?source={sourceUuid}` | Updates the specified datatype within the specified source | OK / Success <br> Not Found
-`DELETE /rest/v1/datatype/{uuid}?!purge` | Retire/Void a datatype specified by the uid within the CIEL dictionary | OK / Success <br> Not Found
-`DELETE /rest/v1/datatype/{uuid}?!purge&source={sourceUuid}` | Retire/Void a datatype specified by the uid within  the specified source | OK / Success <br> Not Found
-`DELETE /rest/v1/datatype/{uuid}?purge`  | Delete a datatype specified by the uid | OK / Success <br> Not Found
-`DELETE /rest/v1/datatype/{uuid}?purge&source={sourceUuid}`  | Delete a datatype specified by the uid in the source specified by the uuid | OK / Success <br> Not Found
+`GET /rest/datatype` | Get/search active datatypes within the CIEL dictionary  | OK / Success <br> Not Found
+`GET /rest/datatype?source={sourceUuid}` | Get/search active datatypes in the specified source | OK / Success <br> Not Found
+`GET /rest/datatype/{uuid}` | Fetch the datatype specified by uuid in the default dictionary | OK / Success <br> Not Found
+`POST /rest/datatype/` | Creates a new datatype within the CIEL dictioanry <br> The message must have a name as a minimum | OK / Success <br> Not Found <br> Duplicate
+`POST /rest/datatype/?source={sourceUuid}` | Creates a new datatype within the specified source <br> The message must have a name as a minimum | OK / Success <br> Not Found <br> Duplicate
+`PUT /rest/datatype/{uuid}` | Updates the specified datatype within the default CIEL dictionary | OK / Success <br> Not Found
+`PUT /rest/datatype/{uuid}?source={sourceUuid}` | Updates the specified datatype within the specified source | OK / Success <br> Not Found
+`DELETE /rest/datatype/{uuid}?!purge` | Retire/Void a datatype specified by the uid within the CIEL dictionary | OK / Success <br> Not Found
+`DELETE /rest/datatype/{uuid}?!purge&source={sourceUuid}` | Retire/Void a datatype specified by the uid within  the specified source | OK / Success <br> Not Found
+`DELETE /rest/datatype/{uuid}?purge`  | Delete a datatype specified by the uid | OK / Success <br> Not Found
+`DELETE /rest/datatype/{uuid}?purge&source={sourceUuid}`  | Delete a datatype specified by the uid in the source specified by the uuid | OK / Success <br> Not Found
 
 ### Output Samples
 
@@ -48,7 +48,7 @@ URL | Description | Response Code
     "__type__": "OclDataType",
 
     "uuid": "8d4a4488-c2cc-11de-8d13-0010c6dffd0f",
-    "url": "/rest/v1/datatype/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+    "url": "/rest/datatype/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
     "display": "Numeric",
     "displayLocale" : "en" ,
     "retired": false,

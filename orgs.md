@@ -49,10 +49,10 @@ GET /orgs/:org/
 
     "extras": { "extra-meta-data": "my-value" },
 
-    "url": "https://api.openconceptlab.org/v1/orgs/My-Organization/",
-    "members_url": "https://api.openconceptlab.org/v1/orgs/My-Organization/members/",
-    "sources_url": "https://api.openconceptlab.org/v1/orgs/My-Organization/sources/",
-    "collections_url": "https://api.openconceptlab.org/v1/orgs/My-Organization/collections/",
+    "url": "https://api.openconceptlab.org/orgs/My-Organization/",
+    "members_url": "https://api.openconceptlab.org/orgs/My-Organization/members/",
+    "sources_url": "https://api.openconceptlab.org/orgs/My-Organization/sources/",
+    "collections_url": "https://api.openconceptlab.org/orgs/My-Organization/collections/",
 
     "members": 2,
     "public_collections": 1,
@@ -92,7 +92,7 @@ GET /user/orgs/
     {
         "id": "My-Organization",
         "name": "My Organization",
-        "url": "https://api.openconceptlab.org/v1/orgs/My-Organization/"
+        "url": "https://api.openconceptlab.org/orgs/My-Organization/"
     }
 ]
 ```
@@ -180,7 +180,7 @@ GET /orgs/:org/members/
     {
         "username": "johndoe",
         "name": "John Doe",
-        "url": "https://api.openconceptlab.org/v1/users/johndoe/"
+        "url": "https://api.openconceptlab.org/users/johndoe/"
     }
 ]
 ```

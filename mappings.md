@@ -67,21 +67,21 @@ GET /orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd
     "from_source_name": "loinc2",
     "from_concept_code": "32700-7",
     "from_concept_name": "Malarial Smear",
-    "from_source_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/",
-    "from_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/concepts/32700-7/",
+    "from_source_url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/",
+    "from_concept_url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/concepts/32700-7/",
 
     "to_source_owner": "WHO",
     "to_source_owner_type": "Organization",
     "to_source_name": "ICPC-2",
     "to_concept_code": "A73",
     "to_concept_name": "Malaria",
-    "to_source_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/",
+    "to_source_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICPC-2/",
 
     "source": "loinc2",
     "owner": "Regenstrief",
     "owner_type": "Organization",
 
-    "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/",
+    "url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/",
 
     "extras": {},
 
@@ -115,9 +115,9 @@ GET /orgs/:org/sources/:source/concepts/:concept/mappings/
         "source": "loinc2",
         "owner": "Regenstrief",
         "owner_type": "Organization",
-        "from_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/concepts/32700-7/",
-        "to_concept_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/concepts/A73/",
-        "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/",
+        "from_concept_url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/concepts/32700-7/",
+        "to_concept_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICPC-2/concepts/A73/",
+        "url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/",
     },
     {
         "map_type": "Narrower Than",
@@ -125,11 +125,11 @@ GET /orgs/:org/sources/:source/concepts/:concept/mappings/
         "source": "loinc2",
         "owner": "Regenstrief",
         "owner_type": "Organization",
-        "from_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/concepts/32700-7/",
+        "from_concept_url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/concepts/32700-7/",
         "to_concept_code": "A73",
         "to_concept_name": "Malaria",
         "to_source_code": "ICPC-2",
-        "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/def3fe-c2cc-11de-8d13-asdf9393930/",
+        "url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/def3fe-c2cc-11de-8d13-asdf9393930/",
     },
     {
         "map_type": "Same As",
@@ -137,9 +137,9 @@ GET /orgs/:org/sources/:source/concepts/:concept/mappings/
         "source": "loinc2",
         "owner": "Regenstrief",
         "owner_type": "Organization",
-        "to_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/concepts/32700-7/",
-        "from_concept_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/concepts/A73/",
-        "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffdea/",
+        "to_concept_url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/concepts/32700-7/",
+        "from_concept_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICPC-2/concepts/A73/",
+        "url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffdea/",
     }
 ]
 ```
@@ -188,9 +188,9 @@ GET /orgs/Regenstrief/sources/loinc2/mappings/
         "source": "loinc2",
         "owner": "Regenstrief",
         "owner_type": "Organization",
-        "from_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/concepts/32700-7/",
-        "to_concept_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/concepts/A73/",
-        "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/",
+        "from_concept_url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/concepts/32700-7/",
+        "to_concept_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICPC-2/concepts/A73/",
+        "url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/",
     }
 ]
 ```
@@ -226,9 +226,9 @@ GET /mappings/
         "source": "loinc2",
         "owner": "Regenstrief",
         "owner_type": "Organization",
-        "from_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/concepts/32700-7/",
-        "to_concept_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/concepts/A73/",
-        "url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/",
+        "from_concept_url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/concepts/32700-7/",
+        "to_concept_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICPC-2/concepts/A73/",
+        "url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/",
     }
 ]
 ```
@@ -259,16 +259,16 @@ POST /orgs/:org/sources/:source/mappings/
 ```JSON
 {
     "map_type": "Same As",
-    "from_concept_url": "https://api.openconceptlab.org/v1/orgs/Columbia/sources/CIEL/concepts/161426/",
-    "to_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/concepts/32700-7/"
+    "from_concept_url": "https://api.openconceptlab.org/orgs/Columbia/sources/CIEL/concepts/161426/",
+    "to_concept_url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/concepts/32700-7/"
 }
 ```
 * External mapping: `to_concept` is not stored in OCL:
 ```JSON
 {
     "map_type": "Narrower Than",
-    "from_concept_url": "https://api.openconceptlab.org/v1/orgs/Columbia/sources/CIEL/concepts/116125/",
-    "to_source_url": "https://api.openconceptlab.org/v1/orgs/WHO/sources/ICPC-2/",
+    "from_concept_url": "https://api.openconceptlab.org/orgs/Columbia/sources/CIEL/concepts/116125/",
+    "to_source_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICPC-2/",
     "to_concept_code": "A73",
     "to_concept_name": "Malaria"
 }
@@ -276,7 +276,7 @@ POST /orgs/:org/sources/:source/mappings/
 
 ### Response
 * Status: 201 Created
-* Location: https://api.openconceptlab.org/v1/orgs/Columbia/sources/CIEL/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/
+* Location: https://api.openconceptlab.org/orgs/Columbia/sources/CIEL/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/
 * Returns the JSON representation of the new mapping in the same format as [Get a single mapping](Mapping#get-a-single-mapping)
 
 
@@ -305,7 +305,7 @@ POST /orgs/:org/sources/:source/mappings/:mapping/
 ```JSON
 {
     "map_type": "Same As",
-    "to_concept_url": "https://api.openconceptlab.org/v1/orgs/Regenstrief/sources/loinc2/concepts/32700-7/"
+    "to_concept_url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/concepts/32700-7/"
 }
 ```
 * External Mapping: `to_concept` is not stored in OCL

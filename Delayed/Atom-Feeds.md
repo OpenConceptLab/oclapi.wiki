@@ -68,26 +68,26 @@ Example:
 ```XML
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-us">
     <title>Updates to S1</title>
-    <link href="http://65.99.230.144/v1/orgs/TESTORG1/sources/S1/" rel="alternate" />
-    <link href="http://65.99.230.144/v1/orgs/TESTORG1/sources/S1/atom/" rel="self" />
-    <id>http://65.99.230.144/v1/orgs/TESTORG1/sources/S1/</id>
+    <link href="http://65.99.230.144/orgs/TESTORG1/sources/S1/" rel="alternate" />
+    <link href="http://65.99.230.144/orgs/TESTORG1/sources/S1/atom/" rel="self" />
+    <id>http://65.99.230.144/orgs/TESTORG1/sources/S1/</id>
     <updated>2014-10-06T09:01:36Z</updated>
     <entry>
         <title>S1C3</title>
-        <link href="http://65.99.230.144/v1/orgs/TESTORG1/sources/S1/concepts/S1C3/" rel="alternate" />
-        <id>http://65.99.230.144/v1/orgs/TESTORG1/sources/S1/concepts/S1C3/</id>
+        <link href="http://65.99.230.144/orgs/TESTORG1/sources/S1/concepts/S1C3/" rel="alternate" />
+        <id>http://65.99.230.144/orgs/TESTORG1/sources/S1/concepts/S1C3/</id>
         <summary type="html">Updated eee in names.</summary>
     </entry>
     <entry>
         <title>C2</title>
-        <link href="http://65.99.230.144/v1/orgs/TESTORG1/sources/S1/concepts/C2/" rel="alternate" />
-        <id>http://65.99.230.144/v1/orgs/TESTORG1/sources/S1/concepts/C2/</id>
+        <link href="http://65.99.230.144/orgs/TESTORG1/sources/S1/concepts/C2/" rel="alternate" />
+        <id>http://65.99.230.144/orgs/TESTORG1/sources/S1/concepts/C2/</id>
         <summary type="html" />
     </entry>
     <entry>
         <title>CTEST001</title>
-        <link href="http://65.99.230.144/v1/orgs/TESTORG1/sources/S1/concepts/CTEST001/" rel="alternate" />
-        <id>http://65.99.230.144/v1/orgs/TESTORG1/sources/S1/concepts/CTEST001/</id>
+        <link href="http://65.99.230.144/orgs/TESTORG1/sources/S1/concepts/CTEST001/" rel="alternate" />
+        <id>http://65.99.230.144/orgs/TESTORG1/sources/S1/concepts/CTEST001/</id>
     </entry>
 </feed>
 ```

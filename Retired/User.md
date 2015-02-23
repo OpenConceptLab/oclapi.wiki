@@ -47,10 +47,10 @@ GET /users/:user
     "email": "johndoe@me.com",
     "preferredLocale": "en",
 
-    "url": "https://api.openconceptlab.org/v1/users/johndoe",
-    "collections_url": "https://api.openconceptlab.org/v1/users/johndoe/collections",
-    "sources_url": "https://api.openconceptlab.org/v1/users/johndoe/sources",
-    "orgs_url": "https://api.openconceptlab.org/v1/users/johndoe/orgs",
+    "url": "https://api.openconceptlab.org/users/johndoe",
+    "collections_url": "https://api.openconceptlab.org/users/johndoe/collections",
+    "sources_url": "https://api.openconceptlab.org/users/johndoe/sources",
+    "orgs_url": "https://api.openconceptlab.org/users/johndoe/orgs",
 
     "orgs": 3,
     "publicCollections": 3,
@@ -71,7 +71,7 @@ GET /users/:user
 ```
 GET /user
 ```
-* Note that authentication information must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/user"`
+* Note that authentication information must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/user"`
 
 ### Response
 * Status: 200 OK
@@ -85,7 +85,7 @@ GET /user
 POST /user
 ```
 * For the partial update, pass only the fields that will be updated
-* Note that authentication information for the user to be updated must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/user"`
+* Note that authentication information for the user to be updated must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/user"`
 * Input
     * **name** (optional) string - public name
     * **email** (optional) string - public email address
@@ -125,7 +125,7 @@ GET /users
     {
         "username": "johndoe",
         "name": "John Doe",
-        "url": "https://api.openconceptlab.org/v1/users/johndoe"
+        "url": "https://api.openconceptlab.org/users/johndoe"
     }
 ]
 ```
@@ -157,7 +157,7 @@ POST /users
 
 ### Response
 * Status: 201 Created
-* Location: https://api.openconceptlab.org/v1/users/johnnydoe
+* Location: https://api.openconceptlab.org/users/johnnydoe
 ```JSON
 {
     "type": "User",
@@ -170,10 +170,10 @@ POST /users
     "email": "jdoe@me.com",
     "preferredLocale": "en,sw",
 
-    "url": "https://api.openconceptlab.org/v1/users/johnnydoe",
-    "collections_url": "https://api.openconceptlab.org/v1/users/johnnydoe/collections",
-    "sources_url": "https://api.openconceptlab.org/v1/users/johnnydoe/sources",
-    "orgs_url": "https://api.openconceptlab.org/v1/users/johnnydoe/orgs",
+    "url": "https://api.openconceptlab.org/users/johnnydoe",
+    "collections_url": "https://api.openconceptlab.org/users/johnnydoe/collections",
+    "sources_url": "https://api.openconceptlab.org/users/johnnydoe/sources",
+    "orgs_url": "https://api.openconceptlab.org/users/johnnydoe/orgs",
 
     "orgs": 0,
     "publicCollections": 0,
@@ -195,7 +195,7 @@ POST /users
 POST /users/:user
 ```
 * For the partial update, pass only the fields that will be updated
-* Note that authentication information for a user with administrative access must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/users/johndoe"`
+* Note that authentication information for a user with administrative access must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/users/johndoe"`
 * Input
     * **name** (optional) string - public name
     * **email** (optional) string - public email address
@@ -225,7 +225,7 @@ POST /users/:user
 DELETE /users/:user
 ```
 * Note that this only **deactivates** the account using an internal flag. This effectively hides the user account and any data or metadata it owns, but does not delete it from the system.
-* Note that authentication information for a user with administrative access must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/v1/users/johndoe"`
+* Note that authentication information for a user with administrative access must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/users/johndoe"`
 
 ### Response
 * Status: 204 No Content

@@ -4,11 +4,11 @@ The Open Concept Lab API is an open definition for collaborative management of h
 * All dates should follow ISO 8601 and be in UTC. Ex: `2011-11-16T14:26:15Z`
 * All field/properties should follow the `underscore_spacing` convention
 * All URL parameters follow are in `camelCase`
-* All URL references within the JSON are relative. For example, use `/orgs/WHO/sources/ICD-10-2010/` instead of `http://api.openconceptlab.com/v1/orgs/WHO/sources/ICD-10-2010/`
+* All URL references within the JSON are relative. For example, use `/orgs/WHO/sources/ICD-10-2010/` instead of `http://api.openconceptlab.com/orgs/WHO/sources/ICD-10-2010/`
 * Use UTF-8 encoding
 
 ## API Endpoint
-* `http://api.openconceptlab.org/v1/`
+* `http://api.openconceptlab.org/`
 
 ## OCL REST Resources
 The API exposes the following resources:

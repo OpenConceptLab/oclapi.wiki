@@ -2,7 +2,7 @@
 
 Terminologies utilise various types of mappings eg SAME AS, NARROWER THAN etc to describe relationships to each other. Both interface and reference terminologies relate to each other using these mapping types. The API exposes a representation of `maptype` which is normalized across sources.
 
-**URI :** `/rest/v1/maptype `
+**URI :** `/rest/maptype `
 
 ### Core Properties
 ```
@@ -28,13 +28,13 @@ uuid <br> url <br> display | uuid <br> url <br> display <br> displayLocale <br> 
 ### URIs
 URL | Description | Response Code
 --- | --- | ---
-`GET /rest/v1/maptype` | Get/search active maptypes | OK / Success <br> Not Found
-`GET /rest/v1/maptype/?source={source}` | Get/search maptypes in the specified source | OK / Success <br> Not Found
-`GET /rest/v1/maptype/{uuid}` | Fetch the specified maptype | OK / Success <br> Not Found
-`POST /rest/v1/maptype/` | Creates a new maptype <br> The message must have a name as a minimum | OK / Success <br> Not Found <br> Duplicate
-`PUT /rest/v1/maptype/{uuid}` | Updates an existing maptype | OK / Success <br> Not Found
-`DELETE /rest/v1/maptype/{uuid}?!purge` | Retire/Void a maptype specified by the uid | OK / Success <br> Not Found
-`DELETE /rest/v1/maptype/{uuid}?purge` | Delete a maptype specified by the uid | OK / Success <br> Not Found
+`GET /rest/maptype` | Get/search active maptypes | OK / Success <br> Not Found
+`GET /rest/maptype/?source={source}` | Get/search maptypes in the specified source | OK / Success <br> Not Found
+`GET /rest/maptype/{uuid}` | Fetch the specified maptype | OK / Success <br> Not Found
+`POST /rest/maptype/` | Creates a new maptype <br> The message must have a name as a minimum | OK / Success <br> Not Found <br> Duplicate
+`PUT /rest/maptype/{uuid}` | Updates an existing maptype | OK / Success <br> Not Found
+`DELETE /rest/maptype/{uuid}?!purge` | Retire/Void a maptype specified by the uid | OK / Success <br> Not Found
+`DELETE /rest/maptype/{uuid}?purge` | Delete a maptype specified by the uid | OK / Success <br> Not Found
 
 
 ### Output Samples
@@ -43,7 +43,7 @@ URL | Description | Response Code
     "__type__": "OclMapType",
 
     "uuid": "35543629-7d8c-11e1-909d-c80aa9edcf4e",
-    "url": "/rest/v1/maptype/35543629-7d8c-11e1-909d-c80aa9edcf4e",
+    "url": "/rest/maptype/35543629-7d8c-11e1-909d-c80aa9edcf4e",
     "display": "SAME AS",
     "displayLocale": "en",
     "retired": "false",

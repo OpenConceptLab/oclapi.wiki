@@ -2,7 +2,7 @@
 
 The API exposes a representation of a `class` resource that identifies a concept as a diagnosis, symptom, drug, procedure, etc. While reference terminologies such as LOINC and ICD-10 each have their own systems of terminology classification, there is significant overlap. OCL provides a unified classification system by normalizing classes from each source dictionary. OCL also supports the `indicator` class for modeling indicators as concepts.
 
-**URI :** `/rest/v1/class`
+**URI :** `/rest/class`
 
 
 ### Core Properties
@@ -31,13 +31,13 @@ uuid <br> url <br> display | uuid <br> url <br> display <br> names <br> descript
 ### URIs
 URL | Description | Response Code
 --- | --- | ---
-`GET /rest/v1/class` | Get/search all active concept classes in all sources | OK / Success <br> Not Found
-`GET /rest/v1/class?source={uuid}` | Get/search all active concept classes in the specified source | OK / Success <br> Not Found
-`GET /rest/v1/class/{uuid}` | Fetch details of the specified concept class | OK / Success <br> Not Found
-`POST /rest/v1/class` | Creates a new class to the CIEL dictionary stack. <br> The message must have a name as a minimum | OK / Success <br> Not Found <br> Duplicate
-`PUT /rest/v1/class/{uuid}` | Update an existing class in CIEL | OK / Success <br> Not Found
-`DELETE /rest/v1/class/{uuid}?!purge`  | Retire/void a class specified by the uuid in CIEL| OK / Success <br> Not Found
-`DELETE /rest/v1/class/{uuid}?purge`  | Delete a class specified by the uuid in CIEL| OK / Success <br> Not Found
+`GET /rest/class` | Get/search all active concept classes in all sources | OK / Success <br> Not Found
+`GET /rest/class?source={uuid}` | Get/search all active concept classes in the specified source | OK / Success <br> Not Found
+`GET /rest/class/{uuid}` | Fetch details of the specified concept class | OK / Success <br> Not Found
+`POST /rest/class` | Creates a new class to the CIEL dictionary stack. <br> The message must have a name as a minimum | OK / Success <br> Not Found <br> Duplicate
+`PUT /rest/class/{uuid}` | Update an existing class in CIEL | OK / Success <br> Not Found
+`DELETE /rest/class/{uuid}?!purge`  | Retire/void a class specified by the uuid in CIEL| OK / Success <br> Not Found
+`DELETE /rest/class/{uuid}?purge`  | Delete a class specified by the uuid in CIEL| OK / Success <br> Not Found
 
 ### Output Samples
 ```
@@ -45,7 +45,7 @@ URL | Description | Response Code
     "__type__": "OclConceptClass",
 
     "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
-    "url": "/rest/v1/class/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+    "url": "/rest/class/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
     "display": "Test",
     "displayLocale": "en",
     "retired": false,
