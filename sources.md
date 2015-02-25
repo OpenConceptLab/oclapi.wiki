@@ -82,11 +82,11 @@ GET /user/sources/:source/
 
     "owner": "WHO",
     "owner_type": "organization",
-    "owner_url": "https://api.openconceptlab.org/orgs/WHO/",
+    "owner_url": "/orgs/WHO/",
 
-    "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/",
-    "versions_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/versions/",
-    "concepts_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/",
+    "url": "/orgs/WHO/sources/ICD-10/",
+    "versions_url": "/orgs/WHO/sources/ICD-10/versions/",
+    "concepts_url": "/orgs/WHO/sources/ICD-10/concepts/",
 
     "versions": 3,
     "active_concepts": 15000,
@@ -126,10 +126,10 @@ Status: 200 OK
     {
         "short_code": "ICD-10-2010",
         "name": "ICD-10-WHO 2010",
-        "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10-2010/",
+        "url": "/orgs/WHO/sources/ICD-10-2010/",
         "owner": "WHO",
         "owner_type": "Organization",
-        "owner_url": "https://api.openconceptlab.org/orgs/WHO/"
+        "owner_url": "/orgs/WHO/"
     }
 ]
 ```
@@ -155,10 +155,10 @@ GET /sources/
     {
         "short_code": "ICD-10-2010",
         "name": "ICD-10-WHO 2010",
-        "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10-2010/",
+        "url": "/orgs/WHO/sources/ICD-10-2010/",
         "owner": "WHO",
         "owner_type": "Organization",
-        "owner_url": "https://api.openconceptlab.org/orgs/WHO/"
+        "owner_url": "/orgs/WHO/"
     }
 ]
 ```
@@ -206,7 +206,7 @@ POST /orgs/:org/sources/
 
 ### Response
 * Status: 201 Created
-* Location: https://api.openconceptlab.org/WHO/sources/ICD-10
+* Location: http://api.openconceptlab.com/WHO/sources/ICD-10/
 ```JSON
 {
     "type": "Source",
@@ -228,11 +228,11 @@ POST /orgs/:org/sources/
 
     "owner": "Regenstrief",
     "owner_type": "Organization",
-    "owner_url": "https://api.openconceptlab.org/orgs/Regenstrief/",
+    "owner_url": "/orgs/Regenstrief/",
 
-    "url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/",
-    "versions_url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/versions/",
-    "concepts_url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/concepts/",
+    "url": "/orgs/Regenstrief/sources/loinc2/",
+    "versions_url": "/orgs/Regenstrief/sources/loinc2/versions/",
+    "concepts_url": "/orgs/Regenstrief/sources/loinc2/concepts/",
 
     "versions": 3,
     "active_concepts": 15000,
@@ -299,7 +299,7 @@ DELETE /user/sources/:source/
 DELETE /orgs/:org/sources/:source/
 ```
 * Note that this only **deactivates** the source using an internal flag. This effectively hides the organization and any data or metadata it owns, but does not delete it from the system.
-* Note that authentication information for a user with administrative access to the source must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/users/johndoe/"`
+* Note that authentication information for a user with administrative access to the source must be passed with the request. E.g. `curl -u "username" "/users/johndoe/"`
 
 ### Response
 * Status: 204 No Content
@@ -329,11 +329,11 @@ GET /orgs/:org/sources/:source/latest/
     "description": "50 new codes, etc.",
     "released": "true",
 
-    "url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/2.44/",
-    "source_url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/",
-    "parent_version_url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/2.0/",
-    "previous_version_url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/2.43/",
-    "root_version_url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/1.0/",
+    "url": "/orgs/Regenstrief/sources/loinc2/2.44/",
+    "source_url": "/orgs/Regenstrief/sources/loinc2/",
+    "parent_version_url": "/orgs/Regenstrief/sources/loinc2/2.0/",
+    "previous_version_url": "/orgs/Regenstrief/sources/loinc2/2.43/",
+    "root_version_url": "/orgs/Regenstrief/sources/loinc2/1.0/",
 
     "created_on": "2008-01-14T04:33:35Z",
     "updated_on": "2010-02-14T04:33:35Z"
@@ -365,11 +365,11 @@ GET /orgs/:org/sources/:source/:version/
     "description": "50 new codes, etc.",
     "released": "false",
 
-    "url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/2.2/",
-    "source_url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/",
-    "parent_version_url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/2.0/",
-    "previous_version_url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/2.1/",
-    "root_version_url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/1.0/",
+    "url": "/orgs/Regenstrief/sources/loinc2/2.2/",
+    "source_url": "/orgs/Regenstrief/sources/loinc2/",
+    "parent_version_url": "/orgs/Regenstrief/sources/loinc2/2.0/",
+    "previous_version_url": "/orgs/Regenstrief/sources/loinc2/2.1/",
+    "root_version_url": "/orgs/Regenstrief/sources/loinc2/1.0/",
 
     "created_on": "2008-01-14T04:33:35Z",
     "created_by": "johndoe",
@@ -406,12 +406,12 @@ GET /orgs/Regenstrief/sources/loinc2/2.0/children/
     {
         "id": "2.1",
         "released": "false",
-        "url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/2.1/"
+        "url": "/orgs/Regenstrief/sources/loinc2/2.1/"
     },
     {
         "id": "2.2",
         "released": "false",
-        "url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/2.2/"
+        "url": "/orgs/Regenstrief/sources/loinc2/2.2/"
     }
 ]
 ```
@@ -438,7 +438,7 @@ GET /orgs/:org/sources/:source/versions/
     {
         "id": "2.1",
         "released": "false",
-        "url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/2.1/"
+        "url": "/orgs/Regenstrief/sources/loinc2/2.1/"
     }
 ]
 ```
@@ -476,7 +476,7 @@ POST /orgs/:org/sources/:source/versions/
 
 ### Response
 * Status: 201 Created
-* Location: https://api.openconceptlab.org/Regenstrief/collections/loinc2/2.45/
+* Location: http://api.openconceptlab.com/Regenstrief/collections/loinc2/2.45/
 ```JSON
 {
     "type": "Version",
@@ -484,11 +484,11 @@ POST /orgs/:org/sources/:source/versions/
     "released": "false",
     "description": "new version",
 
-    "url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/2.45/",
-    "collection_url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/",
-    "parent_version_url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/2.0/",
-    "previous_version_url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/2.44/",
-    "root_version_url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/1.0/",
+    "url": "/orgs/Regenstrief/sources/loinc2/2.45/",
+    "collection_url": "/orgs/Regenstrief/sources/loinc2/",
+    "parent_version_url": "/orgs/Regenstrief/sources/loinc2/2.0/",
+    "previous_version_url": "/orgs/Regenstrief/sources/loinc2/2.44/",
+    "root_version_url": "/orgs/Regenstrief/sources/loinc2/1.0/",
 
     "created_on": "2008-01-14T04:33:35Z",
     "created_by": "johndoe",
@@ -535,11 +535,11 @@ POST /orgs/:org/sources/:source/:version/
     "released": "true",
     "description": "officially released version",
 
-    "url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/2.45/",
-    "collectionUrl": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/",
-    "parentVersionUrl": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/2.0/",
-    "previousVersionUrl": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/2.44/",
-    "rootVersionUrl": "https://api.openconceptlab.org/orgs/Regenstrief/sources/loinc2/1.0/",
+    "url": "/orgs/Regenstrief/sources/loinc2/2.45/",
+    "collectionUrl": "/orgs/Regenstrief/sources/loinc2/",
+    "parentVersionUrl": "/orgs/Regenstrief/sources/loinc2/2.0/",
+    "previousVersionUrl": "/orgs/Regenstrief/sources/loinc2/2.44/",
+    "rootVersionUrl": "/orgs/Regenstrief/sources/loinc2/1.0/",
 
     "created_on": "2008-01-14T04:33:35Z",
     "created_by": "johndoe",
@@ -564,7 +564,7 @@ DELETE /users/:user/sources/:source/:version/
 DELETE /orgs/:org/sources/:source/:version/
 ```
 * A deactivated version can no longer be accessed
-* Note that authentication information for a user with administrative access to the source must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/users/johndoe/"`
+* Note that authentication information for a user with administrative access to the source must be passed with the request. E.g. `curl -u "username" "/users/johndoe/"`
 
 ### Response
 * Status: 204 No Content

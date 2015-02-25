@@ -32,16 +32,16 @@ GET /:ownerType/:owner/:dictionaryType/:dictionary/concepts/:concept/mappings/:m
     "fromSourceOnwer": "Regenstrief",
     "fromSourceName": "LOINC",
     "fromConceptCode": "32700-7",
-    "fromSourceUrl": "https://api.openconceptlab.org/orgs/Regenstrief/sources/LOINC",
-    "fromConceptUrl": "https://api.openconceptlab.org/orgs/Regenstrief/sources/LOINC/concepts/32700-7",
+    "fromSourceUrl": "/orgs/Regenstrief/sources/LOINC",
+    "fromConceptUrl": "/orgs/Regenstrief/sources/LOINC/concepts/32700-7",
 
     "toSourceOnwer": "WHO",
     "toSourceName": "ICPC-2",
     "toConceptCode": "A73",
     "toConceptName": "Malaria",
-    "toSourceUrl": "https://api.openconceptlab.org/orgs/WHO/sources/ICPC-2",
+    "toSourceUrl": "/orgs/WHO/sources/ICPC-2",
 
-    "url": "https://api.openconceptlab.org//mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+    "url": "//mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
 
     "createdOn": "2008-01-14T04:33:35Z",
     "updatedOn": "2008-02-18T09:10:16Z"
@@ -65,23 +65,23 @@ GET /:ownerType/:owner/:dictionaryType/:dictionary/concepts/:concept/mappings
 [
     {
         "mapType": "Same As",
-        "fromConceptUrl": "https://api.openconceptlab.org/orgs/Regenstrief/sources/LOINC/concepts/32700-7",
-        "toConceptUrl": "https://api.openconceptlab.org/orgs/WHO/sources/ICPC-2/concepts/A73",
-        "url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/LOINC/concepts/32700-7/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+        "fromConceptUrl": "/orgs/Regenstrief/sources/LOINC/concepts/32700-7",
+        "toConceptUrl": "/orgs/WHO/sources/ICPC-2/concepts/A73",
+        "url": "/orgs/Regenstrief/sources/LOINC/concepts/32700-7/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
     },
     {
         "mapType": "Narrower Than",
-        "fromConceptUrl": "https://api.openconceptlab.org/orgs/Regenstrief/sources/LOINC/concepts/32700-7",
+        "fromConceptUrl": "/orgs/Regenstrief/sources/LOINC/concepts/32700-7",
         "toSourceCode": "A73",
         "toSourceName": "Malaria",
-        "toSourceUrl": "https://api.openconceptlab.org/orgs/WHO/sources/ICPC-2",
-        "url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/LOINC/concepts/32700-7/def3fe-c2cc-11de-8d13-asdf9393930",
+        "toSourceUrl": "/orgs/WHO/sources/ICPC-2",
+        "url": "/orgs/Regenstrief/sources/LOINC/concepts/32700-7/def3fe-c2cc-11de-8d13-asdf9393930",
     },
     {
         "mapType": "Same As",
-        "toConceptUrl": "https://api.openconceptlab.org/orgs/Regenstrief/sources/LOINC/concepts/32700-7",
-        "fromConceptUrl": "https://api.openconceptlab.org/orgs/WHO/sources/ICPC-2/concepts/A73",
-        "url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/LOINC/concepts/32700-7/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffdea",
+        "toConceptUrl": "/orgs/Regenstrief/sources/LOINC/concepts/32700-7",
+        "fromConceptUrl": "/orgs/WHO/sources/ICPC-2/concepts/A73",
+        "url": "/orgs/Regenstrief/sources/LOINC/concepts/32700-7/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffdea",
     }
 ]
 ```
@@ -112,9 +112,9 @@ GET /mappings
 [
     {
         "mapType": "Same As",
-        "fromConceptUrl": "https://api.openconceptlab.org/orgs/Regenstrief/sources/LOINC/concepts/32700-7",
-        "toConceptUrl": "https://api.openconceptlab.org/orgs/WHO/sources/ICPC-2/concepts/A73",
-        "url": "https://api.openconceptlab.org/orgs/Regenstrief/sources/LOINC/concepts/32700-7/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+        "fromConceptUrl": "/orgs/Regenstrief/sources/LOINC/concepts/32700-7",
+        "toConceptUrl": "/orgs/WHO/sources/ICPC-2/concepts/A73",
+        "url": "/orgs/Regenstrief/sources/LOINC/concepts/32700-7/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
     }
 ]
 ```

@@ -2,7 +2,7 @@
 
 ***
 
-**API Endpoint:** http://www.openconceptlab.org/rest/v1
+**API Endpoint:** http://www.openconceptlab.org/rest/v1/
 
 URI | Description
 --- | ---

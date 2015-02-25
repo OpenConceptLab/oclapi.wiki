@@ -188,7 +188,7 @@ based on these three parent classes, respectively.  This is (almost) all the fun
 
 Now, we just need a serializer to tell us what fields to render.  Consider the request:
 
-    GET http://localhost:8000/orgs/WHO/sources/ICD-10/
+    GET /orgs/WHO/sources/ICD-10/
 
 The URL matches the pattern above, so the request will be handled by the `SourceReadUpdateDestroyView`.  Now let's examine what happens in there:
 
@@ -242,8 +242,8 @@ and will render this:
         versions: 1
         createdOn: "2013-11-17T16:21:16.303"
         updatedOn: "2013-11-17T16:21:16.303"
-        url: "http://localhost:8000/orgs/WHO/sources/ICD-10/"
-        ownerUrl: "http://localhost:8000/orgs/WHO/"
+        url: "/orgs/WHO/sources/ICD-10/"
+        ownerUrl: "/orgs/WHO/"
     }
 
 Note that the last two fields, `url` and `ownerUrl`, are not declared, but rather they are derived from the URL specified by virtue of the fact that this is a `HyperlinkedSubResourceSerializer`.

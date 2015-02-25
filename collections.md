@@ -45,18 +45,6 @@ The API exposes a representation of `collections` which are versioned containers
 * Collections will be extended in the next phase to support references to sources and collections as well, including the ability to filter the results with a parameter (e.g. `concept_class=Diagnosis` or `q=malaria`):
     * All concepts in a source: e.g. /orgs/WHO/sources/ICD-10[/:source_version]/concepts/
     * All concepts in a collection: e.g. /orgs/CIEL/collections/StarterSet[/:collection_version]/concepts/
-* Would it be better to store concept references like this?
-```JSON
-{
-    "type": "ConceptReference",
-    "concept_reference_id": "1929",
-    "concept_reference_url": "http://...",
-    "extras": [],
-    "concept": {
-        # Include full concept details here
-    }
-}
-```
 * Should support multi-lingual collection names and descriptions
 
 
@@ -97,11 +85,11 @@ GET /user/collections/:collection/
 
     "owner": "MCL",
     "owner_type": "Organization",
-    "owner_url": "https://api.openconceptlab.org/orgs/MCL/",
+    "owner_url": "/orgs/MCL/",
 
-    "url": "https://www.openconceptlab.org/orgs/MCL/collections/Community-MCH/",
-    "versions_url": "https://www.openconceptlab.org/orgs/MCL/collections/Community-MCH/versions/",
-    "concepts_url": "https://www.openconceptlab.org/orgs/MCL/collections/Community-MCH/concepts/",
+    "url": "/orgs/MCL/collections/Community-MCH/",
+    "versions_url": "/orgs/MCL/collections/Community-MCH/versions/",
+    "concepts_url": "/orgs/MCL/collections/Community-MCH/concepts/",
 
     "versions": 4,
     "active_concepts": 92,
@@ -143,10 +131,10 @@ Status: 200 OK
     {
         "id": "Community-MCH",
         "name": "Community-MCH Core Dataset",
-        "url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/",
+        "url": "/orgs/MCL/collections/Community-MCH/",
         "owner": "MCL",
         "owner_type": "Organization",
-        "owner_url": "https://api.openconceptlab.org/orgs/MCL/"
+        "owner_url": "/orgs/MCL/"
     }
 ]
 ```
@@ -175,10 +163,10 @@ GET /collections/
     {
         "id": "Community-MCH",
         "name": "Community-MCH Core Dataset",
-        "url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/",
+        "url": "/orgs/MCL/collections/Community-MCH/",
         "owner": "MCL",
         "owner_type": "Organization",
-        "owner_url": "https://api.openconceptlab.org/orgs/MCL/"
+        "owner_url": "/orgs/MCL/"
     }
 ]
 ```
@@ -221,7 +209,7 @@ POST /orgs/:org/collections/
 
 ### Response
 * Status: 201 Created
-* Location: https://api.openconceptlab.org/MCL/collections/Community-MCH/
+* Location: http://api.openconceptlab.com/MCL/collections/Community-MCH/
 ```JSON
 {
     "type": "Collection",
@@ -242,11 +230,11 @@ POST /orgs/:org/collections/
 
     "owner": "MCL",
     "owner_type": "Organization",
-    "owner_url": "https://api.openconceptlab.org/orgs/MCL/",
+    "owner_url": "/orgs/MCL/",
 
-    "url": "https://www.openconceptlab.org/orgs/MCL/collections/Community-MCH/",
-    "versions_url": "https://www.openconceptlab.org/orgs/MCL/collections/Community-MCH/versions/",
-    "concepts_url": "https://www.openconceptlab.org/orgs/MCL/collections/Community-MCH/concepts/",
+    "url": "/orgs/MCL/collections/Community-MCH/",
+    "versions_url": "/orgs/MCL/collections/Community-MCH/versions/",
+    "concepts_url": "/orgs/MCL/collections/Community-MCH/concepts/",
 
     "versions": 0,
     "active_concepts": 0,
@@ -310,7 +298,7 @@ DELETE /orgs/:org/collections/:collection/
 ```
 * Notes
     * This only **deactivates** the collection using an internal flag. This effectively hides the organization and any data or metadata it owns, but does not delete it from the system.
-    * Authentication information for a user with administrative access to the collection must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/users/johndoe/"`
+    * Authentication information for a user with administrative access to the collection must be passed with the request. E.g. `curl -u "username" "/users/johndoe/"`
 
 ### Response
 * Status: 204 No Content
@@ -364,13 +352,13 @@ Status: 200 OK
         "source": "ICD-10",
         "owner": "WHO",
         "owner_type": "Organization",
-        "owner_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/",
+        "owner_url": "/orgs/WHO/sources/ICD-10/",
         "display_name": "Tuberculosis of lung, confirmed by culture only",
         "display_locale": "en",
         "version": "abc345jf9fj",
         "is_latest_concept_version": "true",
-        "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/",
-        "version_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/"
+        "url": "/orgs/WHO/sources/ICD-10/concepts/A15.1/",
+        "version_url": "/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/"
     }
 ]
 ```
@@ -383,9 +371,9 @@ Status: 200 OK
 [
      {
         "concept_reference_id": "123",
-        "concept_reference_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/",
-        "url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/concepts/123/",
-        "collection_url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/",
+        "concept_reference_url": "/orgs/WHO/sources/ICD-10/concepts/A15.1/",
+        "url": "/orgs/MCL/collections/Community-MCH/concepts/123/",
+        "collection_url": "/orgs/MCL/collections/Community-MCH/",
         "collection": "Community-MCH",
         "collection_owner": "MCL",
         "collection_owner_type": "Organization",
@@ -397,9 +385,9 @@ Status: 200 OK
      },
      {
         "concept_reference_id": "143293",
-        "concept_reference_url": "https://api.openconceptlab.org/orgs/CIEL/sources/CIEL/v1.1.12/concepts/143293/",
-        "url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/concepts/143293/",
-        "collection_url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/",
+        "concept_reference_url": "/orgs/CIEL/sources/CIEL/v1.1.12/concepts/143293/",
+        "url": "/orgs/MCL/collections/Community-MCH/concepts/143293/",
+        "collection_url": "/orgs/MCL/collections/Community-MCH/",
         "collection": "Community-MCH",
         "collection_owner": "MCL",
         "collection_owner_type": "Organization",
@@ -411,9 +399,9 @@ Status: 200 OK
      },
      {
         "concept_reference_id": "1242",
-        "concept_reference_url": "https://api.openconceptlab.org/orgs/RwandaMOH/sources/MaternalHealth/concepts/1242/abc345jf9fj/",
-        "url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/concepts/123/",
-        "collection_url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/",
+        "concept_reference_url": "/orgs/RwandaMOH/sources/MaternalHealth/concepts/1242/abc345jf9fj/",
+        "url": "/orgs/MCL/collections/Community-MCH/concepts/123/",
+        "collection_url": "/orgs/MCL/collections/Community-MCH/",
         "collection": "Community-MCH",
         "collection_owner": "MCL",
         "collection_owner_type": "Organization",
@@ -462,9 +450,9 @@ Status: 200 OK
 ```JSON
 {
     "concept_reference_id": "123",
-    "concept_reference_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/",
-    "url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/concepts/123/",
-    "collection_url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/",
+    "concept_reference_url": "/orgs/WHO/sources/ICD-10/concepts/A15.1/",
+    "url": "/orgs/MCL/collections/Community-MCH/concepts/123/",
+    "collection_url": "/orgs/MCL/collections/Community-MCH/",
     "collection": "Community-MCH",
     "collection_owner": "MCL",
     "collection_owner_type": "Organization",
@@ -483,9 +471,9 @@ Status: 200 OK
 ```JSON
 {
     "concept_reference_id": "123",
-    "concept_reference_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/",
-    "url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/concepts/123/",
-    "collection_url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/",
+    "concept_reference_url": "/orgs/WHO/sources/ICD-10/concepts/A15.1/",
+    "url": "/orgs/MCL/collections/Community-MCH/concepts/123/",
+    "collection_url": "/orgs/MCL/collections/Community-MCH/",
     "collection": "Community-MCH",
     "collection_owner": "MCL",
     "collection_owner_type": "Organization",
@@ -522,9 +510,9 @@ Status: 200 OK
     "mappings": [
         {
             "map_type": "Same As",
-            "from_concept_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/",
-            "to_concept_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICPC-2/concepts/A73/",
-            "url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+            "from_concept_url": "/orgs/WHO/sources/ICD-10/concepts/A15.1/",
+            "to_concept_url": "/orgs/WHO/sources/ICPC-2/concepts/A73/",
+            "url": "/orgs/WHO/sources/ICD-10/concepts/A15.1/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
         }
     ],
 
@@ -537,10 +525,10 @@ Status: 200 OK
     "previous_version": "10393930df3",
     "root_version": "193nf3nkf939r",
 
-    "version_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/",
-    "source_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/",
-    "owner_url": "https://api.openconceptlab.org/orgs/WHO/",
-    "mappings_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/mappings/",
+    "version_url": "/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/",
+    "source_url": "/orgs/WHO/sources/ICD-10/",
+    "owner_url": "/orgs/WHO/",
+    "mappings_url": "/orgs/WHO/sources/ICD-10/concepts/A15.1/mappings/",
 
     "versions": 9,
     "stars": 6,
@@ -570,21 +558,21 @@ POST /orgs/:org/collections/:collection/concepts/
 ```JSON
 {
     "concept_reference_id": "123",
-    "concept_reference_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1/"
+    "concept_reference_url": "/orgs/WHO/sources/ICD-10/concepts/A15.1/"
 }
 ```
 
 ### Response
 ```
 Status: 201 Created
-Location: https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/concepts/123.
+Location: http://api.openconceptlab.com/orgs/MCL/collections/Community-MCH/concepts/123/
 ```
 ```JSON
 {
     "concept_reference_id": "123",
-    "concept_reference_url": "https://api.openconceptlab.org/orgs/WHO/sources/ICD-10/concepts/A15.1",
-    "url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/concepts/123/",
-    "collection_url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/",
+    "concept_reference_url": "/orgs/WHO/sources/ICD-10/concepts/A15.1",
+    "url": "/orgs/MCL/collections/Community-MCH/concepts/123/",
+    "collection_url": "/orgs/MCL/collections/Community-MCH/",
     "collection": "Community-MCH",
     "collection_owner": "MCL",
     "collection_owner_type": "Organization",
@@ -634,11 +622,11 @@ GET /orgs/:org/collections/:collection/latest/
     "released": "true",
     "description": "Released a new iteration",
 
-    "url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/1.4/",
-    "collection_url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/",
-    "parent_version_url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/1.0/",
-    "previous_version_url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/1.3/",
-    "root_version_url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/1.0/",
+    "url": "/orgs/MCL/collections/Community-MCH/1.4/",
+    "collection_url": "/orgs/MCL/collections/Community-MCH/",
+    "parent_version_url": "/orgs/MCL/collections/Community-MCH/1.0/",
+    "previous_version_url": "/orgs/MCL/collections/Community-MCH/1.3/",
+    "root_version_url": "/orgs/MCL/collections/Community-MCH/1.0/",
 
     "created_on": "2008-01-14T04:33:35Z",
     "created_by": "johndoe",
@@ -672,11 +660,11 @@ GET /orgs/:org/collections/:collection/versions/:version/
     "released": "false",
     "description": "Released a new iteration",
 
-    "url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/1.2/",
-    "collection_url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/",
-    "parent_version_url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/1.0/",
-    "previous_version_url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/1.1/",
-    "root_version_url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/1.0/",
+    "url": "/orgs/MCL/collections/Community-MCH/1.2/",
+    "collection_url": "/orgs/MCL/collections/Community-MCH/",
+    "parent_version_url": "/orgs/MCL/collections/Community-MCH/1.0/",
+    "previous_version_url": "/orgs/MCL/collections/Community-MCH/1.1/",
+    "root_version_url": "/orgs/MCL/collections/Community-MCH/1.0/",
 
     "created_on": "2008-01-14T04:33:35Z",
     "created_by": "johndoe",
@@ -713,12 +701,12 @@ GET /orgs/MCL/collections/Community-MCH/1.0/children/
     {
         "id": "1.1",
         "released": "false",
-        "url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/1.1/"
+        "url": "/orgs/MCL/collections/Community-MCH/1.1/"
     },
     {
         "id": "1.2",
         "released": "false",
-        "url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/1.2/"
+        "url": "/orgs/MCL/collections/Community-MCH/1.2/"
     }
 ]
 ```
@@ -746,7 +734,7 @@ GET /orgs/:org/collections/:collection/versions/
     {
         "id": "1.1",
         "released": "false",
-        "url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/1.1/"
+        "url": "/orgs/MCL/collections/Community-MCH/1.1/"
     }
 ]
 ```
@@ -785,7 +773,7 @@ POST /orgs/:org/collections/:collection/versions/
 
 ### Response
 * Status: 201 Created
-* Location: https://api.openconceptlab.org/MCL/collections/Community-MCH/2.5/
+* Location: http://api.openconceptlab.com/MCL/collections/Community-MCH/2.5/
 ```JSON
 {
     "type": "Version",
@@ -793,11 +781,11 @@ POST /orgs/:org/collections/:collection/versions/
     "released": "false",
     "description": "new version",
 
-    "url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/1.5/",
-    "collection_url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/",
-    "parent_version_url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/1.0/",
-    "previous_version_url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/1.4/",
-    "root_version_url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/1.0/",
+    "url": "/orgs/MCL/collections/Community-MCH/1.5/",
+    "collection_url": "/orgs/MCL/collections/Community-MCH/",
+    "parent_version_url": "/orgs/MCL/collections/Community-MCH/1.0/",
+    "previous_version_url": "/orgs/MCL/collections/Community-MCH/1.4/",
+    "root_version_url": "/orgs/MCL/collections/Community-MCH/1.0/",
 
     "created_on": "2008-01-14T04:33:35Z",
     "created_by": "johndoe",
@@ -845,11 +833,11 @@ POST /orgs/:org/collections/:collection/versions/:version/
     "released": "false",
     "description": "new version",
 
-    "url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/1.5/",
-    "collection_url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/",
-    "parent_version_url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/1.0/",
-    "previous_version_url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/1.4/",
-    "root_version_url": "https://api.openconceptlab.org/orgs/MCL/collections/Community-MCH/1.0/",
+    "url": "/orgs/MCL/collections/Community-MCH/1.5/",
+    "collection_url": "/orgs/MCL/collections/Community-MCH/",
+    "parent_version_url": "/orgs/MCL/collections/Community-MCH/1.0/",
+    "previous_version_url": "/orgs/MCL/collections/Community-MCH/1.4/",
+    "root_version_url": "/orgs/MCL/collections/Community-MCH/1.0/",
 
     "created_on": "2008-01-14T04:33:35Z",
     "created_by": "johndoe",
@@ -874,7 +862,7 @@ DELETE /users/:user/collections/:collection/versions/:version/
 DELETE /orgs/:org/collections/:collection/versions/:version/
 ```
 * A deactivated version can no longer be accessed
-* Note that authentication information for a user with administrative access to the collection must be passed with the request. E.g. `curl -u "username" "https://api.openconceptlab.org/users/johndoe/"`
+* Note that authentication information for a user with administrative access to the collection must be passed with the request. E.g. `curl -u "username" "/users/johndoe/"`
 
 ### Response
 * Status: 204 No Content

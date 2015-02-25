@@ -17,7 +17,7 @@ We have a tool to create the input file from the MySQL database from OMRS. See t
 
 The input file should be a valid [JSON Lines](http://jsonlines.org/) file.  Each line should be a valid JSON representation of the input expected by:
 
-`POST [owner type]/[owner ID]/sources/[source ID]/concepts`
+`POST /[owner type]/[owner ID]/sources/[source ID]/concepts`
 
 The spec is copied here for convenience:
 
