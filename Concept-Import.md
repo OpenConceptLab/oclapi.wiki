@@ -86,4 +86,26 @@ In order to be considered a "match", all of these fields must be identical:
 * descriptions
 * extras
 
-#### Corollary Operation for Mappings
+### Corollary Operation for Mappings
+Once concepts have been imported to a source, the user may wish to import mappings between concepts.  This can be accomplished via the following management command:
+
+`Usage: ./manage.py import_mappings_to_source [options] [mappings input file]`
+
+##### Options
+There are 2 required options and 1 optional one:
+* `--source`
+* `--token`
+* `--create-source-version` (optional)
+
+The usage of `--create-source-version` is the same as above.
+
+The `--source` option replaces the `source_id` argument documented above.
+
+The `--token` option must specify the authentication token of a user who has permission to edit this source.
+
+##### Input File
+
+The input file should be a valid [JSON Lines](http://jsonlines.org/) file.  Each line should be a valid JSON representation of the input expected by:
+
+`POST /[owner type]/[owner ID]/sources/[source ID]/mappings`
+
