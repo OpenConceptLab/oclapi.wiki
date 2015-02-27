@@ -325,12 +325,16 @@ POST /orgs/:org/sources/:source/mappings/:mapping/
 
 
 ## Retire mapping
-* Retire mapping - NOTE that this does not delete the mapping; rather, it sets its "retired" attribute to "true" so that it does not show up by default in results, and it indicates to users that the mappings should no longer be used.
+* Retire a mapping
 ```
 DELETE /user/sources/:source/mappings/:mapping/
 DELETE /users/:user/sources/:source/mappings/:mapping/
 DELETE /orgs/:org/sources/:source/mappings/:mapping/
 ```
+* Parameters
+    * **purge** (optional) string - default is "false"; set to "true" to actually delete the mapping from all source versions
+* Notes
+    * DELETE does not actually delete the mapping unless "purge" is set to "true"; rather, it sets its "retired" attribute to "true" so that it does not show up by default in results, and it indicates to users that the mapping should no longer be used.
 
 ### Response
 * Status: 204 No Content
