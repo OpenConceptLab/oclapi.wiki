@@ -523,10 +523,11 @@ POST /user/sources/:source/concepts/:concept/
 ```
 DELETE /orgs/:org/sources/:source/concepts/:concept/
 ```
-* Notes
-    * DELETE does not actually delete the concept; a retired concept is a new version of the concept with "retired" set to true, so that by default it is not returned in searches unless specifically requested. The "retired" status also indicates to users that the concept should not be used.
 * Parameters
     * **update_comment** (optional) string - text describing the reason for retiring the concept; this field is saved to the concept version
+    * **purge** (optional) string - default is "false"; set to "true" to actually delete the concept from all source versions
+* Notes
+    * DELETE does not actually delete the concept unless "purge" is set to "true"; a retired concept is a new version of the concept with "retired" set to true, so that by default it is not returned in searches unless specifically requested. The "retired" status also indicates to users that the concept should not be used.
 
 ### Response
 * Status: 204 No Content
@@ -1068,6 +1069,7 @@ DELETE /user/source/:source/concepts/:concept/extras/:field_name/
 
 
 ## Issues
+* "purge" behavior is not yet implemented
 * Ability to filter concept search by "mapcode" is not yet implemented.
 * Need to update mappings in the concept details to the latest mappings spec
 * Currently "display" and "display_locale" are hard coded rather than dynamic attributes set according to the current user's preferences and the concept values.
@@ -1075,4 +1077,3 @@ DELETE /user/source/:source/concepts/:concept/extras/:field_name/
 * Need to confirm implementation of "sortAsc" and "sortDesc"
 * Confirm URL parameters
 * Need to add method to actually delete a concept, e.g. `DELETE /.../?purge=true`
-
