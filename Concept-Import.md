@@ -85,3 +85,5 @@ In order to be considered a "match", all of these fields must be identical:
 * names
 * descriptions
 * extras
+
+#### Corollary Operation for Mappings
