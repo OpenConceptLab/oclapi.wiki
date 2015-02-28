@@ -86,26 +86,26 @@ In order to be considered a "match", all of these fields must be identical:
 * descriptions
 * extras
 
-### Corollary Operation for Mappings
+### Import Concept Mappings
+
 Once concepts have been imported to a source, the user may wish to import mappings between concepts.  This can be accomplished via the following management command:
 
-`Usage: ./manage.py import_mappings_to_source [options] [mappings input file]`
+```
+Usage: ./manage.py import_mappings_to_source
+     --source [source_id]
+     --token [user_auth_token]
+     --create-source-version
+     [mappings input file]
+```
 
-##### Options
-There are 2 required options and 1 optional one:
-* `--source`
-* `--token`
-* `--create-source-version` (optional)
+**source_id** is the _mongo_ object id of the data source that these concepts below. Use the debug option on the web to locate the uuid.
 
-The usage of `--create-source-version` is the same as above.
+**user_auth_token** is the API auth token for a user who has permission to edit this source.
 
-The `--source` option replaces the `source_id` argument documented above.
-
-The `--token` option must specify the authentication token of a user who has permission to edit this source.
+**create-source-version (optional)** if specified the script will create a new version of the specified source. See documentation for concept import above for more details.
 
 ##### Input File
 
 The input file should be a valid [JSON Lines](http://jsonlines.org/) file.  Each line should be a valid JSON representation of the input expected by:
 
 `POST /[owner type]/[owner ID]/sources/[source ID]/mappings`
-
