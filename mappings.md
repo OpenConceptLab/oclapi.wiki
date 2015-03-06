@@ -102,6 +102,7 @@ GET /users/:user/sources/:source/concepts/:concept/mappings/
 GET /orgs/:org/sources/:source/concepts/:concept/mappings/
 ```
 * Parameters
+    * **verbose** (optional) string - default is false; set to true to return full mapping details instead of the summary
     * **includeRetired** (optional) string - default - "false"; set to "true" to return retired mappings
     * **includeInverseMappings** (optional) string - default is "false"; set to "true" to return inverse mappings
 
@@ -236,23 +237,25 @@ GET /mappings/
 
 
 ## Create a new mapping
-* Create a new mapping originating from the specified concept
+* Create a new mapping
 ```
 POST /user/sources/:source/mappings/
 POST /users/:user/sources/:source/mappings/
 POST /orgs/:org/sources/:source/mappings/
 ```
 * Input
-    * Internal Mapping: `to_concept` is stored in OCL
+    * Internal Mapping: `from_concept` and `to_concept` are stored in OCL
         * **map_type** (required) string - map type
-        * **from_concept_url** (required) string - URL of the "from" concept
-        * **to_concept_url** (required) string - fully specified url for the concept
-    * External Mapping: `to_concept` is not stored in OCL
+        * **external_id** (optional) string - external unique identifier for import/export
+        * **from_concept_url** (required) string - relative URL of the "from" concept
+        * **to_concept_url** (required) string - relative URL for the "to" concept
+    * External Mapping: `from_concept` is stored in OCL; `to_source` is defined in OCL, but `to_concept` is not
         * **map_type** (required) string - map type
-        * **from_concept_url** (required) string - URL of the "from" concept
-        * **to_source_code** (required) string - short-code for the external source
-        * **to_concept_code** (required) string - code for the to_concept
-        * **to_concept_name** (optional) string - name of the to_concept
+        * **external_id** (optional) string - external unique identifier for import/export
+        * **from_concept_url** (required) string - relative URL of the "from" concept
+        * **to_source_url** (required) string - relative URL of the "to" source (must be stored in OCL)
+        * **to_concept_code** (required) string - code for the external `to_concept`
+        * **to_concept_name** (optional) string - name of the external `to_concept`
 
 ### Examples
 * Internal mapping: `to_concept` is stored in OCL:
@@ -263,7 +266,7 @@ POST /orgs/:org/sources/:source/mappings/
     "to_concept_url": "/orgs/Regenstrief/sources/loinc2/concepts/32700-7/"
 }
 ```
-* External mapping: `to_concept` is not stored in OCL:
+* External mapping: `to_concept` is not stored in OCL (but `to_source_url` is defined in OCL):
 ```JSON
 {
     "map_type": "Narrower Than",
@@ -291,14 +294,16 @@ POST /orgs/:org/sources/:source/mappings/:mapping/
 * Input
     * Internal Mapping: `to_concept` is stored in OCL
         * **map_type** (optional) string - map type
-        * **from_concept_url** (optional) string - URL of the "from" concept
-        * **to_concept_url** (optional) string - fully specified url for the concept
+        * **external_id** (optional) string - external unique identifier for import/export
+        * **from_concept_url** (optional) string - relative URL of the "from" concept
+        * **to_concept_url** (optional) string - relative URL of the "to" concept
     * External Mapping: `to_concept` is not stored in OCL
         * **map_type** (optional) string - map type
-        * **from_concept_url** (optional) string - URL of the "from" concept
-        * **to_source_url** (optional) string - fully specified url for the source - note that the source must be defined in OCL
-        * **to_concept_code** (optional) string - code for the to_concept
-        * **to_concept_name** (optional) string - name of the to_concept
+        * **external_id** (optional) string - external unique identifier for import/export
+        * **from_concept_url** (optional) string - relative URL of the "from" concept
+        * **to_source_url** (optional) string - relative URL of the "to" source - note that the source must be defined in OCL
+        * **to_concept_code** (optional) string - code for the external `to_concept`
+        * **to_concept_name** (optional) string - name of the external `to_concept`
 
 ### Examples
 * Internal Mapping: `to_concept` is stored in OCL
