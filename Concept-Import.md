@@ -1,15 +1,19 @@
 ##### Background
 The set of concepts for a given source may number in the thousands, or tens of thousands, so there needs to be a process for populating these in bulk, and for applying updates over time.  This process currently exists in the form of a Django management command:
 
-`Usage: ./manage.py import_concepts_to_source [options] [source_id] [concepts input file]`
+```
+Usage: ./manage.py import_concepts_to_source
+     --source [source_id]
+     --token [user_auth_token]
+     --create-source-version
+     [concepts input file]
+```
 
-##### Options
-There is currently only one supported option: `--create-source-version`.  If specified, the script will create a new version of the specified source.  Existing concepts that are still active will be promoted to the new source version, and any new concept versions will originate in the new source version.
+**source_id** is the _mongo_ object id of the data source that is the target of this import. Use the debug option on the web to locate the uuid.
 
-This is in contrast to the default behavior, which is to create new concept versions (if necessary) in the current latest version of the source.
+**user_auth_token** is the API auth token for a user who has permission to edit this source.
 
-##### Source ID
-The value expected here is a Mongo object ID; not a mnemonic.  In the future, we may wish to accept the mnemonic instead of - or alternately with - the object ID.
+**create-source-version (optional)** if specified, the script will create a new version of the specified source.  Existing concepts that are still active will be promoted to the new source version, and any new concept versions will originate in the new source version.  This is in contrast to the default behavior, which is to create new concept versions (if necessary) in the current latest version of the source.
 
 ##### Input File
 
