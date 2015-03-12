@@ -21,15 +21,15 @@ OCL provides functionality to export sources and their concepts and mappings as 
     * **includeRetired** - default = false; set to true to include retired concepts
     * **limit** - set limit=0 to disable paging and retrieve all results
     * Standard URL parameters, such as "q", "datatype", etc. may also be used
-* The "compress" request header is used to receive a zip file:
-    * **compress** - default = false; set to true to receive a zip file
+* The "Compress" request header is used to receive a zip file instead of JSON:
+    * **Compress** - default = false; set to true to receive a zip file (e.g. add "Compress: true" to the header)
 * Using a HEAD request, it is possible to determine if new `concepts` or `mappings` are available. For example:
     * HEAD /orgs/COLUMBIA/sources/CIEL/concepts/?updatedSince=[timestamp]
     * HEAD /orgs/COLUMBIA/sources/CIEL/concepts/?updatedSince=[timestamp]
 
 
 ## Example Export Request
-* For the first initial export, request all concepts and mappings (remember to set compress=true header):
+* For the first initial export, request all concepts and mappings (remember to set "Compress: true" header):
 ```
 GET /orgs/COLUMBIA/sources/CIEL/?includeConcepts=true&includeMappings=true&limit=0&includeRetired=true
 ```
@@ -87,8 +87,8 @@ GET /orgs/COLUMBIA/sources/CIEL/?includeConcepts=true&includeMappings=true&limit
     * include_retired - default = false; set to true to include retired concepts
     * Standard URL parameters, such as "q", "datatype", etc. may also be used
     * limit - set limit=0 to disable paging and retrieve all results
-* The "compress" request header is used to receive a zip file:
-    * compress - default = false; set to true to receive a zip file
+* The "Compress" request header is used to receive a zip file:
+    * Compress - default = false; set to true to receive a zip file (e.g. add "Compress: true" to the header)
 * Using a HEAD request, it is possible to determine if new concepts are available. For example:
     * HEAD /orgs/CIEL/collections/StarterSet/v1.1/concepts/?updatedSince=[timestamp]
 * OCL supports atom feeds at the level of concepts, sources, and collections that can be used to get more detailed information about changes to concepts
