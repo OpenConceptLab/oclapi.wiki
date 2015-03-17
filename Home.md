@@ -47,13 +47,22 @@ GET /sources/?sortDesc={property1}
 ```
 
 
-## Filters
-* Results may be filtered by many fields using the {field_name}={filter_value} parameter. Filters may be combined. More than one option may be specified with boolean operators (e.g. `datatype="Date OR Datetime OR Time"). Read the documentation for each resource for information about which field-level filters are supported.
+## Filters and Facets
+* Results may be filtered by many fields using the {field_name}={value}[,{value}[,{value}[...]] parameter. Filters may be combined. A comma-separated list may be used to specify more than one option for a single filter. For example, `datatype=Date,Datetime` will match concepts with datatypes of "Date" or "Datetime". Read the documentation for each resource for information about which field-level filters are supported.
 
 Examples:
 ```
-GET /concepts/?datatype=Numeric
-GET /sources/?source_type=Dictionary
+# Match concept datatype of Numeric OR Text
+GET /concepts/?datatype=Numeric,Text
+
+# Match source type of Dictionary
+GET /sources/?sourceType=Dictionary
+```
+
+* Certain fields are implemented as facets, which means that the API will optionally return the possible options for a field along with search results. To turn on facets, add "includeFacets: true" to the request header.
+
+```
+GET /concepts/?q=malaria
 ```
 
 * Results may also be filtered by certain common metadata, such as `updatedSince`. Refer to each resource for additional metadata filters.
