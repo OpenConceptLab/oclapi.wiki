@@ -1,5 +1,5 @@
 ## Overview
-OCL provides an export API to request long-running GET requests as background processes. The user will create an export by passing the desired export request as the body of a POST to /exports/, which returns an export UUID. The user can then check GET /exports/[:export-uuid] to determine the status of the export. When it is done processing, the status will be set to "Complete" and a "download_url" will be provided.
+OCL provides a generic export API to request long-running GET requests as background processes. The user will create an export by passing the desired export request as the body of a POST to /exports/, which returns an export UUID. The user can then check GET /exports/[:export-uuid] to determine the status of the export. When it is done processing, the status will be set to "Complete" and a "download_url" will be provided.
 
 ### Questions for Aaron
 * Does it make sense to use the API to actually download the file as well? This would allow us to secure the export behind a Token, to track downloads, and then we could delete it after the request, otherwise we'll have to setup a cron job to delete old exports. What do you think?
