@@ -27,6 +27,12 @@ NOTE:
 | concept_reference_term | name | **mapping.to_concept_name** | |
 | concept_reference_term | code | **mapping.to_concept_code** | |
 | concept_reference_term | retired | `MAPPING.RETIRED` | This is the current behavior, but look at discussion question below |
+| concept | id | concept.id | |
+| concept | uuid | concept.external_id | |
+| concept | retired | concept.retired | |
+| concept | datatype_id | _concept.datatype_ | |
+| concept | class_id | _concept.concept_class_ | |
+| concept | is_set | concept.extras.is_set | |
 
 
 
@@ -44,9 +50,10 @@ NOTE:
 | source.full_name | 
 | mapping.external_id | concept_reference_term.uuid | Probably switching to concept_reference_map.uuid |
 
-## Required changes to OCL
+## Changes to OCL
 For Discussion:
 * OCL.mapping.retired points to OMRS.concept_reference_term.retired, but it should point to OMRS.concept_reference_map.retired even though that field doesn't exist. Retiring the term would be the equivalent of retiring the concept in the external source.
+* OMRS.concept.short_name, description, and form_text are not used in OCL
 
 Change:
 * OCL.mapping.retired points to OMRS.concept_reference_term.retired, but it should point to OMRS.concept_reference_map.retired even though that field doesn't exist. Retiring the term would be the equivalent of retiring the concept in the external source.
