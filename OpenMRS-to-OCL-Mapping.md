@@ -13,23 +13,20 @@ NOTE:
 * **_Bolded and italicized fields_** are linked to the specified OpenMRS field via foreign key relationship
 * `ALL CAPS CODE` represent the planned behavior but not yet implemented
 
-| OpenMRS Field | OCL Field | Notes |
-|----|----|----|
-| concept_reference_source |  |  |
-| concept_reference_source.uuid | source.external_id |  |
-| concept_reference_source.name | source.full_name<br>_source.id_<br>_source.short_code_<br>_source.name_ |  |
-| concept_reference_source.description | source.description |  |
-| concept_reference_source.hl7_code | `SOURCE.EXTRAS.HL7_CODE` | Will be added |
-| concept_reference_map |  |  |
-| concept_reference_map.uuid | `mapping.external_id` | Will be fixed in next import |
-| concept_reference_map.concept_id | _from_concept_code_<br>**_from_source_owner_**<br>**_from_source_owner_type_**<br>**_from_source_name_**<br>**_from_source_url_**<br>**_from_concept_name_**<br>**_from_concept_url_** |  |
-| concept_reference_map.concept_reference_term_id | **_to_source_owner_**<br>**_to_source_owner_type_**<br>**_to_source_name_**<br>**_to_source_url_**<br>**_to_concept_code_**<br>**_to_concept_name_**<br>**_to_concept_url_** |  |
-| concept_reference_map.concept_map_type_id | **_mapping.map_type_** |  |
-| concept_reference_term | | |
-| concept_reference_term.uuid | `MAPPING.EXTERNAL_ID` | This will be removed |
-| concept_reference_term.name | **mapping.to_concept_name** | |
-| concept_reference_term.code | **mapping.to_concept_code** | |
-| concept_reference_term.retired | `MAPPING.RETIRED` | This is the current behavior, but look at discussion question below |
+| OpenMRS Table | OpenMRS Field | OCL Field | Notes |
+|----|----|----|----|
+| concept_reference_source | uuid | **source.external_id** |  |
+| concept_reference_source | name | **source.full_name**<br>_source.id_<br>_source.short_code_<br>_source.name_ |  |
+| concept_reference_source | description | **source.description** |  |
+| concept_reference_source | hl7_code | `SOURCE.EXTRAS.HL7_CODE` | Will be added |
+| concept_reference_map | uuid | `MAPPING.EXTERNAL_ID` | Will be fixed in next import |
+| concept_reference_map | concept_id | _from_concept_code_<br>**_from_source_owner_**<br>**_from_source_owner_type_**<br>**_from_source_name_**<br>**_from_source_url_**<br>**_from_concept_name_**<br>**_from_concept_url_** |  |
+| concept_reference_map | concept_reference_term_id | **_to_source_owner_**<br>**_to_source_owner_type_**<br>**_to_source_name_**<br>**_to_source_url_**<br>**_to_concept_code_**<br>**_to_concept_name_**<br>**_to_concept_url_** |  |
+| concept_reference_map | concept_map_type_id | **_mapping.map_type_** |  |
+| concept_reference_term | uuid | `MAPPING.EXTERNAL_ID` | This will be removed |
+| concept_reference_term | name | **mapping.to_concept_name** | |
+| concept_reference_term | code | **mapping.to_concept_code** | |
+| concept_reference_term | retired | `MAPPING.RETIRED` | This is the current behavior, but look at discussion question below |
 
 
 
