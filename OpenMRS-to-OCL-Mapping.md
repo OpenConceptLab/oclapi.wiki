@@ -9,7 +9,7 @@ This page illustrates how all fields in the OpenMRS v1.9 Concept Data Model map 
 ## OpenMRS to OCL Maps
 NOTE: 
 * **Bolded fields** are directly copied from OpenMRS
-* **Italicized fields** are derived from the corresponding field in OpenMRS and are not directly copied
+* _Italicized fields_ are derived from the corresponding field in OpenMRS and are not directly copied
 * **_Bolded and italicized fields_** are linked to the specified OpenMRS field via foreign key relationship
 * `ALL CAPS CODE` represent the planned behavior but not yet implemented
 
@@ -30,9 +30,20 @@ NOTE:
 | concept | id | concept.id | |
 | concept | uuid | concept.external_id | |
 | concept | retired | concept.retired | |
-| concept | datatype_id | _concept.datatype_ | |
-| concept | class_id | _concept.concept_class_ | |
+| concept | datatype_id | **_concept.datatype_** | |
+| concept | class_id | **_concept.concept_class_** | |
 | concept | is_set | concept.extras.is_set | |
+| concept_name | uuid | concept.name.external_id |  |
+| concept_name | name | concept.concept_name.name |  |
+| concept_name | locale | concept.name.locale |  |
+| concept_name | concept_name_type | concept.name.name_type |  |
+| concept_name | locale_preferred | concept.name.locale_preferred |  |
+| concept_description | uuid | concept.description.external_id |  |
+| concept_description | description | concept.description.description |  |
+| concept_description | locale | concept.description.locale |  |
+| concept_description | locale_preferred | concept.description.locale_preferred |  |
+| concept_datatype | name | concept.datatype | NOTE: Full datatype metadata will be stored in its own OCL source entitled OCL:Datatypes that in the future will populate datatype dropdowns |
+| concept_class | name | concept.concept_class | NOTE: Full concept class metadata will be stored in its own OCL source entitled OCL:Classes that in the future will populate concept class dropdowns |
 
 
 
