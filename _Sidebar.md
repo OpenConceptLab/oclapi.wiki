@@ -11,8 +11,9 @@
 * [[users]]
 
 **Other**
-* [[API Developer Guide|Developer's Guide]]
-* [[Concept Import]]
 * [[Exports/Subscriptions|Exporting and Subscriptions]]
+* [[Concept Import]]
+* [[OpenMRS to OCL Mapping]]
 * [[Solr]]
+* [[API Developer Guide|Developer's Guide]]
 * [[Operations]]
