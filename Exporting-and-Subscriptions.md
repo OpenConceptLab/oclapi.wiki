@@ -1,4 +1,7 @@
 ## Table of Contents
+
+** IMPORTANT **
+This page is out of date? See [Export API instead](https://github.com/OpenConceptLab/oclapi/wiki/Export-API)
 **Overview**
 * [Overview](exporting-and-subscriptions#overview)
 * [Export](exporting-and-subscriptions#export)
