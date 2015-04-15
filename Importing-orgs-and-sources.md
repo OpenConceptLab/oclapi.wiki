@@ -3,7 +3,7 @@ There is a tool in the web repo that allows easy import/creation of organization
 ```
 # remember to set environment variables before running any django commands
 # This shell script will set them:
-source ~/prep.sh
+source ~/shell_prep.sh
 
 manage.py create_org --username=sysadmin --csv=fixtures/orgs.csv
 
