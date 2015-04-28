@@ -15,6 +15,13 @@ Usage: ./manage.py import_concepts_to_source
 
 **create-source-version (optional)** if specified, the script will create a new version of the specified source.  Existing concepts that are still active will be promoted to the new source version, and any new concept versions will originate in the new source version.  This is in contrast to the default behavior, which is to create new concept versions (if necessary) in the current latest version of the source.
 
+These helpful httpie commands can get you to the source_id for a source quickly:
+
+```
+http GET $OCL_API_HOST/users/ Authorization:"Token $OCL_API_TOKEN"
+http GET $OCL_API_HOST/orgs/CIEL/sources/CIEL/ Authorization:"Token $OCL_API_TOKEN"
+```
+
 ##### Input File
 
 We have a tool to create the input file from the MySQL database from OMRS. See the [ocl_omrs project documentation](https://github.com/OpenConceptLab/ocl_omrs).
