@@ -137,3 +137,7 @@ The entry point to the ```MappingsImporter``` is ```import_mappings```.  Before 
 1. Get the latest version of the source.
 2. Create a new source version (subsequent to latest), if requested.
 3. Read in all the mapping IDs (if any) that exist on the latest source version.
+
+Then it loops over the lines in the import file, calling ```handle_mapping``` on each line.
+
+##### ```handle_mapping```
