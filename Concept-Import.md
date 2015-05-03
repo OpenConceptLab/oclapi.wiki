@@ -120,3 +120,6 @@ Usage: ./manage.py import_mappings_to_source
 The input file should be a valid [JSON Lines](http://jsonlines.org/) file.  Each line should be a valid JSON representation of the input expected by:
 
 `POST /[owner type]/[owner ID]/sources/[source ID]/mappings`
+
+#### Implementation Details
+Mappings import is accomplished via a Django management command: ```import_mappings_to_source```, which is defined here.
