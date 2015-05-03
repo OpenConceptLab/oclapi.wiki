@@ -157,3 +157,9 @@ This method determines whether the mapping is an insert or an update, and takes 
                 query = query & Q(to_source_id=mapping.to_source.id, to_concept_code=mapping.to_concept_code, to_concept_name=mapping.to_concept_name)
             mapping = Mapping.objects.get(query)
 ```
+
+This odd bit of logic is constructing a Django queryset based the type of mapping we're dealing with:
+* Always start with the source ID, map type & from_concept
+* If it's an internal mapping, include the to_concept
+* If it's an external mapping, include the to_source, to_concept_code & to_concept_name
+If ```Mapping.objects.get(query)``` raises ```DoesNotExist```, then we treat this as an insert operation (i.e. call ```add_mapping```).  If it does exist, we make sure its ID is included in the list we set aside earlier, and call ```update_mapping```.
