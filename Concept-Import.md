@@ -150,7 +150,7 @@ This method determines whether the mapping is an insert or an update, and takes 
 4. Determines if the mapping is an insert or an update:
 
 ```
-query = Q(parent_id=self.source.id, map_type=mapping.map_type, from_concept=mapping.from_concept)
+            query = Q(parent_id=self.source.id, map_type=mapping.map_type, from_concept=mapping.from_concept)
             if mapping.to_concept:
                 query = query & Q(to_concept=mapping.to_concept)
             else:
