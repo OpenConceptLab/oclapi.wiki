@@ -133,6 +133,7 @@ https://github.com/OpenConceptLab/oclapi/blob/master/django-nonrel/ocl/mappings/
 ##### MappingsImporter
 
 The entry point to the ```MappingsImporter``` is ```import_mappings```.  Before looping over the mappings in the input file, ```import_mappings``` does some setup work:
+
 1. Get the latest version of the source.
 2. Create a new source version (subsequent to latest), if requested.
 3. Read in all the mapping IDs (if any) that exist on the latest source version.
