@@ -162,4 +162,20 @@ This odd bit of logic is constructing a Django queryset based the type of mappin
 * Always start with the source ID, map type & from_concept
 * If it's an internal mapping, include the to_concept
 * If it's an external mapping, include the to_source, to_concept_code & to_concept_name
+
 If ```Mapping.objects.get(query)``` raises ```DoesNotExist```, then we treat this as an insert operation (i.e. call ```add_mapping```).  If it does exist, we make sure its ID is included in the list we set aside earlier, and call ```update_mapping```.
+
+##### ```add_mapping```
+This operation merely deserializes the mapping, and persists the result.
+
+##### ```update_mapping```
+This operation computes a diff between the new mapping and the existing one, and applies any updates it finds.  The diff operation is defined here:
+
+https://github.com/OpenConceptLab/oclapi/blob/master/django-nonrel/ocl/mappings/models.py#L260
+
+NOTE: I'm not sure why this method treats ```retired``` as a special case.  This might be an artifact of the concept import implementation, and is probably worth looking into.
+
+The last thing we do here before returning is remove the mapping ID from the list we set aside earlier (i.e. mark it as "seen").  Anything left over in this list upon completion of the main loop is considered "unseen" and will be deactivated.  That's what's happening in the loop that starts here:
+
+https://github.com/OpenConceptLab/oclapi/blob/master/django-nonrel/ocl/mappings/importer.py#L69
+
