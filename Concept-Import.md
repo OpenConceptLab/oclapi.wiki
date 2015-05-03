@@ -141,3 +141,19 @@ The entry point to the ```MappingsImporter``` is ```import_mappings```.  Before 
 Then it loops over the lines in the import file, calling ```handle_mapping``` on each line.
 
 ##### ```handle_mapping```
+
+This method determines whether the mapping is an insert or an update, and takes action accordingly.  Specifically, it:
+
+1. Creates a serializer to deserialize the mapping.
+2. Raises an exception if unable to deserialize.
+3. Deserializes the mapping in memory.
+4. Determines if the mapping is an insert or an update:
+
+```
+query = Q(parent_id=self.source.id, map_type=mapping.map_type, from_concept=mapping.from_concept)
+            if mapping.to_concept:
+                query = query & Q(to_concept=mapping.to_concept)
+            else:
+                query = query & Q(to_source_id=mapping.to_source.id, to_concept_code=mapping.to_concept_code, to_concept_name=mapping.to_concept_name)
+            mapping = Mapping.objects.get(query)
+```
