@@ -122,4 +122,17 @@ The input file should be a valid [JSON Lines](http://jsonlines.org/) file.  Each
 `POST /[owner type]/[owner ID]/sources/[source ID]/mappings`
 
 #### Implementation Details
-Mappings import is accomplished via a Django management command: ```import_mappings_to_source```, which is defined here.
+Mappings import is accomplished via a Django management command: ```import_mappings_to_source```, which is defined here:
+
+https://github.com/OpenConceptLab/oclapi/blob/master/django-nonrel/ocl/oclapi/management/commands/import_mappings_to_source.py
+
+It simply calls out to the MappingsImporter defined here:
+
+https://github.com/OpenConceptLab/oclapi/blob/master/django-nonrel/ocl/mappings/importer.py
+
+##### MappingsImporter
+
+The entry point to the ```MappingsImporter``` is ```import_mappings```.  Before looping over the mappings in the input file, ```import_mappings``` does some setup work:
+1. Get the latest version of the source.
+2. Create a new source version (subsequent to latest), if requested.
+3. Read in all the mapping IDs (if any) that exist on the latest source version.
