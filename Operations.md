@@ -90,12 +90,12 @@ All the log files are currently written to the `/var/log/ocl` directory.
 
 See:
 
-- /var/log/ocl/web_app.log for web application normal logging
+- /var/log/ocl/web_app.log for web application normal logging (via django logger)
 - /var/log/ocl/web_debug.log for web application debug logging of API calls to api server
-- /var/log/api_supervisor.log for supervisor output for the API gunicorn
-- /var/log/web_supervisor.log for supervisor output for the WEB gunicorn
-
-The logging setup is likely to change...
+- /var/log/ocl/ocl_api.log for API application normal logging (via django logger)
+- /var/log/ocl/api_supervisor.log for supervisor output for the API gunicorn, sys err, outs basically
+- /var/log/ocl/web_supervisor.log for supervisor output for the WEB gunicorn, sys err, outs basically
+- /var/log/ocl/ocl_api_batch.log for import process outputs
 
 ## Configurations
 
