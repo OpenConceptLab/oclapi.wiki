@@ -55,3 +55,12 @@ GET /orgs/CIEL/sources/CIEL/?includeMappings=true&includeConcepts=true&includeRe
 ```
 GET /orgs/CIEL/sources/CIEL/v2.3/?includeMappings=true&includeConcepts=true&includeRetired=true&limit=0&updatedSince=[lastUpdated]
 ```
+
+## Useful HTTPie commands
+
+You can use httpie (installed on the server) to start/check export:
+```
+http HEAD $OCL_API_HOST/orgs/CIEL/sources/CIEL/55497986525c3173c33d2c4a/export/ Authorization:"Token $OCL_API_TOKEN" --print HBhb
+http GET $OCL_API_HOST/orgs/CIEL/sources/CIEL/55497986525c3173c33d2c4a/export/ Authorization:"Token $OCL_API_TOKEN" --print HBhb
+```
+
