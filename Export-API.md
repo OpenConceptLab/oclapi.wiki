@@ -9,7 +9,8 @@
 * [Delete an export file](export-api#delete-an-export-file)
 
 **Subscription**
-* [
+* [Subscription process](export-api#subscription-process)
+
 
 
 ## Overview
