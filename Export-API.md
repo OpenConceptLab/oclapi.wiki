@@ -81,7 +81,7 @@ _For the first synchronization, fetch the most recent export of a released sourc
 ```
 GET /orgs/CIEL/sources/CIEL/versions/?limit=1&released=true
 ```
-* Retrieve the full export of the latest released source version (returns a compressed tar file) and record the `lastUpdated` timestamp included in the response header
+* Retrieve the full export of the latest released source version (returns a compressed tar file of the json) and record the `lastUpdated` timestamp included in the response header -- NOTE that if the export file does not already exist, is still being processed, or is invalid, the API returns a specific status code or an error message (will document these shortly)
 ```
 GET /orgs/CIEL/sources/CIEL/[:sourceVersion]/export/
 ```
