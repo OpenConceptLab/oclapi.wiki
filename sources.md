@@ -58,6 +58,11 @@ GET /orgs/:org/sources/:source/
 ```
 GET /user/sources/:source/
 ```
+* Parameters
+    * `includeConcepts` (optional) boolean - set to true to include the concepts owned by this source in a child attribute named `concepts`
+    * `includeMappings` (optional) boolean - set to true to include the mappings owned by this source in a child attribute named `mappings`
+    * `includeRetired` (optional) boolean - set to true to include retired mappings or concepts in the response; note that this is only applicable if `includeConcepts` or `includeMappings` is set to true
+    * `limit` (optional) numeric - set to the maximum number of concepts and mappings to return with the source; note that this is only applicable if `includeConcepts` or `includeMappings` is set to true
 
 ### Response
 * Status: 200 OK
