@@ -15,11 +15,16 @@ Usage: ./manage.py import_concepts_to_source
 
 **create-source-version (optional)** if specified, the script will create a new version of the specified source.  Existing concepts that are still active will be promoted to the new source version, and any new concept versions will originate in the new source version.  This is in contrast to the default behavior, which is to create new concept versions (if necessary) in the current latest version of the source.
 
-These helpful httpie commands can get you to the source_id for a source quickly:
+### Helpful Command
+This helpful httpie commands can get you to the source_id for a source quickly, followed by the import
 
 ```
-http GET $OCL_API_HOST/users/ Authorization:"Token $OCL_API_TOKEN"
-http GET $OCL_API_HOST/orgs/CIEL/sources/CIEL/ Authorization:"Token $OCL_API_TOKEN"
+# setup environment variables
+source ~/shell_prep.sh
+# get source version ID for CIEL
+http GET $OCL_API_HOST/orgs/CIEL/sources/CIEL/ Authorization:"Token $OCL_API_TOKEN" --pretty format | grep uuid
+# now call import
+ocl/manage.py import_concepts_to_source --source [UUID from above] --token $OCL_API_TOKEN [source json file]
 ```
 
 ##### Input File
@@ -178,4 +183,3 @@ NOTE: I'm not sure why this method treats ```retired``` as a special case.  This
 The last thing we do here before returning is remove the mapping ID from the list we set aside earlier (i.e. mark it as "seen").  Anything left over in this list upon completion of the main loop is considered "unseen" and will be deactivated.  That's what's happening in the loop that starts here:
 
 https://github.com/OpenConceptLab/oclapi/blob/master/django-nonrel/ocl/mappings/importer.py#L69
-
