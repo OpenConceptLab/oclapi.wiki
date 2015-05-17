@@ -27,15 +27,21 @@ GET /user/sources/[:source]/[:sourceVersion]/export/
 ```
 * Notes
     * The `sourceVersion` is required and should be a "released" source version
+    * The API returns the fully specified URL of the export file in the `exportURL` attribute of the response header
 
 ### Example
-* Fetch the export v2.2 of the CIEL source
+* Fetch the export filename for v2.2 of the CIEL source
 ```
 GET /orgs/CIEL/sources/CIEL/v2.2/export/
 ```
 
 ### Response (not completed)
-* If the export file is cached
+* If the export file is cached:
+```
+Status: 200 OK
+Response Header:
+exportURL: 
+```
 * If the export file is still being prepared
 * If the export file does not exist
 * If the requested export is invalid
