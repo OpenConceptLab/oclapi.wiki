@@ -38,7 +38,9 @@ Example uses:
 * Version history is maintained for `sources`, meaning that the state of the source's metadata (name, descriptions, etc.) and all of its concepts are saved at a specific point in time for each version created.
 
 ### Future Considerations
-* Include multi-language support for the names/descriptions of sources?
+* Set maximum `limit=500` for all GET requests - error if limit is set to an amount above that - until performance issues are addressed - note that exports should be used in lieu of fetching all results
+* Paging needs to be supported for GET source details with `includeMappings` and `includeConcepts` set to true in case there are more than the maximum
+* Source versions- Add support for "released" URL parameter to source versions GET request (e.g. GET /orgs/CIEL/sources/CIEL/versions/?released=true); Add default sort of created_on descending for source versions; Goal is that a subscription client could get the most recent published source version using the following: GET /orgs/CIEL/sources/CIEL/versions/?limit=1&released=true* Include multi-language support for the names/descriptions of sources?
 * While the "released" attribute has been implemented for source versions, there is no real "released" functionality aside from setting and reading the value
 * Allow editing of the "shortCode" field after creation? If "id" read-only, then it might make sense to force "shortCode" to be read-only as well
 * What about a "metrics" sub-resource (e.g. `GET /user/sources/:source/metrics`) that returned additional statistics about a source, such as the breakdown of versions, concepts, class types, data types, etc. (see the GitHub Issue on this topic for more details)
@@ -66,7 +68,10 @@ GET /user/sources/:source/
     * `limit` (optional) numeric - set to the maximum number of concepts and mappings to return with the source; note that this is only applicable if `includeConcepts` or `includeMappings` is set to true
 
 ### Response
-* Status: 200 OK
+* Typical response
+```
+Status: 200 OK
+```
 ```JSON
 {
     "type": "Source",
@@ -101,6 +106,23 @@ GET /user/sources/:source/
     "created_by": "johndoe",
     "updated_on": "2008-02-18T09:10:16Z",
     "updated_by": "johndoe"
+}
+```
+
+* If `includeConcepts` or `includeMappings` parameters are set, source details remain the same as above with the addition of `concepts` and/or `mappings` attributes that include json lists of the results
+```
+Status: 200 OK
+```
+```JSON
+{
+   "type": "Source",
+   ...
+   "concepts": [
+      ...      # List of concept results goes here
+   ],
+   "mappings": [
+      ...      # List of mapping results goes here
+   ]
 }
 ```
 
