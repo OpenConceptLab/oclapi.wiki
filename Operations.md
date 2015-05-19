@@ -1,7 +1,27 @@
 Quick daily operation commands here, or read further down for details:
 
-## Normal Code Release Process
+## VPSs and Domains
+OCL has 3 server environments setup: _production_, _staging_, and _dev_. Each environment has a **web application** and an **API** subdomain that can be accessed at either of the parent domains `openconceptlab.com` and `openconceptlab.org`.
 
+| Environment | Web Application URL | API URL |
+|---|---|---|
+| Production | www.openconceptlab.com<br />www.openconceptlab.org | api.openconceptlab.com<br />api.openconceptlab.org |
+| Staging | staging.openconceptlab.com<br />staging.openconceptlab.org | api.staging.openconceptlab.com<br />api.staging.openconceptlab.org |
+| Development | dev.openconceptlab.com<br />dev.openconceptlab.org | api.dev.openconceptlab.com<br />api.dev.openconceptlab.org |
+
+
+
+## Operating Environment
+The OCL operating environemnt is as follow:
+- All outside requests are handled by nginx; nginx uses named virtualhost to distinguish types of request
+- Both API and WEB django applications run internally on specific ports responding only to localhost request
+- Both applications use gunicorn and wsgi
+- Supervisor is used to control the django applications
+- Both applications run under the `deploy` user account
+
+
+
+## Normal Code Release Process
 For normal day to day software release, use the fabfile in the ocl_web repo to do the release:
 ( You can replace _dev_ with _production_ or _staging_ )
 ```
@@ -18,31 +38,24 @@ cd oclapi/src/django-nonrel/ocl
 fab dev deploy
 ```
 
-## Normal Restart using fabric
 
+
+### Normal Restart using fabric
 ```
 fab dev/staging/production restart_api
 fab dev/staging/production restart_web
 ```
 
-## Normal rebuild index using fabric
 
+
+### Normal rebuild index using fabric
 ```
 fab dev/staging/production rebuild_index
 ```
 
-## Operating Environment
 
-The OCL operating environemnt is as follow:
 
-- all outside request is handled by nginx
-  - nginx uses named virtualhost to distinguish types of request, currently beta.openconceptlab.org and api.openconceptlab.org
-- both API and WEB django applications run internally on specific ports responding only to localhost request
-- both applications use gunicorn and wsgi
-- supervisor is used to control the django applications
-- both applications run under the deployment user account
-
-## starting/stopping
+## Starting/Stopping
 
 ### Django applications
 
@@ -62,10 +75,8 @@ Normally, you can just use the __fabric__ commands to start/stop the servers rem
 
 
 
-### supervisor
-
+### Supervisor
 The supervisor daemon starts via system startup normally. To start/stop/restart it manually (as root):
-
 ```
 /etc/init.d/supervisord start
 /etc/init.d/supervisord stop
@@ -74,9 +85,7 @@ The supervisor daemon starts via system startup normally. To start/stop/restart 
 
 
 ### nginx
-
 The nginx light weight web server starts via system startup normally. To start/stop/restart it manually (as root):
-
 ```
 /etc/init.d/nginx start
 /etc/init.d/nginx stop
@@ -84,12 +93,9 @@ The nginx light weight web server starts via system startup normally. To start/s
 ```
 
 
-## log files
+## Log files
 
-All the log files are currently written to the `/var/log/ocl` directory.
-
-See:
-
+All the log files are currently written to the `/var/log/ocl` directory. See:
 - /var/log/ocl/web_app.log for web application normal logging (via django logger)
 - /var/log/ocl/web_debug.log for web application debug logging of API calls to api server
 - /var/log/ocl/ocl_api.log for API application normal logging (via django logger)
@@ -97,12 +103,14 @@ See:
 - /var/log/ocl/web_supervisor.log for supervisor output for the WEB gunicorn, sys err, outs basically
 - /var/log/ocl/ocl_api_batch.log for import process outputs
 
-## Configurations
 
+
+## Configuration Files
 See:
 - /etc/nginx/conf.d/*.conf
 - /etc/supervisor/conf.d/*.conf
 
-## Environment Variable/Configurations
 
+
+## Environment Variable/Configurations
 Settings for the django applications are set in the appropriate supervisor conf files: Location of directory and environment variables.
