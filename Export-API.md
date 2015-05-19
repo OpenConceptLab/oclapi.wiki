@@ -8,8 +8,8 @@
 * [Determine the status of an export file](export-api#determine-the-status-of-an-export-file)
 * [Delete an export file](export-api#delete-an-export-file)
 
-**Subscription**
-* [Subscription process](export-api#subscription-process)
+**Other**
+* [Useful HTTPie commands](export-api#useful-httpie-commands)
 
 
 
