@@ -98,7 +98,7 @@ Status: 204 No Content
 
 
 ## Determine the status of an export file
-* Returns the current status of an export file. Possible values are that is exists/cached, is being processed, does not exist, or is invalid
+* Returns the current status of an export file. Output is identical to the GET request.
 ```
 HEAD /orgs/[:org]/sources/[:source]/[:sourceVersion]/export/
 HEAD /users/[:user]/sources/[:source]/[:sourceVersion]/export/
