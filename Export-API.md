@@ -27,7 +27,7 @@ GET /orgs/[:org]/sources/[:source]/?includeConcepts=true&includeMappings=true&in
 
 Refer to [[sources]] documentation for details on the above request.
 
-The [[Exporting and Subscriptions]] documentation describes how the export functionality can be used to subscribe to a source.
+The [[Subscriptions]] documentation describes how the export functionality can be used to subscribe to a source to keep a client system in synch.
 
 
 
