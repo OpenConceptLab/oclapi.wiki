@@ -16,7 +16,11 @@
 ## Overview
 The API provides an `export` endpoint for `source versions` (and in the future for `collection versions`) that provides access to create, get, and delete cached exports of specific versions of sources. Requesting an export returns a status of `200 OK` with the `exportURL` in the response header if the file already exists, or a `204 No Content` if the export is still being processed. The export filename includes the `lastUpdated` timestamp of the export, which can be used to fetch the diff between an export and the current state of the source. 
 
-Exports are a compressed tar of the json results. The json results are the equivalent of the following REST API request:
+Exports are a compressed tar of the JSON results. The export filename takes the following form:
+```
+[:sourceName]_[:sourceVersion].[:lastUpdated].tar
+```
+The JSON results are the equivalent of the following REST API request:
 ```
 GET /orgs/[:org]/sources/[:source]/[:sourceVersion]/?includeConcepts=true&includeMappings=true&includeRetired=true&limit=0
 ```
