@@ -14,7 +14,7 @@
 * [[Concept/Mapping Import|Concept Import]]
 * [[Org/Source Import|Importing orgs and sources]]
 * [[Export API]]
-* [[Subscriptions|Exporting and Subscriptions]]
+* [[Subscriptions]]
 * [[OpenMRS to OCL Mapping]]
 
 **Other**
