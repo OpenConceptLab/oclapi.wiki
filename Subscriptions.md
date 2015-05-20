@@ -1,5 +1,4 @@
 ## Table of Contents
-
 **Overview**
 * [Overview](exporting-and-subscriptions#overview)
 * [Subscription Process Overview](exporting-and-subscriptions#subscription-process-overview)
@@ -10,27 +9,28 @@
 ## Overview
 A client system may subscribe to the `concepts` and `mappings` in a source by using a combination of the [[Export API]] and the [[sources]] endpoint. The recommended approach is to create an OCL user that is only used for subscriptions. All requests must use the API token displayed on the OCL user profile page.
 
-An `external_id` field is supported in most resources to ensure correct matching of resources in OCL and client systems. The following resources include the `external_id` field: `sources`, `concepts`, `mappings`, `concept names`, and `concept descriptions`.
+An `external_id` field is supported in most resources to allow correct matching of resources between OCL and client systems. The following resources include the `external_id` field: `sources`, `concepts`, `mappings`, `concept names`, and `concept descriptions`.
 
 
 
 ## Subscription Process Overview
-_For the first synchronization, fetch the most recent export of a released source version_
-* Determine the latest released version of the source:
+_For the first synchronization, fetch the most recent export of a **released** source version_
+* Fetch the latest released version of the source -- record the source version "id" field
 ```
 GET /orgs/[:org]/sources/[:source]/latest/
 ```
-* Retrieve the full export of the latest released source version (returns a compressed tar file of the json) and record the `lastUpdated` timestamp (saved as part of the filename) -- note that if the export file does not already exist, is still being processed, or is invalid, the API returns a specific status or error code and the export can be retrieved later after an appropriate interval
+* Retrieve the filename of full export for the latest released source version, which is returned in the response header as the `exportURL` field. Note that if the export file does not already exist, is still being processed, or is invalid, the API returns a specific status or error code and the export can be retrieved later after an appropriate interval. Refer to [[Export-API]] for more info on this request.
 ```
 GET /orgs/[:org]/sources/[:source]/[:sourceVersion]/export/
 ```
+* Download the export file from the `exportURL` (returns a compressed tar file of the JSON). Record the `lastUpdated` timestamp which is part of the filename. Refer to [[Export-API]] for more info on this request.
 * Fetch all updates to the source that are more recent than the export using the `lastUpdated` timestamp (e.g. ISO 8601 timestamp (e.g. `2011-11-16T14:26:15Z`)) - optionally use the `Compress: true` request header to retreive the results as a compressed file
 ```
-GET /orgs/[:org]/sources/[:source]/?includeMappings=true&includeConcepts=true&includeRetired=true&limit=0&updatedSince=[:lastUpdated]
+GET /orgs/[:org]/sources/[:source]/?includeConcepts=true&includeMappings=true&includeRetired=true&limit=0&updatedSince=[:lastUpdated]
 ```
 
 _For subsequent synchronizations, fetch records that have been updated since the `lastUpdated` timestamp_
-* Fetch all updates to the source that are more recent than `lastUpdated` timestamp (e.g. ISO 8601 timestamp (e.g. `2011-11-16T14:26:15Z`)) from the previous synchronization - optionally use the `Compress: true` request header to retreive the results as a compressed file
+* Fetch all updates to the source that are more recent than `lastUpdated` timestamp (e.g. ISO 8601 timestamp (e.g. `2011-11-16T14:26:15Z`)) from the previous synchronization - optionally use the `Compress: true` request header to retrieve the results as a compressed file. Record the current timestamp to be used in subsequent requests.
 ```
 GET /orgs/[:org]/sources/[:source]/?includeMappings=true&includeConcepts=true&includeRetired=true&limit=0&updatedSince=[lastUpdated]
 ```
