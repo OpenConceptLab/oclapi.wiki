@@ -47,7 +47,7 @@ GET /users/[:user]/sources/[:source]/[:sourceVersion]/export/
 GET /user/sources/[:source]/[:sourceVersion]/export/
 ```
 * Notes
-    * The `sourceVersion` is required and should be a "released" source version
+    * The `sourceVersion` is required
     * The API returns the fully specified URL of the export file in the `exportURL` attribute of the response header
 
 ### Example
@@ -81,7 +81,7 @@ POST /users/[:user]/sources/[:source]/[:sourceVersion]/export/
 POST /user/sources/[:source]/[:sourceVersion]/export/
 ```
 * Notes
-    * The `sourceVersion` is required and should be a "released" source version
+    * The `sourceVersion` is required
     * This request only triggers the creation of the export file and does not return the `exportURL`. It is necessary to follow up with a GET request after the file has been processed in order to get the `exportURL`
 
 ### Example
