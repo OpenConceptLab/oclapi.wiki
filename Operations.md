@@ -5,9 +5,9 @@ OCL has 3 server environments setup: _production_, _staging_, and _dev_. Each en
 
 | Environment | Web Application URL | API URL |
 |---|---|---|
-| Production | www.openconceptlab.com<br />www.openconceptlab.org | api.openconceptlab.com<br />api.openconceptlab.org |
-| Staging | staging.openconceptlab.com<br />staging.openconceptlab.org | api.staging.openconceptlab.com<br />api.staging.openconceptlab.org |
-| Development | dev.openconceptlab.com<br />dev.openconceptlab.org | api.dev.openconceptlab.com<br />api.dev.openconceptlab.org |
+| Production | [www.openconceptlab.com](http://www.openconceptlab.com/)<br />[www.openconceptlab.org](http://www.openconceptlab.org/) | [api.openconceptlab.com](http://api.openconceptlab.com/)<br />[api.openconceptlab.org](http://api.openconceptlab.org/) |
+| Staging | [staging.openconceptlab.com](http://staging.openconceptlab.com/)<br />[staging.openconceptlab.org](http://staging.openconceptlab.org/) | [api.staging.openconceptlab.com](http://api.staging.openconceptlab.com/)<br />[api.staging.openconceptlab.org](http://api.staging.openconceptlab.org/) |
+| Development | [dev.openconceptlab.com](http://dev.openconceptlab.com/)<br />[dev.openconceptlab.org](http://dev.openconceptlab.org/) | [api.dev.openconceptlab.com](http://api.dev.openconceptlab.com/)<br />[api.dev.openconceptlab.org](http://api.dev.openconceptlab.org/) |
 
 
 
