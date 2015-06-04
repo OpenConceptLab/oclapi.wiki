@@ -5,9 +5,9 @@ OCL has 3 server environments setup: _production_, _staging_, and _dev_. Each en
 
 | Environment | Web Application URL | API URL |
 |---|---|---|
-| Production | [www.openconceptlab.com](http://www.openconceptlab.com/)<br />[www.openconceptlab.org](http://www.openconceptlab.org/) | [api.openconceptlab.com](http://api.openconceptlab.com/)<br />[api.openconceptlab.org](http://api.openconceptlab.org/) |
-| Staging | [staging.openconceptlab.com](http://staging.openconceptlab.com/)<br />[staging.openconceptlab.org](http://staging.openconceptlab.org/) | [api.staging.openconceptlab.com](http://api.staging.openconceptlab.com/)<br />[api.staging.openconceptlab.org](http://api.staging.openconceptlab.org/) |
-| Development | [dev.openconceptlab.com](http://dev.openconceptlab.com/)<br />[dev.openconceptlab.org](http://dev.openconceptlab.org/) | [api.dev.openconceptlab.com](http://api.dev.openconceptlab.com/)<br />[api.dev.openconceptlab.org](http://api.dev.openconceptlab.org/) |
+| production | [www.openconceptlab.com](http://www.openconceptlab.com/)<br />[www.openconceptlab.org](http://www.openconceptlab.org/) | [api.openconceptlab.com](http://api.openconceptlab.com/)<br />[api.openconceptlab.org](http://api.openconceptlab.org/) |
+| staging | [staging.openconceptlab.com](http://staging.openconceptlab.com/)<br />[staging.openconceptlab.org](http://staging.openconceptlab.org/) | [api.staging.openconceptlab.com](http://api.staging.openconceptlab.com/)<br />[api.staging.openconceptlab.org](http://api.staging.openconceptlab.org/) |
+| dev | [dev.openconceptlab.com](http://dev.openconceptlab.com/)<br />[dev.openconceptlab.org](http://dev.openconceptlab.org/) | [api.dev.openconceptlab.com](http://api.dev.openconceptlab.com/)<br />[api.dev.openconceptlab.org](http://api.dev.openconceptlab.org/) |
 
 
 
@@ -22,18 +22,28 @@ The OCL operating environemnt is as follow:
 
 
 ## Normal Code Release Process
-For normal day to day software release, use the fabfile in the ocl_web repo to do the release:
-( You can replace _dev_ with _production_ or _staging_ )
+OCL has 3 operating environments:
+* `production`
+* `staging`
+* `dev`
+OCL has two release scripts, one for the Web Application and one for the API:
+* `release_web_app`
+* `release_api_app`
+For a normal software release, navigate to the root of the `ocl_web` repo where the fabfiles live to do the release.
 ```
 workon ocl_web
-
+fab [:env] [:release_script]
+```
+For example:
+```
+workon ocl_web
 fab dev release_web_app
-
-# or
-
 fab dev release_api_app
+```
 
-# the fab file in oclapi repo still works as well just for the api app
+The fab file in the `oclapi` repo still works as well for the api app:
+```
+workon oclapi
 cd oclapi/src/django-nonrel/ocl
 fab dev deploy
 ```
