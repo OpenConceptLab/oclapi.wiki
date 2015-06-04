@@ -20,6 +20,18 @@ The OCL operating environemnt is as follow:
 - Both applications run under the `deploy` user account
 
 
+## Using fabric to control the server
+
+* Your local machine's public key should be on the server's configuration
+* in your environment (typically set in your ```[virtual_env_project_dir]/bin/postactivate```) the following:
+
+```
+export FAB_USER='deploy'
+export FAB_PASSWORD=''
+export AWS_ACCESS_KEY_ID='blah'
+export AWS_SECRET_ACCESS_KEY='blah'
+```
+
 
 ## Normal Code Release Process
 OCL has 3 operating environments:
