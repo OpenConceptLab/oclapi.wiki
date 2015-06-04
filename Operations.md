@@ -30,11 +30,13 @@ OCL has 3 operating environments:
 OCL has two release scripts, one for the Web Application and one for the API:
 * `release_web_app`
 * `release_api_app`
+
 For a normal software release, navigate to the root of the `ocl_web` repo where the fabfiles live to do the release.
 ```
 workon ocl_web
 fab [:env] [:release_script]
 ```
+
 For example:
 ```
 workon ocl_web
