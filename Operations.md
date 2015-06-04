@@ -26,6 +26,7 @@ OCL has 3 operating environments:
 * `production`
 * `staging`
 * `dev`
+
 OCL has two release scripts, one for the Web Application and one for the API:
 * `release_web_app`
 * `release_api_app`
