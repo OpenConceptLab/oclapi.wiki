@@ -67,15 +67,15 @@ fab dev deploy
 
 ### Normal Restart using fabric
 ```
-fab dev/staging/production restart_api
-fab dev/staging/production restart_web
+fab [env] restart_api
+fab [env] restart_web
 ```
 
 
 
 ### Normal rebuild index using fabric
 ```
-fab dev/staging/production rebuild_index
+fab [env] rebuild_index
 ```
 
 
@@ -83,8 +83,7 @@ fab dev/staging/production rebuild_index
 ## Starting/Stopping
 
 ### Django applications
-
-- to start and stop the django applications, simply use the supervisor control commands using the deployment user account:
+- To start and stop the django applications, login to the server and simply use the supervisor control commands using the deployment user account:
 
 ```
 supervisorctl stop
@@ -94,7 +93,20 @@ supervisorctl start
 
 supervisorctl restart
 ```
-Note that supervisorctl also has an interactive mode. Just enter `supervisorctl` to try.
+
+Note that supervisorctl also has an interactive mode. Just enter `supervisorctl`. For example:
+```
+celery                           RUNNING    pid 27532, uptime 4 days, 16:12:02
+ocl_api                          RUNNING    pid 27518, uptime 4 days, 16:12:09
+ocl_web                          RUNNING    pid 28651, uptime 4 days, 13:24:22
+supervisor> restart celery
+celery: stopped
+celery: started
+supervisor> restart ocl_api
+ocl_api: stopped
+ocl_api: started
+supervisor> exit
+```
 
 Normally, you can just use the __fabric__ commands to start/stop the servers remotely.
 
@@ -127,6 +139,7 @@ All the log files are currently written to the `/var/log/ocl` directory. See:
 - /var/log/ocl/api_supervisor.log for supervisor output for the API gunicorn, sys err, outs basically
 - /var/log/ocl/web_supervisor.log for supervisor output for the WEB gunicorn, sys err, outs basically
 - /var/log/ocl/ocl_api_batch.log for import process outputs
+- /var/log/ocl/celery_supervisor.log for celery processes
 
 
 
