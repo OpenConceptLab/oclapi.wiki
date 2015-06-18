@@ -14,3 +14,7 @@ fab staging clear_databases
 
 2. Then you should load some data via import
   1. There is a standard set of orgs and sources, stored in two CSV files ```ocl_web/fixtures```, see [[Importing orgs and sources]]
+  2. Import some concepts and mappings [[Concept Import]]
+  3. Finally you probably want to retire concepts from import data source: [[Retire Concept Command]]
+
+
