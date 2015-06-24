@@ -8,12 +8,12 @@
 
 
 ## Overview
-This page proposes a straightforward process for testing all key functionality of OCL from the point of view of a **Subscription Client**--that is, any external device that will connect to OCL via the API to fetch exports and source updates, and perform basic content updates.
+This page outlines a step-by-step process for testing all key functionality of OCL from the point of view of a **Subscription Client** -- that is, any external software/module that will connect to OCL via the API to fetch exports and source updates, and perform basic content updates.
 
 ## Process
 <ol>
 
-<li>Create user account and record API token
+<li>Manually create user account on OCL to get an API token
 <ul>
 <li>From OCL website, sign up for new OCL user account</li>
 <li>From your email account, verify your new account</li>
@@ -23,9 +23,9 @@ This page proposes a straightforward process for testing all key functionality o
 </li>
 
 
-<li>Create new organization and source<ul>
+<li>Create a new organization and source<ul>
 
-<li>Create new org (e.g. "MyOrg") using the "+" dropdown at top-right -- or from API:
+<li>Create new org (e.g. "MyOrg") using the "+" dropdown at top-right -- or using the API:
 <pre>POST /orgs/</pre>
 <pre>
 {
@@ -48,9 +48,9 @@ POST /orgs/MyOrg/sources/
 </ul></li>
 
 
-<li>Populate source with starter content<ul>
+<li>Populate your new source with some starter content<ul>
 
-<li>Add minimum of 3 concepts
+<li>Add minimum of 3 concepts to test the different types of concept edits (New, Update, Delete/Retire, No Change) -- can do this on the OCL website using the "Add Concept" link on the source page, or via the API:
 <pre>
 POST /orgs/MyOrg/source/MySource/concepts/
 </pre>
@@ -73,7 +73,28 @@ POST /orgs/MyOrg/source/MySource/concepts/
 </pre>
 </li>
 
-<li>Add minimum of 6 mappings, 1 internal and 1 external mapping per concept
+<li>Add minimum of 6 mappings, 1 internal and 1 external mapping per concept, to test the different types of mapping edits (Create, Update, Delete/Retire, No Change) for both internal and external mappings -- can do this on the OCL website using the "Add Mappings" link on individual concept pages, or via the API:
+<pre>
+POST /orgs/MyOrg/source/MySource/mappings/
+</pre>
+<pre>
+{
+}
+</pre>
+<pre>
+POST /orgs/MyOrg/source/MySource/mappings/
+</pre>
+<pre>
+{
+}
+</pre>
+<pre>
+POST /orgs/MyOrg/source/MySource/mappings/
+</pre>
+<pre>
+{
+}
+</pre>
 <pre>
 POST /orgs/MyOrg/source/MySource/mappings/
 </pre>
@@ -99,8 +120,8 @@ POST /orgs/MyOrg/source/MySource/mappings/
 </ul></li>
 
 
-<li>Create new source versions<ul>
-<li>Fetch automatically created source version and record ID
+<li>Create new source versions to save the current state of the source and prepare for export<ul>
+<li>Fetch the automatically created source version and record ID
 <pre>
 GET /orgs/MyOrg/sources/MySource/versions/
 </pre>
@@ -123,9 +144,20 @@ POST /orgs/CIEL/sources/CIEL/versions/
 }
 </pre></li>
 
-<li>Verify that source version `v1.0` has finished processing --- TODO</li>
+<li>Verify that source version `v1.0` has finished processing -- `_ocl_processing` should be `false` or null/not returned
+<pre>
+GET /orgs/CIEL/sources/CIEL/v1.0/
+</pre>
+<pre>
+{
+    "id":"v1.0",
+    ...
+    "_ocl_processing": false
+}
+</pre>
+</li>
 
-<li>After `v1.0` has finished processing, create second new source version setting `previous_version` to `id` from the one you just created - this effectively freezes `v1.0`
+<li>After `v1.0` has finished processing, create a second new source version called `v1.1` setting `previous_version` to the `id` from the one you just created - this effectively freezes `v1.0` and all new changes will be saved to `v1.1`
 <pre>
 POST /orgs/CIEL/sources/CIEL/versions/
 </pre>
@@ -133,7 +165,7 @@ POST /orgs/CIEL/sources/CIEL/versions/
 {
     "id":"v1.1",
     "previous_version": "v1.0",
-    "description": "v1.1 of My Source -- under development",
+    "description": "My Source v1.1 -- under development",
     "released": false
 }
 </pre>
@@ -152,8 +184,8 @@ POST /orgs/CIEL/sources/CIEL/v1.0/
 </ul></li>
 
 
-<li>Cache export of the newly released export version<ul>
 
+<li>Cache export of the newly released export version<ul>
 <li>Create and cache the export of source version `v1.0`
 <pre>
 POST /orgs/MyOrg/sources/MySource/v1.0/export/
@@ -161,9 +193,20 @@ POST /orgs/MyOrg/sources/MySource/v1.0/export/
 </li>
 </ul></li>
 
-<li>Make changes to concepts and mappings</li>
+<li>Make changes to concepts and mappings - these will be saved to source version `v1.1`</li>
 
-<li>Fetch changes to source since the export</li>
+<li>Fetch the export and changes made since the export<ul>
+<li>Fetch the export - the request returns the URL to download the export file in the header attribute `exportUrl`
+<pre>
+GET /orgs/MyOrg/sources/MySource/v1.0/export/
+</pre>
+</li>
+<li>Fetch changes to source since the export using the lastUpdated timestamp from the export file as an ISODate
+<pre>
+GET /orgs/MyOrg/sources/MySource/?includeConcepts=true&includeMappings=true&updatedSince=[:LastUpdatedTimestamp-as-ISODate]
+</pre>
+</li>
+</ul></li>
 
 </ol>
 
