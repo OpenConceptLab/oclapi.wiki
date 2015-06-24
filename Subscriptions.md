@@ -1,8 +1,8 @@
 ## Table of Contents
 **Overview**
-* [Overview](exporting-and-subscriptions#overview)
-* [Subscription Process Overview](exporting-and-subscriptions#subscription-process-overview)
-* [Example](exporting-and-subscriptions#example)
+* [Overview](Subscriptions#overview)
+* [Subscription Process Overview](Subscriptions#subscription-process)
+* [Example](Subscriptions#example)
 
 
 
@@ -13,7 +13,7 @@ An `external_id` field is supported in most resources to allow correct matching 
 
 
 
-## Subscription Process Overview
+## Subscription Process
 _For the first synchronization, fetch the most recent export of a **released** source version_
 * Fetch the latest released version of the source -- record the source version "id" field
 ```
