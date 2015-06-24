@@ -60,7 +60,7 @@ GET /orgs/:org/sources/:source/
 ```
 GET /user/sources/:source/
 ```
-* Parameters
+* Parameters (only applicable when including child concepts or mappings in the response)
     * `includeConcepts` (optional) boolean - set to true to include the concepts owned by this source in a child attribute named `concepts`
     * `includeMappings` (optional) boolean - set to true to include the mappings owned by this source in a child attribute named `mappings`
     * `updatedSince` (optional) datetime - ISO 8601 timestamp (e.g. `2011-11-16T14:26:15Z`) that filters the returned concepts and mappings to only those updated after the specified date/time; note that this is only applicable if `includeConcepts` or `includeMappings` is set to true
@@ -68,7 +68,7 @@ GET /user/sources/:source/
     * `limit` (optional) numeric - set to the maximum number of concepts and mappings to return with the source; note that this is only applicable if `includeConcepts` or `includeMappings` is set to true
 
 ### Response
-* Typical response
+* Typical response -- with `includeMappings` and `includeConcepts` set to `false`
 ```
 Status: 200 OK
 ```
@@ -109,19 +109,21 @@ Status: 200 OK
 }
 ```
 
-* If `includeConcepts` or `includeMappings` parameters are set, source details remain the same as above with the addition of `concepts` and/or `mappings` attributes that include json lists of the results
+* If `includeConcepts` or `includeMappings` parameters are set to `true`, source details remain the same as above with the addition of `concepts` and/or `mappings` attributes that include json lists of the results
 ```
 Status: 200 OK
 ```
-```JSON
+```
 {
    "type": "Source",
-   ...
+   ...  # Source details included here
+
    "concepts": [
-      ...      # List of concept results goes here
+      ...      # List of concept results included here
    ],
+
    "mappings": [
-      ...      # List of mapping results goes here
+      ...      # List of mapping results included here
    ]
 }
 ```
