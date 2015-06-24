@@ -15,6 +15,7 @@
 * [[Org/Source Import|Importing orgs and sources]]
 * [[Export API]]
 * [[Subscriptions]]
+* [[Subscription Client Testing Process]]
 * [[OpenMRS to OCL Mapping]]
 
 **Other**
