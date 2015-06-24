@@ -1,13 +1,20 @@
 ## Table of Contents
 **Overview**
 * [Overview](Subscriptions#overview)
-* [Subscription Process Overview](Subscriptions#subscription-process)
+* [Subscription Process](Subscriptions#subscription-process)
 * [Example](Subscriptions#example)
 
 
 
 ## Overview
-A client system may subscribe to the `concepts` and `mappings` in a source by using a combination of the [[Export API]] and the [[sources]] endpoint. The recommended approach is to create an OCL user that is only used for subscriptions. All requests must use the API token displayed on the OCL user profile page.
+A client system may subscribe to the `concepts` and `mappings` in a source by using a combination of the [[Export API]] and the [[sources]] endpoint. The high-level subscription process is as follows:
+
+1. **SUBSCRIPTION CLIENT CONFIGURATION:** Configure OCL subscription module to subscribe to a specific source with the correct authentication token and to optionally automatic retrieve future updates on a schedule
+2. **INITIAL SYNCHRONIZATION:** Perform initial synchronization, which consists of (1) downloading and importing the full export file (containing concepts and mappings) of the "latest" released source version; and (2) fetching updates to the dictionary that were made after the export timestamp
+3. **SUBSEQUENT SYNCHRONIZATIONS:** Requests additional updates (includes Creates, Updates and Deletions) to the source manually or automatically based on a schedule (e.g. weekly/monthly) that occurred after the most recent prior synchronization. Import the changes into the OpenMRS concept dictionary.
+
+
+The recommended approach is to create an OCL user that is only used for subscriptions. All requests must use the API token displayed on the OCL user profile page.
 
 An `external_id` field is supported in most resources to allow correct matching of resources between OCL and client systems. The following resources include the `external_id` field: `sources`, `concepts`, `mappings`, `concept names`, and `concept descriptions`.
 
@@ -48,5 +55,4 @@ GET /orgs/[:org]/sources/[:source]/?includeMappings=true&includeConcepts=true&in
     * Subscription client may then optionally request any changes to the source that occurred after the `lastUpdated` timestamp of the export file: `GET /orgs/CIEL/sources/CIEL/?includeConcepts=true&includeMappings=true&includeRetired=true&updatedSince=[:lastUpdated]` -- these results should be processed in the same manner as above; the `lastUpdated` date should be stored for subsequent synchronizations
 * On subsequent synchronizations:
     * Subscription client may request any changes to the source that occurred after the `lastUpdated` timestamp of the previous synchronization: `GET /orgs/CIEL/sources/CIEL/?includeConcepts=true&includeMappings=true&includeRetired=true&updatedSince=[:lastUpdated]` -- these results should be processed in the same manner as above; the `lastUpdated` date should be stored for subsequent synchronizations
-
 
