@@ -1,15 +1,15 @@
 ## Table of Contents
 **Overview**
-* [Overview](export-api#overview)
+* [Overview](Export-API#overview)
 
 **Exports**
-* [Get an export of a source version](export-api#get-an-export-of-a-source-version)
-* [Create an export of a source version](export-api#create-an-export-of-a-source-version)
-* [Determine the status of an export file](export-api#determine-the-status-of-an-export-file)
-* [Delete an export file](export-api#delete-an-export-file)
+* [Get an export of a source version](Export-API#get-an-export-of-a-source-version)
+* [Create an export of a source version](Export-API#create-an-export-of-a-source-version)
+* [Determine the status of an export file](Export-API#determine-the-status-of-an-export-file)
+* [Delete an export file](Export-API#delete-an-export-file)
 
 **Other**
-* [Useful HTTPie commands](export-api#useful-httpie-commands)
+* [Useful HTTPie commands](Export-API#useful-httpie-commands)
 
 
 
