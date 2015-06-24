@@ -13,9 +13,10 @@ This page outlines a step-by-step process for testing all key functionality of O
 #### A note on Source Versions
 Also note about source versions: 
 Unfortunately source versions were not implemented to spec (meaning, they work differently than Github tags) -- so they need a bit of explanation. 
-First, the most recent source version is a container of all edits that you make until you create a new source version. Originally, source versions were supposed to be a frozen snapshot in time (like Github tags), but there was something lost in translation with the developer. Meaning, that to create a snapshot that does not change, you must create a new source version (let's call it v9) and then create an additional version (v9-head) which will effectively freeze v9 and cause v9-head to contain all subsequent edits until a new source version is created.
-Second, only one source version can be "released" per source (this will be changed in the future).
-Third, source versions should always be created with previous_version ID set to the most recent source version and with released = false -- not doing so can corrupt the entire source.
+
+* First, the most recent source version is a container of all edits that you make until you create a new source version. Originally, source versions were supposed to be a frozen snapshot in time (like Github tags), but there was something lost in translation with the developer. Meaning, that to create a snapshot that does not change, you must create a new source version (let's call it v9) and then create an additional version (v9-head) which will effectively freeze v9 and cause v9-head to contain all subsequent edits until a new source version is created.
+* Second, only one source version can be "released" per source (this will be changed in the future).
+* Third, source versions should always be created with previous_version ID set to the most recent source version and with released = false -- not doing so can corrupt the entire source.
 
 ## Process
 <ol>
