@@ -1,14 +1,21 @@
 ## Table of Contents
 **Overview**
-* [Overview](Subscription-Testing-Process#overview)
+* [Overview](Subscription-Client-Testing-Process#overview)
 
 **Subscription Testing Process**
-* [Process](Subscription-Testing-Process#process)
+* [Process](Subscription-Client-Testing-Process#process)
 
 
 
 ## Overview
-This page outlines a step-by-step process for testing all key functionality of OCL from the point of view of a **Subscription Client** -- that is, any external software/module that will connect to OCL via the API to fetch exports and source updates, and perform basic content updates.
+This page outlines a step-by-step process for testing all key functionality of OCL from the point of view of a **Subscription Client** -- that is, any external software/module that will connect to OCL via the API to fetch exports and source updates, and perform basic content updates. Note that there may be additional functionality performed by the subscription client, such as an import or logging, that should be tested in addition to the steps outlined below.
+
+#### A note on Source Versions
+Also note about source versions: 
+Unfortunately source versions were not implemented to spec (meaning, they work differently than Github tags) -- so they need a bit of explanation. 
+First, the most recent source version is a container of all edits that you make until you create a new source version. Originally, source versions were supposed to be a frozen snapshot in time (like Github tags), but there was something lost in translation with the developer. Meaning, that to create a snapshot that does not change, you must create a new source version (let's call it v9) and then create an additional version (v9-head) which will effectively freeze v9 and cause v9-head to contain all subsequent edits until a new source version is created.
+Second, only one source version can be "released" per source (this will be changed in the future).
+Third, source versions should always be created with previous_version ID set to the most recent source version and with released = false -- not doing so can corrupt the entire source.
 
 ## Process
 <ol>
@@ -208,13 +215,18 @@ GET /orgs/MyOrg/sources/MySource/?includeConcepts=true&includeMappings=true&upda
 </li>
 </ul></li>
 
+<li>Test the subscription client configuration and initial synchronization<ul>
+<li>Subscription Client Configuration</li>
+<li>Initial Synchronization</li>
+</ul></li>
+
+<li>Make additional updates to concepts and mappings to test subsequent synchronization of the subscription module<ul>
+<li>Make some concept changes</li>
+<li>Make some mapping changes</li>
+</ul></li>
+
+<li>Test the subscription client subsequent synchronization<ul>
+<li>Perform subsequent synchronization</li>
+</ul></li>
+
 </ol>
-
-
-
-
-Also note about source versions: 
-Unfortunately source versions were not implemented to spec (meaning, they work differently than Github tags) -- so they need a bit of explanation. 
-First, the most recent source version is a container of all edits that you make until you create a new source version. Originally, source versions were supposed to be a frozen snapshot in time (like Github tags), but there was something lost in translation with the developer. Meaning, that to create a snapshot that does not change, you must create a new source version (let's call it v9) and then create an additional version (v9-head) which will effectively freeze v9 and cause v9-head to contain all subsequent edits until a new source version is created.
-Second, only one source version can be "released" per source (this will be changed in the future).
-Third, source versions should always be created with previous_version ID set to the most recent source version and with released = false -- not doing so can corrupt the entire source.
