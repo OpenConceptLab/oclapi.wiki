@@ -47,7 +47,7 @@ GET /sources/?sortDesc={property1}
 ```
 
 
-## Filters and Facets
+## Filters
 * Results may be filtered by many fields using the {field_name}={value}[,{value}[,{value}[...]] parameter. Filters may be combined. A comma-separated list may be used to specify more than one option for a single filter. For example, `datatype=Date,Datetime` will match concepts with datatypes of "Date" or "Datetime". Read the documentation for each resource for information about which field-level filters are supported.
 
 Examples:
@@ -59,12 +59,6 @@ GET /concepts/?datatype=Numeric,Text
 GET /sources/?sourceType=Dictionary
 ```
 
-* Certain fields are implemented as facets, which means that the API will optionally return the possible options for a field along with search results. To turn on facets, add "includeFacets: true" to the request header.
-
-```
-GET /concepts/?q=malaria
-```
-
 * Results may also be filtered by certain common metadata, such as `updatedSince`. Refer to each resource for additional metadata filters.
    * **updatedSince** - ISO 8601 timestamp (e.g. 2011-11-16T14:26:15Z)
 
@@ -74,8 +68,70 @@ GET /orgs/Columbia/sources/CIEL/concepts/?updatedSince=2014-11-16T14:26:15Z
 ```
 
 
-## Resource Representation
-The `detail` representation of a resource is returned when fetching a single object. Web service calls that result in a list of objects use the `summary` representation. Refer to each resource for examples of summary and detail representations.
+## Facets
+* Certain fields are implemented as facets, which means that the API will optionally return the possible options for a field along with search results. To turn on facets, add "includeFacets: true" to the request header.
+
+```
+GET /concepts/?q=malaria&includeRetired=true
+```
+```JSON
+{
+    "facets": {
+        "fields": {
+            "retired": {
+                "0": {
+                    "0": "false",
+                    "1": "44"
+                },
+                "1": {
+                    "0": "true",
+                    "1": "8"
+                }
+            },
+            "conceptClass": {
+                "0": {
+                    "0": "Diagnosis",
+                    "1": "42"
+                },
+                "1": {
+                    "0": "Misc",
+                    "1": "4"
+                },
+                "2": {
+                    "0": "Question",
+                    "1": "4"
+                },
+                "3": {
+                    "0": "Misc Order",
+                    "1": "1"
+                },
+                "4": {
+                    "0": "Test",
+                    "1": "1"
+                },
+                "5": {
+                    "0": "Aggregate Measurement",
+                    "1": "0"
+                },
+                "6": {
+                    "0": "Anatomy",
+                    "1": "0"
+                }
+            }
+        }
+    },
+    "results": {
+        # Results are included here
+    }
+```
+
+
+
+## Resource Representations
+Resources are returned in either **detail** or **summary** view:
+* **detail** - Detailed view is returned when fetching a single object, or when `verbose` is set to `true`
+* **summary** - Summary view is returned when fetching a list of objects
+
 
 
 ## Common Attributes
