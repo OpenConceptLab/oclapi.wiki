@@ -13,25 +13,25 @@
 ## Overview
 The API exposes a representation of `mappings` to represent relationships between 2 concepts. The type of relationship is defined by the `map_type` attribute. Relationships are unidirectional, originating from the `from_concept` to the `to_concept`, even if the inverse mapping is equivalent (e.g. "Same As" relationship). Note that the inverse mappings can be retrieved from the "to_concept" by setting the "includeInverseMappings" to `true`. `mappings` are also used to store hierarchical relationships (such as parent/child), and OpenMRS-specific relationships such as Question/Answer and Concept Sets.
 
-The `from_concept` must be a concept within an OCL source, while the `to_concept` may refer to a concept stored in OCL or to an external code. Regardless, the definition for the source must be defined in OCL. If the `to_concept` refers to a concept in OCL, it is referenced using the `to_concept_url` field. If the `to_concept` refers to an external concept, it is referenced using the `to_source_url`, `to_concept_code`, and `to_concept_name` fields.
+The `from_concept` must be a concept within an OCL source, while the `to_concept` may refer to a concept stored in OCL or to an external code. Regardless, the definition for the source must be in OCL. If the `to_concept` refers to a concept in OCL, it is referenced using the `to_concept_url` field. If the `to_concept` refers to an external concept, it is referenced using the `to_source_url`, `to_concept_code`, and (optionally) `to_concept_name` fields. In other words, there are two types of **to_concepts**:
+
+1. **Internal** - The `to_concept` is stored in OCL
+2. **External** - The `to_source` is defined in OCL (as an "external" source), but the `to_concept` is not.
+
+Following are the fields that are required for Internal and External mappings:
+
+| Field | Type | Notes |
+| -------------- | ----- | ----- |
+| `from_concept_url` | 1, 2 | Required for both types of mappings. |
+| `to_concept_url` | 1 | Required for internal mappings. |
+| `to_source_url` | 2 | Required for external mappings. URL in OCL of the `to_concept` source (e.g. /orgs/Regenstrief/sources/LOINC/). |
+| `to_concept_code` | 2 | Required for external mappings. Identifier for the external `to_concept`. |
+| `to_concept_name` | (2) | Optional for external mappings. The readable name for the external `to_concept`. |
 
 Editing of mappings is supported, but edits that substantively change the meaning of a mapping is discouraged. For example, instead of changing the "from" or "to" concept of an existing mapping, retire the mapping and create a new one.
 
-### New model
-Similar to `concepts`, `mappings` are owned by `sources`, rather than by their `from_concept`. Modifications to mappings do not directly effect the concepts to which it is linked. Like `concepts`, `mappings` will be saved as part of source versions. Mappings may point to concepts from any source, meaning that neither the "from" or "to" concept needs to be in the source that owns the mapping.
+`mappings` are owned by `sources`, not by their `from_concept`. Modifications to mappings do not directly effect the concepts to which they are linked. Like `concepts`, `mappings` will be saved as part of source versions. Mappings may point to concepts from any source, meaning that neither the "from" or "to" concept needs to be in the source that owns the mapping. This allows sources to be used as containers of a set of mappings.
 
-However, the **from_concept** must always be stored in OCL. There are two types of **to_concepts**:
-
-1. Internal - The **to** concept is stored in OCL
-2. External - The **from** source is defined in OCL, but it is just a placeholder
-
-Following are the fields that are required to be set for each type above:
-
-| field | type |
-| -------------- | ----- |
-| to_concept_url | 1 |
-| to_concept_code | 2 |
-| to_source_url | 2 |
 
 ### Versioning of mappings
 * Based on the new model in which mappings are saved with source versions, it may be necessary to treat versions of mappings exactly the same as versions of concepts, however until that is decided---
