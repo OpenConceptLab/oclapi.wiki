@@ -207,7 +207,6 @@ GET /mappings/
     * **q** (optional) string - ID of the "from" or "to" concept
     * **includeRetired** (optional) string - default is "false"; set to "true" to return retired mappings
     * **mapType** (optional) string - map type descriptor, such as "Same As", "Parent", "Child", etc.
-    * **includeInverseMappings** (optional) string - "true" or "false"; default is "false"
     * Sources
         * **source** (optional) string - comma-separated list of sources for the "from" or "to" source; can be the "code" for the source (e.g. "SNOMED-CT" or "ICPC-2") or the fully specified URL
         * **fromSource** (optional) string - comma-separated list of sources for the "from" source; can be the "code" for the source (e.g. "SNOMED-CT" or "ICPC-2") or the fully specified URL
