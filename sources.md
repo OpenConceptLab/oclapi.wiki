@@ -63,6 +63,7 @@ GET /user/sources/:source/
 * Parameters (only applicable when including child concepts or mappings in the response)
     * `includeConcepts` (optional) boolean - set to true to include the concepts owned by this source in a child attribute named `concepts`
     * `includeMappings` (optional) boolean - set to true to include the mappings owned by this source in a child attribute named `mappings`
+    * `offset` (optional) integer - zero-based index of the concepts and mappings to return; default is 0; note that this is only applicable if `includeConcepts` or `includeMappings` is set to true
     * `updatedSince` (optional) datetime - ISO 8601 timestamp (e.g. `2011-11-16T14:26:15Z`) that filters the returned concepts and mappings to only those updated after the specified date/time; note that this is only applicable if `includeConcepts` or `includeMappings` is set to true
     * `includeRetired` (optional) boolean - set to true to include retired mappings or concepts in the response; note that this is only applicable if `includeConcepts` or `includeMappings` is set to true
     * `limit` (optional) numeric - set to the maximum number of concepts and mappings to return with the source; note that this is only applicable if `includeConcepts` or `includeMappings` is set to true
