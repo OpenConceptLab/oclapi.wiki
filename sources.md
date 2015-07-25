@@ -460,6 +460,9 @@ GET /users/:user/sources/:source/versions/
 ```
 GET /orgs/:org/sources/:source/versions/
 ```
+* Parameters (only applicable when including child concepts or mappings in the response)
+    * `released` (optional) boolean - set to true to include only source versions with the `released` attribute set to `true`
+    * `processing` (optional) boolean - set to true to include only source versions with the `_ocl_processing` attribute set to `true`
 
 ### Response
 * Status: 200 OK
