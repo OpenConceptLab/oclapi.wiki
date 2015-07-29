@@ -74,6 +74,7 @@ fab [env] restart_web
 
 
 ### Normal rebuild index using fabric
+The following command will trigger a full index rebuild. **Note that this will wipe the entire index!** Also note that this is a long running command (30+ hours for the full CIEL dictionary). An SSH session will time-out and automatically terminate the process, so this should instead be run locally on the specified server.
 ```
 fab [env] rebuild_index
 ```
@@ -145,10 +146,18 @@ All the log files are currently written to the `/var/log/ocl` directory. See:
 
 ## Configuration Files
 See:
-- /etc/nginx/conf.d/*.conf
-- /etc/supervisor/conf.d/*.conf
-
+- nginx
+    - `/etc/nginx/nginx.conf`
+    - `/etc/nginx/conf.d/*`
+    - `/etc/nginx/sites-enabled/*`
+- supervisor
+    - `/etc/supervisor/conf.d/*.conf`
+- Solr
+    - `/opt/deploy/solr/collection1/conf/*`
 
 
 ## Environment Variable/Configurations
-Settings for the Django applications are set in the appropriate supervisor configuration files: Location of directory and environment variables.
+Settings for the Django applications are set in the appropriate supervisor configuration files:
+- On servers, initial environment variables are set in `shell_prep.sh` in the home directory of the `deploy` user
+
+
