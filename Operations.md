@@ -12,11 +12,11 @@ OCL has 3 server environments setup: _production_, _staging_, and _dev_. Each en
 
 
 ## Operating Environment
-The OCL operating environemnt is as follow:
+The OCL operating environment is as follow:
 - All outside requests are handled by nginx; nginx uses named virtualhost to distinguish types of request
-- Both API and WEB django applications run internally on specific ports responding only to localhost request
+- Both API and WEB Django applications run internally on specific ports responding only to localhost request
 - Both applications use gunicorn and wsgi
-- Supervisor is used to control the django applications
+- Supervisor is used to control the Django applications
 - Both applications run under the `deploy` user account
 
 
@@ -83,7 +83,7 @@ fab [env] rebuild_index
 ## Starting/Stopping
 
 ### Django applications
-- To start and stop the django applications, login to the server and simply use the supervisor control commands using the deployment user account:
+- To start and stop the Django applications, login to the server and simply use the supervisor control commands using the deployment user account:
 
 ```
 supervisorctl stop
@@ -133,9 +133,9 @@ The nginx light weight web server starts via system startup normally. To start/s
 ## Log files
 
 All the log files are currently written to the `/var/log/ocl` directory. See:
-- /var/log/ocl/web_app.log for web application normal logging (via django logger)
+- /var/log/ocl/web_app.log for web application normal logging (via Django logger)
 - /var/log/ocl/web_debug.log for web application debug logging of API calls to api server
-- /var/log/ocl/ocl_api.log for API application normal logging (via django logger)
+- /var/log/ocl/ocl_api.log for API application normal logging (via Django logger)
 - /var/log/ocl/api_supervisor.log for supervisor output for the API gunicorn, sys err, outs basically
 - /var/log/ocl/web_supervisor.log for supervisor output for the WEB gunicorn, sys err, outs basically
 - /var/log/ocl/ocl_api_batch.log for import process outputs
@@ -151,4 +151,4 @@ See:
 
 
 ## Environment Variable/Configurations
-Settings for the django applications are set in the appropriate supervisor conf files: Location of directory and environment variables.
+Settings for the Django applications are set in the appropriate supervisor configuration files: Location of directory and environment variables.
