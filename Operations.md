@@ -9,7 +9,7 @@ OCL has 3 server environments setup: _production_, _staging_, and _dev_. Each en
 | staging | [staging.openconceptlab.com](http://staging.openconceptlab.com/)<br />[staging.openconceptlab.org](http://staging.openconceptlab.org/) | [api.staging.openconceptlab.com](http://api.staging.openconceptlab.com/) |
 | dev | [dev.openconceptlab.com](http://dev.openconceptlab.com/)<br />[dev.openconceptlab.org](http://dev.openconceptlab.org/) | [api.dev.openconceptlab.com](http://api.dev.openconceptlab.com/) |
 
-
+The subdomain mappings are processed by the nginx/sites-enabled/ocl files on each server. These files are created via the fabric scripts, and the actual values are defined in the fabric file.
 
 ## Operating Environment
 The OCL operating environment is as follow:
