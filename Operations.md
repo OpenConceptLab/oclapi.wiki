@@ -157,7 +157,18 @@ See:
 
 
 ## Environment Variable/Configurations
+
 Settings for the Django applications are set in the appropriate supervisor configuration files:
 - On servers, initial environment variables are set in `shell_prep.sh` in the home directory of the `deploy` user
 
+Normally you never need to set these because you operate the server via remote/fabric. However if you are running management commands on the server itself, make sure you source the `shell_prep.sh` file first.
+
+```
+source ~\shell_prep.sh
+# these two commands are just aliases (see .bash_aliases)
+activate_web
+cd_web
+# then:
+manage.py run-something
+```
 
