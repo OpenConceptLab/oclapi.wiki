@@ -286,9 +286,9 @@ POST /orgs/:org/sources/:source/mappings/
 ## Edit a mapping
 * Edit a mapping
 ```
-POST /user/sources/:source/mappings/:mapping/
-POST /users/:user/sources/:source/mappings/:mapping/
-POST /orgs/:org/sources/:source/mappings/:mapping/
+PUT /user/sources/:source/mappings/:mapping/
+PUT /users/:user/sources/:source/mappings/:mapping/
+PUT /orgs/:org/sources/:source/mappings/:mapping/
 ```
 * Input
     * Internal Mapping: `to_concept` is stored in OCL
