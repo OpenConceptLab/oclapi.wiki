@@ -900,9 +900,9 @@ POST /user/source/:source/concepts/:concept/descriptions/
 ## Edit concept description
 * Edit concept description
 ```
-POST /orgs/:org/source/:source/concepts/:concept/descriptions/:description_id/
-POST /users/:user/source/:source/concepts/:concept/descriptions/:description_id/
-POST /user/source/:source/concepts/:concept/descriptions/:description_id/
+PUT /orgs/:org/source/:source/concepts/:concept/descriptions/:description_id/
+PUT /users/:user/source/:source/concepts/:concept/descriptions/:description_id/
+PUT /user/source/:source/concepts/:concept/descriptions/:description_id/
 ```
 * Input
     * **description** (required) string - 
