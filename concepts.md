@@ -399,19 +399,15 @@ POST /user/sources/:source/concepts/
     "datatype": "N/A",
     "names": [
         {
-            "type": "ConceptName",
-            "uuid": "akdiejf93jf939f9",
-            "external_id": "14",
             "name": "Malaria smear",
+            "external_id": "14",
             "locale": "en",
             "locale_preferred": "true",
             "name_type": "Designated Preferred Name"
         },
         {
-            "type": "ConceptName",
-            "uuid": "akdiejf93jf939f9",
-            "external_id": "176",
             "name": "Malaria smear (procedure)",
+            "external_id": "176",
             "locale": "en",
             "name_type": "Full Form of Descriptor"
         }
