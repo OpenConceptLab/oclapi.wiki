@@ -167,12 +167,12 @@ GET /user/sources/:source/:sourceVersion/mappings/
     * **mapType** (optional) string - mapType descriptor, such as "Same As", "Parent", "Child", etc.
     * Sources
         * **source** (optional) string - comma-separated list of sources for the "from" or "to" source; can be the "code" for the source (e.g. "SNOMED-CT" or "ICPC-2") or the fully specified URL
-        * **fromSource** (optional) string - comma-separated list of sources for the "from" source; can be the "code" for the source (e.g. "SNOMED-CT" or "ICPC-2") or the fully specified URL
-        * **toSource** (optional) string - comma-separated list of sources for the "to" source; can be the "code" for the source (e.g. "SNOMED-CT" or "ICPC-2") or the fully specified URL
+        * **fromSource** (optional) string - comma-separated list of source IDs for the "from" source (e.g. "SNOMED-CT" or "ICPC-2")
+        * **toSource** (optional) string - comma-separated list of source IDs for the "to" source (e.g. "SNOMED-CT" or "ICPC-2")
     * Concepts
-        * **concept** (optional) string - comma-separated list of concepts for the "from" or "to" concept; can be the "code" for the concept (e.g. A57) or the fully-specified URL
-        * **fromConcept** (optional) string - comma-separated list of concepts for the "from" concept; can be the "code" for the concept (e.g. A57) or the fully-specified URL
-        * **toConcept** (optional) string - comma-separated list of concepts for the "to" concept; can be the "code" for the concept (e.g. A57) or the fully-specified URL
+        * **concept** (optional) string - comma-separated list of concept IDs for the "from" or "to" concept (e.g. A57)
+        * **fromConcept** (optional) string - comma-separated list of concept IDs for the "from" concept (e.g. A57)
+        * **toConcept** (optional) string - comma-separated list of concept IDs for the "to" concept (e.g. A57)
 
 ### Example
 ```
@@ -208,13 +208,13 @@ GET /mappings/
     * **includeRetired** (optional) string - default is "false"; set to "true" to return retired mappings
     * **mapType** (optional) string - map type descriptor, such as "Same As", "Parent", "Child", etc.
     * Sources
-        * **source** (optional) string - comma-separated list of sources for the "from" or "to" source; can be the "code" for the source (e.g. "SNOMED-CT" or "ICPC-2") or the fully specified URL
-        * **fromSource** (optional) string - comma-separated list of sources for the "from" source; can be the "code" for the source (e.g. "SNOMED-CT" or "ICPC-2") or the fully specified URL
-        * **toSource** (optional) string - comma-separated list of sources for the "to" source; can be the "code" for the source (e.g. "SNOMED-CT" or "ICPC-2") or the fully specified URL
+        * **source** (optional) string - comma-separated list of source IDs for the "from" or "to" source (e.g. "SNOMED-CT" or "ICPC-2")
+        * **fromSource** (optional) string - comma-separated list of source IDs for the "from" source (e.g. "SNOMED-CT" or "ICPC-2")
+        * **toSource** (optional) string - comma-separated list of source IDs for the "to" source (e.g. "SNOMED-CT" or "ICPC-2")
     * Concepts
-        * **concept** (optional) string - comma-separated list of concepts for the "from" or "to" concept; can be the "code" for the concept (e.g. A57) or the fully-specified URL
-        * **fromConcept** (optional) string - comma-separated list of concepts for the "from" concept; can be the "code" for the concept (e.g. A57) or the fully-specified URL
-        * **toConcept** (optional) string - comma-separated list of concepts for the "to" concept; can be the "code" for the concept (e.g. A57) or the fully-specified URL
+        * **concept** (optional) string - comma-separated list of concept IDs for the "from" or "to" concept (e.g. A57)
+        * **fromConcept** (optional) string - comma-separated list of concept IDs for the "from" concept (e.g. A57)
+        * **toConcept** (optional) string - comma-separated list of concept IDs for the "to" concept (e.g. A57)
 
 ### Response
 * Status: 200 OK
@@ -364,9 +364,9 @@ DELETE /orgs/:org/sources/:source/mappings/:mapping/
     * **fromConceptOnwerType** - mapping.from_concept_owner_type
     * **toConceptOnwerType** - mapping.to_concept_owner_type
 * Filters
-    * **concept** - mapping.from_concept_url OR mapping.to_concept_url OR mapping.from_concept_code OR mapping.to_concept_code OR mapping.from_concept_name OR mapping.to_concept_name
-    * **fromConcept** - mapping.from_concept_url OR mapping.from_concept_code OR mapping.from_concept_name
-    * **toConcept** - mapping.to_concept_url OR mapping.to_concept_code OR mapping.to_concept_name
+    * **concept** - mapping.from_concept_code OR mapping.to_concept_code OR mapping.from_concept_name OR mapping.to_concept_name
+    * **fromConcept** - mapping.from_concept_code OR mapping.from_concept_name
+    * **toConcept** - mapping.to_concept_code OR mapping.to_concept_name
 * Sort
     * **bestMatch** (**default**) - see text search fields above
     * **name** (Asc/Desc) - mapping.name
@@ -374,5 +374,5 @@ DELETE /orgs/:org/sources/:source/mappings/:mapping/
 
 
 
-## Issues
-* Confirm URL parameters supported for searching mappings
+## Issues and Potential Future Features
+* Add support for URL parameters for filtering mappings (e.g. "fromConcept=/orgs/CIEL/sources/CIEL/concepts/3/")
