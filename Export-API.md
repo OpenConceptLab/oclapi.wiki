@@ -54,6 +54,7 @@ GET /user/sources/[:source]/[:sourceVersion]/export/
     * The `sourceVersion` is required - exports can only be created for source versions
     * The API returns the fully specified URL of the export file in the `exportURL` attribute of the response header
     * The `exportURL` is designed to be used only once -- to ensure that the `exportURL` works correctly, request another `exportURL` each time you want to download an export file.
+    * This request first performs a check as to whether the export file already exists. If it exists, it then generates an `exportURL`. These actions are performed on an Amazon Web Server and may take up to 30 seconds to process. The timeout of the client system making the request should set its timeout period accordingly.
 
 ### Example
 * Fetch the export URL for v2.2 of the CIEL source
