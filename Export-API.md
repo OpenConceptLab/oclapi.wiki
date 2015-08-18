@@ -14,7 +14,7 @@
 
 
 ## Overview
-The API provides an `export` endpoint for `source versions` (and in the future for `collection versions`) that provides access to create, get, and delete cached exports of specific versions of sources. Requesting an export returns a status of `200 OK` with the `exportURL` in the response header if the file already exists, or a `204 No Content` if the export is still being processed. The export filename includes the `lastUpdated` timestamp of the export, which can be used to fetch the diff between an export and the current state of the source. 
+The API provides an `export` endpoint for `source versions` (and in the future for `collection versions`) that provides access to create, get, and delete cached exports of specific versions of sources. Requesting an export returns a status of `200 OK` with the `exportURL` in the response header if the file already exists, or a `204 No Content` if the export is still being processed. The export filename includes the `lastUpdated` timestamp of the export, which can be used to fetch the diff between an export and the current state of the source. The `exportURL` is designed to be used only once -- to ensure that the `exportURL` works correctly, request another `exportURL` each time you want to download an export file.
 
 Exports are a compressed tar of the JSON results. The export filename takes the following form:
 ```
@@ -36,7 +36,7 @@ The [[Subscriptions]] documentation describes how the export functionality can b
 
 
 ### Future Considerations
-* Add `lastUpdated` into the response header of GET request (not just the filename)
+* Add `lastUpdated` into the response header of GET request (right now lastUpdated is only stored in the filename)
 
 
 
@@ -51,8 +51,9 @@ GET /users/[:user]/sources/[:source]/[:sourceVersion]/export/
 GET /user/sources/[:source]/[:sourceVersion]/export/
 ```
 * Notes
-    * The `sourceVersion` is required
+    * The `sourceVersion` is required - exports can only be created for source versions
     * The API returns the fully specified URL of the export file in the `exportURL` attribute of the response header
+    * The `exportURL` is designed to be used only once -- to ensure that the `exportURL` works correctly, request another `exportURL` each time you want to download an export file.
 
 ### Example
 * Fetch the export URL for v2.2 of the CIEL source
