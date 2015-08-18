@@ -30,7 +30,7 @@ GET /orgs/[:org]/sources/[:source]/latest/
 ```
 GET /orgs/[:org]/sources/[:source]/[:sourceVersion]/export/
 ```
-* Download the export file from the `exportURL` (returns a compressed tar file of the JSON). Record the `lastUpdated` timestamp which is part of the filename. Refer to [[Export-API]] for more info on this request.
+* Download the export file from the `exportURL` (returns a compressed tar file of the JSON). Record the `lastUpdated` timestamp which is part of the filename. Refer to [[Export-API]] for more info on this request. Note that the `exportURL` is designed to be used only once and it expires after a set time limit -- to ensure that the `exportURL` works correctly, use it immediately and request another `exportURL` each time you want to download an export file.
 * Fetch all updates to the source that are more recent than the export using the `lastUpdated` timestamp (e.g. ISO 8601 timestamp (e.g. `2011-11-16T14:26:15Z`)). There are two methods for doing this:
     * Use a combination of the `limit` and `offset` parameters to iteratively retrieve results until fewer than `limit` results are returned. Note that the standard paging response headers (num_returned, num_found, offset, page, next_url, prev_url) are not supported at the source endpoint, and paging must be managed by the client.
 ```
@@ -55,7 +55,7 @@ GET /orgs/[:org]/sources/[:source]/?includeMappings=true&includeConcepts=true&in
     * Subscription client will request details on the most recent released source version: `GET /orgs/CIEL/sources/CIEL/latest/`
     * Subscription client will request the export file URL of the most recent released source version, which will return the `exportURL` in the response header: `GET /orgs/CIEL/sources/CIEL/[:sourceVersion]/export/`
         * Note that if the export file is not ready, the subscription client will need to request the export file again after an appropriate interval
-    * Subscription client will download the export file from `exportURL`, which is returned as a compressed tar of the JSON results
+    * Subscription client will download the export file from `exportURL`, which is returned as a compressed tar of the JSON results -- the `exportURL` can be discarded, as it is re-generated for each request
     * Subscription client will decompress the file and process the results
     * Subscription client may then request any changes to the source that occurred after the `lastUpdated` timestamp of the export file: `GET /orgs/CIEL/sources/CIEL/?includeConcepts=true&includeMappings=true&includeRetired=true&updatedSince=[:lastUpdated]` -- these results should be processed in the same manner as above; the `lastUpdated` date should be stored for subsequent synchronizations
 * On subsequent synchronizations:
