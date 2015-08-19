@@ -50,33 +50,43 @@ NOTE:
 | concept | class_id | _concept.concept_class_ | Value stored in OCL is `concept_class.name` |
 | concept | is_set | concept.extras.is_set | |
 | concept | short_name, description, form_text, creator, date_created, version, changed_by, date_changed, retired_by, date_retired, retire_reason | IGNORED | |
+| | | | |
 | concept_name | uuid | concept.name.external_id |  |
 | concept_name | name | concept.name.name |  |
 | concept_name | locale | concept.name.locale |  |
 | concept_name | concept_name_type | concept.name.name_type |  |
 | concept_name | locale_preferred | concept.name.locale_preferred |  |
+| | | | |
 | concept_description | uuid | concept.description.external_id |  |
 | concept_description | description | concept.description.description |  |
 | concept_description | locale | concept.description.locale |  |
 | concept_description | locale_preferred | concept.description.locale_preferred |  |
 | concept_datatype | name | concept.datatype | NOTE: Full datatype metadata will be stored in its own OCL source entitled OCL:Datatypes that in the future will populate datatype dropdowns |
+| | | | |
 | concept_class | name | concept.concept_class | NOTE: Full concept class metadata will be stored in its own OCL source entitled OCL:Classes that in the future will populate concept class dropdowns |
+| | | | |
 | concept_map_type | name | mapping.map_type | NOTE: Full map type metadata will be stored in its own OCL source entitled OCL:MapTypes that in the future will populate map type dropdowns |
+| | | | |
 | concept_reference_source | uuid | source.external_id |  |
 | concept_reference_source | name | source.full_name<br> <br>_source.id_<br>_source.short_code_<br>_source.name_ | id, short_code, and name are all derived from the name in OMRS |
 | concept_reference_source | description | source.description | |
 | concept_reference_source | hl7_code | source.extras.hl7_code | |
+| | | | |
 | concept_reference_map | uuid | mapping.external_id | |
 | concept_reference_map | concept_id | from_concept_code<br>_from_source_owner_<br>_from_source_owner_type_<br>_from_source_name_<br>_from_source_url_<br>_from_concept_name_<br>_from_concept_url_ | Refer to [[mappings]] documentation for more info |
 | concept_reference_map | concept_reference_term_id | _to_source_owner_<br>_to_source_owner_type_<br>_to_source_name_<br>_to_source_url_<br>_to_concept_code_<br>_to_concept_name_ | Refer to [[mappings]] documentation for more info |
 | concept_reference_map | concept_map_type_id | **_mapping.map_type_** |  |
+| | | | |
 | concept_reference_term | name | mapping.to_concept_name | |
 | concept_reference_term | code | mapping.to_concept_code | |
 | concept_reference_term | retired | mapping.retired | This is the current behavior, but look at discussion question below |
+| | | | |
 | concept_set | concept_set | _mapping.from_concept_ | This defines the "from_concept" of an internal mapping with `map_type=concept_set` |
 | concept_set | concept_id | _mapping.to_concept_ | This defines the "to_concept" of an internal mapping with `map_type=concept_set` |
+| | | | |
 | concept_answer | concept_id | _mapping.from_concept_ | This defines the "from_concept" of an internal mapping with `map_type=q_and_a` |
 | concept_answer | answer_concept | _mapping.to_concept_ | This defines the "to_concept" of an internal mapping with `map_type=q_and_a` |
+| | | | |
 | concept_numeric | hi_absolute | concept.extras.hi_absolute |  |
 | concept_numeric | hi_critical | concept.extras.hi_critical |  |
 | concept_numeric | hi_normal | concept.extras.hi_normal |  |
