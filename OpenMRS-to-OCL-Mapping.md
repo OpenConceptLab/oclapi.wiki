@@ -49,6 +49,7 @@ NOTE:
 | concept | datatype_id | _concept.datatype_ | Value stored in OCL is `concept_datatype.name` |
 | concept | class_id | _concept.concept_class_ | Value stored in OCL is `concept_class.name` |
 | concept | is_set | concept.extras.is_set | |
+| concept | short_name, description, form_text, creator, date_created, version, changed_by, date_changed, retired_by, date_retired, retire_reason | IGNORED | |
 | concept_name | uuid | concept.name.external_id |  |
 | concept_name | name | concept.name.name |  |
 | concept_name | locale | concept.name.locale |  |
