@@ -1,4 +1,4 @@
-This page illustrates how all fields in the OpenMRS v1.9 Concept Data Model map to OCL fields. This model is used during the import of the CIEL dictionary into OCL. It can also be used as a guide for OpenMRS implementers that are connecting to the OCL API.
+This page illustrates how all fields in the OpenMRS v1.11 Concept Data Model map to OCL fields. This model is used during the import of the CIEL dictionary into OCL. It can also be used as a guide for OpenMRS implementers that are connecting to the OCL API.
 
 
 
@@ -12,7 +12,7 @@ Note that the OpenMRS documentation is valid up to OpenMRS v1.9. Will update the
 
 
 
-## Notes on how OCL maps to OpenMRS v1.9 concept data
+## Notes on how OCL maps to OpenMRS concept data
 * Record identifiers
   * OCL stores OMRS UUIDs for all resources (excluding lookup tables) in an `external_id` field (e.g. `OMRS.concept.uuid` = `OCL.concept.external_id`)
   * OCL does not store "*_id" fields with the exception of `concept.concept_id`
