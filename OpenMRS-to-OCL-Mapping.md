@@ -43,7 +43,7 @@ NOTE:
 
 | OpenMRS Table | OpenMRS Field | OCL Field | Notes |
 |----|----|----|----|
-| concept | id | concept.id | |
+| concept | concept_id | concept.id | |
 | concept | uuid | concept.external_id | |
 | concept | retired | concept.retired | |
 | concept | datatype_id | _concept.datatype_ | Value stored in OCL is `concept_datatype.name` |
