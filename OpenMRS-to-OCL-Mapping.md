@@ -56,36 +56,49 @@ NOTE:
 | concept_name | locale | concept.name.locale |  |
 | concept_name | concept_name_type | concept.name.name_type |  |
 | concept_name | locale_preferred | concept.name.locale_preferred |  |
+| concept_name | concept_id | FOREIGN KEY |  |
+| concept_name | concept_name_id, creator, date_created, voided, voided_by, date_voided, void_reason | IGNORED |  |
 | | | | |
 | concept_description | uuid | concept.description.external_id |  |
 | concept_description | description | concept.description.description |  |
 | concept_description | locale | concept.description.locale |  |
 | concept_description | locale_preferred | concept.description.locale_preferred |  |
-| concept_datatype | name | concept.datatype | NOTE: Full datatype metadata will be stored in its own OCL source entitled OCL:Datatypes that in the future will populate datatype dropdowns |
+| concept_description | concept_id | FOREIGN KEY |  |
+| concept_description | concept_description_id, creator, date_created, changed_by, date_changed | IGNORED |  |
 | | | | |
-| concept_class | name | concept.concept_class | NOTE: Full concept class metadata will be stored in its own OCL source entitled OCL:Classes that in the future will populate concept class dropdowns |
+| concept_datatype | name | concept.datatype | NOTE: Full datatype metadata will be stored in its own OCL source titled OCL:Datatypes that in the future will populate datatype dropdowns |
 | | | | |
-| concept_map_type | name | mapping.map_type | NOTE: Full map type metadata will be stored in its own OCL source entitled OCL:MapTypes that in the future will populate map type dropdowns |
+| concept_class | name | concept.concept_class | NOTE: Full concept class metadata will be stored in its own OCL source titled OCL:Classes that in the future will populate concept class dropdowns |
+| | | | |
+| concept_map_type | name | mapping.map_type | NOTE: Full map type metadata will be stored in its own OCL source titled OCL:MapTypes that in the future will populate map type dropdowns |
 | | | | |
 | concept_reference_source | uuid | source.external_id |  |
 | concept_reference_source | name | source.full_name<br> <br>_source.id_<br>_source.short_code_<br>_source.name_ | id, short_code, and name are all derived from the name in OMRS |
 | concept_reference_source | description | source.description | |
 | concept_reference_source | hl7_code | source.extras.hl7_code | |
+| concept_reference_source | concept_source_id, creator, date_created, retired, retired_by, date_retired, retire_reason | IGNORED | |
 | | | | |
 | concept_reference_map | uuid | mapping.external_id | |
 | concept_reference_map | concept_id | from_concept_code<br>_from_source_owner_<br>_from_source_owner_type_<br>_from_source_name_<br>_from_source_url_<br>_from_concept_name_<br>_from_concept_url_ | Refer to [[mappings]] documentation for more info |
 | concept_reference_map | concept_reference_term_id | _to_source_owner_<br>_to_source_owner_type_<br>_to_source_name_<br>_to_source_url_<br>_to_concept_code_<br>_to_concept_name_ | Refer to [[mappings]] documentation for more info |
-| concept_reference_map | concept_map_type_id | **_mapping.map_type_** |  |
+| concept_reference_map | concept_id, concept_reference_term_id, concept_map_type_id | FOREIGN_KEY |  |
+| concept_reference_map | concept_map_id, creator, date_created, changed_by, date_changed | IGNORED |  |
 | | | | |
 | concept_reference_term | name | mapping.to_concept_name | |
 | concept_reference_term | code | mapping.to_concept_code | |
 | concept_reference_term | retired | mapping.retired | This is the current behavior, but look at discussion question below |
+| concept_reference_term | concept_source_id | FOREIGN KEY | |
+| concept_reference_term | concept_reference_term_id, version, description, creator, date_created, date_changed, changed_by, retired_by, date_retired, retire_reason, uuid | IGNORED | The `external_id` for an OCL mapping is populated using `concept_reference_map.external_id` |
 | | | | |
 | concept_set | concept_set | _mapping.from_concept_ | This defines the "from_concept" of an internal mapping with `map_type=concept_set` |
 | concept_set | concept_id | _mapping.to_concept_ | This defines the "to_concept" of an internal mapping with `map_type=concept_set` |
+| concept_set | uuid | mapping.external_id | |
+| concept_set | concept_set_id, sort_weight, creator, date_created | IGNORED | |
 | | | | |
-| concept_answer | concept_id | _mapping.from_concept_ | This defines the "from_concept" of an internal mapping with `map_type=q_and_a` |
-| concept_answer | answer_concept | _mapping.to_concept_ | This defines the "to_concept" of an internal mapping with `map_type=q_and_a` |
+| concept_answer | concept_id | _mapping.from_concept_ | This defines the "from_concept" (in this case, the "Question") of an internal mapping with `map_type=q_and_a` |
+| concept_answer | answer_concept | _mapping.to_concept_ | This defines the "to_concept" (in this case, a "Linked Answer") of an internal mapping with `map_type=q_and_a` |
+| concept_answer | uuid | mapping.external_id | |
+| concept_answer | sort_weight, concept_answer_id, answer_drug, creator, date_created | IGNORED | |
 | | | | |
 | concept_numeric | hi_absolute | concept.extras.hi_absolute |  |
 | concept_numeric | hi_critical | concept.extras.hi_critical |  |
@@ -95,6 +108,8 @@ NOTE:
 | concept_numeric | low_normal | concept.extras.low_normal |  |
 | concept_numeric | units | concept.extras.units |  |
 | concept_numeric | precise | concept.extras.precise |  |
+| concept_numeric | display_precision | concept.extras.display_precision |  |
+| concept_numeric | concept_id | IGNORED |  |
 
 
 
