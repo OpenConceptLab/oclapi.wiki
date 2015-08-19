@@ -2,7 +2,9 @@ This page illustrates how all fields in the OpenMRS v1.9 Concept Data Model map 
 
 
 
-## OpenMRS v1.9 Concept Data Model
+## OpenMRS Concept Data Model
+
+Note that the OpenMRS documentation is valid up to OpenMRS v1.9. Will update these links when updated documentation becomes available.
 
 [OpenMRS Wiki on the Concept Data Model](https://wiki.openmrs.org/display/docs/Concept+Data+Model)
 
