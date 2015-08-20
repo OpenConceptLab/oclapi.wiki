@@ -9,7 +9,41 @@ Usage: ./manage.py import_concepts_to_source
      [concepts input file]
 ```
 
-**source_id** is the _mongo_ object id of the data source that is the target of this import. Use the debug option on the web to locate the uuid.
+**source_id** is the _mongo_ object id of the data source that is the target of this import. Use the debug option on the web to locate the `uuid` or request the object from the API. For example, record the `uuid` field in the following request:
+
+```
+GET /orgs/WHO/sources/ICD-10/
+```
+```json
+{
+    "type": "Source",
+    "uuid": "55804800525c311e7eb3856b",
+    "id": "ICD-10-WHO",
+    "short_code": "ICD-10-WHO",
+    "name": "ICD-10-WHO",
+    "full_name": "International Classification for Diseases version 10, WHO",
+    "description": "ICD-10 WHO Version",
+    "source_type": "External",
+    "public_access": "View",
+    "default_locale": "en",
+    "supported_locales": ["en"],
+    "website": "",
+    "url": "/orgs/WHO/sources/ICD-10-WHO/",
+    "versions_url": "/orgs/WHO/sources/ICD-10-WHO/versions/",
+    "concepts_url": "/orgs/WHO/sources/ICD-10-WHO/concepts/",
+    "active_concepts": 0,
+    "owner": "WHO",
+    "owner_type": "Organization",
+    "owner_url": "/orgs/WHO/",
+    "versions": 1,
+    "created_on": "2015-06-16T12:00:00.667",
+    "updated_on": "2015-06-16T12:00:00.667",
+    "created_by": "WHO",
+    "updated_by": "sysadmin",
+    "extras": null,
+    "external_id": "3f65bd34-26fe-102b-80cb-0017a47871b2"
+}
+```
 
 **user_auth_token** is the API auth token for a user who has permission to edit this source.
 
