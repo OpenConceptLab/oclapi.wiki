@@ -6,6 +6,7 @@ Usage: ./manage.py import_concepts_to_source
      --source [source_id]
      --token [user_auth_token]
      --create-source-version
+     --retire-missing-concepts
      [concepts input file]
 ```
 
@@ -48,6 +49,8 @@ GET /orgs/WHO/sources/ICD-10/
 **user_auth_token** is the API auth token for a user who has permission to edit this source.
 
 **create-source-version (optional)** if specified, the script will create a new version of the specified source.  Existing concepts that are still active will be promoted to the new source version, and any new concept versions will originate in the new source version.  This is in contrast to the default behavior, which is to create new concept versions (if necessary) in the current latest version of the source.
+
+**retire-missing-concepts** instructs the import script to retire any concepts in the source in OCL if they are not part of the import file. This flag is designed to simplify importing full dictionary imports. For example, if importing a JSON file of an updated version of a source, this flag assumes that any concepts that are not included in the new import are no longer part of the source and should be retired accordingly.
 
 ### Helpful Command
 This helpful httpie commands can get you to the source_id for a source quickly, followed by the import
