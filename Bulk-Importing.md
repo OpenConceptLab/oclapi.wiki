@@ -5,9 +5,12 @@ The import scripts are setup for two import use cases:
 * Import file contains only the concepts or mappings to update, retire and add to a source in OCL.
 * Import file represents the entirety of the concepts or mappings in a source. Resources will be updated, retired, and added as appropriate. Concepts that exist in OCL but that are not present in the import file should be deactivated.
 
-Concepts referenced in internal mappings must already exist in OCL, otherwise an exception will be raised during the import and the mapping will be skipped. For that reason, you should generally import all concepts prior to importing mappings.
+The image below illustrates the actions that the import management commands perform for each concept in the import file and OCL source.
 
 [[images/concept_import_cases.png]]
+
+Concepts referenced in internal mappings must already exist in OCL, otherwise an exception will be raised during the import and the mapping will be skipped. For that reason, you should generally import all concepts prior to importing mappings.
+
 
 
 ## Concept Import
