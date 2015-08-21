@@ -7,6 +7,8 @@ The import scripts are setup for two import use cases:
 
 Concepts referenced in internal mappings must already exist in OCL, otherwise an exception will be raised during the import and the mapping will be skipped. For that reason, you should generally import all concepts prior to importing mappings.
 
+[[images/concept_import_cases.png]]
+
 
 ## Concept Import
 
