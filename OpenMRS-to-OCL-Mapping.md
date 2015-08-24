@@ -20,19 +20,21 @@ Note that the OpenMRS documentation is valid up to OpenMRS v1.9. Will update the
   * Lookup fields are stored in full text rather than by identifier (e.g. OCL.concept.concept_class = 'Diagnosis')
   * Lookup tables from OMRS include: Concept Classes, Concept Datatypes, Map Types, Name Types, Locales
   * Lookup tables added by OCL include: Description Types, Source Types, Collection Types
-* OCL does not import OMRS audit data ("date_changed", "date_created", "date_retired", "creator", "changed_by", "retired_by") - OCL stores its own "created_by", "created_on", "updated_by", "updated_on"
+* OCL does not import OMRS audit data ("date_changed", "date_created", "date_retired", "creator", "changed_by", "retired_by", "voided", "voided_on", "voided_by") - OCL stores its own `created_by`, `created_on`, `updated_by`, `updated_on`
 * Mappings
   * Mappings defined in the OMRS `concept_reference_map` are stored as "external" mappings in OCL, meaning that the `from_concept` is a concept defined in OCL (e.g. in the CIEL dictionary), and the `to_concept` is not defined in OCL (e.g. a reference term in SNOMED-CT). However, the external source must still be defined in OCL.
   * Data in `concept_reference_term_map` is not imported, but these represent concepts from other sources, which in OCL actually exist (e.g. IHTSDO/SNOMED-CT is a source in OCL)
 * OMRS Questions, Answers, Concept Sets
   * To OCL, these are simply different types of relationships between concepts, which are stored as mappings with specific map types.
   * These are stored as "internal" mappings, meaning that both the `from_concept` and `to_concept` are defined in OCL.
+* Concept Names
+  * Voided concept names are removed from the new concept version rather than being set as voided -- to reference a voided concept name in OCL, you must refer to the prior concept version
 * Extras
-  * OCL has the ability to store any additional fields as "extras" - some of the non-core fields from OMRS have already been imported as extras (e.g. `OMRS.concept.is_set` = `OCL.concept.extras.is_set`)
+  * OCL has the ability to store any additional fields as "extras" for any resource - OMRS `is_set` and all of the numeric type fields (e.g. minimum, maximum, etc.) are stored as extras in OCL (e.g. `OMRS.concept.is_set` = `OCL.concept.extras.is_set`)
 * OCL does not store any information from these OMRS tables:
   * Drug Tables: drug, drug_ingredient
   * Concept Name Tags: concept_name_tag, concept_name_tag_map
-  * Concept Proposal Tables: concept_proposal, concept_proposal_tag_map, 
+  * Concept Proposal Tables: concept_proposal, concept_proposal_tag_map
   * Other: concept_word, concept_complex, concept_stop_word
 
 
