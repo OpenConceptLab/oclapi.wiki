@@ -1,7 +1,7 @@
 ## Table of Contents
 * [Overview](mappings#overview)
 * [Get a single mapping](mappings#get-a-single-mapping)
-* [List mappings for a concept within its source](mappings#list-mappings-for-a-concept-within-its-source)
+* [List mappings for a concept within a single source](mappings#list-mappings-for-a-concept-within-a-single-source)
 * [List all mappings within a specific source](mappings#list-all-mappings-within-a-specific-source)
 * [List mappings across public sources](mappings#list-mappings-across-public-sources)
 * [Create a new mapping](mappings#create-a-new-mapping)
