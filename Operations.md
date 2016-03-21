@@ -133,7 +133,7 @@ The nginx light weight web server starts via system startup normally. To start/s
 
 ## Log files
 
-All the log files are currently written to the `/var/log/ocl` and `var/log` directories. See:
+All the log files are currently written to the `/var/log/ocl` and `/var/log` directories. See:
 - `/var/log/ocl/web_app.log` for web application normal logging (via Django logger)
 - `/var/log/ocl/web_debug.log` for web application debug logging of API calls to api server
 - `/var/log/ocl/ocl_api.log` for API application normal logging (via Django logger)
