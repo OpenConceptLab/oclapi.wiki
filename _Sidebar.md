@@ -11,7 +11,7 @@
 * [[users]]
 
 **Import / Export**
-* [[Concept/Mapping Import|Importing]]
+* [[Concept/Mapping Import|Bulk Importing]]
 * [[Org/Source Import|Importing orgs and sources]]
 * [[Export API]]
 * [[Subscriptions]]
