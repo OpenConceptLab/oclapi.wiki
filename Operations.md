@@ -133,14 +133,15 @@ The nginx light weight web server starts via system startup normally. To start/s
 
 ## Log files
 
-All the log files are currently written to the `/var/log/ocl` directory. See:
-- /var/log/ocl/web_app.log for web application normal logging (via Django logger)
-- /var/log/ocl/web_debug.log for web application debug logging of API calls to api server
-- /var/log/ocl/ocl_api.log for API application normal logging (via Django logger)
-- /var/log/ocl/api_supervisor.log for supervisor output for the API gunicorn, sys err, outs basically
-- /var/log/ocl/web_supervisor.log for supervisor output for the WEB gunicorn, sys err, outs basically
-- /var/log/ocl/ocl_api_batch.log for import process outputs
-- /var/log/ocl/celery_supervisor.log for celery processes
+All the log files are currently written to the `/var/log/ocl` and `var/log` directories. See:
+- `/var/log/ocl/web_app.log` for web application normal logging (via Django logger)
+- `/var/log/ocl/web_debug.log` for web application debug logging of API calls to api server
+- `/var/log/ocl/ocl_api.log` for API application normal logging (via Django logger)
+- `/var/log/ocl/api_supervisor.log` for supervisor output for the API gunicorn, sys err, outs basically
+- `/var/log/ocl/web_supervisor.log` for supervisor output for the WEB gunicorn, sys err, outs basically
+- `/var/log/ocl/ocl_api_batch.log` for import process outputs
+- `/var/log/ocl/celery_supervisor.log` for celery processes
+- `/var/log/mongodb/mongodb.log` for record of every query performed
 
 
 
