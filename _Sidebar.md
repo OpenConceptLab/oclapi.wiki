@@ -21,6 +21,5 @@
 **Other**
 * [[Solr]]
 * [[API Developer Guide|Developer's Guide]]
-* [[API Implementation Notes]]
 * [[Operations]]
 * [[Create a New Database]]
