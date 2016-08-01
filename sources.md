@@ -99,6 +99,7 @@ Status: 200 OK
     "url": "/orgs/WHO/sources/ICD-10/",
     "versions_url": "/orgs/WHO/sources/ICD-10/versions/",
     "concepts_url": "/orgs/WHO/sources/ICD-10/concepts/",
+    "mappings_url": "/orgs/WHO/sources/ICD-10/mappings/",
 
     "versions": 3,
     "active_concepts": 15000,
@@ -110,7 +111,7 @@ Status: 200 OK
 }
 ```
 
-* If `includeConcepts` or `includeMappings` parameters are set to `true`, source details remain the same as above with the addition of `concepts` and/or `mappings` attributes that include json lists of the results
+* If `includeConcepts` or `includeMappings` parameters are set to `true`, source details remain the same as above with the addition of `concepts` and/or `mappings` attributes that include JSON lists of the results.
 ```
 Status: 200 OK
 ```
@@ -151,7 +152,9 @@ GET /user/sources/
     * **locale** (optional) string - Filter results to those with a given locale in their supported_locales, e.g. "en", "fr"
 
 ### Response
+```
 Status: 200 OK
+```
 ```JSON
 [
     {
@@ -180,7 +183,9 @@ GET /sources/
     * **locale** (optional) string - Filter results to those with a given locale in their supported_locales, e.g. "en", "fr"
 
 ### Response
-* Status: 200 OK
+```
+Status: 200 OK
+```
 ```JSON
 [
     {
@@ -264,6 +269,7 @@ POST /orgs/:org/sources/
     "url": "/orgs/Regenstrief/sources/loinc2/",
     "versions_url": "/orgs/Regenstrief/sources/loinc2/versions/",
     "concepts_url": "/orgs/Regenstrief/sources/loinc2/concepts/",
+    "mappings_url": "/orgs/Regenstrief/sources/loinc2/mappings/",
 
     "versions": 3,
     "active_concepts": 15000,
@@ -605,7 +611,7 @@ DELETE /orgs/:org/sources/:source/:version/
 
 
 
-## Proposed Search and Filter Behavior
+## Search and Filter Behavior
 * Text Search (e.g. `q=criteria`) - NOTE: Plus-sign (+) indicates relative relevancy weight of the term
     * source.name (++++), source.full_name (+++), source.description (+)
 * Facets
