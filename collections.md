@@ -77,18 +77,14 @@ The API exposes a representation of `collections`, which are versioned container
 
 
 
-
 ### Versioning of collections
-* The current state of a collection's metadata and all of its referenced resources may be saved by creating a new collection version (e.g. POST /orgs/:org/collections/:collection/versions/). Metadata and resource references from a prior version of a collection may be retrieved by explicitly stating a version number (e.g. GET /orgs/:org/collections/:collection/:version/ or GET /orgs/:org/collections/:collection/:version/concepts/)
-* The most recent state of a collection's metadata and resource references are used when no collection version is stated.
+* The current state of a collection's metadata and all of its referenced resources is referred to as the `head`. All changes to a collection's metadata or references are made to the `head`, and prior collection versions are not affected. The most recent state of a collection's metadata and resource references are used when no collection version is stated.
+* At any  time, the current state of a collection may be saved by creating a new collection version (e.g. POST /orgs/:org/collections/:collection/versions/). Metadata and resource references from a prior version of a collection may be retrieved by explicitly stating a version number (e.g. GET /orgs/:org/collections/:collection/:version/ or GET /orgs/:org/collections/:collection/:version/concepts/).
+
+
 
 ### Future Considerations
 * Collections should support multi-lingual collection names and descriptions in the future
-
-
-
-# Documentation below is out of date
-
 
 
 
@@ -107,7 +103,9 @@ GET /user/collections/:collection/
 ```
 
 ### Response
-* Status: 200 OK
+```
+Status: 200 OK
+```
 ```JSON
 {
     "type": "Collection",
@@ -126,16 +124,16 @@ GET /user/collections/:collection/
 
     "extras": {},
 
-    "owner": "MCL",
+    "owner": "OCL",
     "owner_type": "Organization",
-    "owner_url": "/orgs/MCL/",
+    "owner_url": "/orgs/OCL/",
 
-    "url": "/orgs/MCL/collections/Community-MCH/",
-    "versions_url": "/orgs/MCL/collections/Community-MCH/versions/",
-    "concepts_url": "/orgs/MCL/collections/Community-MCH/concepts/",
+    "url": "/orgs/OCL/collections/Community-MCH/",
+    "versions_url": "/orgs/OCL/collections/Community-MCH/versions/",
+    "concepts_url": "/orgs/OCL/collections/Community-MCH/concepts/",
+    "mappings_url": "/orgs/OCL/collections/Community-MCH/mappings/",
 
     "versions": 4,
-    "active_concepts": 92,
 
     "created_on": "2008-01-14T04:33:35Z",
     "created_by": "johndoe",
@@ -162,22 +160,24 @@ GET /user/collections/
 * Parameters
     * **q** (optional) string - Search criteria (searches across: "name", "full_name" and "description")
     * **sortAsc/sortDesc** (optional) string - Sort the results along one of these fields: "bestMatch" (default), "name", "last_update"
-    * **collectionType** (optional) string - Filter results down to a particular collection type, e.g. "dictionary", "reference"
-    * **locale** (optional) string - Filter results down to the ones that include a particular locale in their supported locales, e.g. "en", "fr".
+    * **collectionType** (optional) string - Filter results to a particular collection type, e.g. "Subset", "Value Set"
+    * **locale** (optional) string - Filter results to the ones that include a particular locale in their supported locales, e.g. "en", "fr".
     * **updatedSince** (optional) string
 
 
 ### Response
+```
 Status: 200 OK
+```
 ```JSON
 [
     {
         "id": "Community-MCH",
         "name": "Community-MCH Core Dataset",
-        "url": "/orgs/MCL/collections/Community-MCH/",
-        "owner": "MCL",
+        "url": "/orgs/OCL/collections/Community-MCH/",
+        "owner": "OCL",
         "owner_type": "Organization",
-        "owner_url": "/orgs/MCL/"
+        "owner_url": "/orgs/OCL/"
     }
 ]
 ```
@@ -193,23 +193,25 @@ GET /collections/
 * If authenticated, non-public collections to which the user has access will also be returned
 * Parameters
     * **q** (optional) string - Search criteria (searches across: "name", "full_name" and "description")
-    * **sortAsc/sortDesc** (optional) string - Sort the results along one of these fields: "name", "last_update" (default), "num_stars"
-    * **collection_type** (optional) string - Filter results down to a particular collection type, e.g. "dictionary", "reference"
+    * **sortAsc/sortDesc** (optional) string - Sort the results along one of these fields: "name", "last_update" (default)
+    * **collection_type** (optional) string - Filter results to a particular collection type, e.g. "Subset", "Value Set"
     * **locale** (optional) string - Filter results down to the ones that include a particular locale in their supported locales, e.g. "en", "fr".
     * **updatedSince** (optional) string
 
 
 ### Response
-* Status: 200 OK
+```
+Status: 200 OK
+```
 ```JSON
 [
     {
         "id": "Community-MCH",
         "name": "Community-MCH Core Dataset",
-        "url": "/orgs/MCL/collections/Community-MCH/",
-        "owner": "MCL",
+        "url": "/orgs/OCL/collections/Community-MCH/",
+        "owner": "OCL",
         "owner_type": "Organization",
-        "owner_url": "/orgs/MCL/"
+        "owner_url": "/orgs/OCL/"
     }
 ]
 ```
@@ -227,7 +229,7 @@ POST /orgs/:org/collections/
 ```
 * Notes
     * "id" is automatically set based on the value of "short_code" - "id" cannot be modified after the collection has been created
-    * The collection "id" must be unique only within a specific owner's collections - meaning a collection "id" may be used by a user and by an organization
+    * The collection "id" must be within a specific owner's sources and collections - meaning a collection "id" may be reused by other users and organizations
 * Input
     * **short_code** (required) string - mnemonic used to identify the collection in the URL (usually an acronym e.g. Community-MCH)
     * **external_id** (optional) string - external ID used for import/export
@@ -252,7 +254,7 @@ POST /orgs/:org/collections/
 
 ### Response
 * Status: 201 Created
-* Location: http://api.openconceptlab.com/MCL/collections/Community-MCH/
+* Location: http://api.openconceptlab.com/OCL/collections/Community-MCH/
 ```JSON
 {
     "type": "Collection",
@@ -271,17 +273,16 @@ POST /orgs/:org/collections/
 
     "extras": {},
 
-    "owner": "MCL",
+    "owner": "OCL",
     "owner_type": "Organization",
-    "owner_url": "/orgs/MCL/",
+    "owner_url": "/orgs/OCL/",
 
-    "url": "/orgs/MCL/collections/Community-MCH/",
-    "versions_url": "/orgs/MCL/collections/Community-MCH/versions/",
-    "concepts_url": "/orgs/MCL/collections/Community-MCH/concepts/",
+    "url": "/orgs/OCL/collections/Community-MCH/",
+    "versions_url": "/orgs/OCL/collections/Community-MCH/versions/",
+    "concepts_url": "/orgs/OCL/collections/Community-MCH/concepts/",
+    "mappings_url": "/orgs/OCL/collections/Community-MCH/mappings/",
 
     "versions": 0,
-    "active_concepts": 0,
-    "stars": 0,
 
     "created_on": "2008-01-14T04:33:35Z",
     "created_by": "johndoe",
@@ -345,6 +346,10 @@ DELETE /orgs/:org/collections/:collection/
 
 ### Response
 * Status: 204 No Content
+
+
+
+# Documentation below is out of date
 
 
 
@@ -415,10 +420,10 @@ Status: 200 OK
      {
         "concept_reference_id": "123",
         "concept_reference_url": "/orgs/WHO/sources/ICD-10/concepts/A15.1/",
-        "url": "/orgs/MCL/collections/Community-MCH/concepts/123/",
-        "collection_url": "/orgs/MCL/collections/Community-MCH/",
+        "url": "/orgs/OCL/collections/Community-MCH/concepts/123/",
+        "collection_url": "/orgs/OCL/collections/Community-MCH/",
         "collection": "Community-MCH",
-        "collection_owner": "MCL",
+        "collection_owner": "OCL",
         "collection_owner_type": "Organization",
 
         "created_on": "2008-01-14T04:33:35Z",
@@ -429,10 +434,10 @@ Status: 200 OK
      {
         "concept_reference_id": "143293",
         "concept_reference_url": "/orgs/CIEL/sources/CIEL/v1.1.12/concepts/143293/",
-        "url": "/orgs/MCL/collections/Community-MCH/concepts/143293/",
-        "collection_url": "/orgs/MCL/collections/Community-MCH/",
+        "url": "/orgs/OCL/collections/Community-MCH/concepts/143293/",
+        "collection_url": "/orgs/OCL/collections/Community-MCH/",
         "collection": "Community-MCH",
-        "collection_owner": "MCL",
+        "collection_owner": "OCL",
         "collection_owner_type": "Organization",
 
         "created_on": "2008-01-14T04:33:35Z",
@@ -443,10 +448,10 @@ Status: 200 OK
      {
         "concept_reference_id": "1242",
         "concept_reference_url": "/orgs/RwandaMOH/sources/MaternalHealth/concepts/1242/abc345jf9fj/",
-        "url": "/orgs/MCL/collections/Community-MCH/concepts/123/",
-        "collection_url": "/orgs/MCL/collections/Community-MCH/",
+        "url": "/orgs/OCL/collections/Community-MCH/concepts/123/",
+        "collection_url": "/orgs/OCL/collections/Community-MCH/",
         "collection": "Community-MCH",
-        "collection_owner": "MCL",
+        "collection_owner": "OCL",
         "collection_owner_type": "Organization",
 
         "created_on": "2008-01-14T04:33:35Z",
@@ -477,11 +482,11 @@ GET /user/collections/:collection/concepts/:concept_reference_id/?reference=true
 ### Example Request
 * Get a single concept from a collection
 ```
-GET /orgs/MCL/collections/Community-MCH/concepts/1234/
+GET /orgs/OCL/collections/Community-MCH/concepts/1234/
 ```
 * Get the concept reference url for a single concept from a collection
 ```
-GET /orgs/MCL/collections/Community-MCH/concepts/1234/?reference=true
+GET /orgs/OCL/collections/Community-MCH/concepts/1234/?reference=true
 ```
 
 ### Response
@@ -494,10 +499,10 @@ Status: 200 OK
 {
     "concept_reference_id": "123",
     "concept_reference_url": "/orgs/WHO/sources/ICD-10/concepts/A15.1/",
-    "url": "/orgs/MCL/collections/Community-MCH/concepts/123/",
-    "collection_url": "/orgs/MCL/collections/Community-MCH/",
+    "url": "/orgs/OCL/collections/Community-MCH/concepts/123/",
+    "collection_url": "/orgs/OCL/collections/Community-MCH/",
     "collection": "Community-MCH",
-    "collection_owner": "MCL",
+    "collection_owner": "OCL",
     "collection_owner_type": "Organization",
 
     "created_on": "2008-01-14T04:33:35Z",
@@ -515,10 +520,10 @@ Status: 200 OK
 {
     "concept_reference_id": "123",
     "concept_reference_url": "/orgs/WHO/sources/ICD-10/concepts/A15.1/",
-    "url": "/orgs/MCL/collections/Community-MCH/concepts/123/",
-    "collection_url": "/orgs/MCL/collections/Community-MCH/",
+    "url": "/orgs/OCL/collections/Community-MCH/concepts/123/",
+    "collection_url": "/orgs/OCL/collections/Community-MCH/",
     "collection": "Community-MCH",
-    "collection_owner": "MCL",
+    "collection_owner": "OCL",
     "collection_owner_type": "Organization",
 
     "type": "Concept",
@@ -574,7 +579,6 @@ Status: 200 OK
     "mappings_url": "/orgs/WHO/sources/ICD-10/concepts/A15.1/mappings/",
 
     "versions": 9,
-    "stars": 6,
     "collections": 2,
 
     "created_on": "2008-01-14T04:33:35Z",
@@ -608,16 +612,16 @@ POST /orgs/:org/collections/:collection/concepts/
 ### Response
 ```
 Status: 201 Created
-Location: http://api.openconceptlab.com/orgs/MCL/collections/Community-MCH/concepts/123/
+Location: http://api.openconceptlab.com/orgs/OCL/collections/Community-MCH/concepts/123/
 ```
 ```JSON
 {
     "concept_reference_id": "123",
     "concept_reference_url": "/orgs/WHO/sources/ICD-10/concepts/A15.1",
-    "url": "/orgs/MCL/collections/Community-MCH/concepts/123/",
-    "collection_url": "/orgs/MCL/collections/Community-MCH/",
+    "url": "/orgs/OCL/collections/Community-MCH/concepts/123/",
+    "collection_url": "/orgs/OCL/collections/Community-MCH/",
     "collection": "Community-MCH",
-    "collection_owner": "MCL",
+    "collection_owner": "OCL",
     "collection_owner_type": "Organization",
 
     "created_on": "2008-01-14T04:33:35Z",
@@ -665,11 +669,11 @@ GET /orgs/:org/collections/:collection/latest/
     "released": "true",
     "description": "Released a new iteration",
 
-    "url": "/orgs/MCL/collections/Community-MCH/1.4/",
-    "collection_url": "/orgs/MCL/collections/Community-MCH/",
-    "parent_version_url": "/orgs/MCL/collections/Community-MCH/1.0/",
-    "previous_version_url": "/orgs/MCL/collections/Community-MCH/1.3/",
-    "root_version_url": "/orgs/MCL/collections/Community-MCH/1.0/",
+    "url": "/orgs/OCL/collections/Community-MCH/1.4/",
+    "collection_url": "/orgs/OCL/collections/Community-MCH/",
+    "parent_version_url": "/orgs/OCL/collections/Community-MCH/1.0/",
+    "previous_version_url": "/orgs/OCL/collections/Community-MCH/1.3/",
+    "root_version_url": "/orgs/OCL/collections/Community-MCH/1.0/",
 
     "created_on": "2008-01-14T04:33:35Z",
     "created_by": "johndoe",
@@ -703,11 +707,11 @@ GET /orgs/:org/collections/:collection/versions/:version/
     "released": "false",
     "description": "Released a new iteration",
 
-    "url": "/orgs/MCL/collections/Community-MCH/1.2/",
-    "collection_url": "/orgs/MCL/collections/Community-MCH/",
-    "parent_version_url": "/orgs/MCL/collections/Community-MCH/1.0/",
-    "previous_version_url": "/orgs/MCL/collections/Community-MCH/1.1/",
-    "root_version_url": "/orgs/MCL/collections/Community-MCH/1.0/",
+    "url": "/orgs/OCL/collections/Community-MCH/1.2/",
+    "collection_url": "/orgs/OCL/collections/Community-MCH/",
+    "parent_version_url": "/orgs/OCL/collections/Community-MCH/1.0/",
+    "previous_version_url": "/orgs/OCL/collections/Community-MCH/1.1/",
+    "root_version_url": "/orgs/OCL/collections/Community-MCH/1.0/",
 
     "created_on": "2008-01-14T04:33:35Z",
     "created_by": "johndoe",
@@ -734,7 +738,7 @@ GET /orgs/:org/collections/:collection/versions/:version/children/
 
 ### Example
 ```
-GET /orgs/MCL/collections/Community-MCH/1.0/children/
+GET /orgs/OCL/collections/Community-MCH/1.0/children/
 ```
 
 ### Response
@@ -744,12 +748,12 @@ GET /orgs/MCL/collections/Community-MCH/1.0/children/
     {
         "id": "1.1",
         "released": "false",
-        "url": "/orgs/MCL/collections/Community-MCH/1.1/"
+        "url": "/orgs/OCL/collections/Community-MCH/1.1/"
     },
     {
         "id": "1.2",
         "released": "false",
-        "url": "/orgs/MCL/collections/Community-MCH/1.2/"
+        "url": "/orgs/OCL/collections/Community-MCH/1.2/"
     }
 ]
 ```
@@ -777,7 +781,7 @@ GET /orgs/:org/collections/:collection/versions/
     {
         "id": "1.1",
         "released": "false",
-        "url": "/orgs/MCL/collections/Community-MCH/1.1/"
+        "url": "/orgs/OCL/collections/Community-MCH/1.1/"
     }
 ]
 ```
@@ -816,7 +820,7 @@ POST /orgs/:org/collections/:collection/versions/
 
 ### Response
 * Status: 201 Created
-* Location: http://api.openconceptlab.com/MCL/collections/Community-MCH/2.5/
+* Location: http://api.openconceptlab.com/OCL/collections/Community-MCH/2.5/
 ```JSON
 {
     "type": "Version",
@@ -824,11 +828,11 @@ POST /orgs/:org/collections/:collection/versions/
     "released": "false",
     "description": "new version",
 
-    "url": "/orgs/MCL/collections/Community-MCH/1.5/",
-    "collection_url": "/orgs/MCL/collections/Community-MCH/",
-    "parent_version_url": "/orgs/MCL/collections/Community-MCH/1.0/",
-    "previous_version_url": "/orgs/MCL/collections/Community-MCH/1.4/",
-    "root_version_url": "/orgs/MCL/collections/Community-MCH/1.0/",
+    "url": "/orgs/OCL/collections/Community-MCH/1.5/",
+    "collection_url": "/orgs/OCL/collections/Community-MCH/",
+    "parent_version_url": "/orgs/OCL/collections/Community-MCH/1.0/",
+    "previous_version_url": "/orgs/OCL/collections/Community-MCH/1.4/",
+    "root_version_url": "/orgs/OCL/collections/Community-MCH/1.0/",
 
     "created_on": "2008-01-14T04:33:35Z",
     "created_by": "johndoe",
@@ -876,11 +880,11 @@ POST /orgs/:org/collections/:collection/versions/:version/
     "released": "false",
     "description": "new version",
 
-    "url": "/orgs/MCL/collections/Community-MCH/1.5/",
-    "collection_url": "/orgs/MCL/collections/Community-MCH/",
-    "parent_version_url": "/orgs/MCL/collections/Community-MCH/1.0/",
-    "previous_version_url": "/orgs/MCL/collections/Community-MCH/1.4/",
-    "root_version_url": "/orgs/MCL/collections/Community-MCH/1.0/",
+    "url": "/orgs/OCL/collections/Community-MCH/1.5/",
+    "collection_url": "/orgs/OCL/collections/Community-MCH/",
+    "parent_version_url": "/orgs/OCL/collections/Community-MCH/1.0/",
+    "previous_version_url": "/orgs/OCL/collections/Community-MCH/1.4/",
+    "root_version_url": "/orgs/OCL/collections/Community-MCH/1.0/",
 
     "created_on": "2008-01-14T04:33:35Z",
     "created_by": "johndoe",
