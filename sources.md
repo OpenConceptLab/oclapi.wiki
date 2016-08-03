@@ -22,11 +22,11 @@
 
 
 ## Overview
-The API exposes a representation of `sources` which are versioned repositories of concepts (e.g. terms, measures, or indicators). Sources are used to create and edit concepts. Examples of sources include an OpenMRS concept dictionary (e.g. CIEL, AMPATH, PIH), reference terminology or codeset (e.g. SNOMED CT, ICD-10), or indicator registry (e.g. WHO Indicator Registry). Custom, user-generated dictionaries are also supported. Each source is owned by either a user or an organization.
+The API exposes a representation of sources which are versioned repositories of concepts (e.g. terms, measures, or indicators) and mappings. Sources are used to create and edit concepts and mappings. Examples of `sources` include an OpenMRS concept dictionary (e.g. CIEL, AMPATH, PIH), a reference terminology or codeset (e.g. SNOMED CT, ICD-10), or indicator registry (e.g. WHO Indicator Registry). Custom dictionaries are also supported, which are useful for representing local or proprietary content or content that is still under development. Each source is owned by either a user or an organization.
 
-A `source` is read-only if its concepts are maintained externally to Open Concept Lab, such as ICD-10. For a read-only source, only its metadata (e.g. description, owner, etc.) may be edited on OCL by a user with sufficient privileges. A writeable source is one that is being managed on OCL. Its metadata as well as concepts, classes, datatypes, mappings, maptypes, etc. may all be edited by a user with sufficient privileges.
+OCL supports internal and external sources. An internal source is one whose concepts and mappings are being managed on OCL. Its metadata as well as concepts, classes, datatypes, mappings, maptypes, etc. may all be edited by a user with sufficient privileges. An external source acts as placeholder for mappings to concepts that are not stored in OCL. For example, the SNOMED CT terminology is not hosted on OCL, but the IHTSDO organization and SNOMED CT source do exist as a placeholder to map to SNOMED CT terms.
 
-The public's access to a `source` may be set to `Edit`, `View` or `None`. The concepts of a `source` marked as `Edit` or `View` may be searched and added to collections. A private source is one that is marked as `None`- only user's with explicitly shared access may search or perform actions on the concepts in a private source. In the future, more granular access control may be supported. Note that private sources are a premium feature and require a paid account.
+The public's access to a `source` may be set to `Edit`, `View` or `None`. Typically sources are marked as `View`, which allows any authenticated user to view the content of the source but only users with additional permissions may edit the source. If a source is marked as `Edit`, then any authenticated OCL user may make changes to it, so this should be used only in rare situations. A private source is one that is marked as `None`-- only user's with explicitly shared access may search or perform actions on the concepts in a private source. In the future, more granular access control may be supported. Note that private sources are a premium feature and require a paid account.
 
 Example uses:
 * `GET /orgs/WHO/sources/ICD-10-2010/` - Get an organization's source
@@ -34,16 +34,17 @@ Example uses:
 * `GET /user/sources/my-source/` - Get the authenticated user's source
 
 ### Versioning of sources
-* Versions of a source are a frozen pointer to the state of the source at a specific point in time. The "frozen" data includes the source metadata (name, descriptions, etc.). Source versions in OCL are nearly equivalent to "tags" in GitHub.
+* Versions of a source are a frozen pointer to the state of the source's concepts, mappings, and metadata at a specific point in time, similar to "tags" in GitHub. The "frozen" data includes the source metadata (name, descriptions, etc.).
 * Version history is maintained for `sources`, meaning that the state of the source's metadata (name, descriptions, etc.) and all of its concepts are saved at a specific point in time for each version created.
 
 ### Future Considerations
 * Set maximum `limit=500` for all GET requests - error if limit is set to an amount above that - until performance issues are addressed - note that exports should be used in lieu of fetching all results
 * Paging needs to be supported for GET source details with `includeMappings` and `includeConcepts` set to true in case there are more than the maximum
-* Source versions- Add support for "released" URL parameter to source versions GET request (e.g. GET /orgs/CIEL/sources/CIEL/versions/?released=true); Add default sort of created_on descending for source versions; Goal is that a subscription client could get the most recent published source version using the following: GET /orgs/CIEL/sources/CIEL/versions/?limit=1&released=true* Include multi-language support for the names/descriptions of sources?
-* While the "released" attribute has been implemented for source versions, there is no real "released" functionality aside from setting and reading the value
+* Source versions- Add support for "released" URL parameter to filter source versions GET request (e.g. GET /orgs/CIEL/sources/CIEL/versions/?released=true); Add default sort of created_on descending for source versions; Goal is that a subscription client could get the most recent published source version using the following: GET /orgs/CIEL/sources/CIEL/versions/?limit=1&released=true
+* Include multi-language support for the names/descriptions of sources?
+* Allow multiple source versions to be "released"
 * Allow editing of the "shortCode" field after creation? If "id" read-only, then it might make sense to force "shortCode" to be read-only as well
-* What about a "metrics" sub-resource (e.g. `GET /user/sources/:source/metrics`) that returned additional statistics about a source, such as the breakdown of versions, concepts, class types, data types, etc. (see the GitHub Issue on this topic for more details)
+* What about a "metrics" sub-resource (e.g. `GET /user/sources/:source/metrics`) that returned additional statistics about a source, such as the breakdown of versions, concepts, class types, data types, etc.
 
 
 
@@ -103,6 +104,7 @@ Status: 200 OK
 
     "versions": 3,
     "active_concepts": 15000,
+    "active_mappings": 3243,
 
     "created_on": "2008-01-14T04:33:35Z",
     "created_by": "johndoe",
@@ -273,6 +275,7 @@ POST /orgs/:org/sources/
 
     "versions": 3,
     "active_concepts": 15000,
+    "active_mappings": 3243,
 
     "created_on": "2008-01-14T04:33:35Z",
     "created_by": "johndoe",
@@ -335,7 +338,7 @@ DELETE /user/sources/:source/
 ```
 DELETE /orgs/:org/sources/:source/
 ```
-* Note that this only **deactivates** the source using an internal flag. This effectively hides the organization and any data or metadata it owns, but does not delete it from the system.
+* Note that this only **deactivates** the source using an internal flag. This effectively hides the source and any data or metadata it contains from OCL. Note that this may not necessarily delete the contents from the system.
 * Note that authentication information for a user with administrative access to the source must be passed with the request. E.g. `curl -u "username" "/users/johndoe/"`
 
 ### Response
