@@ -75,7 +75,7 @@ GET /user/
 
 ### Response
 * Status: 200 OK
-* Currently this returns the same JSON response as `GET /users/:user`, but this will change as non-public functionality is added
+* Currently this returns the same JSON response as `GET /users/:user`
 
 
 
@@ -204,6 +204,7 @@ POST /users/
 * Status: 400 Bad Request - if the user already exists, or other errors. (Cannot distinguish between already exists active, or deactivated users?)
 
 
+
 ## List organizations that user is a member of
 * List organizations for the currently authenticated user
 ```
@@ -232,7 +233,7 @@ GET /users/:user/orgs/
 
 ## Deactivate a user account
 * A user account is deactivated through the web application and will use the web app's administrative user account. To reactivate a deactivated user, see below.
-* This requires administrative rights
+* This operation requires administrative rights
 ```
 DELETE /users/:user/
 ```
@@ -246,14 +247,17 @@ DELETE /users/:user/
 
 
 ## Reactivate a deactivated user account
-* This too requires administrative rights.
-* User is reactivated, as are any sources and collections belonging to the user.
+* Reactivating a deactivated user account requires administrative permissions
+* Note that user accounts can only be reactivated if they have not been deleted from the system.
+* User is reactivated, as are any resources belonging to the user.
 ```
 PUT /users/:user/reactivate/
 ```
 
 ### Response
 * Status: 204 No Content
+* Status: 404 Not Found - if the user specified does not exist
+
 
 
 ## Retrieve auth token
