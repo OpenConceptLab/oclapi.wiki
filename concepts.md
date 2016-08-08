@@ -88,7 +88,7 @@ GET /users/:user/sources/:source/concepts/:concept/:conceptVersion/
 GET /user/sources/:source/concepts/:concept/:conceptVersion/
 ```
 * Parameters
-    * **includeMappings** (optional) string - default is "true", which returns `mappings` that are contained in the same source as the concept; set to "false" to not return `mappings`
+    * **includeMappings** (optional) string - default is "true", which returns direct `mappings` that are contained in the same source as the concept; set to "false" to not return `mappings`
     * **includeInverseMappings** (optional) string - default is "false"; set to "true" to return inverse mappings that are contained in the same source as the concept
 * Notes
     * "names", "descriptions", "extras" and "mappings" (within the same source as the concept) are returned in full along with the concept details.
@@ -268,7 +268,7 @@ GET /user/sources/:source/[:sourceVersion/]concepts/
     * **locale** (optional) string - filter results to those with a name for the given locale, e.g. "en", "fr"
     * **includeRetired** (optional) integer - 1 or 0, default 0
     * **mapcode** (optional) string - e.g. IHTSDO:SNOMED-CT:123455
-    * **includeMappings** (optional) string - default is "false" (even if "verbose" is set to "true"); set to "true" to return mappings contained in this source
+    * **includeMappings** (optional) string - default is "false" (even if "verbose" is set to "true"); set to "true" to return direct mappings contained in this source
     * **includeInverseMappings** (optional) string - default is "false" (even if "verbose" is set to "true"); set to "true" to return inverse mappings contained in this source
 
 ### Example
