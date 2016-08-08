@@ -75,17 +75,11 @@ All changes to concepts are tracked internally. The latest version of a concept 
 
 
 ## Get a single concept
-* Get the latest version of a single concept of a source owned by an organization or user
+* Get a single concept from a source owned by an organization or user, where an optional `:sourceVersion` is "latest" or a source version ID
 ```
-GET /orgs/:org/sources/:source/concepts/:concept/
-GET /users/:user/sources/:source/concepts/:concept/
-GET /user/sources/:source/concepts/:concept/
-```
-* Get the concept from the specified version of the source
-```
-GET /orgs/:org/sources/:source/:sourceVersion/concepts/:concept/
-GET /users/:user/sources/:source/:sourceVersion/concepts/:concept/
-GET /user/sources/:source/:sourceVersion/concepts/:concept/
+GET /orgs/:org/sources/:source/[:sourceVersion/]concepts/:concept/
+GET /users/:user/sources/:source/[:sourceVersion/]concepts/:concept/
+GET /user/sources/:source/[:sourceVersion/]concepts/:concept/
 ```
 * Get a specific version of a concept
 ```
@@ -96,7 +90,7 @@ GET /user/sources/:source/concepts/:concept/:conceptVersion/
 * Parameters
     * **includeMappings** (optional) string - default is "true", which returns `mappings` that are contained in the same source as the concept; set to "false" to not return `mappings`
     * **includeInverseMappings** (optional) string - default is "false"; set to "true" to return inverse mappings that are contained in the same source as the concept
-* Notes:
+* Notes
     * "names", "descriptions", "extras" and "mappings" (within the same source as the concept) are returned in full along with the concept details.
     * Use the `/mappings/` endpoint to retrieve `mappings` for a concept that are defined in other `sources`
 
@@ -258,18 +252,12 @@ GET /orgs/WHO/sources/ICD-10-2010/concepts/A15.1/?includeInverseMappings=true
 
 
 
-## List concepts for a specific source
-* List all concepts for an organization or user's source based on its current state - NOTE: Retired concepts are excluded by default
+## List concepts in a source
+* List all concepts for an organization or user's source, where an optional `:sourceVersion` is "latest" or a source version ID  - NOTE: Retired concepts are excluded by default
 ```
-GET /orgs/:org/sources/:source/concepts/
-GET /users/:user/sources/:source/concepts/
-GET /user/sources/:source/concepts/
-```
-* List all concepts for a specific version of a source - NOTE: Retired concepts are excluded by default
-```
-GET /orgs/:org/sources/:source/:sourceVersion/concepts/
-GET /users/:user/sources/:source/:sourceVersion/concepts/
-GET /user/sources/:source/:sourceVersion/concepts/
+GET /orgs/:org/sources/:source/[:sourceVersion/]concepts/
+GET /users/:user/sources/:source/[:sourceVersion/]concepts/
+GET /user/sources/:source/[:sourceVersion/]concepts/
 ```
 * Parameters
     * **verbose** (optional) string - default is false; set to true to return full concept details instead of the summary
@@ -280,8 +268,8 @@ GET /user/sources/:source/:sourceVersion/concepts/
     * **locale** (optional) string - filter results to those with a name for the given locale, e.g. "en", "fr"
     * **includeRetired** (optional) integer - 1 or 0, default 0
     * **mapcode** (optional) string - e.g. IHTSDO:SNOMED-CT:123455
-    * **includeMappings** (optional) string - default is "false" (even if "verbose" is set to "true"); set to "true" to return mappings
-    * **includeInverseMappings** (optional) string - default is "false" (even if "verbose" is set to "true"); set to "true" to return inverse mappings
+    * **includeMappings** (optional) string - default is "false" (even if "verbose" is set to "true"); set to "true" to return mappings contained in this source
+    * **includeInverseMappings** (optional) string - default is "false" (even if "verbose" is set to "true"); set to "true" to return inverse mappings contained in this source
 
 ### Example
 ```
