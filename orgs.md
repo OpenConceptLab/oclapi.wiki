@@ -46,6 +46,7 @@ GET /orgs/:org/
     "company": "Company Name",
     "website": "http://myorganization.com/",
     "location": "Boston, MA, USA",
+    "public_access": "View",
 
     "extras": { "extra-meta-data": "my-value" },
 
@@ -100,7 +101,7 @@ GET /user/orgs/
 
 
 ## Create new organization
-* Creates a new organization with the currently authenticated user as a member
+* Creates a new organization with the currently authenticated user as the owner and as a member
 * "id" is automatically set based on the submitted "name" field
 ```
 POST /orgs/
@@ -111,13 +112,15 @@ POST /orgs/
     * **website** (optional) string
     * **location** (optional) string
     * **extras** (optional) json dictionary
+    * **public_access** (optional) string "View" (default), "Edit", or "None"
 ```JSON
 {
     "name": "My New Org",
     "company": "My Company Name",
     "website": "http://mycompany.com/",
     "location": "Paris, France",
-    "extras": { "extra-meta-data": "my-value" }
+    "extras": { "extra-meta-data": "my-value" },
+    "public_access": "View"
 }
 ```
 
@@ -139,6 +142,7 @@ POST /orgs/:org/
     * **website** (optional) string
     * **location** (optional) string
     * **extras** (optional) json dictionary
+    * **public_access** (optional) string "View" (default), "Edit", or "None"
 ```JSON
 {
     "name": "My New Organization Name",
@@ -160,7 +164,6 @@ POST /orgs/:org/
 ```
 DELETE /orgs/:org/
 ```
-* Note that this only **deactivates** the organization using an internal flag. This effectively hides the organization and any data or metadata it owns, but does not delete it from the system.
 
 ### Response
 * Status: 204 No Content
@@ -223,12 +226,12 @@ DELETE /orgs/:org/members/:user/
 * Status: 204 No Content - Member successfully removed
 * Status: 404 Not found OR 409 Conflict - User is not a member of the organization
 * Status: 404 Not Found - User does not exist
-* Status: 401 Unauthorized - No authentication credentials provided 
+* Status: 401 Unauthorized - No authentication credentials provided
 * Status: 403 Forbidden - Authentication credentials provided, but user does not have permission to remove a member
 
 
 
-## Proposed Search and Filter Behavior
+## Search and Filter Behavior
 * Text Search (e.g. `q=criteria`) - NOTE: Plus-sign (+) indicates relative relevancy weight of the term
     * org.name (++++), org.company (+)
 * Facets
@@ -240,10 +243,3 @@ DELETE /orgs/:org/members/:user/
     * **bestMatch** (default) - see search fields above
     * **name** (Asc/Desc) - org.name
     * **lastUpdated** (Asc/Desc) - org.last_updated
-
-
-
-## Issues
-* Compare search behavior to GitHub
-* Note difference in the text search fields
-* Confirm implementation of "sortAsc" and "sortDesc"
