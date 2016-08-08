@@ -598,36 +598,171 @@ DELETE /orgs/:org/collections/:collection/versions/:version/
 
 
 
-
-
-
-
-
-
-# Documentation below is out of date
-
-
-
-## List concepts in a collection
-* List concepts referenced by the latest version of a collection
+## Get single concept from a collection
+* Get a single concept from a collection, where an optional `:collectionVersion` is "latest" or a collection version ID.
 ```
-GET /orgs/:org/collections/:collection/concepts/
-GET /users/:user/collections/:collection/concepts/
-GET /user/collections/:collection/concepts/
+GET /orgs/:org/collections/:collection/[:collectionVersion/]concepts/:concept/
+GET /users/:user/collections/:collection/[:collectionVersion/]concepts/:concept/
+GET /user/collections/:collection/[:collectionVersion/]concepts/:concept/
 ```
-* List concepts referenced by a specific version of a collection
+* Notes
+    * The results are identical to fetching a concept directly from a source (i.e. GET /user/sources/MySource/concepts/123/), with the exception that additional metadata are added that point back to the collection from which it is referenced (e.g. concept_reference_url, collection_url, collection, collection_owner, collection_owner_type).
+    * `:concept` is of the form `concept_id` (e.g. "A15.1") or `owner:source[sourceVersion]:concept_id` (e.g. "WHO:ICD-10:A15.1"). The simple form may only be used if the concept ID is unique within the collection, otherwise it results in an error.
+    * The version of the concept returned is determined by the expression that added this concept to the collection
+
+### Example Request
+* Get a single concept from a collection with a simple concept ID
 ```
-GET /orgs/:org/collections/:collection/:version/concepts/
-GET /users/:user/collections/:collection/:version/concepts/
-GET /user/collections/:collection/:version/concepts/
+GET /orgs/OCL/collections/Community-MCH/concepts/1234/
+```
+* Get a single concept from a collection with a fully specified concept ID
+```
+GET /orgs/OCL/collections/Community-MCH/concepts/CIEL:CIEL:1234/
+```
+
+### Response
+* Get a single concept from a collection
+```
+Request: GET /orgs/OCL/collections/Community-MCH/concepts/WHO:ICD-10:A15.1/
+Status: 200 OK
+```
+```JSON
+{
+    "concept_reference_url": "/orgs/OCL/collections/Community-MCH/concepts/WHO:ICD-10:A15.1/",
+    "collection_url": "/orgs/OCL/collections/Community-MCH/",
+    "collection": "Community-MCH",
+    "collection_owner": "OCL",
+    "collection_owner_type": "Organization",
+
+    "type": "Concept",
+    "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+    "id": "A15.1",
+    "external_id": "19jf93jf9j39fii399du9393",
+
+    "concept_class": "Diagnosis",
+    "datatype": "None",
+    "retired": false,
+
+    "display_name": "Tuberculosis of lung, confirmed by culture only",
+    "display_locale": "en",
+
+    "names": [
+        {
+            "type": "ConceptName",
+            "uuid": "akdiejf93jf939f9",
+            "external_id": "1fddfenkcineh9",
+            "name": "Tuberculosis of lung, confirmed by culture only",
+            "locale": "en",
+            "locale_preferred": "true",
+            "name_type": None
+        },
+        {
+            "type": "ConceptName",
+            "uuid": "90jmcna4-lkdhf78",
+            "external_id": "12345677",
+            "name": "Tuberculose pulmonaire, confirmée par culture seulement",
+            "locale": "fr",
+            "locale_preferred": "true",
+            "name_type": None
+        }
+    ],
+    "descriptions": [
+        {
+            "type": "ConceptDescription",
+            "uuid": "aY873Hbmkdi09jeh",
+            "external_id": "abcdefghijklmnopqrstuvwxyz",
+            "description": "Tuberculous bronchiectasis, fibrosis of lung, pneumonia, pneumothorax, confirmed by sputum microscopy with culture only",
+            "locale": "en",
+            "locale_preferred": "true",
+            "description_type": None
+        }
+    ],
+    "mappings": [
+        {
+            "type": "Mapping",
+            "uuid": "8jf8j-39fnnkdked",
+            "external_id": "a9d93ffjjen9dnfekd9",
+            "retired": "false",
+
+            "map_type": "Same As",
+
+            "from_source_owner": "WHO",
+            "from_source_owner_type": "Organization",
+            "from_source_name": "ICD-10-2010",
+            "from_concept_code": "A15.1",
+            "from_concept_code": "Tuberculosis of lung, confirmed by culture only",
+            "from_source_url": "/orgs/WHO/sources/ICD-10-2010/",
+            "from_concept_url": "/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/",
+
+            "to_source_owner": "IHTSDO",
+            "to_source_owner_type": "Organization",
+            "to_source_name": "SNOMED",
+            "to_concept_code": "154283005",
+            "to_concept_name": "Pulmonary Tuberculosis",
+            "to_source_url": "/orgs/IHTSDO/sources/SNOMED/",
+
+            "source": "ICD-10-2010",
+            "owner": "WHO",
+            "owner_type": "Organization",
+
+            "url": "/orgs/WHO/sources/ICD-10-2010/mappings/8jf8j-39fnnkdked/",
+
+            "created_on": "2008-01-14T04:33:35Z",
+            "created_by": "johndoe",
+            "updated_on": "2008-02-18T09:10:16Z",
+            "updated_by": "johndoe"
+        }
+    ],
+
+    "extras": {
+        "parent": "A15"
+    },
+
+    "source": "ICD-10",
+    "owner": "WHO",
+    "owner_type": "Organization",
+
+    "version": "abc345jf9fj",
+
+    "url": "/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/",
+    "version_url": "/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/abc345jf9fj/",
+    "source_url": "/orgs/WHO/sources/ICD-10-2010/",
+    "owner_url": "/orgs/WHO/",
+    "mappings_url": "/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/mappings/",
+    "extras_url": "/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/extras/",
+
+    "versions": 9,
+
+    "created_on": "2008-01-14T04:33:35Z",
+    "created_by": "johndoe",
+    "updated_on": "2008-02-18T09:10:16Z",
+    "updated_by": "johndoe"
+}
+```
+
+
+
+## List concepts referenced in a collection
+* List concepts referenced at the `head` a collection, where an optional `:collectionVersion` is "latest" or a collection version ID
+```
+GET /orgs/:org/collections/:collection/[:collectionVersion/]concepts/
+GET /users/:user/collections/:collection/[:collectionVersion/]concepts/
+GET /user/collections/:collection/[:collectionVersion/]concepts/
 ```
 * Parameters
-    * **reference** (optional) string - set to "true" to return the concept references instead of the actual concepts; "false" by default
+    * **verbose** (optional) string - default is false; set to true to return full concept details instead of the summary
     * **q** (optional) string - Search criteria
-    * **class** (optional) string -
+    * **sortAsc/sortDesc** (optional) string - sort results according to one of the following attributes: "bestMatch" (deafult), "lastUpdate", "name"
+    * **conceptClass** (optional) string - filter results to those within a particular concept class, e.g. "laboratory procedure"
     * **datatype** (optional) string
+    * **locale** (optional) string - filter results to those with a name for the given locale, e.g. "en", "fr"
     * **includeRetired** (optional) integer - 1 or 0, default 0
-    * (??) **mapcode (optional) string - e.g. IHTSDO:SNOMED-CT:123455
+    * **mapcode (optional) string - e.g. IHTSDO:SNOMED-CT:123455
+    * **includeMappings** (optional) string - default is "false" (even if "verbose" is set to "true"); set to "true" to return direct mappings contained in this collection
+    * **includeInverseMappings** (optional) string - default is "false" (even if "verbose" is set to "true"); set to "true" to return inverse mappings contained in this collection
+* Notes
+    * The results are identical to listing concepts directly from a source (i.e. GET /user/sources/MySource/concepts/), with the exception that additional metadata are added that point back to the collection from which they are referenced (e.g. concept_reference_url).
+    * If verbose is set to true, results are the same as fetching a single concept
 
 ### Examples
 * List concepts in the latest version of a collection
@@ -642,7 +777,7 @@ GET /orgs/CIEL/collections/StarterSet/v1.0/concepts/
 ### Response
 * If "reference" is "false" (the default), then the actual concepts are returned:
 ```
-Request: GET /orgs/:org/collections/:collection/concepts/
+Request: GET /orgs/CIEL/collections/StarterSet/concepts/
 Status: 200 OK
 ```
 ```JSON
@@ -659,189 +794,25 @@ Status: 200 OK
         "display_name": "Tuberculosis of lung, confirmed by culture only",
         "display_locale": "en",
         "version": "abc345jf9fj",
-        "is_latest_concept_version": "true",
         "url": "/orgs/WHO/sources/ICD-10/concepts/A15.1/",
-        "version_url": "/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/"
+        "version_url": "/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/",
+        "concept_reference_url": "/orgs/CIEL/collections/StarterSet/concepts/WHO:ICD-10:A15.1"
     }
 ]
 ```
-* If "reference" is set to "true", only the concept reference text is returned. NOTE: Concepts reference urls may point to the latest version of a concept, a concept from a specific source version, or a specific concept version
-```
-Request: GET /orgs/:org/collections/:collection/concepts/?reference=true
-Status: 200 OK
-```
-```JSON
-[
-     {
-        "concept_reference_id": "123",
-        "concept_reference_url": "/orgs/WHO/sources/ICD-10/concepts/A15.1/",
-        "url": "/orgs/OCL/collections/Community-MCH/concepts/123/",
-        "collection_url": "/orgs/OCL/collections/Community-MCH/",
-        "collection": "Community-MCH",
-        "collection_owner": "OCL",
-        "collection_owner_type": "Organization",
-
-        "created_on": "2008-01-14T04:33:35Z",
-        "created_by": "johndoe",
-        "updated_on": "2008-01-14T04:33:35Z",
-        "updated_by": "johndoe"
-     },
-     {
-        "concept_reference_id": "143293",
-        "concept_reference_url": "/orgs/CIEL/sources/CIEL/v1.1.12/concepts/143293/",
-        "url": "/orgs/OCL/collections/Community-MCH/concepts/143293/",
-        "collection_url": "/orgs/OCL/collections/Community-MCH/",
-        "collection": "Community-MCH",
-        "collection_owner": "OCL",
-        "collection_owner_type": "Organization",
-
-        "created_on": "2008-01-14T04:33:35Z",
-        "created_by": "johndoe",
-        "updated_on": "2008-01-14T04:33:35Z",
-        "updated_by": "johndoe"
-     },
-     {
-        "concept_reference_id": "1242",
-        "concept_reference_url": "/orgs/RwandaMOH/sources/MaternalHealth/concepts/1242/abc345jf9fj/",
-        "url": "/orgs/OCL/collections/Community-MCH/concepts/123/",
-        "collection_url": "/orgs/OCL/collections/Community-MCH/",
-        "collection": "Community-MCH",
-        "collection_owner": "OCL",
-        "collection_owner_type": "Organization",
-
-        "created_on": "2008-01-14T04:33:35Z",
-        "created_by": "johndoe",
-        "updated_on": "2008-01-14T04:33:35Z",
-        "updated_by": "johndoe"
-     }
-]
-```
 
 
 
-## Get single concept from a collection
-* Get a single concept from a collection. Note that the version of the concept returned is determined by the concept reference stored in the collection.
-```
-GET /orgs/:org/collections/:collection/concepts/:concept_reference_id/
-GET /users/:user/collections/:collection/concepts/:concept_reference_id/
-GET /user/collections/:collection/concepts/:concept_reference_id/
-```
-* Get a single concept reference url from a collection.
-```
-GET /orgs/:org/collections/:collection/concepts/:concept_reference_id/?reference=true
-GET /users/:user/collections/:collection/concepts/:concept_reference_id/?reference=true
-GET /user/collections/:collection/concepts/:concept_reference_id/?reference=true
-```
-* Note that the field "is_latest_concept_version" is `true` if returned concept is the latest version of the concept, and `false` otherwise
 
-### Example Request
-* Get a single concept from a collection
-```
-GET /orgs/OCL/collections/Community-MCH/concepts/1234/
-```
-* Get the concept reference url for a single concept from a collection
-```
-GET /orgs/OCL/collections/Community-MCH/concepts/1234/?reference=true
-```
 
-### Response
-* Get a single concept reference from a collection
-```
-Request: GET /orgs/:org/collections/:collection/concepts/:concept_reference_id/?reference=true
-Status: 200 OK
-```
-```JSON
-{
-    "concept_reference_id": "123",
-    "concept_reference_url": "/orgs/WHO/sources/ICD-10/concepts/A15.1/",
-    "url": "/orgs/OCL/collections/Community-MCH/concepts/123/",
-    "collection_url": "/orgs/OCL/collections/Community-MCH/",
-    "collection": "Community-MCH",
-    "collection_owner": "OCL",
-    "collection_owner_type": "Organization",
 
-    "created_on": "2008-01-14T04:33:35Z",
-    "created_by": "johndoe",
-    "updated_on": "2008-02-18T09:10:16Z",
-    "updated_by": "johndoe"
-}
-```
-* Get a single concept from a collection
-```
-Request: GET /orgs/:org/collections/:collection/concepts/:concept_reference_id/
-Status: 200 OK
-```
-```JSON
-{
-    "concept_reference_id": "123",
-    "concept_reference_url": "/orgs/WHO/sources/ICD-10/concepts/A15.1/",
-    "url": "/orgs/OCL/collections/Community-MCH/concepts/123/",
-    "collection_url": "/orgs/OCL/collections/Community-MCH/",
-    "collection": "Community-MCH",
-    "collection_owner": "OCL",
-    "collection_owner_type": "Organization",
 
-    "type": "Concept",
-    "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
-    "id": "A15.1",
+# Documentation below is out of date
 
-    "concept_class": "Diagnosis",
-    "datatype": "None",
 
-    "display_name": "Tuberculosis of lung, confirmed by culture only",
-    "display_locale": "en",
 
-    "names": [
-        {
-            "name": "Tuberculosis of lung, confirmed by culture only",
-            "locale": "en",
-            "locale_preferred": "true"
-        },
-        {
-            "name": "Tuberculose pulmonaire, confirmée par culture seulement",
-            "locale": "fr",
-            "locale_preferred": "true"
-        }
-    ],
-    "descriptions": [
-        {
-            "description": "Tuberculous bronchiectasis, fibrosis of lung, pneumonia, pneumothorax, confirmed by sputum microscopy with culture only",
-            "locale": "en",
-            "locale_preferred": "true"
-        }
-    ],
-    "mappings": [
-        {
-            "map_type": "Same As",
-            "from_concept_url": "/orgs/WHO/sources/ICD-10/concepts/A15.1/",
-            "to_concept_url": "/orgs/WHO/sources/ICPC-2/concepts/A73/",
-            "url": "/orgs/WHO/sources/ICD-10/concepts/A15.1/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
-        }
-    ],
 
-    "source": "ICD-10",
-    "owner": "WHO",
-    "owner_type": "Organization",
 
-    "is_latest_concept_version": "true",
-    "version": "abc345jf9fj",
-    "previous_version": "10393930df3",
-    "root_version": "193nf3nkf939r",
-
-    "version_url": "/orgs/WHO/sources/ICD-10/concepts/A15.1/abc345jf9fj/",
-    "source_url": "/orgs/WHO/sources/ICD-10/",
-    "owner_url": "/orgs/WHO/",
-    "mappings_url": "/orgs/WHO/sources/ICD-10/concepts/A15.1/mappings/",
-
-    "versions": 9,
-    "collections": 2,
-
-    "created_on": "2008-01-14T04:33:35Z",
-    "created_by": "johndoe",
-    "updated_on": "2008-02-18T09:10:16Z",
-    "updated_by": "johndoe"
-}
-```
 
 
 
