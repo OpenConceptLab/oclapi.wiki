@@ -352,18 +352,14 @@ DELETE /orgs/:org/sources/:source/
 
 
 ## Get the latest released version of a source
-* Get the latest **released** version of the authenticated user's source
+* Get the latest **released** version of a source
 ```
 GET /user/sources/:source/latest/
-```
-* Get the latest **released** version of a user's source
-```
 GET /users/:user/sources/:source/latest/
-```
-* Get the latest **released** version of an organization's source
-```
 GET /orgs/:org/sources/:source/latest/
 ```
+
+* Notes
 
 ### Response
 * Status: 200 OK
@@ -379,7 +375,7 @@ GET /orgs/:org/sources/:source/latest/
     "source_url": "/orgs/Regenstrief/sources/loinc2/",
     "parent_version_url": "/orgs/Regenstrief/sources/loinc2/2.0/",          # Use of this field is deprecated and will be removed
     "previous_version_url": "/orgs/Regenstrief/sources/loinc2/2.43/",
-    "root_version_url": "/orgs/Regenstrief/sources/loinc2/head/",
+    "root_version_url": "/orgs/Regenstrief/sources/loinc2/1.0/",
 
     "extras": {},
 
@@ -397,16 +393,10 @@ GET /orgs/:org/sources/:source/latest/
 
 
 ## Get single version of a source
-* Get a specific version of the authenticated user's source
+* Get a single version of a source
 ```
 GET /user/sources/:source/:version/
-```
-* Get a specific version of a user's source
-```
 GET /users/:user/sources/:source/:version/
-```
-* Get a specific version of an organization's source
-```
 GET /orgs/:org/sources/:source/:version/
 ```
 
@@ -424,7 +414,7 @@ GET /orgs/:org/sources/:source/:version/
     "source_url": "/orgs/Regenstrief/sources/loinc2/",
     "parent_version_url": "/orgs/Regenstrief/sources/loinc2/2.0/",      # Use of this field is deprecated and will be removed
     "previous_version_url": "/orgs/Regenstrief/sources/loinc2/2.1/",
-    "root_version_url": "/orgs/Regenstrief/sources/loinc2/head/",
+    "root_version_url": "/orgs/Regenstrief/sources/loinc2/1.0/",
 
     "extras": {},
 
@@ -481,16 +471,10 @@ GET /orgs/Regenstrief/sources/loinc2/2.0/children/
 
 
 ## List all versions of a source
-* List all versions of a source owned by the authenticated user
+* List all versions of a source
 ```
 GET /user/sources/:source/versions/
-```
-* List all versions of a source owned by a user
-```
 GET /users/:user/sources/:source/versions/
-```
-* List all versions of a source owned by an organization
-```
 GET /orgs/:org/sources/:source/versions/
 ```
 * Parameters
@@ -512,29 +496,24 @@ GET /orgs/:org/sources/:source/versions/
 
 
 ## Create new version of a source
-* Create new version of a source owned by the authenticated user
+* Create new version of a source
 ```
 POST /user/sources/:source/versions/
-```
-* Create new version of a source owned by a user
-```
 POST /users/:user/sources/:source/versions/
-```
-* Create new version of a source owned by an organization
-```
 POST /orgs/:org/sources/:source/versions/
 ```
 * Notes 
     * "id" cannot be changed after a source version is created
     * "parent_version_url" is deprecated and should not be used
-    * "previous_version_url" and "root_version_url" will be set automatically by the API, but for now the user must specify the "previous_vesion_url"
+    * "root_version_url" is set automatically by the API to the first user-generated source version. If the source version being created is the first source version, then "root_version_url" is set to itself.
+    * Currently, "previous_version_url" must be set to the ID of the appropriate previous source version. In the future, the API will set this automatically.
 * Inputs
     * **id** (required) string
     * **released** (optional) string - "true" or "false"
     * **description** (optional) string
     * **external_id** (optional) string
     * **extras** (optional) JSON dictionary
-    * **previous_version** (optional) string            # Deprecated -- In the future, this will be automatically populated by OCL
+    * **previous_version** (optional) string            # In the future, this will be automatically populated by OCL
     * **parent_version** (optional) string              # Deprecated -- do not use - this will be removed
 ```JSON
 {
@@ -560,7 +539,7 @@ POST /orgs/:org/sources/:source/versions/
     "source_url": "/orgs/Regenstrief/sources/loinc2/",
     "parent_version_url": "/orgs/Regenstrief/sources/loinc2/2.0/",          # Use of this field is deprecated and will be removed
     "previous_version_url": "/orgs/Regenstrief/sources/loinc2/2.44/",
-    "root_version_url": "/orgs/Regenstrief/sources/loinc2/head/",
+    "root_version_url": "/orgs/Regenstrief/sources/loinc2/1.0/",
 
     "extras": {},
 
@@ -576,20 +555,14 @@ POST /orgs/:org/sources/:source/versions/
 ```
 
 
-## Edit a version of a source
-* Edit version of a source owned by the authenticated user
+## Edit a source version
+* Edit a source version
 ```
 POST /user/sources/:source/:version/
-```
-* Edit version of a source owned by a user
-```
 POST /users/:user/sources/:source/:version/
-```
-* Edit version of a source owned by an organization
-```
 POST /orgs/:org/sources/:source/:version/
 ```
-* Note
+* Notes
     * "id" cannot be changed after a version is created
     * Editing of "previous_version" and "parent_version" is deprecated as these will be automatically set by the API
 * Inputs
@@ -620,7 +593,7 @@ POST /orgs/:org/sources/:source/:version/
     "source_url": "/orgs/Regenstrief/sources/loinc2/",
     "parent_version_url": "/orgs/Regenstrief/sources/loinc2/2.0/",        # Use of this field is deprecated and will be removed
     "previous_version_url": "/orgs/Regenstrief/sources/loinc2/2.44/",
-    "root_version_url": "/orgs/Regenstrief/sources/loinc2/head/",
+    "root_version_url": "/orgs/Regenstrief/sources/loinc2/1.0/",
 
     "extras": {},
 
@@ -637,17 +610,11 @@ POST /orgs/:org/sources/:source/:version/
 
 
 
-## Deactivate a version of a source
-* Deactivate a version of source owned by the authenticated user
+## Deactivate a source version
+* Deactivate a source version
 ```
 DELETE /user/sources/:source/:version/
-```
-* Deactivate a version of source owned by a user
-```
 DELETE /users/:user/sources/:source/:version/
-```
-* Deactivate a version of source owned by an organization
-```
 DELETE /orgs/:org/sources/:source/:version/
 ```
 * Notes

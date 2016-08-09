@@ -343,16 +343,10 @@ DELETE /orgs/:org/collections/:collection/
 
 
 ## Get the latest released version of a collection
-* Get the latest **released** version of the authenticated user's collection
+* Get the latest **released** version of a collection
 ```
 GET /user/collections/:collection/latest/
-```
-* Get the latest **released** version of a user's collection
-```
 GET /users/:user/collections/:collection/latest/
-```
-* Get the latest **released** version of an organization's collection
-```
 GET /orgs/:org/collections/:collection/latest/
 ```
 
@@ -369,7 +363,7 @@ GET /orgs/:org/collections/:collection/latest/
     "url": "/orgs/OCL/collections/Community-MCH/1.4/",
     "collection_url": "/orgs/OCL/collections/Community-MCH/",
     "previous_version_url": "/orgs/OCL/collections/Community-MCH/1.3/",
-    "root_version_url": "/orgs/OCL/collections/Community-MCH/head/",
+    "root_version_url": "/orgs/OCL/collections/Community-MCH/1.0/",
 
     "extras": {},
 
@@ -387,16 +381,10 @@ GET /orgs/:org/collections/:collection/latest/
 
 
 ## Get single version of a collection
-* Get a specific version of the authenticated user's collection
+* Get a single version of a collection
 ```
 GET /user/collections/:collection/versions/:version/
-```
-* Get a specific version of a user's collection
-```
 GET /users/:user/collections/:collection/versions/:version/
-```
-* Get a specific version of an organization's collection
-```
 GET /orgs/:org/collections/:collection/versions/:version/
 ```
 
@@ -413,7 +401,7 @@ GET /orgs/:org/collections/:collection/versions/:version/
     "url": "/orgs/OCL/collections/Community-MCH/1.2/",
     "collection_url": "/orgs/OCL/collections/Community-MCH/",
     "previous_version_url": "/orgs/OCL/collections/Community-MCH/1.1/",
-    "root_version_url": "/orgs/OCL/collections/Community-MCH/head/",
+    "root_version_url": "/orgs/OCL/collections/Community-MCH/1.0/",
 
     "extras": {},
 
@@ -431,18 +419,15 @@ GET /orgs/:org/collections/:collection/versions/:version/
 
 
 ## List all versions of a collection
-* List all versions of a collection owned by the authenticated user
+* List all versions of a collection
 ```
 GET /user/collections/:collection/versions/
-```
-* List all versions of a collection owned by a user
-```
 GET /users/:user/collections/:collection/versions/
-```
-* List all versions of a collection owned by an organization
-```
 GET /orgs/:org/collections/:collection/versions/
 ```
+* Parameters
+    * `released` (optional) boolean - set to true to include only collection versions with the `released` attribute set to `true`
+    * `processing` (optional) boolean - set to true to include only collection versions with the `_ocl_processing` attribute set to `true`
 
 ### Response
 * Status: 200 OK
@@ -459,21 +444,16 @@ GET /orgs/:org/collections/:collection/versions/
 
 
 ## Create new version of a collection
-* Create new version of a collection owned by the authenticated user
+* Create new version of a collection
 ```
 POST /user/collections/:collection/versions/
-```
-* Create new version of a collection owned by a user
-```
 POST /users/:user/collections/:collection/versions/
-```
-* Create new version of a collection owned by an organization
-```
 POST /orgs/:org/collections/:collection/versions/
 ```
 * Notes 
     * "id" cannot be changed after a collection version is created
-    * "previous_version_url" and "root_version_url" are set automatically by the API
+    * "root_version_url" is set automatically by the API to the first user-generated collection version. If the collection version being created is the first collection version, then "root_version_url" is set to itself.
+    * "previous_version_url" is set automatically by the API to the prior collection version, or it is set to an empty string if this is the first collection version.
 * Inputs
     * **id** (required) string
     * **released** (optional) string - "true" or "false"
@@ -484,7 +464,9 @@ POST /orgs/:org/collections/:collection/versions/
 {
     "id": "1.5",
     "released": "false",
-    "description": "new version"
+    "description": "new version",
+    "external_id": "v1.5",
+    "extras": { "myattr": "myvalue" }
 }
 ```
 
@@ -502,7 +484,7 @@ POST /orgs/:org/collections/:collection/versions/
     "url": "/orgs/OCL/collections/Community-MCH/1.5/",
     "collection_url": "/orgs/OCL/collections/Community-MCH/",
     "previous_version_url": "/orgs/OCL/collections/Community-MCH/1.4/",
-    "root_version_url": "/orgs/OCL/collections/Community-MCH/head/",
+    "root_version_url": "/orgs/OCL/collections/Community-MCH/1.0/",
 
     "extras": {},
 
@@ -519,20 +501,15 @@ POST /orgs/:org/collections/:collection/versions/
 
 
 
-## Edit a version of a collection
-* Edit a version of a collection owned by the authenticated user
+## Edit a collection version
+* Edit a collection version
 ```
 POST /user/collections/:collection/versions/:version/
-```
-* Edit a version of a collection owned by a user
-```
 POST /users/:user/collections/:collection/versions/:version/
-```
-* Edit a version of a collection owned by an organization
-```
 POST /orgs/:org/collections/:collection/versions/:version/
 ```
-* Note that "id" cannot be changed after a version is created
+* Notes
+    * "id" cannot be changed after a version is created
 * Inputs
     * **released** (optional) string - "true" or "false"
     * **description** (optional) string
@@ -557,7 +534,6 @@ POST /orgs/:org/collections/:collection/versions/:version/
 
     "url": "/orgs/OCL/collections/Community-MCH/1.5/",
     "collection_url": "/orgs/OCL/collections/Community-MCH/",
-    "parent_version_url": "/orgs/OCL/collections/Community-MCH/1.0/",
     "previous_version_url": "/orgs/OCL/collections/Community-MCH/1.4/",
     "root_version_url": "/orgs/OCL/collections/Community-MCH/1.0/",
 
@@ -576,17 +552,11 @@ POST /orgs/:org/collections/:collection/versions/:version/
 
 
 
-## Deactivate a version of a collection
-* Deactivate a version of collection owned by the authenticated user
+## Deactivate a collection version
+* Deactivate a collection version
 ```
 DELETE /user/collections/:collection/versions/:version/
-```
-* Deactivate a version of collection owned by a user
-```
 DELETE /users/:user/collections/:collection/versions/:version/
-```
-* Deactivate a version of collection owned by an organization
-```
 DELETE /orgs/:org/collections/:collection/versions/:version/
 ```
 * Notes
