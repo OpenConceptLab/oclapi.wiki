@@ -7,24 +7,28 @@
 * [List all collections for a specific user or organization](collections#list-all-collections-for-a-specific-user-or-organization)
 * [List all public collections](collections#list-all-public-collections)
 * [Create collection](collections#create-collection)
-* [Edit a collection](collections#edit-a-collection)
+* [Edit collection](collections#edit-collection)
 * [Deactivate a collection](collections#deactivate-a-collection)
 
 **Collection Versions**
-* [Get the latest version of a collection](collections#get-the-latest-version-of-a-collection)
 * [Get single version of a collection](collections#get-single-version-of-a-collection)
-* [List children of a collection version](collections#list-children-of-a-collection-version)
+* [List all versions of a collection](collections#list-all-versions-of-a-collection)
 * [Create new version of a collection](collections#create-new-version-of-a-collection)
-* [Edit a version of a collection](collections#edit-a-version-of-a-collection)
-* [Deactivate a version of a collection](collections#deactivate-a-version-of-a collection)
+* [Edit a collection version](collections#edit-a-collection-version)
+* [Deactivate a collection version](collections#deactivate-a-collection-version)
 
-**Concept References - DRAFT **
-* [List concepts in a collection](collections#list-concepts-in-a-collection)
+**References**
+* [List all references in a collection](collections#list-all-references-in-a-collection)
+* [Add a reference to a collection](collections#add-a-reference-to-a-collection)
+* [Delete a reference from a collection](collections#delete-a-reference-from-a-collection)
+
+**Collection Concepts**
 * [Get single concept from a collection](collections#get-single-concept-from-a-collection)
-* [Add concept reference to a collection](collections#add-concept-reference-to-a-collection)
-* [Remove concept reference from a collection](collections#remove-concept-reference-from-a-collection)
+* [List concepts referenced in a collection](collections#list-concepts-referenced-in-a-collection)
 
-
+**Others**
+* [Concept Sub-resource Requests](collections#concept-sub-resource-requests)
+* [Mappings Requests](collections#mappings-requests)
 
 
 ## Overview
@@ -381,12 +385,14 @@ GET /orgs/:org/collections/:collection/latest/
 
 
 ## Get single version of a collection
-* Get a single version of a collection
+* Get a single version of a collection, where `:version` is a collection version ID or "latest"
 ```
 GET /user/collections/:collection/versions/:version/
 GET /users/:user/collections/:collection/versions/:version/
 GET /orgs/:org/collections/:collection/versions/:version/
 ```
+* Notes
+    * "latest" is a magic keyword which automatically refers to the most recent released collection version
 
 ### Response
 * Status: 200 OK
@@ -568,6 +574,86 @@ DELETE /orgs/:org/collections/:collection/versions/:version/
 
 
 
+## List all references in a collection
+* List all references in a collection
+```
+GET /orgs/:org/collections/:collection/[:collectionVersion/]references/
+GET /users/:user/collections/:collection/[:collectionVersion/]references/
+GET /user/collections/:collection/[:collectionVersion/]references/
+```
+* Notes
+    * "expression" may be any API request that results in a list of concepts or mappings
+
+### Example
+```
+GET /orgs/KenyaMOH/collections/KenyaEMR/v1.1/references/
+```
+### Response
+* Status: 200 OK
+```JSON
+[
+    {
+        "expression": "/orgs/CIEL/sources/CIEL/concepts/"
+    },
+    {
+        "expression": "/orgs/CIEL/sources/CIEL/mappings/"
+    },
+    {
+        "expression": "/orgs/KenyaMOH/sources/LocalConcepts/concepts/123/"
+    },
+    {
+        "expression": "/orgs/KenyaMOH/sources/LocalConcepts/concepts/123/mappings/"
+    }
+]
+
+
+
+## Add a reference to a collection
+```
+POST /orgs/:org/collections/:collection/references/
+POST /users/:user/collections/:collection/references/
+POST /user/collections/:collection/references/
+```
+* Input
+    * **expression** (required) string - URL of the reference to add
+
+### Example
+* `POST /orgs/KenyaMOH/collections/KenyaEMR/references/`
+```JSON
+{
+    "expression": "/orgs/WHO/sources/ICD-10/concepts/A15.1/"
+}
+```
+
+### Response
+* Status: 201 Created
+* No content is returned
+
+
+
+## Delete a reference from a collection
+```
+DELETE /orgs/:org/collections/:collection/references/
+DELETE /users/:user/collections/:collection/references/
+DELETE /user/collections/:collection/references/
+```
+* Input
+    * **expression** (required) string - URL of the reference to remove
+
+### Example
+* `DELETE /orgs/KenyaMOH/collections/KenyaEMR/references/`
+```JSON
+{
+    "expression": "/orgs/WHO/sources/ICD-10/concepts/A15.1/"
+}
+```
+
+### Response
+* Status: 204 No Content -- indicates that the expression was deleted
+* Status: 404 Not Found -- indicates that the expression was not found in the collection
+
+
+
 ## Get single concept from a collection
 * Get a single concept from a collection, where an optional `:collectionVersion` is "latest" or a collection version ID.
 ```
@@ -576,7 +662,9 @@ GET /users/:user/collections/:collection/[:collectionVersion/]concepts/:concept/
 GET /user/collections/:collection/[:collectionVersion/]concepts/:concept/
 ```
 * Notes
-    * The results are identical to fetching a concept directly from a source (i.e. GET /user/sources/MySource/concepts/123/), with the exception that additional metadata are added that point back to the collection from which it is referenced (e.g. concept_reference_url, collection_url, collection, collection_owner, collection_owner_type).
+    * The results are identical to fetching a concept directly from a source (i.e. GET /user/sources/MySource/concepts/123/), with two exceptions:
+        * The concept mappings (both direct and inverse) are pulled from the collection, not from the original source.
+        * Additional metadata are added to the concept that point back to the collection from which it is referenced (e.g. concept_reference_url, collection_url, collection, collection_owner, collection_owner_type).
     * `:concept` is of the form `concept_id` (e.g. "A15.1") or `owner:source[sourceVersion]:concept_id` (e.g. "WHO:ICD-10:A15.1"). The simple form may only be used if the concept ID is unique within the collection, otherwise it results in an error.
     * The version of the concept returned is determined by the expression that added this concept to the collection
 
@@ -590,12 +678,13 @@ GET /orgs/OCL/collections/Community-MCH/concepts/1234/
 GET /orgs/OCL/collections/Community-MCH/concepts/CIEL:CIEL:1234/
 ```
 
+### Example
+```
+GET /orgs/OCL/collections/Community-MCH/concepts/WHO:ICD-10:A15.1/
+```
+
 ### Response
-* Get a single concept from a collection
-```
-Request: GET /orgs/OCL/collections/Community-MCH/concepts/WHO:ICD-10:A15.1/
 Status: 200 OK
-```
 ```JSON
 {
     "concept_reference_url": "/orgs/OCL/collections/Community-MCH/concepts/WHO:ICD-10:A15.1/",
@@ -713,7 +802,7 @@ Status: 200 OK
 
 
 ## List concepts referenced in a collection
-* List concepts referenced at the `head` a collection, where an optional `:collectionVersion` is "latest" or a collection version ID
+* List concepts referenced in a collection, where an optional `:collectionVersion` is "latest" or a collection version ID
 ```
 GET /orgs/:org/collections/:collection/[:collectionVersion/]concepts/
 GET /users/:user/collections/:collection/[:collectionVersion/]concepts/
@@ -731,7 +820,7 @@ GET /user/collections/:collection/[:collectionVersion/]concepts/
     * **includeMappings** (optional) string - default is "false" (even if "verbose" is set to "true"); set to "true" to return direct mappings contained in this collection
     * **includeInverseMappings** (optional) string - default is "false" (even if "verbose" is set to "true"); set to "true" to return inverse mappings contained in this collection
 * Notes
-    * The results are identical to listing concepts directly from a source (i.e. GET /user/sources/MySource/concepts/), with the exception that additional metadata are added that point back to the collection from which they are referenced (e.g. concept_reference_url).
+    * The results are identical to listing concepts directly from a source (i.e. GET /user/sources/MySource/concepts/), with the exception that additional metadata are added that point back to the collection from which they are referenced (e.g. concept_reference_url). Note that "concept_reference_url" always uses the fully specified format (e.g. "WHO:ICD-10:A15.1").
     * If verbose is set to true, results are the same as fetching a single concept
 
 ### Examples
@@ -744,12 +833,13 @@ GET /orgs/CIEL/collections/StarterSet/concepts/
 GET /orgs/CIEL/collections/StarterSet/v1.0/concepts/
 ```
 
+### Example
+```
+GET /orgs/CIEL/collections/StarterSet/concepts/
+```
+
 ### Response
-* If "reference" is "false" (the default), then the actual concepts are returned:
-```
-Request: GET /orgs/CIEL/collections/StarterSet/concepts/
 Status: 200 OK
-```
 ```JSON
 [
     {
@@ -773,81 +863,73 @@ Status: 200 OK
 
 
 
-
-
-
-
-# Documentation below is out of date
-
-
-
-
-
-
-
-
-## Add concept reference to a collection
-* Add a new concept reference to a collection
+## Concept Sub-resource Requests
+* **List concept names** -- just pull from the concept; in the future, collections may allow restricting which names are present -- is `:conceptVersion` dictated by the reference?
 ```
-POST /user/collections/:collection/concepts/
-POST /users/:user/collections/:collection/concepts/
-POST /orgs/:org/collections/:collection/concepts/
+GET /orgs/:org/collections/:collection/[:collectionVersion/]concepts/:concept/names/
+GET /users/:user/collections/:collection/[:collectionVersion/]concepts/:concept/names/
+GET /user/collections/:collection/[:collectionVersion/]concepts/:concept/names/
 ```
-* If "concept_reference_id" is not included, it is automatically set using the ID of the concept from its source. Note that "concept_reference_id" must be unique within the specified collection. An error will occur if the concept_reference_id is not unique.
-* Input
-    * **concept_reference_id** (optional) string - Identifier for the concept reference within the collection. Value must be unique within the collection. This value is automatically set using the concept ID from the source if it is not included.
-    * **concept_reference_url** (required) string - URL of the 
-    * **extras** (optional) - JSON dictionary of additional name-value pairs for the resource
-```JSON
-{
-    "concept_reference_id": "123",
-    "concept_reference_url": "/orgs/WHO/sources/ICD-10/concepts/A15.1/"
-}
+* **Get a single concept name** -- just pull from the concept; in the future, collections may allow restricting which names are present -- is `:conceptVersion` dictated by the reference?
 ```
-
-### Response
+GET /orgs/:org/collections/:collection/[:collectionVersion/]concepts/:concept/names/:name/
+GET /users/:user/collections/:collection/[:collectionVersion/]concepts/:concept/names/:name/
+GET /user/collections/:collection/[:collectionVersion/]concepts/:concept/names/:name/
 ```
-Status: 201 Created
-Location: http://api.openconceptlab.com/orgs/OCL/collections/Community-MCH/concepts/123/
+* **List concept descriptions** -- just pull from the concept; in the future, collections may allow restricting which descriptions are present -- is `:conceptVersion` dictated by the reference?
 ```
-```JSON
-{
-    "concept_reference_id": "123",
-    "concept_reference_url": "/orgs/WHO/sources/ICD-10/concepts/A15.1",
-    "url": "/orgs/OCL/collections/Community-MCH/concepts/123/",
-    "collection_url": "/orgs/OCL/collections/Community-MCH/",
-    "collection": "Community-MCH",
-    "collection_owner": "OCL",
-    "collection_owner_type": "Organization",
-
-    "created_on": "2008-01-14T04:33:35Z",
-    "created_by": "johndoe",
-    "updated_on": "2008-02-18T09:10:16Z",
-    "updated_by": "johndoe"
-}
+GET /orgs/:org/collections/:collection/[:collectionVersion/]concepts/:concept/descriptions/
+GET /users/:user/collections/:collection/[:collectionVersion/]concepts/:concept/descriptions/
+GET /user/collections/:collection/[:collectionVersion/]concepts/:concept/descriptions/
+```
+* **Get a single concept description** -- just pull from the concept; in the future, collections may allow restricting which descriptions are present -- is `:conceptVersion` dictated by the reference?
+```
+GET /orgs/:org/collections/:collection/[:collectionVersion/]concepts/:concept/descriptions/:description/
+GET /users/:user/collections/:collection/[:collectionVersion/]concepts/:concept/descriptions/:description/
+GET /user/collections/:collection/[:collectionVersion/]concepts/:concept/descriptions/:description/
+```
+* **List extras** -- just pull from the concept; in the future, collections may allow restricting which extras are present -- is `:conceptVersion` dictated by the reference?
+```
+GET /orgs/:org/collections/:collection/[:collectionVersion/]concepts/:concept/extras/
+GET /users/:user/collections/:collection/[:collectionVersion/]concepts/:concept/extras/
+GET /user/collections/:collection/[:collectionVersion/]concepts/:concept/extras/
+```
+* **Get a single extra** -- just pull from the concept; in the future, collections may allow restricting which extras are present -- is `:conceptVersion` dictated by the reference?
+```
+GET /orgs/:org/collections/:collection/[:collectionVersion/]concepts/:concept/extras/:field_name
+GET /users/:user/collections/:collection/[:collectionVersion/]concepts/:concept/extras/:field_name
+GET /user/collections/:collection/[:collectionVersion/]concepts/:concept/extras/:field_name
 ```
 
 
-
-## Remove concept reference from a collection
-* Remove a concept reference from a collection by "concept_reference_id"
+## Mappings Requests
+* **Get a single mapping from a collection**
 ```
-DELETE /user/collections/:collection/concepts/:concept_reference_id/
-DELETE /users/:user/collections/:collection/concepts/:concept_reference_id/
-DELETE /orgs/:org/collections/:collection/concepts/:concept_reference_id/
+GET /orgs/:org/collections/:collection/[:collectionVersion/]mappings/:mapping/
+GET /users/:user/collections/:collection/[:collectionVersion/]mappings/:mapping/
+GET /user/collections/:collection/[:collectionVersion/]mappings/:mapping/
+```
+* **List mappings for a single concept** -- mappings should be pulled from the collection, not from the source, right?
+```
+GET /orgs/:org/collections/:collection/[:collectionVersion/]concepts/:concept/mappings/
+GET /users/:user/collections/:collection/[:collectionVersion/]concepts/:concept/mappings/
+GET /user/collections/:collection/[:collectionVersion/]concepts/:concept/mappings/
+```
+* **List mappings in a collection**
+```
+GET /orgs/:org/collections/:collection/[:collectionVersion/]mappings/
+GET /users/:user/collections/:collection/[:collectionVersion/]mappings/
+GET /user/collections/:collection/[:collectionVersion/]mappings/
 ```
 
-### Response
-* Status: 204 No Content
 
 
-
-## Proposed Search and Filter Behavior
+## Search and Filter Behavior
 * Text Search (e.g. `q=criteria`) - NOTE: Plus-sign (+) indicates relative relevancy weight of the term
-    * collection.name (++++), collection.full_name (+++), collection.description (+)
+    * collection.short_code (++++), collection.name (++++), collection.full_name (+++), collection.description (+)
 * Facets
     * **locale** - collection.supported_locales
-    * **sourceType** - collection.source_type
+    * **collectionType** - collection.source_type
     * **owner** - collection.owner
     * **ownerType** - collection.owner_type
 * Filters
@@ -856,5 +938,4 @@ DELETE /orgs/:org/collections/:collection/concepts/:concept_reference_id/
     * **bestMatch** (default) - see search fields above
     * **name** (Asc/Desc) - collection.name
     * **lastUpdate** (Asc/Desc) - collection.updated_on
-
 
