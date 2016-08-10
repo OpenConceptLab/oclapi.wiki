@@ -3,8 +3,8 @@
 * [Overview](concepts#overview)
 
 **Concepts**
-* [Get a single concept](concepts#get-a-single-concept)
-* [List concepts for a specific source](concepts#list-concepts-for-a-specific-source)
+* [Get a single concept from a source](concepts#get-a-single-concept-from-a-source)
+* [List concepts in a source](concepts#list-concepts-in-a-source)
 * [List concepts across public sources](concepts#list-concepts-across-public-sources)
 * [Create new concept](concepts#create-new-concept)
 * [Edit concept](concepts#edit-concept)
@@ -74,7 +74,7 @@ All changes to concepts are tracked internally. The latest version of a concept 
 
 
 
-## Get a single concept
+## Get a single concept from a source
 * Get a single concept from a source owned by an organization or user, where an optional `:sourceVersion` is "latest" or a source version ID
 ```
 GET /orgs/:org/sources/:source/[:sourceVersion/]concepts/:concept/
@@ -521,7 +521,7 @@ DELETE /orgs/:org/sources/:source/concepts/:concept/
 ## List versions of a concept
 * List all versions of a specific concept
 ```
-GET /orgs/:org/source/:source/concepts/:concept/versions/
+GET /orgs/:org/sources/:source/concepts/:concept/versions/
 ```
 * Notes 
     * "is_latest_concept_version" is set to `true` if the version is the latest version of the concept
@@ -603,9 +603,9 @@ Status: 200 OK
 ## Get a single concept name
 * Get a single concept name
 ```
-GET /orgs/:org/source/:source/concepts/:concept/names/:name_id/
-GET /users/:user/source/:source/concepts/:concept/names/:name_id/
-GET /user/source/:source/concepts/:concept/names/:name_id/
+GET /orgs/:org/sources/:source/[:sourceVersion/]concepts/:concept/[:conceptVersion/]names/:name_id/
+GET /users/:user/sources/:source/[:sourceVersion/]concepts/:concept/[:conceptVersion/]names/:name_id/
+GET /user/sources/:source/[:sourceVersion/]concepts/:concept/[:conceptVersion/]names/:name_id/
 ```
 
 ### Example
@@ -630,9 +630,9 @@ GET /user/source/:source/concepts/:concept/names/:name_id/
 ## List concept names
 * List concept names
 ```
-GET /orgs/:org/source/:source/concepts/:concept/names/
-GET /users/:user/source/:source/concepts/:concept/names/
-GET /user/source/:source/concepts/:concept/names/
+GET /orgs/:org/sources/:source/[:sourceVersion/]concepts/:concept/[:conceptVersion/]names/
+GET /users/:user/sources/:source/[:sourceVersion/]concepts/:concept/[:conceptVersion/]names/
+GET /user/sources/:source/[:sourceVersion/]concepts/:concept/[:conceptVersion/]names/
 ```
 * Parameters
     * **q** (optional) string - search criteria (based on the name field)
@@ -670,9 +670,9 @@ GET /user/source/:source/concepts/:concept/names/
 ## Create new concept name
 * Create a new concept name
 ```
-POST /orgs/:org/source/:source/concepts/:concept/names/
-POST /users/:user/source/:source/concepts/:concept/names/
-POST /user/source/:source/concepts/:concept/names/
+POST /orgs/:org/sources/:source/concepts/:concept/names/
+POST /users/:user/sources/:source/concepts/:concept/names/
+POST /user/sources/:source/concepts/:concept/names/
 ```
 * Input
     * **name** (required) string - name
@@ -715,9 +715,9 @@ POST /user/source/:source/concepts/:concept/names/
 ## Edit concept name
 * Edit concept name
 ```
-POST /orgs/:org/source/:source/concepts/:concept/names/:name_id/
-POST /users/:user/source/:source/concepts/:concept/names/:name_id/
-POST /user/source/:source/concepts/:concept/names/:name_id/
+POST /orgs/:org/sources/:source/concepts/:concept/names/:name_id/
+POST /users/:user/sources/:source/concepts/:concept/names/:name_id/
+POST /user/sources/:source/concepts/:concept/names/:name_id/
 ```
 * Input
     * **name** (required) string - name
@@ -755,9 +755,9 @@ POST /user/source/:source/concepts/:concept/names/:name_id/
 ## Delete concept name
 * Delete concept name
 ```
-DELETE /orgs/:org/source/:source/concepts/:concept/names/:name_id/
-DELETE /users/:user/source/:source/concepts/:concept/names/:name_id/
-DELETE /user/source/:source/concepts/:concept/names/:name_id/
+DELETE /orgs/:org/sources/:source/concepts/:concept/names/:name_id/
+DELETE /users/:user/sources/:source/concepts/:concept/names/:name_id/
+DELETE /user/sources/:source/concepts/:concept/names/:name_id/
 ```
 * Notes
     * Concept names are part of a concept, therefore deleting a concept name will generate a new version of the underlying concept
@@ -773,9 +773,9 @@ DELETE /user/source/:source/concepts/:concept/names/:name_id/
 ## Get a single concept description
 * Get a single concept description
 ```
-GET /orgs/:org/source/:source/concepts/:concept/descriptions/:description_id/
-GET /users/:user/source/:source/concepts/:concept/descriptions/:description_id/
-GET /user/source/:source/concepts/:concept/descriptions/:description_id/
+GET /orgs/:org/sources/:source/[:sourceVersion/]concepts/:concept/[:conceptVersion/]descriptions/:description_id/
+GET /users/:user/sources/:source/[:sourceVersion/]concepts/:concept/[:conceptVersion/]descriptions/:description_id/
+GET /user/sources/:source/[:sourceVersion/]concepts/:concept/[:conceptVersion/]descriptions/:description_id/
 ```
 
 ### Example
@@ -800,9 +800,9 @@ GET /user/source/:source/concepts/:concept/descriptions/:description_id/
 ## List concept descriptions
 * List concept descriptions
 ```
-GET /orgs/:org/source/:source/concepts/:concept/descriptions/
-GET /users/:user/source/:source/concepts/:concept/descriptions/
-GET /user/source/:source/concepts/:concept/descriptions/
+GET /orgs/:org/sources/:source/[:sourceVersion/]concepts/:concept/[:conceptVersion/]descriptions/
+GET /users/:user/sources/:source/[:sourceVersion/]concepts/:concept/[:conceptVersion/]descriptions/
+GET /user/sources/:source/[:sourceVersion/]concepts/:concept/[:conceptVersion/]descriptions/
 ```
 * Parameters
     * **q** (optional) string - search criteria (based on the description field)
@@ -841,9 +841,9 @@ GET /user/source/:source/concepts/:concept/descriptions/
 ## Create new concept description
 * Create a new concept description
 ```
-POST /orgs/:org/source/:source/concepts/:concept/descriptions/
-POST /users/:user/source/:source/concepts/:concept/descriptions/
-POST /user/source/:source/concepts/:concept/descriptions/
+POST /orgs/:org/sources/:source/concepts/:concept/descriptions/
+POST /users/:user/sources/:source/concepts/:concept/descriptions/
+POST /user/sources/:source/concepts/:concept/descriptions/
 ```
 * Input
     * **description** (required) string - description
@@ -884,9 +884,9 @@ POST /user/source/:source/concepts/:concept/descriptions/
 ## Edit concept description
 * Edit concept description
 ```
-PUT /orgs/:org/source/:source/concepts/:concept/descriptions/:description_id/
-PUT /users/:user/source/:source/concepts/:concept/descriptions/:description_id/
-PUT /user/source/:source/concepts/:concept/descriptions/:description_id/
+PUT /orgs/:org/sources/:source/concepts/:concept/descriptions/:description_id/
+PUT /users/:user/sources/:source/concepts/:concept/descriptions/:description_id/
+PUT /user/sources/:source/concepts/:concept/descriptions/:description_id/
 ```
 * Input
     * **description** (required) string - 
@@ -924,9 +924,9 @@ PUT /user/source/:source/concepts/:concept/descriptions/:description_id/
 ## Delete concept description
 * Delete concept description
 ```
-DELETE /orgs/:org/source/:source/concepts/:concept/descriptions/:description_id/
-DELETE /users/:user/source/:source/concepts/:concept/descriptions/:description_id/
-DELETE /user/source/:source/concepts/:concept/descriptions/:description_id/
+DELETE /orgs/:org/sources/:source/concepts/:concept/descriptions/:description_id/
+DELETE /users/:user/sources/:source/concepts/:concept/descriptions/:description_id/
+DELETE /user/sources/:source/concepts/:concept/descriptions/:description_id/
 ```
 * Notes
     * Concept descriptions are part of a concept, therefore deleting a concept description will generate a new version of the underlying concept
@@ -945,9 +945,9 @@ DELETE /user/source/:source/concepts/:concept/descriptions/:description_id/
 ## Get a single extra
 * Get a single extra
 ```
-GET /orgs/:org/source/:source/concepts/:concept/extras/:field_name/
-GET /users/:user/source/:source/concepts/:concept/extras/:field_name/
-GET /user/source/:source/concepts/:concept/extras/:field_name/
+GET /orgs/:org/sources/:source/[:sourceVersion/]concepts/:concept/[:conceptVersion/]extras/:field_name/
+GET /users/:user/sources/:source/[:sourceVersion/]concepts/:concept/[:conceptVersion/]extras/:field_name/
+GET /user/sources/:source/[:sourceVersion/]concepts/:concept/[:conceptVersion/]extras/:field_name/
 ```
 
 ### Example
@@ -967,9 +967,9 @@ GET /user/source/:source/concepts/:concept/extras/:field_name/
 ## List all extras
 * List all extras
 ```
-GET /orgs/:org/source/:source/concepts/:concept/extras/
-GET /users/:user/source/:source/concepts/:concept/extras/
-GET /user/source/:source/concepts/:concept/extras/
+GET /orgs/:org/sources/:source/[:sourceVersion/]concepts/:concept/[:conceptVersion/]extras/
+GET /users/:user/sources/:source/[:sourceVersion/]concepts/:concept/[:conceptVersion/]extras/
+GET /user/sources/:source/[:sourceVersion/]concepts/:concept/[:conceptVersion/]extras/
 ```
 
 ### Response
@@ -988,9 +988,9 @@ GET /user/source/:source/concepts/:concept/extras/
 ## Create or Update an extra
 * Create or update an extra
 ```
-PUT /orgs/:org/source/:source/concepts/:concept/extras/:field_name/
-PUT /users/:user/source/:source/concepts/:concept/extras/:field_name/
-PUT /user/source/:source/concepts/:concept/extras/:field_name/
+PUT /orgs/:org/sources/:source/concepts/:concept/extras/:field_name/
+PUT /users/:user/sources/:source/concepts/:concept/extras/:field_name/
+PUT /user/sources/:source/concepts/:concept/extras/:field_name/
 (was POST)
 ```
 * Notes
@@ -1017,9 +1017,9 @@ PUT /user/source/:source/concepts/:concept/extras/:field_name/
 ## Delete an extra
 * Delete an extra
 ```
-DELETE /orgs/:org/source/:source/concepts/:concept/extras/:field_name/
-DELETE /users/:user/source/:source/concepts/:concept/extras/:field_name/
-DELETE /user/source/:source/concepts/:concept/extras/:field_name/
+DELETE /orgs/:org/sources/:source/concepts/:concept/extras/:field_name/
+DELETE /users/:user/sources/:source/concepts/:concept/extras/:field_name/
+DELETE /user/sources/:source/concepts/:concept/extras/:field_name/
 ```
 * Notes
     * Extras are part of a concept, therefore deleting an extra will generate a new version of the underlying concept
@@ -1032,7 +1032,7 @@ DELETE /user/source/:source/concepts/:concept/extras/:field_name/
 
 
 
-## Proposed Search and Filter Behavior
+## Search and Filter Behavior
 * Text Search (e.g. `q=criteria`) - NOTE: Plus-sign (+) indicates relative relevancy weight of the term
     * concept.names.name (++++), concept.descriptions.description (+)
 * Facets
