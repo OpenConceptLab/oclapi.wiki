@@ -628,7 +628,7 @@ DELETE /orgs/:org/sources/:source/:version/
 
 ## Search and Filter Behavior
 * Text Search (e.g. `q=criteria`) - NOTE: Plus-sign (+) indicates relative relevancy weight of the term
-    * source.name (++++), source.full_name (+++), source.description (+)
+    * source.short_code (++++), source.name (++++), source.full_name (+++), source.description (+)
 * Facets
     * **locale** - source.supported_locales
     * **sourceType** - source.source_type
@@ -641,8 +641,3 @@ DELETE /orgs/:org/sources/:source/:version/
     * **name** (Asc/Desc) - source.name
     * **lastUpdate** (Asc/Desc) - source.updated_on
 
-
-
-## Issues
-* Confirm implementation of "sortAsc" and "sortDesc"
-* Confirm camelCasing of URL parameters
