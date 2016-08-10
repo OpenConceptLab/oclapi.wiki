@@ -41,9 +41,9 @@ Editing of mappings is supported, but edits that substantively change the meanin
 ## Get a single mapping
 * Get a single mapping
 ```
-GET /orgs/:org/sources/:source/mappings/:mapping/
-GET /users/:user/sources/:source/mappings/:mapping/
-GET /user/sources/:source/mappings/:mapping/
+GET /orgs/:org/sources/:source/[:sourceVersion/]mappings/:mapping/
+GET /users/:user/sources/:source/[:sourceVersion/]mappings/:mapping/
+GET /user/sources/:source/[:sourceVersion/]mappings/:mapping/
 ```
 
 ### Example
@@ -95,12 +95,14 @@ GET /orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd
 
 
 ## List mappings for a concept within a single source
-* List mappings or inverse mappings for a concept that are contained in the same source as the concept - NOTE: Use the `/mappings/` endpoint to view mappings across public sources, or use `/orgs/[org]/sources/[source]/mappings/` for private sources.
+* List mappings or inverse mappings for a concept that are contained in the same source as the concept
 ```
-GET /user/sources/:source/concepts/:concept/mappings/
-GET /users/:user/sources/:source/concepts/:concept/mappings/
-GET /orgs/:org/sources/:source/concepts/:concept/mappings/
+GET /user/sources/:source/[:sourceVersion/]concepts/:concept/mappings/
+GET /users/:user/sources/:source/[:sourceVersion/]concepts/:concept/mappings/
+GET /orgs/:org/sources/:source/[:sourceVersion/]concepts/:concept/mappings/
 ```
+* Notes
+    * Use the `/mappings/` endpoint to view mappings across public sources or use `/orgs/:org/sources/:source/mappings/` for private sources.
 * Parameters
     * **verbose** (optional) string - default is false; set to true to return full mapping details instead of the summary
     * **includeRetired** (optional) string - default - "false"; set to "true" to return retired mappings
@@ -148,18 +150,14 @@ GET /orgs/:org/sources/:source/concepts/:concept/mappings/
 
 
 ## List all mappings within a specific source
-* List all mappings within an organization or user's source based on its current state - NOTE: Retired mappings are excluded by default
+* List all mappings within an organization or user's source
 ```
-GET /orgs/:org/sources/:source/mappings/
-GET /users/:user/sources/:source/mappings/
-GET /user/sources/:source/mappings/
+GET /orgs/:org/sources/:source/[:sourceVersion/]mappings/
+GET /users/:user/sources/:source/[:sourceVersion/]mappings/
+GET /user/sources/:source/[:sourceVersion/]mappings/
 ```
-* List all mappings for a specific version of a source - NOTE: Retired mappings are excluded by default
-```
-GET /orgs/:org/sources/:source/:sourceVersion/mappings/
-GET /users/:user/sources/:source/:sourceVersion/mappings/
-GET /user/sources/:source/:sourceVersion/mappings/
-```
+* Notes
+    * Retired mappings are excluded by default
 * Parameters
     * **verbose** (optional) string - default is false; set to true to return full mapping details instead of the summary
     * **q** (optional) string - ID of the "from" or "to" concept
@@ -345,7 +343,7 @@ DELETE /orgs/:org/sources/:source/mappings/:mapping/
 
 
 
-## Proposed Search and Filter Behavior
+## Search and Filter Behavior
 * Text Search (e.g. `q=criteria`) - NOTE: Plus-sign (+) indicates relative relevancy weight of the term
     * mapping.from_concept_code (++++), mapping.to_concept_code (++++), mapping.from_concept_name (++), mapping.to_concept_name (++)
 * Facets
