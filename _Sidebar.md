@@ -1,6 +1,5 @@
 **Overview**
 * [[Overview|Home]]
-* [[Quick Reference|OCL Alpha Quick Reference]]
 
 **Resources**
 * [[concepts]]
@@ -19,6 +18,7 @@
 * [[OpenMRS to OCL Mapping]]
 
 **Other**
+* [[API Permissions Summary]]
 * [[Solr]]
 * [[API Developer Guide|Developer's Guide]]
 * [[Operations]]
