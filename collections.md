@@ -38,10 +38,9 @@
 
 
 ## Overview
-The API exposes a representation of `collections`, which are versioned containers of references to `concepts` and `mappings`. Note that `sources` are used to actually author `concepts` and `mappings`, whereas `collections` are used to organize existing `concepts` and `mappings` into useful logical groupings, such as a diabetes value set or a Community Maternal-Child Starter Set. Collections reference concepts and mappings by combining one or more expressions that return concepts and mappings. Some expressions are processed dynamically, meaning that the contents of a collection may change automatically.
+The API exposes a representation of `collections`, which are versioned containers of references to `concepts` and `mappings`. Note that `sources` are used to actually author `concepts` and `mappings`, whereas `collections` are used to organize existing `concepts` and `mappings` into useful logical groupings, such as a diabetes value set or a Community Maternal-Child Starter Set. Collections reference concepts and mappings by combining one or more expressions that return concepts and mappings. Some expressions may be processed dynamically, meaning that the `concepts` and `mappings` in a collection may change automatically.
 
-
-### Expressions 
+### Expressions
 * Collections may contain any number of expressions that return concepts or mappings. Expressions follow the REST API syntax. For example:
     * Expressions to add individual concepts:
         * Latest version of a concept: `/orgs/:org/sources/:source/concepts/:concept/`
@@ -87,26 +86,18 @@ The API exposes a representation of `collections`, which are versioned container
     * All concepts and mappings from a collection: `/orgs/:org/collections/:collection/`
     * All concepts and mappings from a specific collection version: `/orgs/:org/collections/:collection/:collectionVersion/`
 
-
 ### Future Considerations
 * Collections should support multi-lingual names and descriptions in the future
 
 
 
 ## Get a single collection
-* Get a public collection owned by a user
+* Get a collection owned by a user or organization, where an optional `:collectionVersion` is "latest" or a specific ID of a collection version. If `:collectionVersion` is not provided, `HEAD` is assumed.
 ```
-GET /users/:user/collections/:collection/
+GET /users/:user/collections/:collection/[:collectionVersion/]
+GET /orgs/:org/collections/:collection/[:collectionVersion/]
+GET /user/collections/:collection/[:collectionVersion/]
 ```
-* Get a public collection owned by an organization
-```
-GET /orgs/:org/collections/:collection/
-```
-* Get a public or private source owned by the authenticated user
-```
-GET /user/collections/:collection/
-```
-* Parameters - NONE
 
 ### Response
 ```
@@ -151,16 +142,10 @@ Status: 200 OK
 
 
 ## List all collections for a specific user or organization
-* List public collections owned by a user
+* List collections owned by a user or organization
 ```
 GET /users/:user/collections/
-```
-* List public collections owned by an organization - Note private collections owned by the organization should only be returned for users that are members of the organization
-```
 GET /orgs/:org/collections/
-```
-* List public and private collections owned by the authenticated user
-```
 GET /user/collections/
 ```
 * Parameters
@@ -169,7 +154,6 @@ GET /user/collections/
     * **collectionType** (optional) string - Filter results to a particular collection type, e.g. "Subset", "Value Set"
     * **locale** (optional) string - Filter results to the ones that include a particular locale in their supported locales, e.g. "en", "fr".
     * **updatedSince** (optional) string
-
 
 ### Response
 ```
@@ -202,7 +186,6 @@ GET /collections/
     * **locale** (optional) string - Filter results down to the ones that include a particular locale in their supported locales, e.g. "en", "fr".
     * **updatedSince** (optional) string
 
-
 ### Response
 ```
 Status: 200 OK
@@ -223,12 +206,9 @@ Status: 200 OK
 
 
 ## Create collection
-* Create new collection owned by the authenticated user
+* Create new collection owned by the authenticated user or an organization
 ```
 POST /user/collections/
-```
-* Create new collection owned by the specified organization - Note that authenticated user must be an administrator of the organization
-```
 POST /orgs/:org/collections/
 ```
 * Notes
@@ -298,12 +278,9 @@ POST /orgs/:org/collections/
 
 
 ## Edit collection
-* Partial update of a collection owned by the authenticated user
+* Partial update of a collection owned by the authenticated user or an organization
 ```
 POST /user/collections/:collection/
-```
-* Partial update of a collection owned by an organization - Note that authenticated user must have administrative access to the collection
-```
 POST /orgs/:org/collections/:collection/
 ```
 * Notes
@@ -335,12 +312,9 @@ POST /orgs/:org/collections/:collection/
 
 
 ## Deactivate a collection
-* Deactivate the specified collection owned by the authenticated user
+* Deactivate the specified collection owned by the authenticated user or by an organization
 ```
 DELETE /user/collections/:collection/
-```
-* Deactivate the specified collection owned by an organization - the authenticated user must have administrative privileges for the collection
-```
 DELETE /orgs/:org/collections/:collection/
 ```
 * Notes
@@ -349,44 +323,6 @@ DELETE /orgs/:org/collections/:collection/
 
 ### Response
 * Status: 204 No Content
-
-
-
-## Get the latest released version of a collection
-* Get the latest **released** version of a collection
-```
-GET /user/collections/:collection/latest/
-GET /users/:user/collections/:collection/latest/
-GET /orgs/:org/collections/:collection/latest/
-```
-
-### Response
-* Status: 200 OK
-```JSON
-{
-    "type": "Collection Version",
-    "id": "1.4",
-    "external_id": "",
-    "released": "true",
-    "description": "Released a new iteration",
-
-    "url": "/orgs/OCL/collections/Community-MCH/1.4/",
-    "collection_url": "/orgs/OCL/collections/Community-MCH/",
-    "previous_version_url": "/orgs/OCL/collections/Community-MCH/1.3/",
-    "root_version_url": "/orgs/OCL/collections/Community-MCH/1.0/",
-
-    "extras": {},
-
-    "created_on": "2008-01-14T04:33:35Z",
-    "created_by": "johndoe",
-    "updated_on": "2010-02-14T04:33:35Z",
-    "updated_by": "johndoe",
-
-    "collection": {
-        # Copy of collection metadata saved here at the time of collection version creation
-    }
-}
-```
 
 
 
@@ -514,7 +450,7 @@ POST /orgs/:org/collections/:collection/versions/
 
 
 ## Edit a collection version
-* Edit a collection version
+* Edit a collection version owned by a user or organization
 ```
 POST /user/collections/:collection/versions/:version/
 POST /users/:user/collections/:collection/versions/:version/
@@ -565,7 +501,7 @@ POST /orgs/:org/collections/:collection/versions/:version/
 
 
 ## Deactivate a collection version
-* Deactivate a collection version
+* Deactivate a collection version owned by a user or organization
 ```
 DELETE /user/collections/:collection/versions/:version/
 DELETE /users/:user/collections/:collection/versions/:version/
