@@ -25,10 +25,16 @@
 **Collection Concepts**
 * [Get single concept from a collection](collections#get-single-concept-from-a-collection)
 * [List concepts referenced in a collection](collections#list-concepts-referenced-in-a-collection)
+* [Concept subresource Requests](collections#concept-subresource-requests)
 
-**Others**
-* [Concept Sub-resource Requests](collections#concept-sub-resource-requests)
-* [Mappings Requests](collections#mappings-requests)
+**Collection Mappings**
+* [Get a single mapping from a collection](collections#get-a-single-mapping-from-a-collection)
+* [List mappings for a single concept that are contained in the collection](collections#list-mappings-for-a-single-concept-that-are-contained-in-the-collection)
+* [List mappings in a collection](collections#list-mappings-in-a-collection)
+
+**Other**
+* [Search and Filter Behavior](collections#search-and-filter-behavior)
+
 
 
 ## Overview
@@ -863,7 +869,7 @@ Status: 200 OK
 
 
 
-## Concept Sub-resource Requests
+## Concept subresource Requests
 * **List concept names** -- just pull from the concept; in the future, collections may allow restricting which names are present -- is `:conceptVersion` dictated by the reference?
 ```
 GET /orgs/:org/collections/:collection/[:collectionVersion/]concepts/:concept/names/
@@ -896,30 +902,182 @@ GET /user/collections/:collection/[:collectionVersion/]concepts/:concept/extras/
 ```
 * **Get a single extra** -- just pull from the concept; in the future, collections may allow restricting which extras are present -- is `:conceptVersion` dictated by the reference?
 ```
-GET /orgs/:org/collections/:collection/[:collectionVersion/]concepts/:concept/extras/:field_name
-GET /users/:user/collections/:collection/[:collectionVersion/]concepts/:concept/extras/:field_name
-GET /user/collections/:collection/[:collectionVersion/]concepts/:concept/extras/:field_name
+GET /orgs/:org/collections/:collection/[:collectionVersion/]concepts/:concept/extras/:field_name/
+GET /users/:user/collections/:collection/[:collectionVersion/]concepts/:concept/extras/:field_name/
+GET /user/collections/:collection/[:collectionVersion/]concepts/:concept/extras/:field_name/
 ```
 
 
-## Mappings Requests
-* **Get a single mapping from a collection**
+
+## Get a single mapping from a collection
+* Get a single mapping from a collection owned by a user or organization
 ```
 GET /orgs/:org/collections/:collection/[:collectionVersion/]mappings/:mapping/
 GET /users/:user/collections/:collection/[:collectionVersion/]mappings/:mapping/
 GET /user/collections/:collection/[:collectionVersion/]mappings/:mapping/
 ```
-* **List mappings for a single concept** -- mappings should be pulled from the collection, not from the source, right?
+* Notes
+    * The results are identical to fetching a mapping directly from a source (i.e. GET /user/sources/MySource/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/), with one exception:
+        * Additional metadata are added to the mapping that point back to the collection from which it is referenced (e.g. mapping_reference_url, collection_url, collection, collection_owner, collection_owner_type).
+    * `:mapping` is the same identifier that is used when requesting a mapping from a source, because the mapping "uuid" is guaranteed unique across OCL.
+
+### Example
+```
+GET /orgs/MyOrg/collections/MyCollection/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/
+```
+
+### Response
+* Status: 200 OK
+```JSON
+{
+    "mapping_reference_url": "/orgs/MyOrg/collections/MyCollection/mappings/WHO:ICD-10:A15.1/",
+    "collection_url": "/orgs/MyOrg/collections/MyCollection/",
+    "collection": "MyCollection",
+    "collection_owner": "MyOrg",
+    "collection_owner_type": "Organization",
+
+    "type": "Mapping",
+    "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+    "external_id": "a9d93ffjjen9dnfekd9",
+    "retired": "false",
+
+    "map_type": "Same As",
+
+    "from_source_owner": "Regenstrief",
+    "from_source_owner_type": "Organization",
+    "from_source_name": "loinc2",
+    "from_concept_code": "32700-7",
+    "from_concept_name": "Malarial Smear",
+    "from_source_url": "/orgs/Regenstrief/sources/loinc2/",
+    "from_concept_url": "/orgs/Regenstrief/sources/loinc2/concepts/32700-7/",
+
+    "to_source_owner": "WHO",
+    "to_source_owner_type": "Organization",
+    "to_source_name": "ICPC-2",
+    "to_concept_code": "A73",
+    "to_concept_name": "Malaria",
+    "to_source_url": "/orgs/WHO/sources/ICPC-2/",
+
+    "source": "loinc2",
+    "owner": "Regenstrief",
+    "owner_type": "Organization",
+
+    "url": "/orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/",
+
+    "extras": {},
+
+    "created_on": "2008-01-14T04:33:35Z",
+    "created_by": "johndoe",
+    "updated_on": "2008-02-18T09:10:16Z",
+    "updated_by": "johndoe"
+}
+```
+
+
+
+## List mappings for a single concept that are contained in the collection
+* List mappings for a single concept that are contained in the collection
 ```
 GET /orgs/:org/collections/:collection/[:collectionVersion/]concepts/:concept/mappings/
 GET /users/:user/collections/:collection/[:collectionVersion/]concepts/:concept/mappings/
 GET /user/collections/:collection/[:collectionVersion/]concepts/:concept/mappings/
 ```
-* **List mappings in a collection**
+* Notes
+    * Only mappings that are referenced in the collection are returned.
+    * The results are identical to requesting mappings from a source (e.g. GET /orgs/CIEL/sources/CIEL/mappings/), with the exception that an additional metadata field is added, "mapping_reference_url", to point back to the mapping's URL within the collection.
+    * If verbose is set to true, the results look the same as fetching a single concept (refer to documentation above).
+* Parameters
+    * **verbose** (optional) string - default is "false"; set to "true" to return full mapping details instead of the summary
+    * **includeRetired** (optional) string - default - "false"; set to "true" to return retired mappings
+    * **includeInverseMappings** (optional) string - default is "false"; set to "true" to return inverse mappings
+
+### Example
+```
+GET /orgs/MyOrg/collections/MyCollection/concepts/Regenstrief:LOINC2:32700-7/mappings/
+```
+
+### Response
+* Status: 200 OK
+```JSON
+[
+    {
+        "map_type": "Same As",
+        "retired": "false",
+        "source": "loinc2",
+        "owner": "Regenstrief",
+        "owner_type": "Organization",
+        "from_concept_url": "/orgs/Regenstrief/sources/loinc2/concepts/32700-7/",
+        "to_concept_url": "/orgs/WHO/sources/ICPC-2/concepts/A73/",
+        "url": "/orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/",
+        "mapping_reference_url": "/orgs/MyOrg/collections/MyCollection/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/"
+    },
+    {
+        "map_type": "Narrower Than",
+        "retired": "false",
+        "source": "loinc2",
+        "owner": "Regenstrief",
+        "owner_type": "Organization",
+        "from_concept_url": "/orgs/Regenstrief/sources/loinc2/concepts/32700-7/",
+        "to_concept_code": "A73",
+        "to_concept_name": "Malaria",
+        "to_source_code": "ICPC-2",
+        "url": "/orgs/Regenstrief/sources/loinc2/def3fe-c2cc-11de-8d13-asdf9393930/",
+        "mapping_reference_url": "/orgs/MyOrg/collections/MyCollection/mappings/def3fe-c2cc-11de-8d13-asdf9393930/"
+    }
+]
+```
+
+
+
+## List mappings in a collection
+* List mappings in a collection
 ```
 GET /orgs/:org/collections/:collection/[:collectionVersion/]mappings/
 GET /users/:user/collections/:collection/[:collectionVersion/]mappings/
 GET /user/collections/:collection/[:collectionVersion/]mappings/
+```
+* Notes
+    * The results are identical to requesting mappings from a source (e.g. GET /orgs/CIEL/sources/CIEL/mappings/), with the exception that an additional metadata field is added, "mapping_reference_url", to point back to the mapping's URL within the collection.
+    * If verbose is set to true, the results look the same as fetching a single concept (refer to documentation above).
+* Parameters
+    * **verbose** (optional) string - default is "false"; set to "true" to return full mapping details instead of the summary
+    * **includeRetired** (optional) string - default - "false"; set to "true" to return retired mappings
+    * **includeInverseMappings** (optional) string - default is "false"; set to "true" to return inverse mappings
+
+### Example
+```
+GET /orgs/MyOrg/collections/MyCollection/mappings/
+```
+
+### Response
+* Status: 200 OK
+```JSON
+[
+    {
+        "map_type": "Same As",
+        "retired": "false",
+        "source": "loinc2",
+        "owner": "Regenstrief",
+        "owner_type": "Organization",
+        "from_concept_url": "/orgs/Regenstrief/sources/loinc2/concepts/32700-7/",
+        "to_concept_url": "/orgs/WHO/sources/ICPC-2/concepts/A73/",
+        "url": "/orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/",
+        "mapping_reference_url": "/orgs/MyOrg/collections/MyCollection/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/"
+    },
+    {
+        "map_type": "Narrower Than",
+        "retired": "false",
+        "source": "loinc2",
+        "owner": "Regenstrief",
+        "owner_type": "Organization",
+        "from_concept_url": "/orgs/Regenstrief/sources/loinc2/concepts/32700-7/",
+        "to_concept_code": "A73",
+        "to_concept_name": "Malaria",
+        "to_source_code": "ICPC-2",
+        "url": "/orgs/Regenstrief/sources/loinc2/def3fe-c2cc-11de-8d13-asdf9393930/",
+        "mapping_reference_url": "/orgs/MyOrg/collections/MyCollection/mappings/def3fe-c2cc-11de-8d13-asdf9393930/"
+    }
+]
 ```
 
 
