@@ -215,7 +215,7 @@ POST /orgs/:org/sources/
 ```
 * Notes
     * "id" cannot be modified after the source has been created
-    * The collection "id" must be unique within a specific owner's sources and collections - meaning a collection "id" may be reused by other users and organizations
+    * The source "id" must be unique within a specific owner's sources and collections - meaning a source "id" may be reused by other users and organizations
 * Input
     * **id** (required) string - same as short_code
     * **external_id** (optional) string - external ID used for import/export
@@ -299,11 +299,10 @@ POST /user/sources/:source/
 POST /orgs/:org/sources/:source/
 ```
 * Notes
-    * The "id" of the source cannot be updated after it has been created, even if the "short_code" is modified
+    * The "id" and "short_code" of the source cannot be updated after it has been created
 * Input
     * **external_id** (optional) string - external ID used for import/export
     * **name** (optional) string - Commonly used name for the source
-    * **short_code** (optional) string - short version of the source name (usually an acronym e.g. ICD-10 or LOINC) used to identify the source in the URL
     * **full_name** (optional) string - fully specified name of the source; automatically set to the value of "name" if blank
     * **source_type** (optional) string - "dictionary" (default), "reference", "externalDictionary"
     * **public_access** (optional) string - "View" (default), "Edit", "None"
@@ -315,7 +314,6 @@ POST /orgs/:org/sources/:source/
 ```JSON
 {
     "name": "LOINC v2",
-    "short_code": "loinc2",
     "full_name": "Logical Observation Identifiers Names and Codes",
     "source_type": "Dictionary",
     "pulic_access": "View",

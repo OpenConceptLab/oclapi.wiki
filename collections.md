@@ -212,7 +212,7 @@ POST /user/collections/
 POST /orgs/:org/collections/
 ```
 * Notes
-    * "id" is automatically set based on the value of "short_code" - "id" cannot be modified after the collection has been created
+    * "id" is automatically set based on the value of "short_code" and these cannot be modified after the collection has been created
     * The collection "id" must be unique within a specific owner's sources and collections - meaning a collection "id" may be reused by other users and organizations
 * Input
     * **short_code** (required) string - mnemonic used to identify the collection in the URL (usually an acronym e.g. Community-MCH)
@@ -284,11 +284,10 @@ POST /user/collections/:collection/
 POST /orgs/:org/collections/:collection/
 ```
 * Notes
-    * The "id" of the source cannot be updated after it has been created, even if "short_code" is modified
+    * The "id" and "short_code" of the collection cannot be updated after it has been created
 * Input
     * **external_id** (optional) string - external ID used for import/export
     * **name** (optional) string - Commonly used name for the collection
-    * **short_code** (optional) string - short version of the collection name (usually an acronym e.g. Community-MCH) used to identify the collection in the URL
     * **full_name** (optional) string - fully specified name of the collection; automatically set to the value of "name" if blank
     * **collection_type** (optional) string - Collection type descriptor
     * **public_access** (optional) string - "View" (default), "Edit", "None"
