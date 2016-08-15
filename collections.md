@@ -40,7 +40,7 @@
 ## Overview
 The API exposes a representation of `collections`, which are versioned containers of references to `concepts` and `mappings`. Note that `sources` are used to actually author `concepts` and `mappings`, whereas `collections` are used to organize existing `concepts` and `mappings` into useful logical groupings, such as a diabetes value set or a Community Maternal-Child Starter Set. Collections reference concepts and mappings by combining one or more expressions that return concepts and mappings. Some expressions may be processed dynamically, meaning that the `concepts` and `mappings` in a collection may change automatically.
 
-In the future, `collections` will be used to represent a variety of intensional and extensional value sets, where intensional value sets define a set of properties that are evaluated (or "expanded") to determine the collection members, and extensional value sets explicitly state each member of the value set. At this time, `collections` can be used to any type of extensional value set by adding individual concepts and mappings into a collection. Currently, `collections` support a limited number of intensional value sets, where the expression that is added cannot be dynamic, such as a source version or collection version.
+In the future, `collections` will be used to represent a variety of intensional and extensional value sets, where intensional value sets define a set of properties that are evaluated (or "expanded") to determine the collection members, and extensional value sets explicitly state each member of the value set. At this time, `collections` can be used to represent any type of extensional value set by adding individual concepts and mappings into a collection. Currently, `collections` support a limited number of intensional value sets, where the expression that is added cannot be dynamic, such as a source version or collection version.
 
 ### Expressions
 * Expressions have been split into Phase 1 and Future Phases, where phase 1 includes expressions that results in individual concepts and mappings or static lists of concepts and mappings (such as a source or collection version). Expressions follow the REST API syntax.
@@ -549,6 +549,7 @@ GET /orgs/KenyaMOH/collections/KenyaEMR/v1.1/references/
         "expression": "/orgs/KenyaMOH/sources/LocalConcepts/concepts/123/mappings/"
     }
 ]
+```
 
 
 
