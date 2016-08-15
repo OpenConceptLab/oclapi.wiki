@@ -40,8 +40,11 @@
 ## Overview
 The API exposes a representation of `collections`, which are versioned containers of references to `concepts` and `mappings`. Note that `sources` are used to actually author `concepts` and `mappings`, whereas `collections` are used to organize existing `concepts` and `mappings` into useful logical groupings, such as a diabetes value set or a Community Maternal-Child Starter Set. Collections reference concepts and mappings by combining one or more expressions that return concepts and mappings. Some expressions may be processed dynamically, meaning that the `concepts` and `mappings` in a collection may change automatically.
 
+In the future, `collections` will be used to represent a variety of intensional and extensional value sets, where intensional value sets define a set of properties that are evaluated (or "expanded") to determine the collection members, and extensional value sets explicitly state each member of the value set. At this time, `collections` can be used to any type of extensional value set by adding individual concepts and mappings into a collection. Currently, `collections` support a limited number of intensional value sets, where the expression that is added cannot be dynamic, such as a source version or collection version.
+
 ### Expressions
-* Collections may contain any number of expressions that return concepts or mappings. Expressions follow the REST API syntax. For example:
+* Expressions have been split into Phase 1 and Future Phases, where phase 1 includes expressions that results in individual concepts and mappings or static lists of concepts and mappings (such as a source or collection version). Expressions follow the REST API syntax.
+* Phase 1 support for expressions:
     * Expressions to add individual concepts:
         * Latest version of a concept: `/orgs/:org/sources/:source/concepts/:concept/`
         * Concept from a specific source version: `/orgs/:org/sources/:source/:sourceVersion/concepts/:concept/`
@@ -50,41 +53,41 @@ The API exposes a representation of `collections`, which are versioned container
         * Latest version of a concept: `/orgs/:org/sources/:source/mappings/:mapping/`
         * Concept from a specific source version: `/orgs/:org/sources/:source/:sourceVersion/mappings/:mapping/`
         * Specific concept version: `/orgs/:org/sources/:source/concepts/:mapping/:mappingVersion/`
-    * Expressions to add concepts from a source or collection:
-        * All concepts from head of source: `/orgs/:org/sources/:source/concepts/`
+    * Expressions to add concepts from a source or collection version:
         * All concepts from specific source version: `/orgs/:org/sources/:source/:sourceVersion/concepts/`
-        * All concepts from head of collection: `/orgs/:org/collections/:collection/concepts/`
         * All concepts from specific collection version: `/orgs/:org/collections/:collection/:collectionVersion/concepts/`
-    * Expressions to add mappings from a source or collection:
-        * All mappings from head of source: `/orgs/:org/collections/:collection/mappings/`
+    * Expressions to add mappings from a source or collection version:
         * All concepts from specific mapping version: `/orgs/:org/collections/:collection/:collectionVersion/mappings/`
-        * All concepts from head of collection: `/orgs/:org/collections/:collection/mappings/`
         * All concepts from specific collection version: `/orgs/:org/collections/:collection/:collectionVersion/mappings/`
     * Expressions to add all mappings for a concept:
         * All direct mappings for a concept owned by the same source as the concept: `/orgs/:org/sources/:source/concepts/:concept/mappings/`
         * All direct and inverse mappings for a concept owned by the same source as the concept: `/orgs/:org/sources/:source/concepts/:concept/mappings/?includeInverseMappings=true`
+    * Parameters or filters may be included to filter the results. For example:
+        * All public concepts matching search criteria: `/concepts/?q=malaria`
+        * All concepts from a single source matching search criteria: `/orgs/CIEL/sources/CIEL/concepts/?class=Drug`
+* Future Phases support for expressions:
+    * Expressions to add concepts and mappings from the "head" of a source or collection
+        * All concepts from head of source: `/orgs/:org/sources/:source/concepts/`
+        * All concepts from head of collection: `/orgs/:org/collections/:collection/concepts/`
+        * All mappings from head of source: `/orgs/:org/collections/:collection/mappings/`
+        * All concepts from head of collection: `/orgs/:org/collections/:collection/mappings/`
+    * Expressions to add concepts from the top-level search endpoints
+        * All public concepts that meet specific criteria: `/concepts/?q=:criteria`
         * All public direct mappings for a concept: `/mappings/?fromConcept=:concept`
-* Parameters or filters may be included to filter the results. For example:
-    * All public concepts matching search criteria: `/concepts/?q=malaria`
-    * All concepts from a single source matching search criteria: `/orgs/CIEL/sources/CIEL/concepts/?class=Drug`
+    * Expressions to add all resources from a source or collection with a single expression:
+        * All concepts and mappings from a source: `/orgs/:org/sources/:source/[:sourceVersion/]`
+        * All concepts and mappings from a collection: `/orgs/:org/collections/:collection/[:collectionVersion/]`
+
+### Implementation Considerations
+* Collections may contain concepts that share the same code, which means that to ensure unique identification of a concept within the owner and source must also be included. Ideally, the API can support use of only the concept ID if the ID is unique within the collection, and it would always support the fully specified form. Here are examples of using the fully specified owner, repository and ID to reference a concept within a collection:
+        * `/orgs/CIEL/collections/DiabetesStarterSet/concepts/CIEL:CIEL:1234/`
+        * `/orgs/CIEL/collections/DiabetesStarterSet/concepts/OCL:MaternalHealthCoreDataset:1234/`
+* Mapping UUIDs are unique across all of OCL, so mappings can be uniquely identified the same as they are within a source:
+    * `/orgs/CIEL/collections/DiabetesStarterSet/mappings/kdi03993fkie919u1/`
 
 ### Versioning of collections
 * The current state of a collection's metadata and all of its referenced resources is referred to as the `head`. All changes to a collection's metadata or references are made to the `head`, and prior collection versions are not affected. The collection `head` is used when no collection version is otherwise specified in a request. For example, `GET /user/collections/MyCollection/` will retrieve the `head` whereas `GET /user/collections/MyCollection/v1.0/` will retrieve the collection version with an ID of "v1.0".
 * At any  time, the current state of a collection may be saved by creating a new collection version (e.g. POST /orgs/:org/collections/:collection/versions/). Metadata and resource references from a specific version of a collection may be retrieved by explicitly stating a version number (e.g. GET /orgs/:org/collections/:collection/:version/ or GET /orgs/:org/collections/:collection/:version/concepts/).
-
-### Implementation Considerations
-* Collections may contain concepts that share the same code, which means that the only way to ensure unique identification of a concept within a collection is to also specify its owner and source or to assign a new ID that is used only within the collection. Assigning collection-specific IDs introduces a host of new problems and should be avoided.
-    * Here are examples of using the fully specified owner, repository and ID to reference a concept within a collection:
-        * `/orgs/CIEL/collections/DiabetesStarterSet/concepts/CIEL:CIEL:1234/`
-        * `/orgs/CIEL/collections/DiabetesStarterSet/concepts/OCL:MaternalHealthCoreDataset:1234/`
-* Mapping IDs are not meaningful to users, but are unique across all of OCL. So there are at least two options for referencing a mapping:
-    * `/orgs/CIEL/collections/DiabetesStarterSet/mappings/kdi03993fkie919u1/`
-    * `/orgs/CIEL/collections/DiabetesStarterSet/mappings/CIEL:CIEL:ad99jf[MyOrg:MySource:Same-As]WHO:ICD-10:A01.1/`
-* It may be useful to also be able to add all concepts and mappings from a source or collection with a single expression:
-    * All concepts and mappings from a source: `/orgs/:org/sources/:source/`
-    * All concepts and mappings from a specific source version: `/orgs/:org/sources/:source/:sourceVersion/`
-    * All concepts and mappings from a collection: `/orgs/:org/collections/:collection/`
-    * All concepts and mappings from a specific collection version: `/orgs/:org/collections/:collection/:collectionVersion/`
 
 ### Future Considerations
 * Collections should support multi-lingual names and descriptions in the future
