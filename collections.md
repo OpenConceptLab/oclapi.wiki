@@ -336,7 +336,7 @@ GET /users/:user/collections/:collection/versions/:version/
 GET /orgs/:org/collections/:collection/versions/:version/
 ```
 * Notes
-    * "latest" is a magic keyword which automatically refers to the most recent released collection version
+    * "latest" is a magic keyword which automatically refers to the most recent **released** collection version
 
 ### Response
 * Status: 200 OK

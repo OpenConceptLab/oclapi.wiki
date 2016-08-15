@@ -505,6 +505,8 @@ POST /user/sources/:source/concepts/:concept/
 ## Retire concept
 * Retire a concept
 ```
+DELETE /user/sources/:source/concepts/:concept/
+DELETE /users/:user/sources/:source/concepts/:concept/
 DELETE /orgs/:org/sources/:source/concepts/:concept/
 ```
 * Parameters
@@ -521,6 +523,8 @@ DELETE /orgs/:org/sources/:source/concepts/:concept/
 ## List versions of a concept
 * List all versions of a specific concept
 ```
+GET /user/sources/:source/concepts/:concept/versions/
+GET /users/:user/sources/:source/concepts/:concept/versions/
 GET /orgs/:org/sources/:source/concepts/:concept/versions/
 ```
 * Notes 

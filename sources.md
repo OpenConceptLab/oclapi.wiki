@@ -11,9 +11,8 @@
 * [Deactivate a source](sources#deactivate-a-source)
 
 **Source Versions**
-* [Get the latest released version of a source](sources#get-the-latest-released-version-of-a-source)
 * [Get single version of a source](sources#get-single-version-of-a-source)
-* [List children of a source version](sources#list-children-of-a-source-version)
+* [List children of a source version -- DEPRECATED](sources#list-children-of-a-source-version----deprecated)
 * [List all versions of a source](sources#list-all-versions-of-a-source)
 * [Create new version of a source](sources#create-new-version-of-a-source)
 * [Edit a version of a source](sources#edit-a-version-of-a-source)
@@ -51,16 +50,10 @@ Example uses:
 
 
 ## Get a single source
-* Get a public source owned by an user
+* Get a public source owned by an oragnization or user
 ```
 GET /users/:user/sources/:source/
-```
-* Get a public source owned by an organization
-```
 GET /orgs/:org/sources/:source/
-```
-* Get a public or private source owned by the authenticated user
-```
 GET /user/sources/:source/
 ```
 * Parameters (only applicable when including child concepts or mappings in the response)
@@ -137,18 +130,14 @@ Status: 200 OK
 
 
 ## List all sources for specific user or organization
-* List public sources owned by a user
+* List public sources owned by an organization or user
 ```
 GET /users/:user/sources/
-```
-* List sources owned by an organization - Note private sources owned by the organization should only be returned for users that are members of the organization
-```
 GET /orgs/:org/sources/
-```
-* List public and private sources owned by the authenticated user
-```
 GET /user/sources/
 ```
+* Notes
+    * Private sources owned by the organization are only returned for users that are members of the organization
 * Parameters
     * **q** (optional) string - Search criteria (search across: "name", "full_name" and "description")
     * **sortAsc/sortDesc** (optional) string - Sort results on one of the following fields: "best_match" (default), "last_update", "name"
@@ -208,14 +197,12 @@ Status: 200 OK
 * Create new source owned by the authenticated user
 ```
 POST /user/sources/
-```
-* Create new source owned by the specified organization - Note that authenticated user must be an administrator of the organization
-```
 POST /orgs/:org/sources/
 ```
 * Notes
     * "id" cannot be modified after the source has been created
     * The source "id" must be unique within a specific owner's sources and collections - meaning a source "id" may be reused by other users and organizations
+    * An authenticated user must be an administrator of the organization to create a new source within that organization
 * Input
     * **id** (required) string - same as short_code
     * **external_id** (optional) string - external ID used for import/export
@@ -293,13 +280,11 @@ POST /orgs/:org/sources/
 * Partial update of a source owned by the authenticated user
 ```
 POST /user/sources/:source/
-```
-* Partial update of a source owned by an organization - Note that authenticated user must have admin access to the source
-```
 POST /orgs/:org/sources/:source/
 ```
 * Notes
     * The "id" and "short_code" of the source cannot be updated after it has been created
+    * The authenticated user must have admin access to the source to perform edits
 * Input
     * **external_id** (optional) string - external ID used for import/export
     * **name** (optional) string - Commonly used name for the source
@@ -335,9 +320,6 @@ POST /orgs/:org/sources/:source/
 * Deactivate the specified source owned by the authenticated user
 ```
 DELETE /user/sources/:source/
-```
-* Deactivate the specified source owned by an organization - the authenticated user must have administrative privileges for the source
-```
 DELETE /orgs/:org/sources/:source/
 ```
 * Notes
@@ -349,54 +331,15 @@ DELETE /orgs/:org/sources/:source/
 
 
 
-## Get the latest released version of a source
-* Get the latest **released** version of a source
-```
-GET /user/sources/:source/latest/
-GET /users/:user/sources/:source/latest/
-GET /orgs/:org/sources/:source/latest/
-```
-
-* Notes
-
-### Response
-* Status: 200 OK
-```JSON
-{
-    "type": "Source Version",
-    "id": "2.44",
-    "external_id": "",
-    "description": "50 new codes, etc.",
-    "released": "true",
-
-    "url": "/orgs/Regenstrief/sources/loinc2/2.44/",
-    "source_url": "/orgs/Regenstrief/sources/loinc2/",
-    "parent_version_url": "/orgs/Regenstrief/sources/loinc2/2.0/",          # Use of this field is deprecated and will be removed
-    "previous_version_url": "/orgs/Regenstrief/sources/loinc2/2.43/",
-    "root_version_url": "/orgs/Regenstrief/sources/loinc2/1.0/",
-
-    "extras": {},
-
-    "created_on": "2008-01-14T04:33:35Z",
-    "created_by": "johndoe",
-    "updated_on": "2010-02-14T04:33:35Z",
-    "updated_by": "johndoe",
-
-    "source": {
-        # Copy of source metadata saved here at the time of source version creation
-    }
-}
-```
-
-
-
 ## Get single version of a source
-* Get a single version of a source
+* Get a single version of a source, where `:version` is "latest" or a source version ID
 ```
 GET /user/sources/:source/:version/
 GET /users/:user/sources/:source/:version/
 GET /orgs/:org/sources/:source/:version/
 ```
+* Notes
+    * Use magic keyword "latest" to get the most recently created **released** version of a source
 
 ### Response
 * Status: 200 OK
@@ -429,18 +372,12 @@ GET /orgs/:org/sources/:source/:version/
 
 
 
-## List children of a source version
+## List children of a source version -- DEPRECATED
 **DEPRECATED** This endpoint will be removed -- do not use
-* Get the children of a specific version of the authenticated user's source
+* Get the children of a specific version
 ```
 GET /user/sources/:source/:version/children/
-```
-* Get the children of a specific version of a user's source
-```
 GET /users/:user/sources/:source/:version/children/
-```
-* Get the children of a specific version of an organization's source
-```
 GET /orgs/:org/sources/:source/:version/children/
 ```
 
@@ -553,6 +490,7 @@ POST /orgs/:org/sources/:source/versions/
 ```
 
 
+
 ## Edit a source version
 * Edit a source version
 ```
@@ -638,4 +576,3 @@ DELETE /orgs/:org/sources/:source/:version/
     * **bestMatch** (default) - see search fields above
     * **name** (Asc/Desc) - source.name
     * **lastUpdate** (Asc/Desc) - source.updated_on
-
