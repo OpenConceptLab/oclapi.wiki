@@ -65,18 +65,20 @@ In the future, `collections` will be used to represent a variety of intensional 
     * Parameters or filters may be included to filter the results. For example:
         * All public concepts matching search criteria: `/concepts/?q=malaria`
         * All concepts from a single source matching search criteria: `/orgs/CIEL/sources/CIEL/concepts/?class=Drug`
-* Future Phases support for expressions:
-    * Expressions to add concepts and mappings from the "head" of a source or collection
-        * All concepts from head of source: `/orgs/:org/sources/:source/concepts/`
-        * All concepts from head of collection: `/orgs/:org/collections/:collection/concepts/`
-        * All mappings from head of source: `/orgs/:org/collections/:collection/mappings/`
-        * All concepts from head of collection: `/orgs/:org/collections/:collection/mappings/`
+* Possible support for expressions in Future Phases:
+    * Expressions to add concepts based on relationships
+        * E.g. All concepts that are descendants of a concept
     * Expressions to add concepts from the top-level search endpoints
         * All public concepts that meet specific criteria: `/concepts/?q=:criteria`
         * All public direct mappings for a concept: `/mappings/?fromConcept=:concept`
     * Expressions to add all resources from a source or collection with a single expression:
         * All concepts and mappings from a source: `/orgs/:org/sources/:source/[:sourceVersion/]`
         * All concepts and mappings from a collection: `/orgs/:org/collections/:collection/[:collectionVersion/]`
+    * Expressions to add concepts and mappings from the "head" of a source or collection
+        * All concepts from head of source: `/orgs/:org/sources/:source/concepts/`
+        * All concepts from head of collection: `/orgs/:org/collections/:collection/concepts/`
+        * All mappings from head of source: `/orgs/:org/collections/:collection/mappings/`
+        * All mappings from head of collection: `/orgs/:org/collections/:collection/mappings/`
 
 ### Implementation Considerations
 * Collections may contain concepts that share the same code, which means that to ensure unique identification of a concept within the owner and source must also be included. Ideally, the API can support use of only the concept ID if the ID is unique within the collection, and it would always support the fully specified form. Here are examples of using the fully specified owner, repository and ID to reference a concept within a collection:
