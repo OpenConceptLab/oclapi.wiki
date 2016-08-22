@@ -14,7 +14,7 @@
 
 
 ## Overview
-The API provides an `export` endpoint for creating, fetching, and deleting specific repository versions. Requesting an export returns a status of `200 OK` with the `exportURL` in the response header if the file already exists, or a `204 No Content` if the export does not exist or is still being processed. The filename of the export includes the `lastUpdated` timestamp of the export, which can be used to fetch the diff between an export and the current state of a source or collection. The `exportURL` is designed to be used only once -- to ensure that the `exportURL` works correctly, you must request another `exportURL` each time you want to download an export file.
+The API provides an `export` endpoint for creating, fetching, and deleting specific repository versions. Requesting an export returns a status of `200 OK` with the `exportURL` in the response header if the file already exists, `102 Processing` if it is being processed, or a `204 No Content` if the export does not exist or is still being processed. The filename of the export includes the `lastUpdated` timestamp of the export, which can be used to fetch the diff between an export and the current state of a source or collection. The `exportURL` is designed to be used only once -- to ensure that the `exportURL` works correctly, you must request another `exportURL` each time you want to download an export file.
 
 Exports are a compressed tar of the JSON results. The JSON results are the equivalent of the following REST API requests:
 ```
@@ -80,7 +80,7 @@ exportURL:
 ```
 * If the export file is still being prepared:
 ```
-Status: ?? No Content
+Status: 102 Processing
 Response Header:
 exportURL: 
 ```
@@ -104,17 +104,17 @@ POST /orgs/CIEL/sources/CIEL/v2.2/export/
 ```
 
 ### Response
-* If no export file exists or is being processed and a POST request is made:
+* If no export file already exists and processing is initiated:
 ```
-Status: 204 No Content
+Status: 202 Accepted
 ```
 * If an export file is currently being processed:
 ```
-Status: ?
+Status: 102 Processing
 ```
 * If the export file already exists
 ```
-Status: ?
+Status: 204 No Content
 ```
 * If the request is otherwise invalid - return the appropriate error code
 
