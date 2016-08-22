@@ -74,7 +74,7 @@ In the future, `collections` will be used to represent a variety of intensional 
     * Expressions to add all resources from a source or collection with a single expression:
         * All concepts and mappings from a source: `/orgs/:org/sources/:source/[:sourceVersion/]`
         * All concepts and mappings from a collection: `/orgs/:org/collections/:collection/[:collectionVersion/]`
-    * Expressions to add concepts and mappings from the "head" of a source or collection
+    * Expressions to add concepts and mappings from the `HEAD` of a source or collection
         * All concepts from head of source: `/orgs/:org/sources/:source/concepts/`
         * All concepts from head of collection: `/orgs/:org/collections/:collection/concepts/`
         * All mappings from head of source: `/orgs/:org/collections/:collection/mappings/`
@@ -88,8 +88,9 @@ In the future, `collections` will be used to represent a variety of intensional 
     * `/orgs/CIEL/collections/DiabetesStarterSet/mappings/kdi03993fkie919u1/`
 
 ### Versioning of collections
-* The current state of a collection's metadata and all of its referenced resources is referred to as the `head`. All changes to a collection's metadata or references are made to the `head`, and prior collection versions are not affected. The collection `head` is used when no collection version is otherwise specified in a request. For example, `GET /user/collections/MyCollection/` will retrieve the `head` whereas `GET /user/collections/MyCollection/v1.0/` will retrieve the collection version with an ID of "v1.0".
+* The current state of a collection's metadata and all of its referenced resources is referred to as the `HEAD`. All changes to a collection's metadata or references are made to the `HEAD`, and prior collection versions are not affected. The collection `HEAD` is used when no collection version is otherwise specified in a request. For example, `GET /user/collections/MyCollection/` will retrieve the `HEAD` whereas `GET /user/collections/MyCollection/v1.0/` will retrieve the collection version with an ID of "v1.0".
 * At any  time, the current state of a collection may be saved by creating a new collection version (e.g. POST /orgs/:org/collections/:collection/versions/). Metadata and resource references from a specific version of a collection may be retrieved by explicitly stating a version number (e.g. GET /orgs/:org/collections/:collection/:version/ or GET /orgs/:org/collections/:collection/:version/concepts/).
+* Collections versions can be marked as "released" or "retired" to indicate to users how the contents of a collection version are intended to be used. Any number of versions may be marked as "released".
 
 ### Future Considerations
 * Collections should support multi-lingual names and descriptions in the future
@@ -103,8 +104,16 @@ GET /users/:user/collections/:collection/[:collectionVersion/]
 GET /orgs/:org/collections/:collection/[:collectionVersion/]
 GET /user/collections/:collection/[:collectionVersion/]
 ```
+* Parameters (only applicable when including child concepts or mappings in the response)
+    * `includeConcepts` (optional) boolean - set to true to include the concepts owned by this collection in a child attribute named `concepts`
+    * `includeMappings` (optional) boolean - set to true to include the mappings owned by this collection in a child attribute named `mappings`
+    * `offset` (optional) integer - zero-based index of the concepts and mappings to return; default is 0; note that this is only applicable if `includeConcepts` or `includeMappings` is set to true
+    * `updatedSince` (optional) datetime - ISO 8601 timestamp (e.g. `2011-11-16T14:26:15Z`) that filters the returned concepts and mappings to only those updated after the specified date/time; note that this is only applicable if `includeConcepts` or `includeMappings` is set to true
+    * `includeRetired` (optional) boolean - set to true to include retired mappings or concepts in the response; note that this is only applicable if `includeConcepts` or `includeMappings` is set to true
+    * `limit` (optional) numeric - set to the maximum number of concepts and mappings to return with the source; note that this is only applicable if `includeConcepts` or `includeMappings` is set to true
 
 ### Response
+* Typical response -- with `includeMappings` and `includeConcepts` set to `false`
 ```
 Status: 200 OK
 ```
@@ -144,6 +153,25 @@ Status: 200 OK
 }
 ```
 
+* If `includeConcepts` or `includeMappings` parameters are set to `true`, collection details remain the same as above with the addition of `concepts` and/or `mappings` attributes that include JSON lists of the results.
+```
+Status: 200 OK
+```
+```
+{
+   "type": "Collection",
+   ...  # Collection details included here
+
+   "concepts": [
+      ...      # List of concept results included here
+   ],
+
+   "mappings": [
+      ...      # List of mapping results included here
+   ]
+}
+```
+
 
 
 ## List all collections for a specific user or organization
@@ -158,7 +186,6 @@ GET /user/collections/
     * **sortAsc/sortDesc** (optional) string - Sort the results along one of these fields: "bestMatch" (default), "name", "last_update"
     * **collectionType** (optional) string - Filter results to a particular collection type, e.g. "Subset", "Value Set"
     * **locale** (optional) string - Filter results to the ones that include a particular locale in their supported locales, e.g. "en", "fr".
-    * **updatedSince** (optional) string
 
 ### Response
 ```
@@ -189,7 +216,6 @@ GET /collections/
     * **sortAsc/sortDesc** (optional) string - Sort the results along one of these fields: "name", "last_update" (default)
     * **collection_type** (optional) string - Filter results to a particular collection type, e.g. "Subset", "Value Set"
     * **locale** (optional) string - Filter results down to the ones that include a particular locale in their supported locales, e.g. "en", "fr".
-    * **updatedSince** (optional) string
 
 ### Response
 ```
@@ -219,6 +245,7 @@ POST /orgs/:org/collections/
 * Notes
     * "id" is automatically set based on the value of "short_code" and these cannot be modified after the collection has been created
     * The collection "id" must be unique within a specific owner's sources and collections - meaning a collection "id" may be reused by other users and organizations
+    * An authenticated user must be an administrator of the organization to create a new source within that organization
 * Input
     * **short_code** (required) string - mnemonic used to identify the collection in the URL (usually an acronym e.g. Community-MCH)
     * **external_id** (optional) string - external ID used for import/export
