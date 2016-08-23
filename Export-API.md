@@ -40,11 +40,10 @@ Refer to [[sources]] and [[collections]] documentation for details on the above 
 
 The [[Subscriptions]] documentation describes how the export functionality can be used to subscribe to a source or collection to keep a client system in synch.
 
-
-
 ### Future Considerations
 * Rename the `exportURL` property in the response header to `Location` as per the HTTP/REST guidelines
 * Add `lastUpdated` into the response header of GET request (right now lastUpdated is only stored in the filename)
+* The current status and progress of the creation of a repository export may be made available through the Flower package
 
 
 
