@@ -18,17 +18,22 @@ The API provides an `export` endpoint for creating, fetching, and deleting speci
 
 Exports are a compressed tar of the JSON results. The JSON results are the equivalent of the following REST API requests:
 ```
-GET /orgs/:org/sources/:source/:sourceVersion/?includeConcepts=true&includeMappings=true&includeRetired=true&limit=0
-GET /orgs/:org/collections/:collection/:collectionVersion/?includeConcepts=true&includeMappings=true&includeRetired=true&limit=0
+GET /[:ownerType/]:owner/:repoType/:repo/:repoVersion/?includeConcepts=true&includeMappings=true&includeRetired=true&limit=0
 ```
+In the above:
+* `:ownerType` is "orgs" or "users", or it is omitted if `:owner` is "user"
+* `:owner` is a username if `:ownerType` is "users", organization ID if `:ownerType` is "orgs", or "user"
+* `:repoType` is "sources" or "collections"
+* `:repo` is a source or collection ID, depending on the value of `:repoType`
+* `:repoVersion` is a source or collection version ID
+
 The export filename takes the following form:
 ```
-[:repositoryId]_[:repositoryVersion].[:lastUpdated].tar
+[:repositoryId]_[:repoVersion].[:lastUpdated].tar
 ```
 To fetch the diff between a `lastUpdated` timestamp and the current state of a source or collection:
 ```
-GET /orgs/:org/sources/:source/?includeConcepts=true&includeMappings=true&includeRetired=true&limit=0&updatedSince=:lastUpdated
-GET /orgs/:org/collections/:collection/?includeConcepts=true&includeMappings=true&includeRetired=true&limit=0&updatedSince=:lastUpdated
+GET /[:ownerType/]:owner/:repoType/:repo/:repoVersion/?includeConcepts=true&includeMappings=true&includeRetired=true&limit=0&updatedSince=:lastUpdated
 ```
 
 Refer to [[sources]] and [[collections]] documentation for details on the above requests.
@@ -38,20 +43,22 @@ The [[Subscriptions]] documentation describes how the export functionality can b
 
 
 ### Future Considerations
+* Rename the `exportURL` property in the response header to `Location` as per the HTTP/REST guidelines
 * Add `lastUpdated` into the response header of GET request (right now lastUpdated is only stored in the filename)
 
 
 
 ## Get an export of a repository version
 * Get the export URL for the specified repository version. This has three possible results:
-    * If the export exists, returns a status code of `200 OK` and with `exportURL` in the response header, containing the fully specified URL to download the export file
-    * If the export file does not exist or is still being processed, returns a status code of `204 No Content` and `exportURL` is empty
-    * If the export request is invalid or not authorized, returns the error code
+    * If the export exists, returns a status code of `303 See Other` with the `exportURL` property in the response header set to the fully specified download URL
+    * If the export file does not exist but the URL is correct, returns `204 No Content`
+    * If the export URL is non-existent, returns `404 Not Found`
 ```
 GET /[:ownerType/]:owner/:repoType/:repo/:repoVersion/export/
+HEAD /[:ownerType/]:owner/:repoType/:repo/:repoVersion/export/
 ```
 * Notes
-    * `repoVersion` is required - exports can only be created for repository versions
+    * `:repoVersion` is required - exports can only be created for repository versions
     * The API returns the fully specified URL of the export file in the `exportURL` attribute of the response header. The `exportURL` is designed to be used only once -- to ensure that the `exportURL` works correctly, you must request another `exportURL` each time you want to download an export file.
     * This request first performs a check as to whether the export file already exists. If it exists, it then generates an `exportURL`. These actions are performed on an Amazon Web Server and may take up to 30 seconds to process. The timeout of the client system making the request should set its timeout period accordingly.
 
@@ -66,9 +73,9 @@ GET /orgs/CIEL/collections/StarterSet/v1.2/export/
 ```
 
 ### Response
-* If the export file is cached:
+* If the export file exists:
 ```
-Status: 200 OK
+Status: 303 See Other
 Response Header:
 exportURL: https://ocl-source-export-production.s3.amazonaws.com/CIEL/CIEL_55572f688a86f24b48d935be.20150516122820.tgz?Signature=fmBSI6hL9IhN4mu4W5x%2FPFs5uxw%3D&Expires=1431864368&AWSAccessKeyId=...
 ```
@@ -78,13 +85,11 @@ Status: 204 No Content
 Response Header:
 exportURL: 
 ```
-* If the export file is still being prepared:
+* If the URL is non-existent
 ```
-Status: 102 Processing
-Response Header:
-exportURL: 
+Status: 404 Not Found
 ```
-* If the requested export is invalid - returns the appropriate error code
+* If the request is otherwise invalid - return the appropriate error code
 
 
 
@@ -110,21 +115,15 @@ Status: 202 Accepted
 ```
 * If an export file is currently being processed:
 ```
-Status: 102 Processing
+Status: 409 Conflict
 ```
 * If the export file already exists
 ```
-Status: 204 No Content
+Status: 303 See Other
+Response Header:
+exportURL: https://ocl-source-export-production.s3.amazonaws.com/CIEL/CIEL_55572f688a86f24b48d935be.20150516122820.tgz?Signature=fmBSI6hL9IhN4mu4W5x%2FPFs5uxw%3D&Expires=1431864368&AWSAccessKeyId=...
 ```
 * If the request is otherwise invalid - return the appropriate error code
-
-
-
-## Determine the status of an export file
-* Returns the current status of an export file. Output is identical to the GET request.
-```
-HEAD /[:ownerType/]:owner/:repoType/:repo/:repoVersion/export/
-```
 
 
 
@@ -136,11 +135,19 @@ DELETE /[:ownerType/]:owner/:repoType/:repo/:repoVersion/export/
 * Notes
     * The passed authorization token must have administrative access to the repository in order to delete the export file
 
-
-
-## Useful HTTPie commands
-* You can use httpie (installed on the server) to start/check export:
+### Example
+* Create the export file for v2.2 of the CIEL source
 ```
-http HEAD $OCL_API_HOST/orgs/CIEL/sources/CIEL/55497986525c3173c33d2c4a/export/ Authorization:"Token $OCL_API_TOKEN" --print HBhb
-http GET $OCL_API_HOST/orgs/CIEL/sources/CIEL/55497986525c3173c33d2c4a/export/ Authorization:"Token $OCL_API_TOKEN" --print HBhb
+DELETE /orgs/CIEL/sources/CIEL/v2.2/export/
 ```
+
+### Response
+* If the file exists, it is deleted with 200
+```
+Status: 200 Success
+```
+* If the file does NOT exist
+```
+Status: 204 No Content
+```
+* If the URL or request is otherwise invalid - return the appropriate error code
