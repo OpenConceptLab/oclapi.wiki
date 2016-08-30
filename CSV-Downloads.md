@@ -161,8 +161,8 @@ The following explains
 * retired
 * display_name
 * display_locale
-* names: CSV - "name [locale] (name type)"
-* descriptions: CSV - "description [locale] (description type)"
+* names: CSV - "name [locale] [name type]"
+* descriptions: CSV - "description [locale] [description type]"
 * mappings: ?? direct mappings stored in same source
 * owner
 * owner_type
