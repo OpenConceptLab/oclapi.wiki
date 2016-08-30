@@ -1,5 +1,5 @@
 ## Overview
-The following explains 
+The following describes possible approaches to CSV formatted responses for a number of endpoints.
 
 ## Users
 **Columns** - excludes extras and navigation URLs
