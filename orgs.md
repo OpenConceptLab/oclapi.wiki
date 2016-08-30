@@ -18,13 +18,10 @@
 
 
 ## Overview
-The API exposes a representation of OCL `orgs`. `users` are members of `orgs`. `orgs` may "own" `collections` and `sources` in the same way that `users` may. However, `orgs` do not actually perform any edits since they cannot authenticate; instead, `users` which are members of an organization may create new `sources` and `collections` on behalf of an organization.
+The API exposes a representation of OCL `orgs`. `users` are members of `orgs`. `orgs` may "own" `collections` and `sources` in the same way that `users` may. However, `orgs` do not actually perform any edits since they cannot authenticate; instead, `users` which are members with appropriate permissions may create new `sources` and `collections` on behalf of an organization.
 
 ### Versioning of organizations
 * Version history is not stored for `orgs` - edits are in-place and only standard audit information is maintained ("created_on", "created_by", "updated_on", "updated_by")
-
-### Future Considerations
-* Should we use "POST" instead of "PUT" to add a new member to an organization? "PUT" has been removed from most of the OCL API implementation, so this may be better for consistency.
 
 
 

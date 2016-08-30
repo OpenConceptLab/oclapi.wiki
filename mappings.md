@@ -26,7 +26,7 @@ Following are the fields that are required for Internal and External mappings:
 | `to_concept_url` | 1 | Required for internal mappings. |
 | `to_source_url` | 2 | Required for external mappings. URL in OCL of the `to_concept` source (e.g. /orgs/Regenstrief/sources/LOINC/). |
 | `to_concept_code` | 2 | Required for external mappings. Identifier for the external `to_concept`. |
-| `to_concept_name` | (2) | Optional for external mappings. The readable name for the external `to_concept`. |
+| `to_concept_name` | (2) | Optional for external mappings. The human-readable name for the external `to_concept`. |
 
 Editing of mappings is supported, but edits that substantively change the meaning of a mapping is discouraged. For example, instead of changing the "from" or "to" concept of an existing mapping, retire the mapping and create a new one.
 
@@ -80,6 +80,7 @@ GET /orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd
     "source": "loinc2",
     "owner": "Regenstrief",
     "owner_type": "Organization",
+    "owner_url": "/orgs/Regenstrief/"
 
     "url": "/orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/",
 
