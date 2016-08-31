@@ -1,5 +1,5 @@
 ## Overview
-The following describes possible approaches to CSV formatted responses for a number of endpoints.
+The following describes possible approaches to CSV formatted responses for a number of endpoints. Priority for implementing is concepts, mappings, sources, collections.
 
 ## Users
 **Columns** - excludes extras and navigation URLs
@@ -163,7 +163,7 @@ The following describes possible approaches to CSV formatted responses for a num
 * display_locale
 * names: CSV - "name [locale] [name type]"
 * descriptions: CSV - "description [locale] [description type]"
-* mappings: ?? direct mappings stored in same source
+* mappings: CSV of direct mappings stored in same source with map_type, to_concept ([:owner]:[:source]:[:toConceptCode]), to_concept_name (if available), and internal/external flag
 * owner
 * owner_type
 * owner_url
