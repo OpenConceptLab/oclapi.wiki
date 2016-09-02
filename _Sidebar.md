@@ -18,6 +18,7 @@
 * [[OpenMRS to OCL Mapping]]
 
 **Other**
+* [[DB Diagram]]
 * [[API Permissions Summary]]
 * [[Solr]]
 * [[API Developer Guide|Developer's Guide]]
