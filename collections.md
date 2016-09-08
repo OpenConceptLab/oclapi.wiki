@@ -43,16 +43,16 @@ The API exposes a representation of `collections`, which are versioned container
 In the future, `collections` will be used to represent a variety of intensional and extensional value sets, where intensional value sets define a set of properties that are evaluated (or "expanded") to determine the collection members, and extensional value sets explicitly state each member of the value set. At this time, `collections` can be used to represent any type of extensional value set by adding individual concepts and mappings into a collection. Currently, `collections` support a limited number of intensional value sets, where the expression that is added cannot be dynamic, such as a source version or collection version.
 
 ### Expressions
-* Expressions have been split into Phase 1 and Future Phases, where phase 1 includes expressions that results in individual concepts and mappings or static lists of concepts and mappings (such as a source or collection version). Expressions follow the REST API syntax.
+* Expressions have been split into Phase 1 and Future Phases, where phase 1 includes expressions that result in either individual concepts and mappings or static lists of concepts and mappings (such as a source or collection version). Expressions follow the REST API syntax.
 * Phase 1 support for expressions:
     * Expressions to add individual concepts:
         * Latest version of a concept: `/orgs/:org/sources/:source/concepts/:concept/`
         * Concept from a specific source version: `/orgs/:org/sources/:source/:sourceVersion/concepts/:concept/`
         * Specific concept version: `/orgs/:org/sources/:source/concepts/:concept/:conceptVersion/`
     * Expressions to add individual mappings:
-        * Latest version of a concept: `/orgs/:org/sources/:source/mappings/:mapping/`
-        * Concept from a specific source version: `/orgs/:org/sources/:source/:sourceVersion/mappings/:mapping/`
-        * Specific concept version: `/orgs/:org/sources/:source/concepts/:mapping/:mappingVersion/`
+        * Latest version of a mapping: `/orgs/:org/sources/:source/mappings/:mapping/`
+        * Mapping from a specific source version: `/orgs/:org/sources/:source/:sourceVersion/mappings/:mapping/`
+        * Specific mapping version: `/orgs/:org/sources/:source/mappings/:mapping/:mappingVersion/`
     * Expressions to add concepts from a source or collection version:
         * All concepts from specific source version: `/orgs/:org/sources/:source/:sourceVersion/concepts/`
         * All concepts from specific collection version: `/orgs/:org/collections/:collection/:collectionVersion/concepts/`
@@ -81,7 +81,7 @@ In the future, `collections` will be used to represent a variety of intensional 
         * All mappings from head of collection: `/orgs/:org/collections/:collection/mappings/`
 
 ### Implementation Considerations
-* Collections may contain concepts that share the same code, which means that to ensure unique identification of a concept within the owner and source must also be included. Ideally, the API can support use of only the concept ID if the ID is unique within the collection, and it would always support the fully specified form. Here are examples of using the fully specified owner, repository and ID to reference a concept within a collection:
+* Collections may contain concepts that share the same code, which means that to ensure unique identification of a concept, the owner and source must also be included. Ideally, the API can support use of only the concept ID if the ID is unique within the collection, and it would always support the fully specified form. Here are examples of using the fully specified owner, repository and ID to reference a concept within a collection:
         * `/orgs/CIEL/collections/DiabetesStarterSet/concepts/CIEL:CIEL:1234/`
         * `/orgs/CIEL/collections/DiabetesStarterSet/concepts/OCL:MaternalHealthCoreDataset:1234/`
 * Mapping UUIDs are unique across all of OCL, so mappings can be uniquely identified the same as they are within a source:
