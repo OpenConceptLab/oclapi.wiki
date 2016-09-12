@@ -119,6 +119,7 @@ The following describes possible approaches to CSV formatted responses for a num
 * owner
 * owner_type
 * owner_url
+* url (for the mapping)
 
 **Columns** - excludes extras
 * type
