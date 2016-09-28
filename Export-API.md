@@ -14,7 +14,7 @@
 
 
 ## Overview
-The API provides an `export` endpoint for creating, fetching, and deleting specific repository versions. Requesting an export returns a status of `200 OK` with the `exportURL` in the response header if the file already exists, `102 Processing` if it is being processed, or a `204 No Content` if the export does not exist or is still being processed. The filename of the export includes the `lastUpdated` timestamp of the export, which can be used to fetch the diff between an export and the current state of a source or collection. The `exportURL` is designed to be used only once -- to ensure that the `exportURL` works correctly, you must request another `exportURL` each time you want to download an export file.
+The API provides an `export` endpoint for creating, fetching, and deleting specific repository versions. Requesting an export returns a status of `303 See Other` with the `Location` in the response header if the file already exists, `102 Processing` if it is being processed, or a `204 No Content` if the export does not exist or is still being processed. The filename of the export includes the `lastUpdated` timestamp of the export, which can be used to fetch the diff between an export and the current state of a source or collection. The `Location` is designed to be used only once -- to ensure that the `Location` works correctly, you must request another `Location` each time you want to download an export file.
 
 Exports are a compressed tar of the JSON results. The JSON results are the equivalent of the following REST API requests:
 ```
@@ -41,7 +41,6 @@ Refer to [[sources]] and [[collections]] documentation for details on the above 
 The [[Subscriptions]] documentation describes how the export functionality can be used to subscribe to a source or collection to keep a client system in synch.
 
 ### Future Considerations
-* Rename the `exportURL` property in the response header to `Location` as per the HTTP/REST guidelines
 * Add `lastUpdated` into the response header of GET request (right now lastUpdated is only stored in the filename)
 * The current status and progress of the creation of a repository export may be made available through the Flower package
 
@@ -49,7 +48,7 @@ The [[Subscriptions]] documentation describes how the export functionality can b
 
 ## Get an export of a repository version
 * Get the export URL for the specified repository version. This has three possible results:
-    * If the export exists, returns a status code of `303 See Other` with the `exportURL` property in the response header set to the fully specified download URL
+    * If the export exists, returns a status code of `303 See Other` with the `Location` property in the response header set to the fully specified download URL
     * If the export file does not exist but the URL is correct, returns `204 No Content`
     * If the export URL is non-existent, returns `404 Not Found`
 ```
@@ -58,8 +57,8 @@ HEAD /[:ownerType/]:owner/:repoType/:repo/:repoVersion/export/
 ```
 * Notes
     * `:repoVersion` is required - exports can only be created for repository versions
-    * The API returns the fully specified URL of the export file in the `exportURL` attribute of the response header. The `exportURL` is designed to be used only once -- to ensure that the `exportURL` works correctly, you must request another `exportURL` each time you want to download an export file.
-    * This request first performs a check as to whether the export file already exists. If it exists, it then generates an `exportURL`. These actions are performed on an Amazon Web Server and may take up to 30 seconds to process. The timeout of the client system making the request should set its timeout period accordingly.
+    * The API returns the fully specified URL of the export file in the `Location` attribute of the response header. The `Location` is designed to be used only once -- to ensure that the `Location` works correctly, you must request another `Location` each time you want to download an export file.
+    * This request first performs a check as to whether the export file already exists. If it exists, it then generates an `Location`. These actions are performed on an Amazon Web Server and may take up to 30 seconds to process. The timeout of the client system making the request should set its timeout period accordingly.
 
 ### Example
 * Fetch the export URL for v2016-08-22 of the CIEL source
@@ -76,13 +75,13 @@ GET /orgs/CIEL/collections/StarterSet/v1.2/export/
 ```
 Status: 303 See Other
 Response Header:
-exportURL: https://ocl-source-export-production.s3.amazonaws.com/CIEL/CIEL_55572f688a86f24b48d935be.20150516122820.tgz?Signature=fmBSI6hL9IhN4mu4W5x%2FPFs5uxw%3D&Expires=1431864368&AWSAccessKeyId=...
+Location: https://ocl-source-export-production.s3.amazonaws.com/CIEL/CIEL_55572f688a86f24b48d935be.20150516122820.tgz?Signature=fmBSI6hL9IhN4mu4W5x%2FPFs5uxw%3D&Expires=1431864368&AWSAccessKeyId=...
 ```
 * If the export file does not exist:
 ```
 Status: 204 No Content
 Response Header:
-exportURL: 
+Location: 
 ```
 * If the URL is non-existent
 ```
@@ -99,7 +98,7 @@ POST /[:ownerType/]:owner/:repoType/:repo/:repoVersion/export/
 ```
 * Notes
     * `:repoVersion` is required
-    * This request only triggers the creation of the export file and does not return the `exportURL`. It is necessary to follow up with a GET request after the file has been processed in order to get the `exportURL`
+    * This request only triggers the creation of the export file and does not return the `Location`. It is necessary to follow up with a GET request after the file has been processed in order to get the `Location`
 
 ### Example
 * Create the export file for v2.2 of the CIEL source
@@ -120,7 +119,7 @@ Status: 409 Conflict
 ```
 Status: 303 See Other
 Response Header:
-exportURL: https://ocl-source-export-production.s3.amazonaws.com/CIEL/CIEL_55572f688a86f24b48d935be.20150516122820.tgz?Signature=fmBSI6hL9IhN4mu4W5x%2FPFs5uxw%3D&Expires=1431864368&AWSAccessKeyId=...
+Location: https://ocl-source-export-production.s3.amazonaws.com/CIEL/CIEL_55572f688a86f24b48d935be.20150516122820.tgz?Signature=fmBSI6hL9IhN4mu4W5x%2FPFs5uxw%3D&Expires=1431864368&AWSAccessKeyId=...
 ```
 * If the request is otherwise invalid - return the appropriate error code
 
