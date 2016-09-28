@@ -56,7 +56,7 @@ GET /[:ownerType/]:owner/:repoType/:repo/:repoVersion/export/
 HEAD /[:ownerType/]:owner/:repoType/:repo/:repoVersion/export/
 ```
 * Notes
-    * `:repoVersion` is required - exports can only be created for repository versions
+    * `:repoVersion` is required - exports can only be created for repository versions. If `HEAD` version is requested, the API will return `405 Not Allowed`.
     * The API returns the fully specified URL of the export file in the `Location` attribute of the response header. The `Location` is designed to be used only once -- to ensure that the `Location` works correctly, you must request another `Location` each time you want to download an export file.
     * This request first performs a check as to whether the export file already exists. If it exists, it then generates an `Location`. These actions are performed on an Amazon Web Server and may take up to 30 seconds to process. The timeout of the client system making the request should set its timeout period accordingly.
 
@@ -97,7 +97,7 @@ Status: 404 Not Found
 POST /[:ownerType/]:owner/:repoType/:repo/:repoVersion/export/
 ```
 * Notes
-    * `:repoVersion` is required
+    * `:repoVersion` is required. If `HEAD` version is requested, the API will return `405 Not Allowed`.
     * This request only triggers the creation of the export file and does not return the `Location`. It is necessary to follow up with a GET request after the file has been processed in order to get the `Location`
 
 ### Example
@@ -131,6 +131,7 @@ Location: https://ocl-source-export-production.s3.amazonaws.com/CIEL/CIEL_55572f
 DELETE /[:ownerType/]:owner/:repoType/:repo/:repoVersion/export/
 ```
 * Notes
+    * If `HEAD` version is requested, the API will return `405 Not Allowed`.
     * The passed authorization token must have administrative access to the repository in order to delete the export file
 
 ### Example
