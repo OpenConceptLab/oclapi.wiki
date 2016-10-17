@@ -20,6 +20,7 @@
 **Other**
 * [[DB Diagram]]
 * [[API Permissions Summary]]
+* [[SSL Configuration]]
 * [[Solr]]
 * [[API Developer Guide|Developer's Guide]]
 * [[Operations]]
