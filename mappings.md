@@ -345,8 +345,9 @@ DELETE /orgs/:org/sources/:source/mappings/:mapping/
 
 
 ## Search and Filter Behavior
-* Text Search (e.g. `q=criteria`) - NOTE: Plus-sign (+) indicates relative relevancy weight of the term
+* Text Search (e.g. `q=criteria`) - NOTE: Number of plus-signs (+) indicates relative relevancy weight of the term
     * mapping.from_concept_code (++++), mapping.to_concept_code (++++), mapping.from_concept_name (++), mapping.to_concept_name (++)
+    * external_id (+)
 * Facets
     * **retired** - mapping.retired
     * **mapType** - mapping.map_type
