@@ -10,6 +10,15 @@ The Open Concept Lab API is an open definition for collaborative management of h
 ## API Endpoint
 * `http://api.openconceptlab.org/`
 
+## Authentication and Authorization
+Clients must send following headers with every request
+
+```
+Authorization: Token 1234567890abcdeabcde1234567890abcdeabcde
+```
+
+Token is specific to an API user and is 40 characters long by default.
+
 ## OCL REST Resources
 The API exposes the following resources:
 * `users` - OCL user
