@@ -278,8 +278,9 @@ POST /orgs/:org/sources/
 
 ## Edit source
 * Partial update of a source owned by the authenticated user
+
 ```
-POST /user/sources/:source/
+PUT /user/sources/:source/
 POST /orgs/:org/sources/:source/
 ```
 * Notes
