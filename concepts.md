@@ -474,7 +474,7 @@ POST /user/sources/:source/concepts/
 ```
 POST /orgs/:org/sources/:source/concepts/:concept/
 POST /users/:user/sources/:source/concepts/:concept/
-POST /user/sources/:source/concepts/:concept/
+PUT /user/sources/:source/concepts/:concept/
 ```
 * Input
     * **external_id** (optional) string - optional UUID from an external source
