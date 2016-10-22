@@ -1,4 +1,7 @@
-The Open Concept Lab API is an open definition for collaborative management of health terminology and indicators, which are collectively referred to as "concepts". The API supports searching and concepts, building "sources" (a.k.a. data dictionaries), and subsetting concepts into "collections". Social features such as sharing, following, etc. are planned for subsequent phases. This is the Technical Documentation for the API. The OCL Web Client is available at <https://github.com/OpenConceptLab/ocl_web/>. A cloud-based instance of OCL is available at <http://www.openconceptlab.org>.
+## Overview
+The **OCL-API v1.0** is an open definition for collaborative management of data dictionaries. Data dictionaries consist of data definitions, terminology or indicators, which are collectively referred to as `concepts`. Relationships between concepts are defined in OCL as `mappings`. The API supports searching and editing concepts and mappings, building `sources` (a.k.a. data dictionaries), and logically grouping concepts and mappings into `collections`. Social features such as sharing, following, etc. are planned for subsequent phases. This is the Technical Documentation for the **OCL-API v1.0**.
+
+The OCL Web Client is available at <https://github.com/OpenConceptLab/ocl_web/>. A cloud-based instance of OCL is available at <http://www.openconceptlab.org>. The OCL User Documentation is available at <https://github.com/OpenConceptLab/ocl_web/wiki/>.
 
 ## Implementation Notes
 * All dates should follow ISO 8601 and be in UTC. Ex: `2011-11-16T14:26:15Z`
@@ -8,26 +11,26 @@ The Open Concept Lab API is an open definition for collaborative management of h
 * Use UTF-8 encoding
 
 ## API Endpoint
-* `http://api.openconceptlab.org/`
+* `https://api.openconceptlab.org/`
 
 ## Authentication and Authorization
-Clients must send following headers with every request
-
+Clients must send an authentication token as a request header with every request. For example:
 ```
 Authorization: Token 1234567890abcdeabcde1234567890abcdeabcde
 ```
-
-Token is specific to an API user and is 40 characters long by default.
+The token is specific to each API user and is 40 characters long by default.
 
 ## OCL REST Resources
 The API exposes the following resources:
-* `users` - OCL user
-* `orgs` - Group of one or more users that can own sources and collections
-SNOMED, indicator repository e.g. WHO Indicator and Measurement Registry)
-* `sources` - Any source of concepts/terms/indicators (OpenMRS dictionary, reference dictionary e.g. ICD-10
-* `collections` - References to concepts contained in one or more sources
-* `concepts` - A term, definition, indicator, quality measure, etc.
-* `mappings` - A mapping between 2 concepts of the same or different sources
+* **Owners**
+    * `users` - An OCL user
+    * `orgs` - An organization is a group of one or more users that collaborate in the management of sources and collections
+* **Repositories**
+    * `sources` - A source is where concepts and mappings are created. For example: Columbia eHealth International Laboratory Interface Terminology, WHO ICD-10, IHTSDO SNOMED-CT, or the WHO Indicator and Measurement Registry
+    * `collections` - A collection is a logical grouping of concepts and mappings defined in sources
+* **Content**
+    * `concepts` - A concept is a term, definition, indicator, quality measure, etc.
+    * `mappings` - A mapping is a relationship between 2 concepts. A mapping is "internal" if it points to a concept that is also defined in OCL. A mapping is "external" if it points to a concept that is not defined in OCL.
 
 ## Pagination and Limiting the Number of Returned Results
 Which results are returned can be controlled using the `limit` and `offset` parameters as follows:
@@ -37,10 +40,10 @@ Which results are returned can be controlled using the `limit` and `offset` para
 Examples:
 ```
 # Fetch the first 10 results
-GET /concepts?q=malaria&limit=15
+GET /concepts/?q=malaria&limit=15
 
 # Fetch the next 10 results
-GET /concepts?q=malaria&limit=10&page=2
+GET /concepts/?q=malaria&limit=10&page=2
 ```
 
 
@@ -78,7 +81,7 @@ GET /orgs/Columbia/sources/CIEL/concepts/?updatedSince=2014-11-16T14:26:15Z
 
 
 ## Facets
-* Certain fields are implemented as facets, which means that the API will optionally return the possible options for a field along with search results. To turn on facets, add "includeFacets: true" to the request header.
+* Certain fields are implemented as facets, which means that the API optionally returns the possible options for a field along with the search results. Facets are not returned by default. To turn on facets, add "includeFacets: true" to the request header.
 
 ```
 GET /concepts/?q=malaria&includeRetired=true
@@ -138,7 +141,7 @@ GET /concepts/?q=malaria&includeRetired=true
 
 ## Resource Representations
 Resources are returned in either **detail** or **summary** view:
-* **detail** - Detailed view is returned when fetching a single object, or when `verbose` is set to `true`
+* **detail** - Detailed view is returned when fetching a single object, or when the `verbose` URL parameter is set to `true`
 * **summary** - Summary view is returned when fetching a list of objects
 
 
@@ -149,13 +152,13 @@ Resources are returned in either **detail** or **summary** view:
     * **`created_on`** - timestamp at which object was created
     * **`updated_on`** - username of the user that most recently updated the object
     * **`updated_by`** - timestamp at which object was most recently updated
-* Additional common attributes (not necessarily shared by all resources)
+* Additional common attributes (not shared by all resources)
     * `uuid` - Universally unique identifier for the resource
     * `url` - RESTful URL to the resource
-    * `display` - Preferred display name based on current locale (default 'en')
+    * `display_name` - Preferred display name based on current locale (default 'en')
     * `display_locale` - Locale of the display name
     * `retired` - Retired status of the resource (true/false)
-    * `extras` - Optional dictionary of additional resource properties
+    * `extras` - Optional custom attributes for a resource
 
 
 ## Response Codes
@@ -172,10 +175,10 @@ Resources are returned in either **detail** or **summary** view:
 * `500 Internal Server Error` - Indicates that the server encountered an error while attempting to execute the desired action.
 
 ### Success
-Success differ from errors in that their body may not be a simple response object with a code and a message. The headers however are consistent across all calls:
+Success differ from errors in that their body may not be a simple response object with a code and a message. The headers however are consistent across most calls:
 * `GET`, `PUT`, `DELETE` return `200 OK` on success
 * `POST` returns `201 Created` on success
-
+Note that exports of repository versions use a different set of response codes that can be found in the export documentation.
 
 ### Error
 Error responses are simply returning standard [HTTP error codes](http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html) along with some additional information:
@@ -186,21 +189,22 @@ For example, for a call with when the resource is not found:
 ```
 Status: 404 Not Found
 ```
-
-```
+```json
 {
-code: 404 Not Found,
-message: 'Resource not found'
+  "code": "404 Not Found",
+  "message": "Resource not found"
 }
 ```
 
 
 ## Response Formats
-* JSON is the only supported format and an error occurs if an unsupported format is requested. 
+* JSON is used for all requests and responses by default, and an error occurs if an unsupported format is requested.
+* JSON is the only format supported in the body of API **requests**.
+* CSV **responses** are supported by some resources (documentation coming soon!).
 * The "compress=true" header may be applied to any request to receive a zipped file of the JSON results. This is especially useful for exporting the results of a list query (e.g. GET /concepts/).
 
 
-## Versioning
+## API Versioning
 API Documentation follows [semantic versioning](http://semver.org/).
 
 API documentation revisions will be assigned a unique version number in the format MAJOR.MINOR.REVISION. These version numbers follow semantic versioning pattern whereby:
@@ -208,4 +212,4 @@ API documentation revisions will be assigned a unique version number in the form
 * **MINOR** version numbers are incremented when new functionality is introduced which is backwards compatible with existing functionality in the MAJOR version. MINOR versions numbers are semantically compatible with previous MINOR versions.
 * **MAJOR** version numbers are incremented when new functionality is introduced which is semantically incompatible with previous versions.
 
-All prior versions still supported by the code should be exposed by its own URL.
+As new major versions of the code are released, prior versions will continue to be supported as long as they are still supported by the code.
