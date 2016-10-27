@@ -1,9 +1,9 @@
 A cron job has been setup to take backup which will run at 12am every Sunday.
 
 To see cron jobs in any environment, do the following steps :-
-1) ssh into the particular environment ==> (ssh@IP_OF_ENV )
-2) to list all the cron job on the environment ==> crontab -l 
-3) to edit commands ==> crontab -e  
+1) ssh in the particular environment 
+2) crontab -l 
+3) crontab -e (to edit the commands) 
  
 Taking manual backups using the backup script is also straightforward - run the following command:
 ./mongo_backup.sh
