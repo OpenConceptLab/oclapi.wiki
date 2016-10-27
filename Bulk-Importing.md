@@ -237,3 +237,21 @@ NOTE: I'm not sure why this method treats ```retired``` as a special case.  This
 The last thing we do here before returning is remove the mapping ID from the list we set aside earlier (i.e. mark it as "seen").  Anything left over in this list upon completion of the main loop is considered "unseen" and will be deactivated.  That's what's happening in the loop that starts here:
 
 https://github.com/OpenConceptLab/oclapi/blob/master/django-nonrel/ocl/mappings/importer.py#L69
+
+## How to import
+
+#### From snap-ci (recommended)
+The recommended way to import the data is from snap-ci using following steps -
+* Open `ocl_ciel_import` pipeline in snap-ci (The import script is currently setup for the `ocl_ciel_import` repo, but the script can import data from other dictionaries as well.)
+* Go to configuration "Edit Configuration"
+* Change the following environment variables - `CONCEPT_FILE`, `MAPPING_FILE`. The value for these environment variables should be a URL, for example, link to GitHub's raw file.
+* Finally run the build, which would pick the files from environment variables and import the data.
+
+#### Using SSH and running import script directly on server
+* Login to machine with root credentials
+* `cd /oclapi/django-nonrel/ocl`
+* Run following command
+
+`docker-compose run -d --name ocl_import ocl_api bash -c "python manage.py import_concepts_to_source --source <source unique id from mongo db> --token <root_auth_token> <json_file_name> && echo y | python manage.py rebuild_index" || docker start ocl_import`
+
+**Note - The organizations and sources must already exist in mongo, so make sure you've already created the organizations and sources beforehand.**
