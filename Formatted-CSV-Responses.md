@@ -1,5 +1,16 @@
 ## Overview
-The following describes possible approaches to CSV formatted responses for a number of endpoints. Priority for implementing is concepts, mappings, sources, collections.
+Most API requests allow setting the format to CSV. CSV responses only return a subset of fields formatted for readability and sharing. For a full export of data, you should use JSON Exports. This page describes the syntax of CSV exports for each resource type.
+
+* Users
+* Organizations
+* Sources
+* Collections
+* Repository Versions
+* Concepts
+* Mappings
+* References
+
+# Content below is out of date!
 
 ## Users
 **Columns** - excludes extras and navigation URLs
