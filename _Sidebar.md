@@ -22,6 +22,7 @@
 * [[API Permissions Summary]]
 * [[SSL Configuration]]
 * [[Solr]]
+* [[Flower]]
 * [[API Developer Guide|Developer's Guide]]
 * [[Operations]]
 * [[Create a New Database]]
