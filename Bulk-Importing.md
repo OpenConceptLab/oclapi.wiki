@@ -249,8 +249,8 @@ The recommended way to import the data is from snap-ci using following steps -
 
 #### Using SSH and running import script directly on server
 * Login to machine with root credentials
-* `cd /oclapi/django-nonrel/ocl`
-* Run following command
+* `cd ~/oclapi/django-nonrel/ocl`
+* Run one of the following commands
 
 
 #### Import with indexing in the end
@@ -258,7 +258,7 @@ The recommended way to import the data is from snap-ci using following steps -
 
 
 #### Import with inline indexing
-`docker-compose run -d --name ocl_import ocl_api bash -c "python manage.py import_concepts_to_source --source <source unique id from mongo db> --token <root_auth_token> --inline-indexing true <json_file_name> || docker start ocl_import`
+`docker-compose run -d --name ocl_import ocl_api bash -c "python manage.py import_concepts_to_source --source <source unique id from mongo db> --token <root_auth_token> --inline-indexing true <json_file_name>" || docker start ocl_import`
 
 
 **Note - The organizations and sources must already exist in mongo, so make sure you've already created the organizations and sources beforehand.**
