@@ -238,9 +238,10 @@ The last thing we do here before returning is remove the mapping ID from the lis
 
 https://github.com/OpenConceptLab/oclapi/blob/master/django-nonrel/ocl/mappings/importer.py#L69
 
+
 ## How to import
 
-#### From snap-ci (recommended)
+#### From Snap-CI
 The recommended way to import the data is from snap-ci using following steps -
 * Open `ocl_ciel_import` pipeline in snap-ci (The import script is currently setup for the `ocl_ciel_import` repo, but the script can import data from other dictionaries as well.)
 * Go to configuration "Edit Configuration"
@@ -250,19 +251,31 @@ The recommended way to import the data is from snap-ci using following steps -
 #### Using SSH and running import script directly on server
 * Login to machine with root credentials
 * `cd ~/oclapi/django-nonrel/ocl`
-* Run one of the following commands
-
+* Now you are ready to run one of the import commands -- note that there are additional docker commands that may be useful below
 
 #### Import with indexing in the end
-`docker-compose run -d --name ocl_import ocl_api bash -c "python manage.py import_concepts_to_source --source <source unique id from mongo db> --token <root_auth_token> <json_file_name> && echo y | python manage.py update_index"`
-
+* Import concepts
+```
+docker-compose run -d --name ocl_import ocl_api bash -c "python manage.py import_concepts_to_source --source <source unique id from mongo db> --token <root_auth_token> <json_file_name> && echo y | python manage.py update_index"
+```
+* Import mappings
+```
+docker-compose run -d --name ocl_import ocl_api bash -c "python manage.py import_mappings_to_source --source <source unique id from mongo db> --token <root_auth_token> <json_file_name> && echo y | python manage.py update_index"
+```
 
 #### Import with inline indexing
-`docker-compose run -d --name ocl_import ocl_api bash -c "python manage.py import_concepts_to_source --source <source unique id from mongo db> --token <root_auth_token> --inline-indexing true <json_file_name>"`
+* Import concepts:
+```
+docker-compose run -d --name ocl_import ocl_api bash -c "python manage.py import_concepts_to_source --source <source unique id from mongo db> --token <root_auth_token> --inline-indexing true <json_file_name>"
+```
+* Import mappings:
+```
+docker-compose run -d --name ocl_import ocl_api bash -c "python manage.py import_mappings_to_source --source <source unique id from mongo db> --token <root_auth_token> --inline-indexing true <json_file_name>"
+```
 
-
-###### Check import logs
-`docker logs -f ocl_import`
-
-
-**Note - The organizations and sources must already exist in mongo, so make sure you've already created the organizations and sources beforehand.**
+#### Additional notes on performing the imports
+* Follow the import logs: `docker logs -f ocl_import`
+* To remove an existing ocl_import container (if it already exists): `docker rm ocl_import`
+* Stop the import: `docker stop ocl_import`
+* Resume the import (if stopped): `docker start ocl_import`
+* All organizations and sources, including those referenced in mappings or collections, must already exist in OCL before running this script. Make sure you've already created the organizations and sources beforehand.
