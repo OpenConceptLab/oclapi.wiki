@@ -254,7 +254,7 @@ The recommended way to import the data is from snap-ci using following steps -
 
 
 #### Import with indexing in the end
-`docker-compose run -d --name ocl_import ocl_api bash -c "python manage.py import_concepts_to_source --source <source unique id from mongo db> --token <root_auth_token> <json_file_name> && echo y | python manage.py rebuild_index"`
+`docker-compose run -d --name ocl_import ocl_api bash -c "python manage.py import_concepts_to_source --source <source unique id from mongo db> --token <root_auth_token> <json_file_name> && echo y | python manage.py update_index"`
 
 
 #### Import with inline indexing
