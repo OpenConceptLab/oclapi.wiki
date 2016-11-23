@@ -274,6 +274,10 @@ docker-compose run -d --name ocl_import ocl_api bash -c "python manage.py import
 ```
 
 #### Additional notes on performing the imports
+* It is possible to disable validation during import by using the DISABLE_VALIDATION=True flag, e.g.:
+```
+docker-compose run -d --name ocl_import_concepts ocl_api bash -c "DISABLE_VALIDATION=True python manage.py import_concepts_to_source --source [source_uuid] --token [user_api_token] [import_filename] && echo y | python manage.py update_index"
+```
 * Follow the import logs: `docker logs -f ocl_import`
 * To remove an existing ocl_import container (if it already exists): `docker rm ocl_import`
 * Stop the import: `docker stop ocl_import`
