@@ -357,6 +357,7 @@ POST /user/sources/:source/concepts/
 ```
 * Input
     * **id** (required) string - unique identifier for concept, e.g. 145939019, A15.1, etc.
+    * **retired** (optional) boolean - default is false; set to true to create a retired concept
     * **external_id** (optional) string - optional UUID from an external source
     * **concept_class** (required) string - classification of the concept (e.g. "Diagnosis", "Procedure", etc.)
     * **datatype** (optional) string - datatype for the concept (e.g. "Numeric", "String", "Coded")
