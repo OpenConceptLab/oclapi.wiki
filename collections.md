@@ -47,12 +47,15 @@ In the future, `collections` will be used to represent a variety of intensional 
 * Phase 1 support for expressions:
     * Expressions to add individual concepts:
         * Latest version of a concept: `/orgs/:org/sources/:source/concepts/:concept/`
-        * Concept from a specific source version: `/orgs/:org/sources/:source/:sourceVersion/concepts/:concept/`
         * Specific concept version: `/orgs/:org/sources/:source/concepts/:concept/:conceptVersion/`
     * Expressions to add individual mappings:
         * Latest version of a mapping: `/orgs/:org/sources/:source/mappings/:mapping/`
-        * Mapping from a specific source version: `/orgs/:org/sources/:source/:sourceVersion/mappings/:mapping/`
         * Specific mapping version: `/orgs/:org/sources/:source/mappings/:mapping/:mappingVersion/`
+* Possible support for expressions in Future Phases:
+    * Expressions to add individual concepts:
+        * Concept from a specific source version: `/orgs/:org/sources/:source/:sourceVersion/concepts/:concept/`
+    * Expressions to add individual mappings:
+        * Mapping from a specific source version: `/orgs/:org/sources/:source/:sourceVersion/mappings/:mapping/`
     * Expressions to add concepts from a source or collection version:
         * All concepts from specific source version: `/orgs/:org/sources/:source/:sourceVersion/concepts/`
         * All concepts from specific collection version: `/orgs/:org/collections/:collection/:collectionVersion/concepts/`
@@ -65,7 +68,6 @@ In the future, `collections` will be used to represent a variety of intensional 
     * Parameters or filters may be included to filter the results. For example:
         * All public concepts matching search criteria: `/concepts/?q=malaria`
         * All concepts from a single source matching search criteria: `/orgs/CIEL/sources/CIEL/concepts/?class=Drug`
-* Possible support for expressions in Future Phases:
     * Expressions to add concepts based on relationships
         * E.g. All concepts that are descendants of a concept
     * Expressions to add concepts from the top-level search endpoints
