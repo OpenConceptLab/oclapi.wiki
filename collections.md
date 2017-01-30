@@ -594,16 +594,18 @@ POST /user/collections/:collection/references/
     * **expression** (required) string - URL of the reference to add
 
 ### Example
-* `POST /orgs/KenyaMOH/collections/KenyaEMR/references/`
+* `PUT /orgs/KenyaMOH/collections/KenyaEMR/references/`
 ```JSON
 {
-    "expression": "/orgs/WHO/sources/ICD-10/concepts/A15.1/"
+    "data": {
+        "expressions": ["/orgs/WHO/sources/ICD-10/concepts/A15.1/"]
+    }
 }
 ```
 
 ### Response
-* Status: 201 Created
-* No content is returned
+* Status: 200 OK
+* Information, warning or error messages concerning addition of reference(s) are returned in a list
 
 
 
