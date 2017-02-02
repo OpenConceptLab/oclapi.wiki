@@ -1,11 +1,11 @@
 - [ ] Block network access for maintenance
 - [ ] Backup MongoDB
-- [ ] ```apt-get update```
-- [ ] ```apt-get install docker-engine```
-- [ ] ```sudo curl -o /usr/local/bin/docker-compose -L "https://github.com/docker/compose/releases/download/1.8.1/docker-compose-$(uname -s)-$(uname -m)"```
+- [ ] Run ```apt-get update```
+- [ ] Run ```apt-get install docker-engine```
+- [ ] Run ```curl -o /usr/local/bin/docker-compose -L "https://github.com/docker/compose/releases/download/1.8.1/docker-compose-$(uname -s)-$(uname -m)"```
 - [ ] Restore MongoDB
 - [ ] Delete root user from `auth_user`, `authtoken_token`, `user_userprofile` collections
 - [ ] Set `DISABLE_VALIDATION` to `False` on Snap-CI
 - [ ] Run `production` stage from oclapi pipeline
 - [ ] Run `production` stage from ocl_web pipeline
-- [ ] ```yes | docker exec -i ocl_api python manage.py rebuild_index``` (This would take about 5 hours)
+- [ ] Run ```yes | docker exec -i ocl_api python manage.py rebuild_index``` (This would take about 5 hours)
