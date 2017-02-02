@@ -1,4 +1,4 @@
-- [ ] Take down production for maintenance
+- [ ] Block network access for maintenance
 - [ ] Backup MongoDB
 - [ ] ```apt-get update```
 - [ ] ```apt-get install docker-engine```
@@ -8,4 +8,4 @@
 - [ ] Set `DISABLE_VALIDATION` to `False` on Snap-CI
 - [ ] Run `production` stage from oclapi pipeline
 - [ ] Run `production` stage from ocl_web pipeline
-- 
+- [ ] ```yes | docker exec -i ocl_api python manage.py rebuild_index``` (This would take about 5 hours)
