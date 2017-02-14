@@ -616,18 +616,18 @@ DELETE /users/:user/collections/:collection/references/
 DELETE /user/collections/:collection/references/
 ```
 * Input
-    * **expression** (required) string - URL of the reference to remove
+    * **references** (required) string array - URLs of the references to remove
 
 ### Example
 * `DELETE /orgs/KenyaMOH/collections/KenyaEMR/references/`
 ```JSON
 {
-    "expression": "/orgs/WHO/sources/ICD-10/concepts/A15.1/"
+    "references": ["/orgs/WHO/sources/ICD-10/concepts/A15.1/"]
 }
 ```
 
 ### Response
-* Status: 204 No Content -- indicates that the expression was deleted
+* Status: 200 OK -- indicates that the expression was deleted
 * Status: 404 Not Found -- indicates that the expression was not found in the collection
 
 
