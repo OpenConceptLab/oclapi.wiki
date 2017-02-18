@@ -37,7 +37,7 @@ The API exposes the following resources:
 
 ## Pagination and Limiting the Number of Returned Results
 Which results are returned can be controlled using the `limit` and `offset` parameters as follows:
-* `limit` - default=20; set the number of results returned in a request. Set limit=0 to return all results.
+* `limit` - default=10; set the number of results returned in a request. Set limit=0 to return all results.
 * `page` - default=1; set the page number of the results returned
 
 Examples:
