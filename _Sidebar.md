@@ -17,7 +17,7 @@
 * [[Subscription Client Testing Process]]
 * [[OpenMRS to OCL Mapping]]
 
-**Troubleshooting / Operation**
+**[[Troubleshooting / Operation]]**
 * [[OCL is not responding, what to do?]]
 * [[How to connect to DB from local machine using RoboMongo and SSH tunnelling]]
 * [[How to check logs]]
