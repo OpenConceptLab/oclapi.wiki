@@ -592,9 +592,11 @@ POST /user/collections/:collection/references/
 ```
 * Input
     * **expression** (required) string - URL of the reference to add
+* Query Parameters
+    * **cascade** (optinal) (default=none) string - It takes none or sourcemappings as a value by default value is none.
 
 ### Example
-* `PUT /orgs/KenyaMOH/collections/KenyaEMR/references/`
+* `PUT /orgs/KenyaMOH/collections/KenyaEMR/references/?cascade=sourcemappings`
 ```JSON
 {
     "data": {
