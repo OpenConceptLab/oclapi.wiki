@@ -15,7 +15,8 @@ This is achieved by overriding `HAYSTACK_SIGNAL_PROCESSOR` setting in `Dev` clas
 ```python
 HAYSTACK_SIGNAL_PROCESSOR = 'haystack.signals.BaseSignalProcessor'
 ```
-Common scenarios:
+
+### Common scenarios:
 - Run unit tests without updating the Solr index, Solr index is not needed during unit tests. Workaround cuts down time by 10x
 - Run integration tests without updating the Solr index, update the index programmatically in a handful of tests where it's needed. Workaround cuts time by 10x
 - Run an import job without updating the Solr index, run `./manage.py update_index` afterwards. This cuts down the run time depending on the import size. Importing a few thousand concepts this way is done in about an hour instead of taking most of the day.
