@@ -28,6 +28,6 @@ The setup here is more straight forward
 
 This one is a bit more complicated since Django application that is oclapi is run in a Docker container
 - `NEW_RELIC_API_KEY` is an environment variable in the pipeline which is provided to the Docker container
-- Docker image is built with newrelic daemon and the agent. Also newrelic-api.ini file is created at this point.
+- Docker image is built with newrelic daemon and the agent. Also `newrelic-api.ini` file is created at this point.
 - oclapi's `manage.py` starts the server according to the configuration, if settings is one of Staging or Production
 - If newrelic's API key changes, `NEW_RELIC_API_KEY` environment variable must be updated on the pipeline and oclapi be redeployed
