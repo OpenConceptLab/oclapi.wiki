@@ -21,7 +21,7 @@
 * [[Maintaining OCLAPI's Docker containers]]
 * [[Maintaining MongoDB and Solr]]
 * [[How to check logs]]
-* [[How does NewRelic monitor OCL API?]]
+* [[NewRelic monitoring setup]]
 * [[Configuration changes to make tests and import job run faster]]
 
 **Other**
