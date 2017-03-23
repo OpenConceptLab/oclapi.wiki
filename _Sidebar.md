@@ -17,7 +17,7 @@
 * [[Subscription Client Testing Process]]
 * [[OpenMRS to OCL Mapping]]
 
-**[[Troubleshooting & Operation]]**
+**Troubleshooting & Operation**
 * [[Maintaining OCLAPI's Docker containers]]
 * [[Maintaining MongoDB and Solr]]
 * [[How to check logs]]
