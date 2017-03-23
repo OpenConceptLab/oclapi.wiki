@@ -6,5 +6,5 @@ Before viewing logs, running containers could be seen by running `docker ps` and
 ## Checking logs
 
 ```sh
-   docker logs <container name> --tail <number of lines to tail -f # -f is for following
+   docker logs <container name> --tail <number of lines to tail> -f # -f is for following
 ```
