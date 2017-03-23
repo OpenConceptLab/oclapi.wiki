@@ -32,4 +32,8 @@ Mongo port 27017 is closed to access from outside world, therefore SSH authentic
 
    - Download or `brew cask install robomongo` [RoboMongo](https://robomongo.org/)
    - Click "Create connection"
-   - Enter the following information: [picture 1] [picture 2]
+   - Enter the following information: 
+   - ![New Connection 1](http://i.imgur.com/vCxi1xZ.png)
+   - ![New Connection SSH](http://i.imgur.com/Txv4TJH.png)
+   - It should look like this ![Mongo Collections](http://i.imgur.com/huYqFcQ.png)
+   - All set! Should be able to browse collections
