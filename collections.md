@@ -586,9 +586,9 @@ GET /orgs/KenyaMOH/collections/KenyaEMR/v1.1/references/
 
 ## Add a reference to a collection
 ```
-POST /orgs/:org/collections/:collection/references/
-POST /users/:user/collections/:collection/references/
-POST /user/collections/:collection/references/
+PUT /orgs/:org/collections/:collection/references/
+PUT /users/:user/collections/:collection/references/
+PUT /user/collections/:collection/references/
 ```
 * Input
     * **expression** (required) string - URL of the reference to add
@@ -608,7 +608,22 @@ POST /user/collections/:collection/references/
 ### Response
 * Status: 200 OK
 * Information, warning or error messages concerning addition of reference(s) are returned in a list
-
+```JSON
+[
+  {
+    "message": "Added the latest versions of concept to the collection. Future updates will not be added automatically.",
+    "added": true,
+    "expression": "/users/molgun/sources/HSTP-Indicatorsubhea/concepts/C1.1.1.2-gazmuk/58a19a1d46d2b100166d287f/"
+  },
+  {
+    "message": [
+      "Concept or Mapping reference name must be unique in a collection."
+    ],
+    "added": false,
+    "expression": "/users/molgun/sources/HSTP-Indicatorsubhea/concepts/C1.1.1.2-gazmuk/"
+  }
+]
+```
 
 
 ## Delete a reference from a collection
@@ -1070,4 +1085,3 @@ GET /orgs/MyOrg/collections/MyCollection/mappings/
     * **bestMatch** (default) - see search fields above
     * **name** (Asc/Desc) - collection.name
     * **lastUpdate** (Asc/Desc) - collection.updated_on
-
