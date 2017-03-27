@@ -639,7 +639,7 @@ DELETE /user/collections/:collection/references/
 * `DELETE /orgs/KenyaMOH/collections/KenyaEMR/references/`
 ```JSON
 {
-    "references": ["/orgs/WHO/sources/ICD-10/concepts/A15.1/"]
+    "references": ["/orgs/WHO/sources/ICD-10/concepts/A15.1/589193e44ac5f4030b80bdb0/"]
 }
 ```
 
