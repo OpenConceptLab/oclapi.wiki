@@ -633,7 +633,7 @@ DELETE /users/:user/collections/:collection/references/
 DELETE /user/collections/:collection/references/
 ```
 * Input
-    * **references** (required) string array - URLs of the references to remove
+    * **references** (required) string array - Version URLs of the references to remove
 
 ### Example
 * `DELETE /orgs/KenyaMOH/collections/KenyaEMR/references/`
