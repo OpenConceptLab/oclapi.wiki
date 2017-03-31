@@ -27,12 +27,12 @@
 * [[SSL Configuration]]
 * [[Flower]]
 * [[Switching to Maintenance Mode on Production Server]]
+* [[Docker networking and Security]]
+
+**Retire?**
 * [[Solr]]
 * [[Other Operations|Operations]]
-
-**Other**
+* [[Create a New Database]]
 * [[DB Diagram]]
 * [[API Permissions Summary]]
 * [[API Developer Guide|Developer's Guide]]
-* [[Create a New Database]]
-* [[Docker networking and Security]]
