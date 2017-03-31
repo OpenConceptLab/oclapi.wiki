@@ -1,3 +1,5 @@
+*** RETIRE THIS PAGE -- IT'S OLD ***
+
 Quick daily operation commands here, or read further down for details:
 
 ## VPSs and Domains
