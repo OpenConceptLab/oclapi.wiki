@@ -8,7 +8,7 @@ Right now, `DATA_ROOT` variable is provided through the build pipeline and it is
 
 ## Data issues
 
-This is mostly a QA or Staging environment issue, should not happen in Production ever. Data could be corrupt or inconsistent and result in as in one of the following:
+This is mostly a QA or Staging environment issue, should not happen in Production ever. Data could be corrupt or inconsistent and result in one of the following:
 
 ### `ocl_mongo` stops as soon as started
 
