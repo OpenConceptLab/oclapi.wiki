@@ -31,5 +31,5 @@
 
 **Other**
 * [[API Developer Guide|Developer's Guide]]
-* [[MongoDB Diagram]]
+* [[MongoDB Diagram|DB Diagram]]
 * [[API Permissions Summary]]
