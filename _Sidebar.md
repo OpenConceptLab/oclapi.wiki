@@ -29,9 +29,7 @@
 * [[Switching to Maintenance Mode on Production Server]]
 * [[Docker networking and Security]]
 
-**Retire?**
-* [[Other Operations|Operations]]
-* [[Create a New Database]]
-* [[DB Diagram]]
-* [[API Permissions Summary]]
+**Other**
 * [[API Developer Guide|Developer's Guide]]
+* [[MongoDB Diagram]]
+* [[API Permissions Summary]]
