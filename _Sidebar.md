@@ -24,11 +24,11 @@
 * [[NewRelic monitoring setup]]
 * [[Configuration changes to make tests and import job run faster]]
 * [[Data Backup]]
-* [[Other Operations|Operations]]
 * [[SSL Configuration]]
-* [[Solr]]
 * [[Flower]]
 * [[Switching to Maintenance Mode on Production Server]]
+* [[Solr]]
+* [[Other Operations|Operations]]
 
 **Other**
 * [[DB Diagram]]
