@@ -30,7 +30,6 @@
 * [[Docker networking and Security]]
 
 **Retire?**
-* [[Solr]]
 * [[Other Operations|Operations]]
 * [[Create a New Database]]
 * [[DB Diagram]]
