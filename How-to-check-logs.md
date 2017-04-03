@@ -14,6 +14,12 @@ Before viewing logs, running containers could be seen by running `docker ps` and
 ### OCL_WEB
 
 ```sh
-   less /var/logs/ocl/web_debug.log.`date +%Y-%m-%d`_*
+   less /var/log/ocl/web_debug.log
+```
+
+or
+
+```sh
+   less /var/log/ocl/web_debug.log.`date +%Y-%m-%d`_*
 ```
 
