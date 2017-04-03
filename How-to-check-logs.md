@@ -5,6 +5,15 @@ Before viewing logs, running containers could be seen by running `docker ps` and
 
 ## Checking logs
 
+### OCL_API
+
 ```sh
    docker logs <container name> --tail <number of lines to tail> -f # -f is for following
 ```
+
+### OCL_WEB
+
+```sh
+   less /var/logs/ocl/web_debug.log.`date +%Y-%m-%d`_*
+```
+
