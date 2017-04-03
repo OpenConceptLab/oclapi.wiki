@@ -21,7 +21,7 @@ This is the safest and most non-obtrusive, therefore the recommended way of rest
 Though not recommended, this mode of operation needs SSH access to the server. Once SSH'd in:
    1. navigate to ```oclapi/django-nonrel/ocl```
    2. run ```docker-compose down```
-   3. run ``` deploy/start_docker.sh```
+   3. Redeploy using the pipeline, or run ``` deploy/start_docker.sh```
 
 ## 3. Hard recycling containers
 
@@ -29,11 +29,14 @@ Sometimes, docker containers mentioned hang and need to be recycled hard. In ord
 
 Go to `oclapi/django-nonrel/ocl` and run `docker-compose down` command. If it didn't work, use these steps.
 
-1. Run `docker ps` to find the container ID.
-2. To terminate the container, use the following command:
+   1. Run `docker ps` to find the container ID.
+   2. To terminate the container, use the following command:
 
-```sh
-docker rm -fv CONTAINER_ID
-```
+   ```sh
+   docker rm -fv CONTAINER_ID
+   ```
 
-The `-f` flag is short for `--force=false`, which forces the removal of a running container. The `-v` flag is short for `--volumes=false`, which removes the volumes associated with the container. You can use the long or short version of the flags.
+> The `-f` flag is short for `--force=false`, which forces the removal of a running container. The `-v` flag is 
+> short for `--volumes=false`, which removes the volumes associated with the container. You can use the long or 
+> short version of the flags.
+   3. Redeploy using the pipeline, or run ``` deploy/start_docker.sh```
