@@ -23,7 +23,7 @@
 * [[How to check logs]]
 * [[NewRelic monitoring setup]]
 * [[Configuration changes to make tests and import job run faster]]
-* [[Data Backup]]
+* [[Data Backup and Restore]]
 * [[SSL Configuration]]
 * [[Flower]]
 * [[Switching to Maintenance Mode on Production Server]]
