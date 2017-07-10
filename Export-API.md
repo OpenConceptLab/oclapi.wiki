@@ -10,6 +10,7 @@
 
 **Other**
 * [Useful HTTPie commands](Export-API#useful-httpie-commands)
+* [Full Example](Export-API#full-example)
 
 
 
@@ -150,3 +151,128 @@ Status: 200 Success
 Status: 204 No Content
 ```
 * If the URL or request is otherwise invalid - return the appropriate error code
+
+
+## Full Example
+```json
+{
+    "type": "Source",
+    "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+    "id": "ICD-10-2010",
+    "external_id": "",
+    "short_code": "ICD-10-2010",
+    "name": "ICD-10-WHO 2010",
+    "full_name": "International Classification of Diseases v10 2010",
+    "source_type": "Dictionary",
+    "public_access": "View",
+    "default_locale": "en",
+    "supported_locales": "en,fr",
+    "website": "http://www.who.int/classifications/icd/",
+    "description": "The International Classification of Diseases (ICD) is the standard diagnostic tool for epidemiology, health management and clinical purposes. This includes the analysis of the general health situation of population groups.",
+    "extras": { "my_extra_field": "my_extra_value" },
+    "owner": "WHO",
+    "owner_type": "organization",
+    "owner_url": "/orgs/WHO/",
+    "url": "/orgs/WHO/sources/ICD-10/",
+    "versions_url": "/orgs/WHO/sources/ICD-10/versions/",
+    "concepts_url": "/orgs/WHO/sources/ICD-10/concepts/",
+    "mappings_url": "/orgs/WHO/sources/ICD-10/mappings/",
+    "versions": 3,
+    "active_concepts": 15000,
+    "active_mappings": 3243,
+    "created_on": "2008-01-14T04:33:35Z",
+    "created_by": "johndoe",
+    "updated_on": "2008-02-18T09:10:16Z",
+    "updated_by": "johndoe",
+    "concepts": [
+        {
+            "type": "Concept",
+            "uuid": "8d492ee0-c2cc-11de-8d13-0010c6dffd0f",
+            "id": "A15.1",
+            "external_id": "19jf93jf9j39fii399du9393",
+            "concept_class": "Diagnosis",
+            "datatype": "None",
+            "retired": false,
+            "display_name": "Tuberculosis of lung, confirmed by culture only",
+            "display_locale": "en",
+            "names": [
+                {
+                    "type": "ConceptName",
+                    "uuid": "akdiejf93jf939f9",
+                    "external_id": "1fddfenkcineh9",
+                    "name": "Tuberculosis of lung, confirmed by culture only",
+                    "locale": "en",
+                    "locale_preferred": "true",
+                    "name_type": "None"
+                },
+                {
+                    "type": "ConceptName",
+                    "uuid": "90jmcna4-lkdhf78",
+                    "external_id": "12345677",
+                    "name": "Tuberculose pulmonaire, confirmée par culture seulement",
+                    "locale": "fr",
+                    "locale_preferred": "true",
+                    "name_type": "None"
+                }
+            ],
+            "descriptions": [
+                {
+                    "type": "ConceptDescription",
+                    "uuid": "aY873Hbmkdi09jeh",
+                    "external_id": "abcdefghijklmnopqrstuvwxyz",
+                    "description": "Tuberculous bronchiectasis, fibrosis of lung, pneumonia, pneumothorax, confirmed by sputum microscopy with culture only",
+                    "locale": "en",
+                    "locale_preferred": "true",
+                    "description_type": "None"
+                }
+            ],
+            "extras": { "parent": "A15" },
+            "source": "ICD-10-2010",
+            "owner": "WHO",
+            "owner_type": "Organization",
+            "version": "abc345jf9fj",
+            "url": "/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/",
+            "version_url": "/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/abc345jf9fj/",
+            "source_url": "/orgs/WHO/sources/ICD-10-2010/",
+            "owner_url": "/orgs/WHO/",
+            "mappings_url": "/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/mappings/",
+            "extras_url": "/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/extras/",
+            "versions": 9,
+            "created_on": "2008-01-14T04:33:35Z",
+            "created_by": "johndoe",
+            "updated_on": "2008-02-18T09:10:16Z",
+            "updated_by": "johndoe"
+        }    
+    ],
+    "mappings": [
+        {
+            "type": "Mapping",
+            "uuid": "8jf8j-39fnnkdked",
+            "external_id": "a9d93ffjjen9dnfekd9",
+            "retired": "false",
+            "map_type": "Same As",
+            "from_source_owner": "WHO",
+            "from_source_owner_type": "Organization",
+            "from_source_name": "ICD-10-2010",
+            "from_concept_code": "A15.1",
+            "from_concept_code": "Tuberculosis of lung, confirmed by culture only",
+            "from_source_url": "/orgs/WHO/sources/ICD-10-2010/",
+            "from_concept_url": "/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/",
+            "to_source_owner": "IHTSDO",
+            "to_source_owner_type": "Organization",
+            "to_source_name": "SNOMED",
+            "to_concept_code": "154283005",
+            "to_concept_name": "Pulmonary Tuberculosis",
+            "to_source_url": "/orgs/IHTSDO/sources/SNOMED/",
+            "source": "ICD-10-2010",
+            "owner": "WHO",
+            "owner_type": "Organization",
+            "url": "/orgs/WHO/sources/ICD-10-2010/mappings/8jf8j-39fnnkdked/",
+            "created_on": "2008-01-14T04:33:35Z",
+            "created_by": "johndoe",
+            "updated_on": "2008-02-18T09:10:16Z",
+            "updated_by": "johndoe"
+        }
+    ]
+}
+```
