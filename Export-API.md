@@ -5,7 +5,6 @@
 **Exports**
 * [Get an export of a repository version](Export-API#get-an-export-of-a-repository-version)
 * [Create an export of a repository version](Export-API#create-an-export-of-a-repository-version)
-* [Determine the status of an export file](Export-API#determine-the-status-of-an-export-file)
 * [Delete an export file](Export-API#delete-an-export-file)
 
 **Other**
