@@ -50,3 +50,13 @@ Sometimes docker just needs to be restarted completely. For example, if it is no
 * Go to API folder ( cd /root/oclapi/django-nonrel/ocl )
 * Down dockers ( docker-compose down )
 * Redeploy from GoCD
+
+
+## 5. GoCD Docker
+
+To start GoCD using docker:
+```
+docker start eloquent_brown
+docker start go-agent
+docker start go-agent-2
+```
