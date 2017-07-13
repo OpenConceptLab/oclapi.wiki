@@ -40,3 +40,13 @@ Go to `oclapi/django-nonrel/ocl` and run `docker-compose down` command. If it di
 > short for `--volumes=false`, which removes the volumes associated with the container. You can use the long or 
 > short version of the flags.
    3. Redeploy using the pipeline, or run ``` deploy/start_docker.sh```
+
+## 4. Completely restart docker
+
+Sometimes docker just needs to be restarted completely. For example, if it is not possible to close the "default network". These steps will restart docker:
+
+* Just stop docker deamon ( sudo service docker stop )
+* Start again ( sudo service docker start )
+* Go to API folder ( cd /root/oclapi/django-nonrel/ocl )
+* Down dockers ( docker-compose down )
+* Redeploy from GoCD
