@@ -14,7 +14,7 @@
 
 
 ## Overview
-The API provides an `export` endpoint for creating, fetching, and deleting specific repository versions. Requesting an export returns a status of `303 See Other` with the `Location` in the response header if the file already exists, `102 Processing` if it is being processed, or a `204 No Content` if the export does not exist or is still being processed. The filename of the export includes the `lastUpdated` timestamp of the export, which can be used to fetch the diff between an export and the current state of a source or collection. The `Location` is designed to be used only once -- to ensure that the `Location` works correctly, you must request another `Location` each time you want to download an export file.
+The API provides an `export` endpoint for creating, fetching, and deleting specific repository versions. The filename of the export includes the `lastUpdated` timestamp of the export, which can be used to fetch the diff between an export and the current state of a source or collection. The `Location` is designed to be used only once -- to ensure that the `Location` works correctly, you must request another `Location` each time you want to download an export file.
 
 Exports are a compressed tar of the JSON results. The JSON results are the equivalent of the following REST API requests:
 ```
