@@ -14,9 +14,9 @@
 
 
 ## Overview
-The API provides an `export` endpoint for creating, fetching, and deleting specific repository versions. The filename of the export includes the `lastUpdated` timestamp of the export, which can be used to fetch the diff between an export and the current state of a source or collection. The `Location` is designed to be used only once -- to ensure that the `Location` works correctly, you must request another `Location` each time you want to download an export file.
+The API provides an `export` endpoint for creating, fetching, and deleting cached exports of specific repository versions. The filename of the export includes the `lastUpdated` timestamp of the export, which can be used to fetch the diff between an export and the current state of a source or collection. A `Location` response header is included in a successful `GET` request to redirect a client to the download URL, which is designed to be used only once. Therefore, to ensure that the `Location` URL works correctly, you must make a new export request each time you want to download an export file.
 
-Exports are a compressed tar of the JSON results. The JSON results are the equivalent of the following REST API requests:
+Exports are a compressed tar of the JSON results of a specific repository version. The JSON results are the equivalent of the following REST API requests:
 ```
 GET /[:ownerType/]:owner/:repoType/:repo/:repoVersion/?includeConcepts=true&includeMappings=true&includeRetired=true&limit=0
 ```
