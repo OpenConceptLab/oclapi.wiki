@@ -346,6 +346,7 @@ DELETE /orgs/:org/sources/:source/mappings/:mapping/
 
 ## Search and Filter Behavior
 * Text Search (e.g. `q=criteria`) - NOTE: Number of plus-signs (+) indicates relative relevancy weight of the term
+    * Note that search criteria should be surrounded by quotes to appropriately handle whitespace, e.g. `https://api.openconceptlab.org/mappings/?concept=%22Disorder%20of%20Lymphatic%20System`
     * mapping.from_concept_code (++++), mapping.to_concept_code (++++), mapping.from_concept_name (++), mapping.to_concept_name (++)
     * external_id (+)
 * Facets
