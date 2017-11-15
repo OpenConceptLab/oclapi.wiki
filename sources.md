@@ -17,6 +17,7 @@
 * [Create new version of a source](sources#create-new-version-of-a-source)
 * [Edit a version of a source](sources#edit-a-version-of-a-source)
 * [Deactivate a version of a source](sources#deactivate-a-version-of-a-source)
+* [Retrieve and clear processing flag on a source version](sources#retrieve-and-clear-processing-flag)
 
 
 
@@ -561,6 +562,23 @@ DELETE /orgs/:org/sources/:source/:version/
 ### Response
 * Status: 204 No Content
 
+
+## Retrieve and clear processing flag on a source version
+* Retrieve processing flag on a source version
+```
+GET /orgs/:org/sources/:source/:version/processing/
+```
+
+### Response
+* Processing flag value: True or False
+
+* Clear processing flag on a source version
+```
+POST /orgs/:org/sources/:source/:version/processing/
+```
+
+### Response
+* Status: 200 OK
 
 
 ## Search and Filter Behavior
