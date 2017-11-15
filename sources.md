@@ -564,7 +564,7 @@ DELETE /orgs/:org/sources/:source/:version/
 
 
 ## Retrieve and clear processing flag on a source version
-* Retrieve processing flag on a source version
+### Retrieve processing flag on a source version
 ```
 GET /orgs/:org/sources/:source/:version/processing/
 ```
@@ -572,7 +572,7 @@ GET /orgs/:org/sources/:source/:version/processing/
 ### Response
 * Processing flag value: True or False
 
-* Clear processing flag on a source version
+### Clear processing flag on a source version
 ```
 POST /orgs/:org/sources/:source/:version/processing/
 ```
