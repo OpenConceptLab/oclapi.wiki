@@ -165,9 +165,9 @@ GET /user/sources/:source/[:sourceVersion/]mappings/
     * **includeRetired** (optional) string - default is "false"; set to "true" to return retired mappings
     * **mapType** (optional) string - mapType descriptor, such as "Same As", "Parent", "Child", etc.
     * Sources
-        * **source** (optional) string - comma-separated list of sources for the "from" or "to" source; can be the "code" for the source (e.g. "SNOMED-CT" or "ICPC-2") or the fully specified URL
-        * **fromSource** (optional) string - comma-separated list of source IDs for the "from" source (e.g. "SNOMED-CT" or "ICPC-2")
-        * **toSource** (optional) string - comma-separated list of source IDs for the "to" source (e.g. "SNOMED-CT" or "ICPC-2")
+        * **conceptSource** (optional) string - comma-separated list of sources for the "from" or "to" source; can be the "code" for the source (e.g. "SNOMED-CT" or "ICPC-2") or the fully specified URL
+        * **fromConceptSource** (optional) string - comma-separated list of source IDs for the "from" source (e.g. "SNOMED-CT" or "ICPC-2")
+        * **toConceptSource** (optional) string - comma-separated list of source IDs for the "to" source (e.g. "SNOMED-CT" or "ICPC-2")
     * Concepts
         * **concept** (optional) string - comma-separated list of concept IDs for the "from" or "to" concept (e.g. A57)
         * **fromConcept** (optional) string - comma-separated list of concept IDs for the "from" concept (e.g. A57)
@@ -207,9 +207,9 @@ GET /mappings/
     * **includeRetired** (optional) string - default is "false"; set to "true" to return retired mappings
     * **mapType** (optional) string - map type descriptor, such as "Same As", "Parent", "Child", etc.
     * Sources
-        * **source** (optional) string - comma-separated list of source IDs for the "from" or "to" source (e.g. "SNOMED-CT" or "ICPC-2")
-        * **fromSource** (optional) string - comma-separated list of source IDs for the "from" source (e.g. "SNOMED-CT" or "ICPC-2")
-        * **toSource** (optional) string - comma-separated list of source IDs for the "to" source (e.g. "SNOMED-CT" or "ICPC-2")
+        * **conceptSource** (optional) string - comma-separated list of source IDs for the "from" or "to" source (e.g. "SNOMED-CT" or "ICPC-2")
+        * **fromConceptSource** (optional) string - comma-separated list of source IDs for the "from" source (e.g. "SNOMED-CT" or "ICPC-2")
+        * **toConceptSource** (optional) string - comma-separated list of source IDs for the "to" source (e.g. "SNOMED-CT" or "ICPC-2")
     * Concepts
         * **concept** (optional) string - comma-separated list of concept IDs for the "from" or "to" concept (e.g. A57)
         * **fromConcept** (optional) string - comma-separated list of concept IDs for the "from" concept (e.g. A57)
