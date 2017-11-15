@@ -16,7 +16,7 @@
 * [Create new version of a collection](collections#create-new-version-of-a-collection)
 * [Edit a collection version](collections#edit-a-collection-version)
 * [Deactivate a collection version](collections#deactivate-a-collection-version)
-* [Retrieve and clear processing flag on a collection version](collection#retrieve-and-clear-processing-flag)
+* [Retrieve and clear processing flag on a collection version](collections#retrieve-and-clear-processing-flag-on-a-collection-version)
 
 **References**
 * [List all references in a collection](collections#list-all-references-in-a-collection)
