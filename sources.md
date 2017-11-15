@@ -17,7 +17,7 @@
 * [Create new version of a source](sources#create-new-version-of-a-source)
 * [Edit a version of a source](sources#edit-a-version-of-a-source)
 * [Deactivate a version of a source](sources#deactivate-a-version-of-a-source)
-* [Retrieve and clear processing flag on a source version](collections#retrieve-and-clear-processing-flag-on-a-source-version)
+* [Retrieve and clear processing flag on a source version](sources#retrieve-and-clear-processing-flag-on-a-source-version)
 
 
 
