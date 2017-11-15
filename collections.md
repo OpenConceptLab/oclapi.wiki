@@ -16,6 +16,7 @@
 * [Create new version of a collection](collections#create-new-version-of-a-collection)
 * [Edit a collection version](collections#edit-a-collection-version)
 * [Deactivate a collection version](collections#deactivate-a-collection-version)
+* [Retrieve and clear processing flag on a collection version](collection#retrieve-and-clear-processing-flag)
 
 **References**
 * [List all references in a collection](collections#list-all-references-in-a-collection)
@@ -547,6 +548,23 @@ DELETE /orgs/:org/collections/:collection/versions/:version/
 ### Response
 * Status: 204 No Content
 
+
+## Retrieve and clear processing flag on a collection version
+### Retrieve processing flag on a collection version
+```
+GET /orgs/:org/collections/:collection/:version/processing/
+```
+
+### Response
+* Processing flag value: True or False
+
+### Clear processing flag on a collection version
+```
+POST /orgs/:org/collections/:collection/:version/processing/
+```
+
+### Response
+* Status: 200 OK
 
 
 ## List all references in a collection
