@@ -1,6 +1,7 @@
 DRAFT
 
 Process:
+0. Set up `ocl_omrs` repository
 1. Get CIEL SQL file
     * This is made available by Andy Kanter in a Dropbox folder
 2. Import CIEL into MySQL
@@ -14,7 +15,7 @@ mysql -u uid -p ciel_20171120 < ciel_20171120.sql
     * `env` options are "production", "staging", "qa"
     * `token` must be valid user token that has access to the environment
 ```
-python manage.py --checksources --env=... --token=...
+python manage.py extract_db --checksources --env=... --token=...
 ```
 5. Resolve missing sources
 6. Generate OCL-formatted JSON import files
