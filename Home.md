@@ -4,7 +4,9 @@ The **OCL-API v1.0** is an open definition for collaborative management of data 
 A cloud-based instance of OCL is available at <https://openconceptlab.org>. The OCL User Documentation is available at <https://github.com/OpenConceptLab/ocl_web/wiki/>.
 
 ## Technical Overview
-These slides provide a great technical overview of OCL and will be updated regularly: [OCL Technical Overview](https://docs.google.com/presentation/d/1B0N_TlhBt54JdgqLXcH_NANnhQ-H39vm1IeFnf1kOI4/pub?start=false&loop=false&delayms=3000)
+These slides provide a useful technical overview of OCL and will be updated regularly:
+* [OCL Technical Overview](https://docs.google.com/presentation/d/1B0N_TlhBt54JdgqLXcH_NANnhQ-H39vm1IeFnf1kOI4/pub?start=false&loop=false&delayms=3000)
+* [Overview of Versioning in OCL)(https://docs.google.com/presentation/d/e/2PACX-1vROcmEkRnBGBXLOiznMwhfA6qhiRwWuc5-yoOZrc7XMhrxZ1Kvbuy4B_BEyfHmybl-SnoWrWrznPz58/pub?start=false&loop=false&delayms=10000)
 
 ## Implementation Notes
 * All dates should follow ISO 8601 and be in UTC. Ex: `2011-11-16T14:26:15Z`
