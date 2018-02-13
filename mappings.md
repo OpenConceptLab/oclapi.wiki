@@ -80,7 +80,7 @@ GET /orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd
     "source": "loinc2",
     "owner": "Regenstrief",
     "owner_type": "Organization",
-    "owner_url": "/orgs/Regenstrief/"
+    "owner_url": "/orgs/Regenstrief/",
 
     "url": "/orgs/Regenstrief/sources/loinc2/mappings/8d492ee0-c2cc-11de-8d13-0010c6dffd0f/",
 
