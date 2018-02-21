@@ -99,11 +99,11 @@ GET /user/orgs/
 
 ## Create new organization
 * Creates a new organization with the currently authenticated user as the owner and as a member
-* "id" is automatically set based on the submitted "name" field
 ```
 POST /orgs/
 ```
 * Input
+    * **id** (required) string
     * **name** (required) string
     * **company** (optional) string
     * **website** (optional) string
@@ -112,6 +112,7 @@ POST /orgs/
     * **public_access** (optional) string "View" (default), "Edit", or "None"
 ```JSON
 {
+    "id": "My-New-Org",
     "name": "My New Org",
     "company": "My Company Name",
     "website": "http://mycompany.com/",
