@@ -189,6 +189,7 @@ GET /user/collections/
     * **sortAsc/sortDesc** (optional) string - Sort the results along one of these fields: "bestMatch" (default), "name", "last_update"
     * **collectionType** (optional) string - Filter results to a particular collection type, e.g. "Subset", "Value Set"
     * **locale** (optional) string - Filter results to the ones that include a particular locale in their supported locales, e.g. "en", "fr".
+    * **contains** (optional) string - Filter results to collections that contain a referenced to the specified relative URL for a concept version or mapping version, e.g. `/orgs/MOH/sources/HMIS-Indicators/concepts/HIV01-01/5a120687f7dccb0064ee8d2f/`
 
 ### Response
 ```
@@ -219,6 +220,7 @@ GET /collections/
     * **sortAsc/sortDesc** (optional) string - Sort the results along one of these fields: "name", "last_update" (default)
     * **collection_type** (optional) string - Filter results to a particular collection type, e.g. "Subset", "Value Set"
     * **locale** (optional) string - Filter results down to the ones that include a particular locale in their supported locales, e.g. "en", "fr".
+    * **contains** (optional) string - Filter results to collections that contain a referenced to the specified relative URL for a concept version or mapping version, e.g. `/orgs/MOH/sources/HMIS-Indicators/concepts/HIV01-01/5a120687f7dccb0064ee8d2f/`
 
 ### Response
 ```
