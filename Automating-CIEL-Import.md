@@ -19,21 +19,29 @@ python manage.py extract_db --org_id=CIEL --source_id=CIEL --raw -v0 --mappings 
 
 
 ## Desired Process
-1. Post zipped OpenMRS v1.11.x concept dictionary to OCL API endpoint (e.g. `https://api.openconceptlab.org/omrs_import/`)
+### API Request:
+Post zipped OpenMRS v1.11.x concept dictionary to OCL API endpoint (e.g. `https://api.openconceptlab.org/omrs_import/`)
     * The OCL API will accept a zipped SQL file representing a MySQL dump of an OpenMRS v1.11.x concept dictionary
     * Note that in the future, we may want the `omrs_import` endpoint to support OpenMRS dictionary versions other than v1.11.x
     * The API request will perform all the manual steps that currently take place:
         * Accept a zipped SQL file representing a MySQL dump of an OpenMRS v1.11.x concept dictionary
         * Verify that the org/source exist and that the user has appropriate access to perform the import
         * Unzip the SQL file and import it into a local temporary database
-        * Verify that the map sources used in the OpenMRS dictionary are defined in OCL -- see issue below
-        * Handle any missing orgs/sources
+        * Validate that the OMRS dictionary is syntactically correct?
+        * Verify that the map sources used in the OpenMRS dictionary are defined in OCL -- see issue below -- and handle any missing orgs/sources. This probably means failing with an error status code and a response body that contains details of the missing orgs and sources -- unless it can be handled automatically?
         * Generate import files
+        * Document the 
         * Import the files
+        * Generate a new source version and (optionally) release
     * The endpoint needs the following parameters:
         * Zipped sql concept dictionary
         * API Token for the user account to perform the import
         * Owner/Source to import into
+        * ID of Source version to create
+        * Whether to mark the new source version as released
+
+### Response
+
 
 Issues to be resolved:
 * Map source identifiers in OpenMRS are not all the same in OCL -- the mappings between the OCL and OpenMRS/CIEL IDs are currently hard coded, but a more generic method is needed
