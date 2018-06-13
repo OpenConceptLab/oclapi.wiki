@@ -1,9 +1,9 @@
 ## Overview
-Concepts and mappings for a given source may number in the tens of thousands, so there needs to be a process for populating these in bulk, and for applying updates over time. This process currently exists in the form of two Django management commands, which are documented below.
+Concepts and mappings for a given source may number in the tens of thousands, so there needs to be a process for populating these in bulk and for applying updates over time that is more efficient than using the REST API to modify or create one resource at a time. This process currently exists in the form of two Django management commands, which are run directly on the OCL server.
 
 The import scripts are setup for two import use cases:
 * Import file contains only the concepts or mappings to update, retire and add to a source in OCL.
-* Import file represents the entirety of the concepts or mappings in a source. Resources will be updated, retired, and added as appropriate. Concepts that exist in OCL but that are not present in the import file should be deactivated.
+* Import file represents the entirety of the concepts or mappings in a source. Resources will be updated, retired, and added according to each resource's attributes in the import file. Concepts that exist in OCL but that are not present in the import file will be retired.
 
 The image below illustrates the actions that the import management commands perform for each concept in the import file and OCL source.
 
@@ -12,9 +12,7 @@ The image below illustrates the actions that the import management commands perf
 Concepts referenced in internal mappings must already exist in OCL, otherwise an exception will be raised during the import and the mapping will be skipped. For that reason, you should generally import all concepts prior to importing mappings.
 
 
-
 ## Concept Import
-
 ```
 Usage: ./manage.py import_concepts_to_source
      --source [source_id]
