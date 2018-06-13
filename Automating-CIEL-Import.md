@@ -6,6 +6,7 @@
     * In terminal: `mysql -u username -p ciel_20180601 < openmrs_concepts_1.11.4_20180601.sql`
     * Note that you can ignore the "global property" if it displays: `ERROR 1146 (42S02) at line 1872: Table 'ciel_20180601.global_property' doesn't exist`
 3. Verify that required map sources exist on the target OCL server:
+    * In the `ocl_omrs` repo, configure `settings.py` with the MySQL database, username, and password for the database containing the OpenMRS concept dictionary (e.g. `ciel_20180601`)
     * In the `ocl_omrs` repo, run this command: `python manage.py extract_db --check_sources --env=... --token=...` where is `qa`, `staging`, or `production` and `token` is the API token of a user that has at least read-only access to the necessary organizations and sources
     * If any organizations or sources are missing, then these currently need to be generated manually and also manually add the new orgs/sources to `__init__.py`
 4. Generate the OCL-formatted import files, one for concepts and one for mappings
