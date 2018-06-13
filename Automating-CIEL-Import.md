@@ -20,7 +20,7 @@ python manage.py extract_db --org_id=CIEL --source_id=CIEL --raw -v0 --mappings 
 
 ## Desired Process
 ### API Request:
-Post zipped OpenMRS v1.11.x concept dictionary to OCL API endpoint (e.g. `https://api.openconceptlab.org/omrs_import/`)
+* Post zipped OpenMRS v1.11.x concept dictionary to OCL API endpoint (e.g. `https://api.openconceptlab.org/omrs_import/`)
     * The OCL API will accept a zipped SQL file representing a MySQL dump of an OpenMRS v1.11.x concept dictionary
     * Note that in the future, we may want the `omrs_import` endpoint to support OpenMRS dictionary versions other than v1.11.x
     * The API request will perform all the manual steps that currently take place:
@@ -32,6 +32,7 @@ Post zipped OpenMRS v1.11.x concept dictionary to OCL API endpoint (e.g. `https:
         * Generate import files
         * Document the 
         * Import the files
+        * ?? Run a diff to show what will be changed?
         * Generate a new source version and (optionally) release
     * The endpoint needs the following parameters:
         * Zipped sql concept dictionary
@@ -41,7 +42,8 @@ Post zipped OpenMRS v1.11.x concept dictionary to OCL API endpoint (e.g. `https:
         * Whether to mark the new source version as released
 
 ### Response
-
+TBD
 
 Issues to be resolved:
+* Importing the OMRS concept dictionary into MySQL and verifying that it is valid and that the map sources all exist can take some time -- usually a few minutes on my local computer -- this may mean that we need to run imports asynchronously with additional API endpoints to check on the status of an import
 * Map source identifiers in OpenMRS are not all the same in OCL -- the mappings between the OCL and OpenMRS/CIEL IDs are currently hard coded, but a more generic method is needed
