@@ -44,6 +44,6 @@ python manage.py extract_db --org_id=CIEL --source_id=CIEL --raw -v0 --mappings 
 ### Response
 TBD
 
-Issues to be resolved:
+### Issues to be resolved:
 * Importing the OMRS concept dictionary into MySQL and verifying that it is valid and that the map sources all exist can take some time -- usually a few minutes on my local computer -- this may mean that we need to run imports asynchronously with additional API endpoints to check on the status of an import
 * Map source identifiers in OpenMRS are not all the same in OCL -- the mappings between the OCL and OpenMRS/CIEL IDs are currently hard coded, but a more generic method is needed
