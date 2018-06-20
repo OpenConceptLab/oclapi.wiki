@@ -15,8 +15,33 @@
 python manage.py extract_db --org_id=CIEL --source_id=CIEL --raw -v0 --concepts > concepts.json
 python manage.py extract_db --org_id=CIEL --source_id=CIEL --raw -v0 --mappings > mappings.json
 ```
-5. On the OCL server, first import the concepts and then the mappings
-    * ...Rafal will need to fill this part in...
+5. On the OCL server, import the concepts and mappings (to staging and production)
+    * Documentation was pasted below and is maintained here: https://github.com/OpenConceptLab/oclapi#importing-ciel-to-staging-and-production
+
+In order to import a newer version of the CIEL dictionary you need to have an SSH root access to staging.openconceptlab.org and openconceptlab.org.
+Download the zip file with concepts and mappings in the OCL format and run the following commands for staging:
+```sh
+sudo -s
+cd /root/docker/oclapi-stg 
+unzip /path/to/zip/ciel_20180223.zip
+docker-compose run -d --rm -v /root/docker/oclapi-stg:/ciel api python manage.py import_concepts_to_source --source 57cd60e2ba0d489c55039465 --token REPLACE_WITH_ROOT_API_TOKEN --retire-missing-records /ciel/ciel_20180223_concepts.json
+docker logs -f oclapistg_api_run_1
+docker-compose run -d --rm -v /root/docker/oclapi-stg:/ciel api python manage.py import_mappings_to_source --source 57cd60e2ba0d489c55039465 --token REPLACE_WITH_ROOT_API_TOKEN --retire-missing-records /ciel/ciel_20180223_mappings.json
+docker logs -f oclapistg_api_run_2
+```
+
+Or for production:
+```sh
+sudo -s
+cd /root/docker/oclapi-prd 
+unzip /path/to/zip/ciel_20180223.zip
+docker-compose run -d --rm -v /root/docker/oclapi-prd:/ciel api python manage.py import_concepts_to_source --source 5821b7a564d700001440f44a --token REPLACE_WITH_ROOT_API_TOKEN --retire-missing-records /ciel/ciel_20180223_concepts.json
+docker logs -f oclapiprd_api_run_1
+docker-compose run -d --rm -v /root/docker/oclapi-prd:/ciel api python manage.py import_mappings_to_source --source 5821b7a564d700001440f44a --token REPLACE_WITH_ROOT_API_TOKEN --retire-missing-records /ciel/ciel_20180223_mappings.json
+docker logs -f oclapiprd_api_run_2
+```
+
+Imports run in background so you can disconnect from the server any time, but note that you must wait for concepts to be imported before importing mappings. You can get back to logs at any point by running: `docker logs -f CONTAINER_NAME`.
 
 
 ## Desired Process
@@ -25,7 +50,7 @@ python manage.py extract_db --org_id=CIEL --source_id=CIEL --raw -v0 --mappings 
     * The OCL API will accept a zipped SQL file representing a MySQL dump of an OpenMRS v1.11.x concept dictionary
     * Note that in the future, we may want the `omrs_import` endpoint to support OpenMRS dictionary versions other than v1.11.x
     * The API request will perform all the manual steps that currently take place:
-        * Accept a zipped SQL file representing a MySQL dump of an OpenMRS v1.11.x concept dictionary
+        * Accept a zipped SQL file representing a MySQL dump of an OpenMRS v1.11.x concept dictionary --- or alternatively consider having the user post a URL and have the server do a wget, instead of uploading a quite large zip file
         * Verify that the org/source exist and that the user has appropriate access to perform the import
         * Unzip the SQL file and import it into a local temporary database
         * Validate that the OMRS dictionary is syntactically correct?
