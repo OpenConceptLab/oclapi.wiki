@@ -44,11 +44,11 @@ Which results are returned can be controlled using the `limit` and `offset` para
 
 Examples:
 ```
-# Fetch the first 10 results
+# Fetch the first 15 results
 GET /concepts/?q=malaria&limit=15
 
-# Fetch the next 10 results
-GET /concepts/?q=malaria&limit=10&page=2
+# Fetch the next 15 results
+GET /concepts/?q=malaria&limit=15&page=2
 ```
 
 
