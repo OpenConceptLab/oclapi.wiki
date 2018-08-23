@@ -25,6 +25,8 @@ Authorization: Token 1234567890abcdeabcde1234567890abcdeabcde
 ```
 The token is specific to each API user and is 40 characters long by default.
 
+One can fetch the token by posting username and password to `https://api.openconceptlab.org/users/login/`.
+
 ## OCL REST Resources
 The API exposes the following resources:
 * **Owners**
