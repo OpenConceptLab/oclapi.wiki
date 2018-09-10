@@ -8,6 +8,7 @@
 * [Create new organization](orgs#create-new-organization)
 * [Update organization](orgs#update-organization)
 * [Deactivate an organization](orgs#deactivate-an-organization)
+* [Delete an organization](orgs#delete-an-organization)
 
 **Members**
 * [List members of an organization](orgs#list-members-of-an-organization)
@@ -158,14 +159,16 @@ POST /orgs/:org/
 
 
 ## Deactivate an organization
-* Authenticated user must be an administrative member of the organization in order to deactivate an organization
+* To be implemented (https://github.com/OpenConceptLab/ocl_issues/issues/67)
+
+## Delete an organization
+* Authenticated user must be a superuser in order to delete an organization
 ```
 DELETE /orgs/:org/
 ```
 
 ### Response
 * Status: 204 No Content
-
 
 
 ## List members of an organization
