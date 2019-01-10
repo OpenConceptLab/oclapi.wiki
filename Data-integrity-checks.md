@@ -8,7 +8,7 @@ In order to find broken references send a POST request to `/manage/brokenreferen
 
 You can check, if the task has completed by sending a GET request to `/manage/brokenreferences/?task=task-uuid`. In response you will either get a state of the task or results.
 
-Some broken references can be deleted automatically. It is considered safe to delete a broken reference if is is:
+Some broken references can be deleted automatically. It is considered safe to delete a broken reference if it is:
 1. An element of a list e.g. ConceptVersion.source_version_ids
 2. Not referenced by any other resource
 
