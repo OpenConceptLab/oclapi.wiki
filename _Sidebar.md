@@ -19,6 +19,7 @@
 * [[Automating CIEL Import]]
 
 **Troubleshooting & Operations**
+* [[Data integrity checks]]
 * [[Maintaining OCLAPI's Docker containers]]
 * [[Maintaining MongoDB and Solr]]
 * [[How to check logs]]
