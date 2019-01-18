@@ -1,5 +1,21 @@
 ## Overview
-Concepts and mappings for a given source may number in the tens of thousands, so there needs to be a process for populating these in bulk and for applying updates over time that is more efficient than using the REST API to modify or create one resource at a time. This process currently exists in the form of two Django management commands, which are run directly on the OCL server.
+Concepts and mappings for a given source may number in the tens of thousands, so there needs to be a process for populating these in bulk and for applying updates over time that is more efficient than using individual REST API calls to modify or create one resource at a time.
+
+For this purpose there is a REST API endpoint `/manage/bulkimport`, which can be used by an administrator to import resources in bulk (see [Rest Import](#Rest-Import)).
+
+There are also two Django management commands, which can currently be run directly on the OCL server (see [Import Scripts](#Import-Scripts)).
+
+## REST Import
+
+Currently the REST import can be triggered by an administrator only. It is run as an asynchronous task. You can trigger it by calling `POST /manage/bulkimport` with payload in the body. 
+
+The payload should contain resources to be created (each in a new line).
+
+In response you will receive a json with state and task elements. The task element contains a UUID of the asynchronous task, which you can use to further query for the state of the task or the collected results.
+
+To do so call `GET /manage/bulkimport/?task=task-uuid`. In response you will either get a json with the state element or the json result once the task completes.
+
+## Import scripts
 
 The import scripts are setup for two import use cases:
 * Import file contains only the concepts or mappings to update, retire and add to a source in OCL.
@@ -11,8 +27,7 @@ The image below illustrates the actions that the import management commands perf
 
 Concepts referenced in internal mappings must already exist in OCL, otherwise an exception will be raised during the import and the mapping will be skipped. For that reason, you should generally import all concepts prior to importing mappings.
 
-
-## Concept Import
+### Concept Import
 ```
 Usage: ./manage.py import_concepts_to_source
      --source [source_id]
@@ -67,7 +82,7 @@ GET /orgs/WHO/sources/ICD-10/
 
 **validation_error_output_file** dictates the name of the csv file which import script will redirect validation errors to. It is optional, which will set the output file name to *bulk_import_validation_errors_YYYYMMDDHHMMSS.csv*
 
-### Helpful Command
+#### Helpful Command
 This helpful httpie commands can get you to the source_id for a source quickly, followed by the import
 
 ```
@@ -108,7 +123,7 @@ The spec is copied here for convenience:
     * At least one name must be submitted when the concept is created in order to set the "display_name" and "display_locale" fields
     * "descriptions", "extras", and additional "names" may be submitted with the concept details, in addition to being created after the fact by posting to the sub-resource (e.g. POST /.../concepts/12845003/names/)
 
-### Example
+#### Example
 * `POST /orgs/IHTSDO/sources/SNOMED-CT/concepts/`
 ```JSON
 {
@@ -154,7 +169,7 @@ In order to be considered a "match", all of these fields must be identical:
 * descriptions
 * extras
 
-## Mapping Import
+### Mapping Import
 
 The mapping import management command has the same options as the concept import script:
 
@@ -240,18 +255,11 @@ The last thing we do here before returning is remove the mapping ID from the lis
 https://github.com/OpenConceptLab/oclapi/blob/master/django-nonrel/ocl/mappings/importer.py#L69
 
 
-## How to import
-
-#### From Snap-CI
-The recommended way to import the data is from snap-ci using following steps -
-* Open `ocl_ciel_import` pipeline in snap-ci (The import script is currently setup for the `ocl_ciel_import` repo, but the script can import data from other dictionaries as well.)
-* Go to configuration "Edit Configuration"
-* Change the following environment variables - `CONCEPT_FILE`, `MAPPING_FILE`. The value for these environment variables should be a URL, for example, link to GitHub's raw file.
-* Finally run the build, which would pick the files from environment variables and import the data.
+### How to import
 
 #### Using SSH and running import script directly on server
 * Login to machine with root credentials
-* `cd ~/oclapi/django-nonrel/ocl`
+* `cd ~/oclapi/ocl`
 * Now you are ready to run one of the import commands -- note that there are additional docker commands that may be useful below
 
 #### Import with indexing in the end
