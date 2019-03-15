@@ -10,7 +10,7 @@
 * [[users]]
 
 **Import / Export**
-* [[Bulk Concept/Mapping Import|Bulk Importing]]
+* [[Bulk Import|Bulk Importing]]
 * [[Org/Source Import|Importing orgs and sources]]
 * [[Export API]]
 * [[Subscriptions]]
