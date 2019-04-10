@@ -9,11 +9,24 @@ There are also two Django management commands, which can currently be run direct
 
 Currently the REST import can be triggered by an administrator only. It is run as an asynchronous task. You can trigger it by calling `POST /manage/bulkimport` with payload in the body. 
 
-The payload should contain resources to be created (each in a new line).
+The payload should contain resources to be created (each in a new line). Note that you are able to mix multiple resource types. For example:
+```
+{"type": "Source", "id": "JonTestSource", "short_code": "JonTestSource", "name": "Jon test source", "full_name": "Jon test source", "owner": "paynejd", "owner_type": "User", "description": "", "source_type": "Indicator Registry", "public_access": "View", "default_locale": "en", "supported_locales": "en", "custom_validation_schema": "None"}
+{"retired": false, "datatype": "None", "type": "Concept", "concept_class": "Disaggregate", "source": "JonTestSource", "extras": null, "descriptions": null, "owner": "paynejd", "owner_type": "User", "external_id": "HSpL3hSBx6F", "id": "HSpL3hSBx6F", "names": [{"locale": "en", "locale_preferred": true, "external_id": null, "name": "50+, Male, Negative", "name_type": "Fully Specified"}]}
+```
 
-In response you will receive a json with state and task elements. The task element contains a UUID of the asynchronous task, which you can use to further query for the state of the task or the collected results.
+In response you will receive a JSON with state and task elements. The task element contains a UUID of the asynchronous task, which you can use to further query for the state of the task or the collected results. For example:
+```
+{
+    "state": "PENDING",
+    "task": "2344a457-cfdf-4985-ae0f-b2797d33a1a2"
+}
+```
 
-To do so call `GET /manage/bulkimport/?task=task-uuid`. In response you will either get a json with the state element or the json result once the task completes.
+To do so call `GET /manage/bulkimport/?task=task-uuid[&result=<result_format>]`. In response you will either get a JSON with the state element or the JSON result once the task completes. `result` is an optional parameter to specify how you would like the import results to be returned. The options are:
+* **summary** -- one line of plain text (see `OclImportResults.get_detailed_summary()`)
+* **report** -- longer report of plain text (see `OclImportResults.display_report()`)
+* **json** -- full results object serialized to JSON (see `OclImportResults.to_json()`)
 
 ## Import scripts
 
