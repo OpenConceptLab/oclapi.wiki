@@ -162,7 +162,7 @@ GET /orgs/WHO/sources/ICD-10-2010/concepts/A15.1/?includeInverseMappings=true
             "from_source_owner_type": "Organization",
             "from_source_name": "ICD-10-2010",
             "from_concept_code": "A15.1",
-            "from_concept_code": "Tuberculosis of lung, confirmed by culture only",
+            "from_concept_name": "Tuberculosis of lung, confirmed by culture only",
             "from_source_url": "/orgs/WHO/sources/ICD-10-2010/",
             "from_concept_url": "/orgs/WHO/sources/ICD-10-2010/concepts/A15.1/",
 
