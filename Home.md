@@ -18,6 +18,10 @@ These slides provide a useful technical overview of OCL and will be updated regu
 ## API Endpoint
 * `https://api.openconceptlab.org/`
 
+## API Collections
+- [Postman](https://www.getpostman.com/collections/568549c507be290e3208)
+
+
 ## Authentication and Authorization
 Clients must send an authentication token as a request header with every request. For example:
 ```
