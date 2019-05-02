@@ -19,6 +19,7 @@ These slides provide a useful technical overview of OCL and will be updated regu
 * `https://api.openconceptlab.org/`
 
 ## API Collections
+These collections allow you to get up and running with the API within these clients.
 - [Postman](https://www.getpostman.com/collections/568549c507be290e3208)
 
 
