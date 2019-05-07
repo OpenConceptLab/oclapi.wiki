@@ -831,7 +831,7 @@ GET /user/collections/:collection/[:collectionVersion/]concepts/
     * **datatype** (optional) string
     * **locale** (optional) string - filter results to those with a name for the given locale, e.g. "en", "fr"
     * **includeRetired** (optional) integer - 1 or 0, default 0
-    * **mapcode (optional) string - e.g. IHTSDO:SNOMED-CT:123455
+    * **mapcode** (optional) string - e.g. IHTSDO:SNOMED-CT:123455
     * **includeMappings** (optional) string - default is "false" (even if "verbose" is set to "true"); set to "true" to return direct mappings contained in this collection
     * **includeInverseMappings** (optional) string - default is "false" (even if "verbose" is set to "true"); set to "true" to return inverse mappings contained in this collection
 * Notes
