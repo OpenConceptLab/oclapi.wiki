@@ -32,10 +32,8 @@ Editing of mappings is supported, but edits that substantively change the meanin
 
 `mappings` are owned by `sources`, not by their `from_concept`. Modifications to mappings do not directly effect the concepts to which they are linked. Like `concepts`, `mappings` will be saved as part of source versions. Mappings may point to concepts from any source, meaning that neither the "from" or "to" concept needs to be in the source that owns the mapping. This allows sources to be used as containers of a set of mappings.
 
-
 ### Versioning of mappings
-* Based on the new model in which mappings are saved with source versions, it may be necessary to treat versions of mappings exactly the same as versions of concepts, however until that is decided---
-* Version history is not stored for `mappings` - edits are in-place and only standard audit information is maintained ("created_on", "created_by", "updated_on", "updated_by")
+* All changes to mappings are tracked and can be accessed via a mapping's history
 
 
 ## Get a single mapping
