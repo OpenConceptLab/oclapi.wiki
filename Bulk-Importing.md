@@ -7,7 +7,7 @@ There are also two Django management commands, which can currently be run direct
 
 ## REST Import
 
-Currently the REST import can be triggered by an administrator only. It is run as an asynchronous task. You can trigger it by calling `POST /manage/bulkimport` with payload in the body. 
+Currently the REST import can be triggered by an administrator only. It is run as an asynchronous task. You can trigger it by calling `POST /manage/bulkimport/` with payload in the body. 
 
 The payload should contain resources to be created (each in a new line). Note that you are able to mix multiple resource types. For example:
 ```
