@@ -262,7 +262,7 @@ GET /user/sources/:source/[:sourceVersion/]concepts/
 * Parameters
     * **verbose** (optional) string - default is false; set to true to return full concept details instead of the summary
     * **q** (optional) string - search criteria (searches across "id", "names" and "descriptions")
-    * **sortAsc/sortDesc** (optional) string - sort results according to one of the following attributes: "bestMatch" (default), "lastUpdate", "name"
+    * **sortAsc/sortDesc** (optional) string - sort results according to one of the following attributes: "bestMatch" (default), "lastUpdate", "name", "id"
     * **conceptClass** (optional) string - filter results to those within a particular concept class, e.g. "laboratory procedure"
     * **datatype** (optional) string - filter results to those of a given datatype, e.g. "numeric"
     * **locale** (optional) string - filter results to those with a name for the given locale, e.g. "en", "fr"
@@ -1054,6 +1054,7 @@ DELETE /user/sources/:source/concepts/:concept/extras/:field_name/
     * **bestMatch** (default) - see text search fields above
     * **name** (Asc/Desc) - concept.display_name
     * **lastUpdate** (Asc/Desc) - concept.updated_on
+    * **id** (Asc/Desc) - concept.id
 
 
 
