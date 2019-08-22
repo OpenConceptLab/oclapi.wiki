@@ -67,6 +67,13 @@ Which results are returned can be controlled using the `limit` and `offset` para
 * `limit` - default=10; set the number of results returned in a request. Set limit=0 to return all results.
 * `page` - default=1; set the page number of the results returned
 
+Additionally, headers containing pagination meta information are returned with the response, as follows:
+* `next` - url to next page of results
+* `num_found` - total number of results found
+* `offset` - number of results on all previous pages combined
+* `num_returned` - results returned from the current request
+* `previous` - url to previous page of results
+
 Examples:
 ```
 # Fetch the first 15 results
