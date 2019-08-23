@@ -512,9 +512,14 @@ DELETE /orgs/:org/sources/:source/concepts/:concept/
 ```
 * Parameters
     * **update_comment** (optional) string - text describing the reason for retiring the concept; this field is saved to the concept version
-    * **purge** (optional) string - default is "false"; set to "true" to actually delete the concept from all source versions
+
+To be implemented
+***
+* **purge** (optional) string - default is "false"; set to "true" to actually delete the concept from all source versions
 * Notes
     * DELETE does not actually delete the concept unless "purge" is set to "true"; a retired concept is a new version of the concept with "retired" set to true, so that by default it is not returned in searches unless specifically requested. The "retired" status also indicates to users that the concept should not be used.
+***
+
 
 ### Response
 * Status: 204 No Content
