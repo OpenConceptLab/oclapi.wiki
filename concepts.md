@@ -262,7 +262,7 @@ GET /user/sources/:source/[:sourceVersion/]concepts/
 * Parameters
     * **verbose** (optional) string - default is false; set to true to return full concept details instead of the summary
     * **q** (optional) string - search criteria (searches across "id", "names" and "descriptions")
-    * **sortAsc/sortDesc** (optional) string - sort results according to one of the following attributes: "bestMatch" (default), "lastUpdate", "name", "id"
+    * **sortAsc/sortDesc** (optional) string - sort results according to one of the following attributes: "bestMatch" (default), "lastUpdate", "name", "id", "datatype", "conceptClass"
     * **conceptClass** (optional) string - filter results to those within a particular concept class, e.g. "laboratory procedure"
     * **datatype** (optional) string - filter results to those of a given datatype, e.g. "numeric"
     * **locale** (optional) string - filter results to those with a name for the given locale, e.g. "en", "fr"
@@ -307,7 +307,7 @@ GET /concepts/
 * Parameters
     * **verbose** (optional) string - default is "false"; set to "true" to return full concept results instead of the concept summary
     * **q** (optional) string - search criteria
-    * **sortAsc/sortDesc** (optional) string - sort results according to one of the following attributes: "lastUpdate" (default), "name"
+    * **sortAsc/sortDesc** (optional) string - sort results according to one of the following attributes: "lastUpdate" (default), "name", "datatype", "conceptClass"
     * **conceptClass** (optional) string - filter results to those within a particular concept class, e.g. "laboratory procedure"
     * **datatype** (optional) string - filter results to those of a given datatype, e.g. "numeric"
     * **locale** (optional) string - filter results to those with a name for the given locale, e.g. "en", "fr"
