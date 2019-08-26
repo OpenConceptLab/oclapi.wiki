@@ -828,7 +828,7 @@ GET /user/collections/:collection/[:collectionVersion/]concepts/
 * Parameters
     * **verbose** (optional) string - default is false; set to true to return full concept details instead of the summary
     * **q** (optional) string - Search criteria
-    * **sortAsc/sortDesc** (optional) string - sort results according to one of the following attributes: "bestMatch" (deafult), "lastUpdate", "name"
+    * **sortAsc/sortDesc** (optional) string - sort results according to one of the following attributes: "bestMatch" (deafult), "lastUpdate", "name", "id"
     * **conceptClass** (optional) string - filter results to those within a particular concept class, e.g. "laboratory procedure"
     * **datatype** (optional) string
     * **locale** (optional) string - filter results to those with a name for the given locale, e.g. "en", "fr"
