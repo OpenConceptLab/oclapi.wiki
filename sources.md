@@ -144,6 +144,7 @@ GET /user/sources/
     * **sortAsc/sortDesc** (optional) string - Sort results on one of the following fields: "best_match" (default), "last_update", "name"
     * **sourceType** (optional) string - Filter results to a given source type, e.g. "dictionary", "reference"
     * **locale** (optional) string - Filter results to those with a given locale in their supported_locales, e.g. "en", "fr"
+    * **customValidationSchema** (optional) string - Filter results to a given validationSchema, e.g. "OpenMRS"
 
 ### Response
 ```
@@ -174,6 +175,7 @@ GET /sources/
     * **sortAsc/sortDesc** (optional) string - Sort results on one of the following fields: "last_update" (default), "name"
     * **sourceType** (optional) string - Filter results to a given source type, e.g. "dictionary", "reference"
     * **locale** (optional) string - Filter results to those with a given locale in their supported_locales, e.g. "en", "fr"
+    * **customValidationSchema** (optional) string - Filter results to a given validationSchema, e.g. "OpenMRS"
 
 ### Response
 ```
