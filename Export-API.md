@@ -12,24 +12,23 @@
 * [Full Example](Export-API#full-example)
 
 
-
 ## Overview
-The API provides an `export` endpoint for creating, fetching, and deleting cached exports of specific repository versions. The filename of the export includes the `lastUpdated` timestamp of the export, which can be used to fetch the diff between an export and the current state of a source or collection. A `Location` response header is included in a successful `GET` request to redirect a client to the download URL, which is designed to be used only once. Therefore, to ensure that the `Location` URL works correctly, you must make a new export request each time you want to download an export file.
+The API provides an `export` endpoint for creating, fetching, and deleting a cached export of repository version. Exports are automatically generated upon creation of a source version and cached (currently on Amazon Web Services S3). The Export API enables a client to manage cached exports manually for special situations, such as triggering the creation of a new export that did not get cached correctly. The filename of the export contains the export's `lastUpdated` timestamp, which can be used to fetch the diff between an export and the current state of a source or collection. A `Location` response header is included in a successful `GET` request to redirect a client to the download URL, which is designed to be used only once. Therefore, to ensure that the `Location` URL works correctly, you must make a new export request each time you want to download an export file.
 
-Exports are a compressed tar of the JSON results of a specific repository version. The JSON results are the equivalent of the following REST API requests:
+An export is a compressed zip of the JSON results of issuing a GET for a specific repository version. For example, the JSON results contained in an export are equivalent to the following request:
 ```
 GET /[:ownerType/]:owner/:repoType/:repo/:repoVersion/?includeConcepts=true&includeMappings=true&includeRetired=true&limit=0
 ```
 In the above:
 * `:ownerType` is "orgs" or "users", or it is omitted if `:owner` is "user"
-* `:owner` is a username if `:ownerType` is "users", organization ID if `:ownerType` is "orgs", or "user"
+* `:owner` is a username if `:ownerType` is "users", an organization ID if `:ownerType` is "orgs", or "user"
 * `:repoType` is "sources" or "collections"
 * `:repo` is a source or collection ID, depending on the value of `:repoType`
 * `:repoVersion` is a source or collection version ID
 
 The export filename takes the following form:
 ```
-[:repositoryId]_[:repoVersion].[:lastUpdated].tar
+[:repositoryId]_[:repoVersion].[:lastUpdated].zip
 ```
 To fetch the diff between a `lastUpdated` timestamp and the current state of a source or collection:
 ```
