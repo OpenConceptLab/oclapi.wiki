@@ -218,6 +218,7 @@ POST /orgs/:org/sources/
     * **supported_locales** (required) string - comma-separated list of 2-letter language codes supported by the source (e.g. "en,es,sw"); default is "en"
     * **website** (optional) string - website for more information on the source
     * **description** (optional) string - description of the source
+    * **custom_validation_schema** (optional) string - name of the custom validation schema
     * **extras** (optional) json dictionary - additional metadata for the resource
 ```JSON
 {
