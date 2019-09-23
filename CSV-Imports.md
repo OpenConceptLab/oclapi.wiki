@@ -73,7 +73,8 @@ Multiple resource types, owners, and repositories can be mixed in a single CSV f
   * description_external_id[**] (Optional) - 
 * attr:* (Optional) - custom attributes
 * attr_value[*], attr_key[*] - custom attributes
-* **Concept Mappings:** (Where the concept defined in the row is the `from_concept`)
+* **Internal Concept Mappings:** (Where the concept defined in the row is the `from_concept`)
+  * map_target (Optional) - default="Internal"
   * map_owner_id (Optional) - Automatically set to the concept `owner_id` if omitted
   * map_owner_type (Optional) - Automatically set to the concept `owner_type` if omitted
   * map_source (Optional) - Automatically set to the concept `source` if omitted
@@ -85,23 +86,45 @@ Multiple resource types, owners, and repositories can be mixed in a single CSV f
     * map_to_concept_owner_id[**] (Optional)
     * map_to_concept_owner_type[**] (Optional) - default="Organization"
     * map_to_concept_source[**] (Optional)
+* **External Concept Mappings:** (Where the concept defined in the row is the `from_concept`)
+  * extmap_target (Optional) - default="External"
+  * extmap_owner_id (Optional) - Automatically set to the concept `owner_id` if omitted
+  * extmap_owner_type (Optional) - Automatically set to the concept `owner_type` if omitted
+  * extmap_source (Optional) - Automatically set to the concept `source` if omitted
+  * extmap_type[**] (Optional) - default="Same As"
+  * to_concept must provide a minimum set of fields to resolve to a to_concept_url
+    * extmap_to_concept_id[**]
+    * extmap_to_concept_name[**] (Optional)
+    * extmap_to_concept_owner_id[**]
+    * extmap_to_concept_owner_type[**] (Optional) - default="Organization"
+    * extmap_to_concept_source[**]
 
-#### Standalone Internal Mappings
-* resource_type - "Mapping"
+#### Standalone Mappings (Internal or External)
+* resource_type - "Mapping" or "External Mapping"
 * owner_id - OCL resource identifier of the OCL user or organization that will own this object
 * owner_type (Optional) - "Organization" or "User"; default="Organization"
 * source - OCL resource identifier of the source in which this concept will be defined
 * map_type[**] (Optional) - default="Same As"
-* from_concept must provide a minimum set of fields to resolve to a from_concept_url
+* from_concept must provide a minimum set of fields to resolve to a `from_concept_url`
   * map_from_concept_url[**] (Optional)
   * map_from_concept_id[**] (Optional)
   * map_from_concept_owner_id[**] (Optional)
   * map_from_concept_owner_type[**] (Optional) - default="Organization"
   * map_from_concept_source[**] (Optional)
-* to_concept must provide a minimum set of fields to resolve to a to_concept_url
+* to_concept must provide a minimum set of fields to resolve to a `to_concept_url`
   * map_to_concept_url[**] (Optional)
   * map_to_concept_id[**] (Optional)
   * map_to_concept_name[**] (Optional)
   * map_to_concept_owner_id[**] (Optional)
   * map_to_concept_owner_type[**] (Optional) - default="Organization"
   * map_to_concept_source[**] (Optional)
+
+#### Repository Versions (Sources or Collections)
+* resource_type - "Source Version" or "Collection Version"
+* owner_id - OCL resource identifier of the OCL user or organization that will own this object
+* owner_type (Optional) - "Organization" or "User"; default="Organization"
+* source - OCL resource identifier of the source in which this concept will be defined
+* id - Identifier for the repository version (e.g. "v1.0")
+* description -
+* released (Optional) - default=False
+* retired (Optional) - default=False
