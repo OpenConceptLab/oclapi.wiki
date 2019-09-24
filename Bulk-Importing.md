@@ -9,10 +9,12 @@ There are also two Django management commands, which can currently be run direct
 * Post a JSON import file for asynchronous bulk processing
 ```
 POST /manage/bulkimport/
+```
+
 * POST Request Parameters:
   * **test_mode** - default=False; set to True to only run a test import \<NOT CURRENTLY SUPPORTED!\>
   * **update_if_exists** - default=True; set to False to skip updating resources that already exist
-```
+
 * Get the status or results of a previously submitted bulk import
 ```
 GET /manage/bulkimport/?task=:taskid[&result=:format]
