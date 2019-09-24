@@ -1,5 +1,5 @@
 ### Overview
-OCL provides APIs for importing CSV files and converting CSV files to JSON. CSV files submitted to the API must be compatible with the standard CSV template, which is designed to support the most common import scenarios. For scenarios not supported by the standard CSV template, you may work directly with (ocldev.oclcsvtojsonconverter)[https://github.com/OpenConceptLab/ocldev/blob/master/ocldev/oclcsvtojsonconverter.py#L20] or compose import scripts in JSON, which support all OCL features.
+OCL provides APIs for importing CSV files and converting CSV files to JSON. CSV files submitted to the API must be compatible with the standard CSV template, which is designed to support the most common import scenarios. For scenarios not supported by the standard CSV template, you may work directly with [ocldev.oclcsvtojsonconverter](https://github.com/OpenConceptLab/ocldev/blob/master/ocldev/oclcsvtojsonconverter.py#L20) or compose import scripts in JSON, which support all OCL features.
 
 Multiple resource types, owners, and repositories can be mixed in a single CSV file. Columns are designed to reuse the same columns across resource types where possible. Columns that are not applicable to a particular resource type are ignored. Optional columns are omitted if blank.
 
@@ -8,15 +8,15 @@ Multiple resource types, owners, and repositories can be mixed in a single CSV f
 
 ### CSV Columns
 #### Organization
-* resource_type - Organization
-* id - 
-* name - 
-* company (Optional)
-* website (Optional)
-* location (Optional)
-* public_access (Optional) - default="View"
-* attr:* (Optional) - custom attributes
-* attr_value[*], attr_key[*] - custom attributes
+* **resource_type** - "Organization"
+* **id** - OCL resource identifier for the organization
+* **name** - Name of the organization
+* **company** (Optional)
+* **website** (Optional)
+* **location** (Optional)
+* **public_access** (Optional) - default="View"
+* **attr:\<custom-attribute-key\>** (Optional) - custom attributes
+* **attr_value[\<index\>]**, **attr_key[\<index\>]** (Optional) - custom attributes
 
 #### Repositories (Sources and Collections)
 * resource_type - "Source" or "Collection"
