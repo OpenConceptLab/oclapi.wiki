@@ -4,7 +4,7 @@ OCL provides APIs for importing CSV files and converting CSV files to JSON. CSV 
 Multiple resource types, owners, and repositories can be mixed in a single CSV file. Columns are designed to reuse the same columns across resource types where possible. Columns that are not applicable to a particular resource type are ignored. Optional columns are omitted if blank.
 
 ### Examples:
-* [Example CSV Import file](https://docs.google.com/spreadsheets/d/1PhHf_meN7EAa4aj3q_SkmFZThewD5mDeWhjoeHVbNio/edit?usp=sharing)
+* [Example CSV Import file](https://docs.google.com/spreadsheets/d/1pM3XlcFw5f3UJggPjIm43RkKpdsnBGhoOclTlWSI5Y8/edit?usp=sharing)
 
 ### CSV Columns
 #### Organization
