@@ -50,7 +50,7 @@ Multiple resource types, owners, and repositories can be mixed in a single CSV f
 * Initial name:
   * **name** - 
   * **name_locale** (Optional) - default="en"
-  * **name_locale_preferred** (Optional) - default=False
+  * **name_locale_preferred** (Optional) - default=True
   * **name_type** (Optional) - default="Fully Specified"
   * **name_external_id** (Optional) - 
 * Additional names:
