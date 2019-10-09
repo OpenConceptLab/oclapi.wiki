@@ -5,6 +5,7 @@
 **Collections**
 * [Get a single collection](collections#get-a-single-collection)
 * [List all collections for a specific user or organization](collections#list-all-collections-for-a-specific-user-or-organization)
+* [List all collections for all of a user's organizations](collections#list-all-collections-for-all-of-a-users-organizations)
 * [List all public collections](collections#list-all-public-collections)
 * [Create collection](collections#create-collection)
 * [Edit collection](collections#edit-collection)
@@ -205,6 +206,38 @@ Status: 200 OK
         "owner": "OCL",
         "owner_type": "Organization",
         "owner_url": "/orgs/OCL/"
+    }
+]
+```
+
+
+## List all collections for all of a user's organizations
+```
+GET /users/:user/orgs/collections/
+GET /user/orgs/collections/
+```
+* Notes
+    * Private collections owned by the organization are only returned for users that are members of the organization
+* Parameters
+    * **q** (optional) string - Search criteria (search across: "name", "full_name" and "description")
+    * **sortAsc/sortDesc** (optional) string - Sort results on one of the following fields: "best_match" (default), "last_update", "name"
+    * **sourceType** (optional) string - Filter results to a given source type, e.g. "dictionary", "reference"
+    * **locale** (optional) string - Filter results to those with a given locale in their supported_locales, e.g. "en", "fr"
+    * **customValidationSchema** (optional) string - Filter results to a given validationSchema, e.g. "OpenMRS"
+
+### Response
+```
+Status: 200 OK
+```
+```JSON
+[
+    {
+        "short_code": "ICD-10-2010",
+        "name": "ICD-10-WHO 2010",
+        "url": "/orgs/WHO/collections/ICD-10-2010/",
+        "owner": "WHO",
+        "owner_type": "Organization",
+        "owner_url": "/orgs/WHO/"
     }
 ]
 ```
