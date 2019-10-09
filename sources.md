@@ -5,6 +5,7 @@
 **Sources**
 * [Get a single source](sources#get-a-single-source)
 * [List all sources for specific user or organization](sources#list-all-sources-for-specific-user-or-organization)
+* [List all sources for all of a user's organizations](sources#list-all-sources-for-all-of-a-users-organizations)
 * [List all public sources](sources#list-all-public-sources)
 * [Create source](sources#create-source)
 * [Edit source](sources#edit-source)
@@ -162,6 +163,38 @@ Status: 200 OK
     }
 ]
 ```
+
+## List all sources for all of a user's organizations
+```
+GET /users/:user/orgs/sources/
+GET /user/orgs/sources/
+```
+* Notes
+    * Private sources owned by the organization are only returned for users that are members of the organization
+* Parameters
+    * **q** (optional) string - Search criteria (search across: "name", "full_name" and "description")
+    * **sortAsc/sortDesc** (optional) string - Sort results on one of the following fields: "best_match" (default), "last_update", "name"
+    * **sourceType** (optional) string - Filter results to a given source type, e.g. "dictionary", "reference"
+    * **locale** (optional) string - Filter results to those with a given locale in their supported_locales, e.g. "en", "fr"
+    * **customValidationSchema** (optional) string - Filter results to a given validationSchema, e.g. "OpenMRS"
+
+### Response
+```
+Status: 200 OK
+```
+```JSON
+[
+    {
+        "short_code": "ICD-10-2010",
+        "name": "ICD-10-WHO 2010",
+        "url": "/orgs/WHO/sources/ICD-10-2010/",
+        "owner": "WHO",
+        "owner_type": "Organization",
+        "owner_url": "/orgs/WHO/"
+    }
+]
+```
+
 
 
 
