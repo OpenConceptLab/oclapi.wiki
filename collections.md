@@ -293,6 +293,7 @@ POST /orgs/:org/collections/
     * **full_name** (optional) string - fully specified name of the collection; automatically set to the value of "name" if blank
     * **collection_type** (optional) string - Collection type descriptor
     * **public_access** (optional) string - "View" (default), "Edit", "None"
+    * **preferred_source** (optional) string - Preferred Collection Source
     * **supported_locales** (optional) string - comma-separated list of 2-letter language codes supported by the collection (e.g. "en,es,sw"); default is "en"
     * **website** (optional) string - website for more information on the collection
     * **description** (optional) string - description of the collection
@@ -303,6 +304,7 @@ POST /orgs/:org/collections/
     "name": "Community-MCH Core Dataset",
     "full_name": "Community Maternal-Child Health Core Dataset",
     "collection_type": "Core Dataset",
+    "preferred_source": "CIEL",
     "public_access": "View",
     "supported_locales": "en,es"
 }
@@ -326,6 +328,7 @@ POST /orgs/:org/collections/
     "supported_locales": "en,es",
     "website": "",
     "description": "",
+    "preferred_source": "CIEL",
 
     "extras": {},
 
