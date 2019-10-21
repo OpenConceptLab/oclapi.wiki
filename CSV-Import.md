@@ -28,7 +28,7 @@ Multiple resource types, owners, and repositories can be mixed in a single CSV f
 * **full_name** (Optional) - Automatically set to `name` if omitted
 * **description** (Optional) - Description of the repository
 * **external_id** (Optional) - Optional external identifier for the repository
-* **source_type** (Optional) -
+* **source_type** / **collection_type** (Optional) - eg. "Dictionary", "Interface Terminology", "Indicator Registry", etc.
 * **default_locale** (Optional) - default="en"
 * **supported_locales** (Optional) - default="en"
 * **website** (Optional)
