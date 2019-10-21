@@ -104,20 +104,20 @@ Multiple resource types, owners, and repositories can be mixed in a single CSV f
 * **owner_id** - OCL resource identifier of the OCL user or organization that will own this object
 * **owner_type** (Optional) - "Organization" or "User"; default="Organization"
 * **source** - OCL resource identifier of the source in which this concept will be defined
-* **map_type[\<index\>]** (Optional) - default="Same As"
+* **map_type** (Optional) - default="Same As"
 * from_concept must provide a minimum set of fields to resolve to a `from_concept_url`
-  * **map_from_concept_url[\<index\>]** (Optional)
-  * **map_from_concept_id[\<index\>]** (Optional)
-  * **map_from_concept_owner_id[\<index\>]** (Optional)
-  * **map_from_concept_owner_type[\<index\>]** (Optional) - default="Organization"
-  * **map_from_concept_source[\<index\>]** (Optional)
+  * **map_from_concept_url** (Optional)
+  * **map_from_concept_id** (Optional)
+  * **map_from_concept_owner_id** (Optional)
+  * **map_from_concept_owner_type** (Optional) - default="Organization"
+  * **map_from_concept_source** (Optional)
 * to_concept must provide a minimum set of fields to resolve to a `to_concept_url`
-  * **map_to_concept_url[\<index\>]** (Optional)
-  * **map_to_concept_id[\<index\>]** (Optional)
-  * **map_to_concept_name[\<index\>]** (Optional)
-  * **map_to_concept_owner_id[\<index\>]** (Optional)
-  * **map_to_concept_owner_type[\<index\>]** (Optional) - default="Organization"
-  * **map_to_concept_source[\<index\>]** (Optional)
+  * **map_to_concept_url** (Optional)
+  * **map_to_concept_id** (Optional)
+  * **map_to_concept_name** (Optional)
+  * **map_to_concept_owner_id** (Optional)
+  * **map_to_concept_owner_type** (Optional) - default="Organization"
+  * **map_to_concept_source** (Optional)
 
 #### Repository Versions (Sources or Collections)
 * **resource_type** - "Source Version" or "Collection Version"
