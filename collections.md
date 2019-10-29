@@ -136,6 +136,8 @@ Status: 200 OK
     "supported_locales": "en,es",
     "website": "",
     "description": "",
+    "active_concepts: 20,
+    "active_mappings": 26,
 
     "extras": {},
 
