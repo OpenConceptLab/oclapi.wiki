@@ -21,7 +21,7 @@ GET /manage/bulkimport/?task=:taskid[&result=:format]
 ```
 * GET Request Parameters:
   * **task** (Required for GET request) - Task ID of a previously submitted bulk import request
-  * **result** (Optional) - default="report"; format of the results to be returned. Options are:
+  * **result** (Optional) - default="summary"; format of the results to be returned. Options are:
     * **summary** -- one line of plain text (see `OclImportResults.get_detailed_summary()`)
     * **report** -- longer report of plain text (see `OclImportResults.display_report()`)
     * **json** -- full results object serialized to JSON (see `OclImportResults.to_json()`)
