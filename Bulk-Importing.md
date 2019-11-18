@@ -39,10 +39,10 @@ POST /manage/bulkimport/
 ```
 
 ###  Response - POST
-* In response you will receive a JSON with state and task elements. The task element contains a UUID of the asynchronous task, which you can use to further query for the state of the task or the collected results. For example:
+* In response you will receive a JSON with `status` and `task` attributes. The `task` attribute contains a UUID of the asynchronous task, which you can use to further query for the status of the task or, when processing is complete, the results of the import. For example:
 ```
 {
-    "state": "PENDING",
+    "status": "PENDING",
     "task": "2344a457-cfdf-4985-ae0f-b2797d33a1a2"
 }
 ```
@@ -53,12 +53,12 @@ GET /manage/bulkimport/?task=2344a457-cfdf-4985-ae0f-b2797d33a1a2&result=json
 ```
 
 ### Response - GET
-* If the import is still being processed, the response will be the same as above
+* **PENDING**: If the bulk import is queued and processing has not yet begun, the response will have a status of `PENDING` (the same as above)
+* **STARTED**: If the bulk import is being processed and is not yet complete, the response will have a status of `STARTED`
 * If the import resulted in an error...
-* If the import is complete, the response will be the results of the import in the requested format (summary, report, or JSON)
+* If the import is complete, the response will contain the results of the import in the requested format (summary, report, or JSON)
 
 ## Import scripts
-
 The import scripts are setup for two import use cases:
 * Import file contains only the concepts or mappings to update, retire and add to a source in OCL.
 * Import file represents the entirety of the concepts or mappings in a source. Resources will be updated, retired, and added according to each resource's attributes in the import file. Concepts that exist in OCL but that are not present in the import file will be retired.
