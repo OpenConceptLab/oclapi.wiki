@@ -12,8 +12,8 @@ POST /manage/bulkimport/
 ```
 
 * POST Request Parameters:
-  * **test_mode** - default=False; set to True to only run a test import \<NOT CURRENTLY SUPPORTED!\>
-  * **update_if_exists** - default=True; set to False to skip updating resources that already exist
+  * **test_mode** - default=`false`; set to `true` to only run a test import \<NOT CURRENTLY SUPPORTED!\>
+  * **update_if_exists** - default=`true`; set to `false` to skip updating resources that already exist
 
 * Get the status or results of a previously submitted bulk import
 ```
