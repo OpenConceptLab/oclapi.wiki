@@ -123,7 +123,7 @@ Multiple resource types, owners, and repositories can be mixed in a single CSV f
 * **resource_type** - "Source Version" or "Collection Version"
 * **owner_id** - OCL resource identifier of the OCL user or organization that will own this object
 * **owner_type** (Optional) - "Organization" or "User"; default="Organization"
-* **source** - OCL resource identifier of the source in which this concept will be defined
+* **source** OR **collection** - identifier of the source or collection for the new repository version
 * **id** - Identifier for the repository version (e.g. "v1.0")
 * **description** - Description of the repository version
 * **released** (Optional) - default=False
