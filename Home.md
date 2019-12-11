@@ -63,7 +63,7 @@ The API exposes the following resources:
     * `mappings` - A mapping is a relationship between 2 concepts. A mapping is "internal" if it points to a concept that is also defined in OCL. A mapping is "external" if it points to a concept that is not defined in OCL.
 
 ## Pagination and Limiting the Number of Returned Results
-Which results are returned can be controlled using the `limit` and `offset` parameters as follows:
+Which results are returned can be controlled using the `limit` and `page` parameters as follows:
 * `limit` - default=10; set the number of results returned in a request. Set limit=0 to return all results.
 * `page` - default=1; set the page number of the results returned
 
