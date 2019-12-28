@@ -693,7 +693,9 @@ DELETE /users/:user/collections/:collection/references/
 DELETE /user/collections/:collection/references/
 ```
 * Input
-    * **references** (required) string array - Version URLs of the references to remove
+    * **references** (required). One of;
+        * string array - Version URLs of the references to remove
+        * `*` - Delete all references from the collection
 * Query Parameters
     * **cascade** (optional) (default=none) string - It takes none or sourcemappings as a value.
 
