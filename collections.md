@@ -651,7 +651,11 @@ PUT /users/:user/collections/:collection/references/
 PUT /user/collections/:collection/references/
 ```
 * Input
-    * **expression** (required) string - URL of the reference to add
+    * **expressions** (required) string - URLs of the references to add
+    * **uri** (optional) string - URL of source/ collection from which to copy concepts 
+    * **concepts** (optional) lists of strings - URLs of the concepts to add or `*` when used with `uri` to add all concepts from the collection/ source
+    * **mappings** (optional) lists of strings - URLs of the mappings to add or `*` when used with `uri` to add all mappings from the collection/ source
+    * **search_term** (optional) - Used with `uri` to filter concepts/ mappings to add by search term
 * Query Parameters
     * **cascade** (optional) (default=none) string - It takes `none` or `sourcemappings` as a value.
 
