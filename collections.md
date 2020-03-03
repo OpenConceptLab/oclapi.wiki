@@ -111,13 +111,14 @@ GET /user/collections/:collection/[:collectionVersion/]
 * Parameters (only applicable when including child concepts or mappings in the response)
     * `includeConcepts` (optional) boolean - set to true to include the concepts owned by this collection in a child attribute named `concepts`
     * `includeMappings` (optional) boolean - set to true to include the mappings owned by this collection in a child attribute named `mappings`
+    * `includeReferences` (optional) boolean - set to true to include the references owned by this collection in a child attribute named `references`
     * `offset` (optional) integer - zero-based index of the concepts and mappings to return; default is 0; note that this is only applicable if `includeConcepts` or `includeMappings` is set to true
     * `updatedSince` (optional) datetime - ISO 8601 timestamp (e.g. `2011-11-16T14:26:15Z`) that filters the returned concepts and mappings to only those updated after the specified date/time; note that this is only applicable if `includeConcepts` or `includeMappings` is set to true
     * `includeRetired` (optional) boolean - set to true to include retired mappings or concepts in the response; note that this is only applicable if `includeConcepts` or `includeMappings` is set to true
     * `limit` (optional) numeric - set to the maximum number of concepts and mappings to return with the source; note that this is only applicable if `includeConcepts` or `includeMappings` is set to true
 
 ### Response
-* Typical response -- with `includeMappings` and `includeConcepts` set to `false`
+* Typical response -- with `includeMappings`, `includeConcepts` and `includeReferences` set to `false`
 ```
 Status: 200 OK
 ```
@@ -159,7 +160,7 @@ Status: 200 OK
 }
 ```
 
-* If `includeConcepts` or `includeMappings` parameters are set to `true`, collection details remain the same as above with the addition of `concepts` and/or `mappings` attributes that include JSON lists of the results.
+* If `includeConcepts`, `includeMappings` or `includeReferences` parameters are set to `true`, collection details remain the same as above with the addition of `concepts`, `mappings`, and/or `references` attributes that include JSON lists of the results.
 ```
 Status: 200 OK
 ```
@@ -174,6 +175,10 @@ Status: 200 OK
 
    "mappings": [
       ...      # List of mapping results included here
+   ],
+
+   "references": [
+      ...      # List of references in the collection
    ]
 }
 ```
