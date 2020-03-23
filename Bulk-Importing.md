@@ -1,7 +1,5 @@
 ## Overview
-Concepts and mappings for a given source may number in the tens of thousands, so there needs to be a process for populating these in bulk and for applying updates over time that is more efficient than using individual REST API calls to modify or create one resource at a time.
-
-For this purpose there is a REST API endpoint `/manage/bulkimport/`, which can be used by an administrator to import resources in bulk (see [Rest Import](#Rest-Import)).
+Concepts and mappings for a given source may number in the tens of thousands, so there needs to be a process for populating these in bulk and for applying updates over time that is more efficient than using individual REST API calls to modify or create one resource at a time. For this purpose there is a REST API endpoint `/manage/bulkimport/`, which can be used by an administrator to import resources in bulk.
 
 There are also two Django management commands, which can currently be run directly on the OCL server (see [Import Scripts](#Import-Scripts)).
 
