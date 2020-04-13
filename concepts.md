@@ -270,9 +270,13 @@ GET /user/sources/:source/[:sourceVersion/]concepts/
     * **includeMappings** (optional) string - default is "false" (even if "verbose" is set to "true"); set to "true" to return direct mappings contained in this source
     * **includeInverseMappings** (optional) string - default is "false" (even if "verbose" is set to "true"); set to "true" to return inverse mappings contained in this source
 
-### Example
+### Examples
 ```
+# Retrieve concepts matching free text search
 GET /orgs/WHO/sources/ICD-10-2010/concepts/?q=tuberculosis
+
+# Retrieve concepts with a concept_class of "Symptom" or "Diagnosis"
+https://api.staging.openconceptlab.org/orgs/PEPFAR-Test7/sources/MER/concepts/?conceptClass="Symptom"+OR+"Diagnosis"
 ```
 
 ### Response
