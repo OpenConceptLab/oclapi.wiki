@@ -97,7 +97,7 @@ POST /[:ownerType/]:owner/:repoType/:repo/:repoVersion/export/
 ```
 * Notes
     * `:repoVersion` is required. If `HEAD` version is requested, the API will return `405 Not Allowed`.
-    * This request only triggers the creation of the export file and does not return the `Location`. It is necessary to follow up with a GET request after the file has been processed in order to get the `Location`
+    * This request only triggers the creation of the export file and does **NOT** return the `Location`. It is necessary to follow up with a GET request after the file has been processed in order to get the `Location`
 
 ### Example
 * Create the export file for v2.2 of the CIEL source
@@ -114,11 +114,9 @@ Status: 202 Accepted
 ```
 Status: 409 Conflict
 ```
-* If the export file already exists
+* If the export file already exists (This won't return `Location` header, to get `Location` header please use GET request)
 ```
 Status: 303 See Other
-Response Header:
-Location: https://ocl-source-export-production.s3.amazonaws.com/CIEL/CIEL_55572f688a86f24b48d935be.20150516122820.tgz?Signature=fmBSI6hL9IhN4mu4W5x%2FPFs5uxw%3D&Expires=1431864368&AWSAccessKeyId=...
 ```
 * If the request is otherwise invalid - return the appropriate error code
 
