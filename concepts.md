@@ -1048,11 +1048,11 @@ DELETE /user/sources/:source/concepts/:concept/extras/:field_name/
 
 ## Search and Filter Behavior
 * Text Search (e.g. `q=criteria`) - NOTE: Plus-sign (+) indicates relative relevancy weight of the term
-    * concept.names.name (++++), concept.descriptions.description (+)
+    * concept.id (++++), concept.names.name (++++), concept.descriptions.description (+)
 * Facets
     * **conceptClass** - concept.concept_class
     * **datatype** - concept.datatype
-    * **locale** - concept.names[*].locale
+    * **locale** - concept.names.locale
     * **retired** - concept.retired (default=false)
     * **source** - concept.source
     * **owner** - concept.owner
