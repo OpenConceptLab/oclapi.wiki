@@ -203,6 +203,71 @@ POST /users/
 ```
 * Status: 400 Bad Request - if the user already exists, or other errors. (Cannot distinguish between already exists active, or deactivated users?)
 
+* Signup
+Signup a user. Will require email confirmation before the user can login.
+
+```
+POST /users/signup/
+```
+* Input
+    * **username** (required) string - username; must be unique
+    * **name** (required) string - public name
+    * **email** (required) string - public email address
+    * **company** (optional) string - public company name
+    * **location** (optional) string - public location (e.g. Boston, MA, USA)
+    * **preferred_locale** (optional) string - ordered, comma-separated list of preferred locales (e.g. "en", "es", "en,es")
+    * **website** (optional) string - fully-specified URL
+    * **extras** (optional) json dictionary - additional metadata
+    * **email_verify_success_url** - url to redirect to after email confirmation signup success
+    * **email_verify_failure_url** - url to redirect to after email confirmation signup failure
+```JSON
+{
+    "username": "johnnydoe",
+    "name": "Johnny Doe",
+    "email": "jdoe@me.com",
+    "company": "My New Company",
+    "location": "Eldoret, Kenya",
+    "preferred_locale": "en,sw",
+    "website": "http://mydomain.me/",
+    "extras": { "my-field": "my-value" }
+}
+```
+
+### Response
+* Status: 201 Created
+* Location: http://api.openconceptlab.com/users/johnnydoe/
+```JSON
+{
+    "type": "User",
+
+    "uuid": "8d94f280-c2cc-11de-8d13-0010c6dffd0f",
+    "username": "johnnydoe",
+    "name": "Johnny Doe",
+    "company": "My New Company",
+    "location": "Eldoret, Kenya",
+    "email": "jdoe@me.com",
+    "preferred_locale": "en,sw",
+    "website": "http://mydomain.me/",         # NOT CURRENTLY IMPLEMENTED
+
+    "extras": { "my-field": "my-value" },
+
+    "url": "/users/johnnydoe/",
+    "collections_url": "/users/johnnydoe/collections/",
+    "sources_url": "/users/johnnydoe/sources/",
+    "orgs_url": "/users/johnnydoe/orgs/",
+
+    "orgs": 0,
+    "public_collections": 0,
+    "public_sources": 0,
+
+    "created_on": "2008-01-14T04:33:35Z",
+    "created_by": "johnnydoe",
+    "updated_on": "2008-01-14T04:33:35Z",
+    "updated_by": "johnnydoe"
+}
+```
+* Status: 400 Bad Request - if the user already exists, or other errors. (Cannot distinguish between already exists active, or deactivated users?)
+
 
 
 ## List organizations that user is a member of
@@ -264,6 +329,7 @@ PUT /users/:user/reactivate/
 * This is intended to be called by the application user.
 * We assume that the end user has authenticated with the application with a username & password.
 * We also assume that there is a corresponding API user with the same username (mnemonic), and that the application user supplied a hashed password when it created this API user.
+* If the user created their account via the signup route, they need to have confirmed their email to do this. 
 ```
 POST /users/login/
 ```
@@ -271,6 +337,8 @@ POST /users/login/
 * Input
     * **username** (required) string - username that exists both in the application and in the API
     * **password** (required) string - hashed version of the end user's application password
+    * **email_verify_success_url** - url to redirect to after email confirmation signup success
+    * **email_verify_failure_url** - url to redirect to after email confirmation signup failure
 
 ### Response
 * Status: 200 OK
