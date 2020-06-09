@@ -142,7 +142,8 @@ GET /users/
 
 
 ## Create new user
-* Create new user - requires administrative rights - standard users will do this through the web application and will use the web app's user account
+### Create new user
+* Requires administrative rights - standard users will do this through the web application and will use the web app's user account
 ```
 POST /users/
 ```
@@ -205,7 +206,7 @@ POST /users/
 
 
 
-* Signup
+### Signup
 Signup a user. Will require email confirmation before the user can login.
 
 ```
