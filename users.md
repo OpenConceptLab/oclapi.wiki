@@ -203,6 +203,8 @@ POST /users/
 ```
 * Status: 400 Bad Request - if the user already exists, or other errors. (Cannot distinguish between already exists active, or deactivated users?)
 
+
+
 * Signup
 Signup a user. Will require email confirmation before the user can login.
 
