@@ -241,11 +241,13 @@ POST /orgs/:org/sources/:source/mappings/
 ```
 * Input
     * Internal Mapping: `from_concept` and `to_concept` are stored in OCL
+        * **id** (optional) string - ID is auto-generated if not provided
         * **map_type** (required) string - map type
         * **external_id** (optional) string - external unique identifier for import/export
         * **from_concept_url** (required) string - relative URL of the "from" concept
         * **to_concept_url** (required) string - relative URL for the "to" concept
     * External Mapping: `from_concept` is stored in OCL; `to_source` is defined in OCL, but `to_concept` is not
+        * **id** (optional) string - ID is auto-generated if not provided
         * **map_type** (required) string - map type
         * **external_id** (optional) string - external unique identifier for import/export
         * **from_concept_url** (required) string - relative URL of the "from" concept
