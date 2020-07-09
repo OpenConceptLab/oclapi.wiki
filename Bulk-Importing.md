@@ -1,7 +1,33 @@
 ## Overview
-Concepts and mappings for a given source may number in the tens of thousands, so there needs to be a process for populating these in bulk and for applying updates over time that is more efficient than using individual REST API calls to modify or create one resource at a time. For this purpose there is a REST API endpoint `/manage/bulkimport/`, which can be used by an administrator to import resources in bulk.
+OCL exposes a method for submitting a bulk import file to the OCL API that is processed asynchronously on the server. A bulk import file may include creates, updates, or deletes for multiple owners and repositories. This approach is significantly more efficient than using individual REST API calls to modify or create one resource at a time. A bulk import file is processed using the credentials provided in the bulk import request.
 
-There are also two Django management commands, which can currently be run directly on the OCL server (see [Import Scripts](#Import-Scripts)).
+Note that OCL also provides two Django management commands for running imports directly on the OCL server by a system administrator (see [Bulk Importing](#Import-Scripts)). Use of the Django management commands is deprecated, however, and we do not guarantee support moving forward. The bulk import API method presented here will replace these Django management commands in the future.
+
+### Bulk Import Syntax
+A bulk import script is a JSON lines file, where each line is an OCL-formatted JSON resource. The syntax of each resource is the same as described elsewhere in the OCL documentation, with three modifications:
+* Each resource must include a `type` attribute specifying a valid resource type, eg `Concept`, `Source`, `Organization`
+* Each resource must define an owner and, if applicable, a repository. These are defined using one or more of these attributes: `owner`, `owner_type`, `source`, `collection`
+* Each resource may optionally provide processing directives. Currently supported processing directives are:
+    * `__action`: There are 4 action types supported:
+        * `CREATE_OR_UPDATE` (default) - By default, the bulk importer will attempt to update a resource if it already exists; otherwise it will try to create a new resource.
+        * `CREATE` - The bulk importer will attempt to create a new resource regardless of whether it already exists
+        * `UPDATE` - The bulk importer will attempt to update a resource regardless of whether it exists
+        * `DELETE` - The bulk importer will attempt to delete a resource
+        * `SKIP` - The bulk importer will skip the resource (not currently implemented)
+    * `__cascade`: For resources of type `Reference`, it is possible to specify whether and how mappings are cascaded:
+        * `None` (default) - No cascading will occur. Only the 
+        * `sourcemappings` - Mappings stored in the same source whose `from_concept` matches a concept that is being added to a collection will also be added
+
+### Bulk Import Example
+The following bulk import script would create an organization, a source, and a concept:
+```
+{"type": "Organization", "id": "MyOrg", "name": "My Demo Organization"}
+{"type": "Source", "id": "MyTestSource", "short_code": "MyTestSource", "name": "My Test Source", "full_name": "My Test Source", "owner": "MyOrg", "owner_type": "Organization", "description": "Using this source just for testing purposes", "source_type": "Dictionary", "public_access": "View", "default_locale": "en", "supported_locales": "en", "custom_validation_schema": "None"}
+{"type": "Concept", "retired": false, "datatype": "None", "concept_class": "Disaggregate", "source": "MyTestSource", "extras": null, "descriptions": null, "owner": "MyOrg", "owner_type": "Organization", "external_id": "HSpL3hSBx6F", "id": "HSpL3hSBx6F", "names": [{"locale": "en", "locale_preferred": true, "external_id": null, "name": "50+, Male, Negative", "name_type": "Fully Specified"}]}
+```
+
+### Bulk Import Permissions
+The bulk importer processes a bulk import script using the credentials provided in the bulk import request (eg. the `Authorization` request header). All actions taken by the bulk importer use these credentials, meaning that the user must have the required permissions for each action. This includes GET requests that the bulk importer submits to determine whether resources already exist in OCL.
 
 ## REST Bulk Import
 * Post a JSON import file for asynchronous bulk processing
@@ -55,6 +81,7 @@ GET /manage/bulkimport/?task=2344a457-cfdf-4985-ae0f-b2797d33a1a2&result=json
 * **STARTED**: If the bulk import is being processed and is not yet complete, the response will have a status of `STARTED`
 * If the import resulted in an error...
 * If the import is complete, the response will contain the results of the import in the requested format (summary, report, or JSON)
+
 
 ## Import scripts
 The import scripts are setup for two import use cases:
