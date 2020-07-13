@@ -1,7 +1,7 @@
 ## Overview
 OCL exposes a method for submitting a bulk import file to the OCL API that is processed asynchronously on the server. A bulk import file may include creates, updates, or deletes for multiple owners and repositories. This approach is significantly more efficient than using individual REST API calls to modify or create one resource at a time. A bulk import file is processed using the credentials provided in the bulk import request.
 
-Note that OCL also provides two Django management commands for running imports directly on the OCL server by a system administrator (see [Bulk Importing](#Import-Scripts)). Use of the Django management commands is deprecated, however, and we do not guarantee support moving forward. The bulk import API method presented here will replace these Django management commands in the future.
+Note that OCL also provides two Django management commands for running imports directly on the OCL server by a system administrator (see [Server-Side Bulk Imports](#Server-Imports)). Use of the Django management commands is deprecated, however, and we do not guarantee support moving forward. The bulk import API method presented here will replace these Django management commands in the future.
 
 ### Bulk Import Syntax
 A bulk import script is a JSON lines file, where each line is an OCL-formatted JSON resource. The syntax of each resource is the same as described elsewhere in the OCL documentation, with three modifications:
