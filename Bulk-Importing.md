@@ -47,8 +47,39 @@ GET /manage/bulkimport/?task=:taskid[&result=:format]
   * **task** (Required for GET request) - Task ID of a previously submitted bulk import request
   * **result** (Optional) - default="summary"; format of the results to be returned. Options are:
     * **summary** -- one line of plain text (see `OclImportResults.get_detailed_summary()`)
-    * **report** -- longer report of plain text (see `OclImportResults.display_report()`)
-    * **json** -- full results object serialized to JSON (see `OclImportResults.to_json()`)
+
+```
+Processed 348 of 348 -- 346 NEW (200:39, 201:307); 1 UPDATE (200:1); 1 DELETE (200:1)
+```
+
+* **report** -- longer report of plain text (see `OclImportResults.display_report()`)
+
+```
+REPORT OF IMPORT RESULTS:
+/orgs/DATIM-MOH-BW-FY19/collections/HTS-TST-N-MOH-HllvX50cXC0/:
+NEW 200:
+[{"message": "Added the latest versions of concept to the collection. Future updates will not be added automatically.",
+"added": true, "expression":
+...
+```
+
+* **json** -- full results object serialized to JSON (see `OclImportResults.to_json()`)
+
+```
+{
+    "count": 348,
+    "elapsed_seconds": 94.10947012901306,
+    "total_lines": 348,
+    "num_skipped": 0,
+    "results": {
+        "/orgs/DATIM-MOH-BW-FY19/collections/HTS-TST-N-MOH-HllvX50cXC0/": {
+            "NEW": {
+                "200": [
+                    {
+                        "obj_type": "Reference",
+                        "text": "{\"data\": {\"expressions\": [\"/orgs/DATIM-MOH-BW-FY19/sources/DATIM-Alignment-Indicators/mappings/MAP-DATIM-HAS-OPTION-HTS_TST_N_MOH-HllvX50cXC0/\", \"/orgs/PEPFAR/sources/DATIM-MOH-FY19/concepts/HTS_TST_N_MOH/\", \"/orgs/PEPFAR/sources/DATIM-MOH-FY19/concepts/HllvX50cXC0/\", \"/orgs/DATIM-MOH-BW-FY19/sources/
+```
+
 * Notes:
   * Bulk imports are processed on behalf of the requesting user. Each line in an import file is processed separately and the user must have appropriate permissions for each line to be processed successfully.
   * The payload for POSTs should contain resources to be created (each in a new line). Note that you are able to mix multiple resource types.
