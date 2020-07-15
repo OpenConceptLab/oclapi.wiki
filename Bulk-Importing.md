@@ -108,7 +108,9 @@ GET /manage/bulkimport/?task=2344a457-cfdf-4985-ae0f-b2797d33a1a2&result=json
 ```
 
 ### Response - GET
-* **PENDING**: If the bulk import is queued and processing has not yet begun, the response will have a status of `PENDING` (the same as above)
-* **STARTED**: If the bulk import is being processed and is not yet complete, the response will have a status of `STARTED`
-* If the import resulted in an error...
-* If the import is complete, the response will contain the results of the import in the requested format (summary, report, or JSON)
+* 200: Import finished processing (though there may have been an error)
+    * If the import is complete, the response will contain the results of the import in the requested format (summary, report, or JSON)
+* 200 (in the future this will be 202):
+    ***PENDING**: If the bulk import is queued and processing has not yet begun, the response will have a status of `PENDING` (the same as above)
+    * **STARTED**: If the bulk import is being processed and is not yet complete, the response will have a status of `STARTED`
+* 404: The import task ID was not found for the requesting user
