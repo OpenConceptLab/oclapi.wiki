@@ -17,7 +17,6 @@
 * [[Subscriptions]]
 * [[Subscription Client Testing Process]]
 * [[OpenMRS to OCL Mapping]]
-* [[Automating CIEL Import]]
 
 **Troubleshooting & Operations**
 * [[Data integrity checks]]
