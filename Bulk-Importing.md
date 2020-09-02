@@ -13,7 +13,8 @@ A bulk import script is a JSON lines file, where each line is an OCL-formatted J
         * `CREATE` - The bulk importer will attempt to create a new resource regardless of whether it already exists
         * `UPDATE` - The bulk importer will attempt to update a resource regardless of whether it exists
         * `DELETE` - The bulk importer will attempt to delete a resource
-        * `SKIP` - The bulk importer will skip the resource (not currently implemented)
+        * _`SKIP`_ (not currently implemented) - The bulk importer will skip the resource
+        * _`DELETE_IF_EXISTS`_ (not currently implemented) - The bulk importer will attempt to delete a resource if it confirms that it exists
     * `__cascade`: For resources of type `Reference`, it is possible to specify whether and how mappings are cascaded:
         * `None` (default) - No cascading will occur. Only the 
         * `sourcemappings` - Mappings stored in the same source whose `from_concept` matches a concept that is being added to a collection will also be added
