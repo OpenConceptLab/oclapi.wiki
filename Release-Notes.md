@@ -8,5 +8,6 @@
 * Bulk import yields inconsistent results ([ocl_issues/#297](https://github.com/openconceptlab/ocl_issues/issues/297))
 * User specific endpoint returns all organizations ([ocl_issues/#295](https://github.com/openconceptlab/ocl_issues/issues/295))
 * Collections in one organization shows up in query for collections in other organization ([ocl_issues/#285](https://github.com/openconceptlab/ocl_issues/issues/285)) 
-### Build
+### Meta
 * [Release build](https://ci.openmrs.org/browse/OCL-OA-355)
+* [Commit 67a8b9f3f00acfd3bfc04cc7b87fa97a7d616d8d](https://github.com/OpenConceptLab/oclapi/commit/67a8b9f3f00acfd3bfc04cc7b87fa97a7d616d8d)
