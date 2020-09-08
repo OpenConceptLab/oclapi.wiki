@@ -1,7 +1,11 @@
 
 
 ## Release: August 28, 2020
-* ocl_issues/#295
-* #590
-* #589
-* #285
+### Enhancements
+* Bulk import returns HTTP 202 if import is in progress ([ocl_issues/#259](https://github.com/openconceptlab/ocl_issues/issues/259))
+* Concept display name is returned based on dictionary locale ([ocl_issues/#264](https://github.com/openconceptlab/ocl_issues/issues/264))
+### Bug Fixes
+* Bulk import yields inconsistent results ([ocl_issues/#297](https://github.com/openconceptlab/ocl_issues/issues/297))
+* User specific endpoint returns all organizations ([ocl_issues/#295](https://github.com/openconceptlab/ocl_issues/issues/295))
+* Collections in one organization shows up in query for collections in other organization ([ocl_issues/#285](https://github.com/openconceptlab/ocl_issues/issues/285)) 
+
