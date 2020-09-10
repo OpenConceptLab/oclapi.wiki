@@ -33,6 +33,7 @@
 * [[Docker networking and Security]]
 
 **Other**
+* [[API Release Notes|Release Notes]]
 * [[API Developer Guide|Developer's Guide]]
 * [[MongoDB Diagram|DB Diagram]]
 * [[API Permissions Summary]]
