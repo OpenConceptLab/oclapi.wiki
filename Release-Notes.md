@@ -1,3 +1,8 @@
+## Release: oclapi-356 (September 11, 2020)
+### Bug Fixes
+* Collection references are not deleted properly ([ocl_issues/#303](https://github.com/openconceptlab/ocl_issues/issues/303))
+
+***
 
 
 ## Release: oclapi-355 (September 9, 2020)
