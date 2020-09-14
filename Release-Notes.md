@@ -1,6 +1,6 @@
 ## Release: oclapi-356 (September 11, 2020)
 ### Bug Fixes
-* Collection references are not deleted properly ([ocl_issues/#303](https://github.com/openconceptlab/ocl_issues/issues/303))
+* Multiple versions of concepts show up in HEAD and concepts are not deleted properly from Collection ([ocl_issues/#303](https://github.com/openconceptlab/ocl_issues/issues/303))
 
 ***
 
