@@ -1,3 +1,12 @@
+##Release Process Overview
+* All OCL projects will follow the same release approach
+* Publish a single consolidated Release Notes page
+* We will release each project separately, but attempt to align major version numbers (eg working now on v2 of all services)
+* Create ZenHub release for tickets and create GitHub release for code
+* Add links to releases and build in the release notes and summarize both bug fixes and enhancements
+
+***
+
 ## Release: oclapi-356 (September 11, 2020)
 ### Bug Fixes
 * Multiple versions of concepts show up in a collection's HEAD version due to improper concept reference deletes ([ocl_issues/#303](https://github.com/openconceptlab/ocl_issues/issues/303))
