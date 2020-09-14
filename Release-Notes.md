@@ -1,4 +1,4 @@
-##Release Process Overview
+## Release Process Overview
 * All OCL projects will follow the same release approach
 * Publish a single consolidated Release Notes page
 * We will release each project separately, but attempt to align major version numbers (eg working now on v2 of all services)
