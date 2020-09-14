@@ -1,6 +1,9 @@
 ## Release: oclapi-356 (September 11, 2020)
 ### Bug Fixes
 * Multiple versions of concepts show up in HEAD and concepts are not deleted properly from Collection ([ocl_issues/#303](https://github.com/openconceptlab/ocl_issues/issues/303))
+### Meta
+* [Release build](https://ci.openmrs.org/browse/OCL-OA-355)
+* [Commit 4d1b8ee8f1df3b1b21f217e65220edec8c1e9cd5](https://github.com/OpenConceptLab/oclapi/commit/4d1b8ee8f1df3b1b21f217e65220edec8c1e9cd5)
 
 ***
 
