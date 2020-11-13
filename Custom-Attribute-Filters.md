@@ -76,3 +76,45 @@ continue to work...
 I would imagine the not equal query to be constructed as
 ?extras__dimensionItemType!=INDICATOR (with the '!' after field name).
 
+## Notes on oclapi2 implementation from Sunny
+The query structure is a bit different in ES. Following are the examples:
+Consider the following Source:
+```
+{
+  "short_code": "DATIM-Alignment-Indicators",
+  "name": "DATIM MOH Burundi Alignment Indicators",
+  "url": "/orgs/DATIM-MOH-BI-FY19/sources/DATIM-Alignment-Indicators/",
+  "owner": "DATIM-MOH-BI-FY19",
+  "owner_type": "Organization",
+  "owner_url": "/orgs/DATIM-MOH-BI-FY19/",
+  "version": "HEAD",
+  "created_at": "2020-09-11T05:04:52.310583Z",
+  "id": "DATIM-Alignment-Indicators",
+  "source_type": "Dictionary",
+  "updated_at": "2020-09-14T12:00:16.660844Z",
+  "canonical_url": null,
+  "extras": {
+    "datim_moh_object": true,
+    "datim_moh_period": "FY19",
+    "datim_moh_country_code": "BI"
+  }
+}
+```
+ - Following will work to get the above source in search results
+`GET /sources/?extras.datim_moh_period=FY19`   # Exact match
+`GET /sources/?extras.datim_moh_period=FY*`     # Starts With
+`GET /sources/?extras.datim_moh_period=*FY*`   # Contains
+`GET /sources/?extras.datim_moh_period=*fy*`   # Caseinsensitive by default
+`GET /sources/?extras.datim_moh_period=bar FY19`   # Multi Value OR (has to be separated by space, ES way)
+`GET /sources/?extras.datim_moh_period=XY* FY19`   # Multi Value OR (has to be separated by space, ES way)
+`GET /sources/?extras.datim_moh_period=XY* FY*`   # Multi Value OR (has to be separated by space, ES way)
+`GET /sources/?extras.datim_moh_period=FY*&extras.datim_moh_object=true`   # Multi Field AND
+`GET /sources/?q=datim&extras.datim_moh_period=FY*`   # with `q` param
+
+ - Following will work to exclude this source:
+`GET /sources/?extras.datim_moh_period=!*FY*`   # not(!) contains clause
+`GET /sources/?extras.datim_moh_period=!FY*`   # not(!) contains clause
+`GET /sources/?extras.datim_moh_period=!FY19`   # not(!) contains clause
+
+This was supported out of the box by ES, by just querying for extras.
+Let me know if this is good enough, or if we have to add more custom behaviors.
