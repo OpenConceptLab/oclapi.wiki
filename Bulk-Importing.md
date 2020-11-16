@@ -3,10 +3,11 @@ OCL exposes a method for submitting a bulk import file to the OCL API that is pr
 
 Note that OCL also provides two Django management commands for running imports directly on the OCL server by a system administrator (see [Server-Side Bulk Imports](#Server-Imports)). Use of the Django management commands is deprecated, however, and we do not guarantee support moving forward. The bulk import API method presented here will replace these Django management commands in the future.
 
-### Bulk Import Syntax
+## Bulk Import Scripts
+### Syntax
 A bulk import script is a JSON lines file, where each line is an OCL-formatted JSON resource. The syntax of each resource is the same as described elsewhere in the OCL documentation, with three modifications:
 * Each resource must include a `type` attribute specifying a valid resource type, eg `Concept`, `Source`, `Organization`
-* Each resource must define an owner and, if applicable, a repository. These are defined using one or more of these attributes: `owner`, `owner_type`, `source`, `collection`
+* For all resources other than orgs and users, each resource must define an owner and, if applicable, a repository. These are defined using one or more of these attributes: `owner`, `owner_type`, `source`, `collection`.
 * Each resource may optionally provide processing directives. Currently supported processing directives are:
     * `__action`: There are 4 action types supported:
         * `CREATE_OR_UPDATE` (default) - By default, the bulk importer will attempt to update a resource if it already exists; otherwise it will try to create a new resource.
@@ -19,7 +20,7 @@ A bulk import script is a JSON lines file, where each line is an OCL-formatted J
         * `None` (default) - No cascading will occur. Only the 
         * `sourcemappings` - Mappings stored in the same source whose `from_concept` matches a concept that is being added to a collection will also be added
 
-### Bulk Import Example
+### Bulk Import Script Example
 The following bulk import script would create an organization, a source, and a concept:
 ```
 {"type": "Organization", "id": "MyOrg", "name": "My Demo Organization"}
@@ -27,11 +28,11 @@ The following bulk import script would create an organization, a source, and a c
 {"type": "Concept", "retired": false, "datatype": "None", "concept_class": "Disaggregate", "source": "MyTestSource", "extras": null, "descriptions": null, "owner": "MyOrg", "owner_type": "Organization", "external_id": "HSpL3hSBx6F", "id": "HSpL3hSBx6F", "names": [{"locale": "en", "locale_preferred": true, "external_id": null, "name": "50+, Male, Negative", "name_type": "Fully Specified"}]}
 ```
 
-### Bulk Import Permissions
+## Bulk Import Permissions
 The bulk importer processes a bulk import script using the credentials provided in the bulk import request (eg. the `Authorization` request header). All actions taken by the bulk importer use these credentials, meaning that the user must have the required permissions for each action. This includes GET requests that the bulk importer submits to determine whether resources already exist in OCL.
 
-## REST Bulk Import
-* Post a JSON import file for asynchronous bulk processing
+## POST a Bulk Import to the standard queue
+* Post a JSON bulk import file for asynchronous processing in the standard queue. The standard queue has multiple workers processing in parallel, and therefore bulk imports may not be processed in the order that they are submitted.
 ```
 POST /manage/bulkimport/
 ```
@@ -40,7 +41,34 @@ POST /manage/bulkimport/
   * **test_mode** - default=`false`; set to `true` to only run a test import \<NOT CURRENTLY SUPPORTED!\>
   * **update_if_exists** - default=`true`; set to `false` to skip updating resources that already exist
 
-* Get the status or results of a previously submitted bulk import
+## POST a Bulk Import to a user assigned queue
+* Adds a JSON bulk import file for asynchronous processing in a user assigned queue. User assigned queues process bulk import files using only one worker, therefore guaranteeing that they will be processed in the order in which they are submitted.
+```
+POST /manage/bulkimport/:queue/
+```
+  * `:queue` - User-assigned queue mnemonic
+
+* POST Request Parameters:
+  * **test_mode** - default=`false`; set to `true` to only run a test import \<NOT CURRENTLY SUPPORTED!\>
+  * **update_if_exists** - default=`true`; set to `false` to skip updating resources that already exist
+
+## Get a list of active and recent bulk imports for a user in the standard and user assigned queues
+```
+GET /manage/bulkimport/
+```
+* GET Request Parameters:
+  * Root user only:
+    * **username** - optionally filter by username; for root, bulk imports for all users are returned by default
+
+## Get a list of active and recent bulk imports for a user in a specified queue
+```
+GET /manage/bulkimport/:queue/
+```
+* GET Request Parameters:
+  * Root user only:
+    * **username** - optionally filter by username; for root, bulk imports for all users are returned by default
+
+## Get the status or results of a previously submitted bulk import
 ```
 GET /manage/bulkimport/?task=:taskid[&result=:format]
 ```
@@ -48,7 +76,6 @@ GET /manage/bulkimport/?task=:taskid[&result=:format]
   * **task** (Required for GET request) - Task ID of a previously submitted bulk import request
   * **result** (Optional) - default="summary"; format of the results to be returned. Options are:
     * **summary** -- one line of plain text (see `OclImportResults.get_detailed_summary()`)
-
 ```
 Processed 348 of 348 -- 346 NEW (200:39, 201:307); 1 UPDATE (200:1); 1 DELETE (200:1)
 ```
