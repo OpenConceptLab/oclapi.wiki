@@ -26,39 +26,40 @@ Consider the following Source:
   }
 }
 ```
- - Following will work to get the above source in search results
-`GET /sources/?extras.datim_moh_period=FY19`   # Exact match
-`GET /sources/?extras.datim_moh_period=FY*`     # Starts With
-`GET /sources/?extras.datim_moh_period=*FY*`   # Contains
-`GET /sources/?extras.datim_moh_period=*fy*`   # Caseinsensitive by default
-`GET /sources/?extras.datim_moh_period=bar FY19`   # Multi Value OR (has to be separated by space, ES way)
-`GET /sources/?extras.datim_moh_period=XY* FY19`   # Multi Value OR (has to be separated by space, ES way)
-`GET /sources/?extras.datim_moh_period=XY* FY*`   # Multi Value OR (has to be separated by space, ES way)
-`GET /sources/?extras.datim_moh_period=FY*&extras.datim_moh_object=true`   # Multi Field AND
-`GET /sources/?q=datim&extras.datim_moh_period=FY*`   # with `q` param
 
- - Following will work to exclude this source:
-`GET /sources/?extras.datim_moh_period=!*FY*`   # not(!) contains clause
-`GET /sources/?extras.datim_moh_period=!FY*`   # not(!) contains clause
-`GET /sources/?extras.datim_moh_period=!FY19`   # not(!) contains clause
+#### Following will work to get the above source in search results
+* `GET /sources/?extras.datim_moh_period=FY19`   # Exact match
+* `GET /sources/?extras.datim_moh_period=FY*`     # Starts With
+* `GET /sources/?extras.datim_moh_period=*FY*`   # Contains
+* `GET /sources/?extras.datim_moh_period=*fy*`   # Caseinsensitive by default
+* `GET /sources/?extras.datim_moh_period=bar FY19`   # Multi Value OR (has to be separated by space, ES way)
+* `GET /sources/?extras.datim_moh_period=XY* FY19`   # Multi Value OR (has to be separated by space, ES way)
+* `GET /sources/?extras.datim_moh_period=XY* FY*`   # Multi Value OR (has to be separated by space, ES way)
+* `GET /sources/?extras.datim_moh_period=FY*&extras.datim_moh_object=true`   # Multi Field AND
+* `GET /sources/?q=datim&extras.datim_moh_period=FY*`   # with `q` param
+
+#### Following will work to exclude this source:
+* `GET /sources/?extras.datim_moh_period=!*FY*`   # not(!) contains clause
+* `GET /sources/?extras.datim_moh_period=!FY*`   # not(!) contains clause
+* `GET /sources/?extras.datim_moh_period=!FY19`   # not(!) contains clause
 
 This was supported out of the box by ES, by just querying for extras.
 Let me know if this is good enough, or if we have to add more custom behaviors.
 
 
 ### Attribute Exists:
-`/sources/?extras.exists=datim_moh_country_code` # single attr exists
-`/sources/?extras.exists=datim_moh_country_code,datim_moh_period` # multiple attrs exists
-`/sources/?extras.exists=datim_moh_country_code,datim_moh_period&extras.datim_moh_object=false` # multiple attrs exists with extra attr value search
+* `/sources/?extras.exists=datim_moh_country_code` # single attr exists
+* `/sources/?extras.exists=datim_moh_country_code,datim_moh_period` # multiple attrs exists
+* `/sources/?extras.exists=datim_moh_country_code,datim_moh_period&extras.datim_moh_object=false` # multiple attrs exists with extra attr value search
 
 ### Space in attribute name:
-`/sources/?extras.foo bar=foobar` 
-`/sources/?extras.foo+bar=foobar` 
-`/sources/?extras.exists=foo bar`
-`/sources/?extras.exists=foo bar,datim_moh_country_code`
+* `/sources/?extras.foo bar=foobar` 
+* `/sources/?extras.foo+bar=foobar` 
+* `/sources/?extras.exists=foo bar`
+* `/sources/?extras.exists=foo bar,datim_moh_country_code`
 
 ### Space in attribute value/search criteria
-`/sources/?extras.foo bar=foo bar foo` # will find extras["foo bar"] = "foo" or "foo bar" and similar 
+* `/sources/?extras.foo bar=foo bar foo` # will find extras["foo bar"] = "foo" or "foo bar" and similar 
 
 
 ## Original OCLAPI v1 Solr implementation
