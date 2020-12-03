@@ -1,3 +1,7 @@
+❗| Warning: This page is going to be retired and documentation for new releases will be maintained at - https://github.com/OpenConceptLab/ocl-docs/blob/main/docs/source/technical/releases.md
+:---: | :---
+
+
 ## Release Process Overview
 * All OCL projects will follow the same release approach
 * Publish a single consolidated Release Notes page
