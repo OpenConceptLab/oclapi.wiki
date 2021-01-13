@@ -1,4 +1,4 @@
-❗| Warning: This page is going to be retired and documentation for new releases will be maintained at - https://github.com/OpenConceptLab/ocl-docs/blob/main/docs/source/technical/releases.md
+❗| Warning: This page is going to be retired and documentation for new releases will be maintained at - https://github.com/OpenConceptLab/ocl-docs/blob/main/docs/source/oclapi/releases.md
 :---: | :---
 
 
