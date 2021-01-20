@@ -1,3 +1,6 @@
+❗| Warning: This page is going to be retired and documentation for new releases will be maintained at - https://github.com/OpenConceptLab/ocl-docs/blob/main/docs/source/oclapi/user/mappings.md
+:---: | :---
+
 ## Table of Contents
 * [Overview](mappings#overview)
 * [Get a single mapping](mappings#get-a-single-mapping)
