@@ -1,3 +1,6 @@
+❗| Warning: This page is going to be retired and any documentation for this will be maintained at - https://github.com/OpenConceptLab/ocl-docs/
+:---: | :---
+
 There is a tool in the web repo that allows easy import/creation of organizations and sources:
 
 ```
