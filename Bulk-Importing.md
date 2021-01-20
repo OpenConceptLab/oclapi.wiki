@@ -1,4 +1,4 @@
-❗| Warning: This page is going to be retired and documentation for new releases will be maintained at - https://github.com/OpenConceptLab/ocl-docs/blob/main/docs/source/oclapi/technical/bulkimporting.md
+❗| Warning: This page is going to be retired and this documentation will be maintained at - https://github.com/OpenConceptLab/ocl-docs/blob/main/docs/source/oclapi/technical/bulkimporting.md
 :---: | :---
 
 ## Overview
