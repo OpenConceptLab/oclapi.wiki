@@ -1,3 +1,6 @@
+❗| Warning: This page is going to be retired and this documentation will be maintained at - https://github.com/OpenConceptLab/ocl-docs/blob/main/docs/source/oclapi/admin/dockernetworkingandsecurity.md
+:---: | :---
+
 ## Purpose
 This page shows what's done to block all inbound traffic except for __http__, __https__, __ssh__ and __icmp__ traffic. In other words, how access to mongo, solr etc is blocked from outside.
 
