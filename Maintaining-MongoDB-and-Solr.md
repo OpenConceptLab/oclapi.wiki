@@ -1,3 +1,6 @@
+❗| Warning: This page is going to be retired and this documentation will be maintained at - https://github.com/OpenConceptLab/ocl-docs/
+:---: | :---
+
 # Overview
 
 OCLAPI's data is kept in MongoDB and Solr. MongoDB and Solr are wrapped in `ocl_mongo` and `ocl_solr` containers, respectively.
