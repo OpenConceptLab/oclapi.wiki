@@ -1,3 +1,6 @@
+❗| Warning: This page is going to be retired and this documentation will be maintained at - https://github.com/OpenConceptLab/ocl-docs/blob/main/docs/source/oclapi/technical/subscriptions.md
+:---: | :---
+
 ## Table of Contents
 **Overview**
 * [Overview](Subscriptions#overview)
