@@ -1,3 +1,5 @@
+❗| Warning: This page is going to be retired and this documentation will be maintained at - https://github.com/OpenConceptLab/ocl-docs/
+:---: | :---
 # Overview
 
 OCLAPI's `Common` setting class dictates that every MongoDB update triggers an update in Solr's index. As the data grows this causes problems in running unit and integration tests as well as importing thousands of concepts.
