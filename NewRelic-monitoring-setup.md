@@ -1,3 +1,6 @@
+❗| Warning: This page is going to be retired and this documentation will be maintained at - https://github.com/OpenConceptLab/ocl-docs/
+:---: | :---
+
 # Overview
 
 OCL_WEB and OCLAPI applications are monitored on [NewRelic](https://www.newrelic.com), which is a great monitoring tool providing a dashboard and measuring things like page load times and execution times for Django views as well:
