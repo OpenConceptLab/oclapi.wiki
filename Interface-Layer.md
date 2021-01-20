@@ -1,4 +1,4 @@
-❗| Warning: This page is going to be retired and documentation for new releases will be maintained at - https://github.com/OpenConceptLab/ocl-docs/blob/main/docs/source/index.rst
+❗| Warning: This page is going to be retired and this documentation will be maintained at - https://github.com/OpenConceptLab/ocl-docs/blob/main/docs/source/index.rst
 :---: | :---
 
 Sometimes it is useful to interact with OCL using custom information models, rather than using traditional terminology information models.
