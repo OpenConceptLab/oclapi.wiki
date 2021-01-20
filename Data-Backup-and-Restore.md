@@ -1,3 +1,6 @@
+❗| Warning: This page is going to be retired and this documentation will be maintained at - https://github.com/OpenConceptLab/ocl-docs/
+:---: | :---
+
 ## Schedule weekly MongoDB backups
 
 A cron job has been setup to take backup for MongoDB which runs at midnight every Sunday.
